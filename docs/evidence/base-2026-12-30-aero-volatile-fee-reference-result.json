@@ -1,0 +1,176 @@
+{
+  "sourceCommit": "cd6fdc5f5f98a2478af0d571b0a24b0ac184def1",
+  "declarationSHA256": "125c4c225533dd24ba8f6a7cc122272cf64300d6e133c81bb7503b2b5a328e26",
+  "startedAt": "2026-12-30T18:47:02.659Z",
+  "finishedAt": "2026-12-30T18:47:16.238Z",
+  "requestCount": 19,
+  "requests": [
+    {
+      "method": "eth_chainId",
+      "startedAt": "2026-12-30T18:47:02.666Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:04.841Z"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T18:47:05.342Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:05.473Z"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T18:47:05.974Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:06.093Z"
+    },
+    {
+      "method": "eth_getCode",
+      "startedAt": "2026-12-30T18:47:06.594Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:06.716Z"
+    },
+    {
+      "method": "eth_getCode",
+      "startedAt": "2026-12-30T18:47:07.224Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:07.368Z"
+    },
+    {
+      "method": "eth_getCode",
+      "startedAt": "2026-12-30T18:47:07.869Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:08.066Z"
+    },
+    {
+      "method": "eth_getCode",
+      "startedAt": "2026-12-30T18:47:08.574Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:08.694Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T18:47:09.198Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:09.316Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T18:47:09.820Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:09.941Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T18:47:10.443Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:10.563Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T18:47:11.066Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:11.206Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T18:47:11.708Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:11.866Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T18:47:12.367Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:12.492Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T18:47:12.994Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:13.120Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T18:47:13.620Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:13.744Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T18:47:14.245Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:14.368Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T18:47:14.869Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:14.991Z"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T18:47:15.492Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:15.608Z"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T18:47:16.110Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T18:47:16.238Z"
+    }
+  ],
+  "result": {
+    "mode": "historical_aero_volatile_fee_reference",
+    "declarationSHA256": "125c4c225533dd24ba8f6a7cc122272cf64300d6e133c81bb7503b2b5a328e26",
+    "chainId": 8453,
+    "block": {
+      "number": "77189766",
+      "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+      "timestampSeconds": 1798628328
+    },
+    "observedHead": {
+      "number": "77330303",
+      "hash": "0x38318e71403d1792c24dca7cbfda28aef20408b82dcc27052c0c91fb3edf5f28",
+      "timestampSeconds": 1798656436
+    },
+    "observedAt": "2026-12-30T18:47:16.238Z",
+    "rpcCalls": 19,
+    "factory": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+    "factoryRuntime": {
+      "bytes": 11002,
+      "keccak256": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0"
+    },
+    "pool": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+    "poolRuntime": {
+      "bytes": 45,
+      "keccak256": "0x7604f8b17690bd85de7be0b616a0c999322a6d44ae6f6786c314e5644c78a06a"
+    },
+    "implementation": "0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE",
+    "implementationRuntime": {
+      "bytes": 20148,
+      "keccak256": "0x15269fbb3aca4305485be2669a8394ec6a14c75181e1eb4c2d46c5b1ee2a7782"
+    },
+    "feeModule": "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+    "feeModuleRuntime": {
+      "bytes": 1503,
+      "keccak256": "0xa56614fe447178e62c473ff1333d660c1dbb70965b4a059fae228bf52457c0f2"
+    },
+    "factoryBindingsVerified": true,
+    "proxyBytesMatched": true,
+    "rawPoolFeeOverride": "0",
+    "defaultFeeBps": "30",
+    "feeModuleGasLimit": "60000",
+    "mevTaxModule": "0x0000000000000000000000000000000000000000",
+    "rawOverrideInterpretation": "no_custom_override",
+    "status": "identity_and_raw_override_observed",
+    "effectiveFeeVerified": false,
+    "quoteAttempted": false,
+    "quoteSemanticsVerified": false,
+    "executionEligible": false,
+    "notice": "Historical runtime and raw configuration only; no fee invocation, effective cost, quote, reserve, liquidity, route, profit or execution determination."
+  },
+  "error": null,
+  "endpoint": "https://mainnet.base.org",
+  "retries": 0
+}

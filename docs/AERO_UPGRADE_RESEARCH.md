@@ -512,3 +512,33 @@ Verification: build passed; 268 monitor tests, 69 local EVM tests and
 16 legacy characterization tests passed (353 distinct tests, all optional
 archive fixtures enabled, no monitor skip or failure). Independent source
 review corroborated the rounding, checked math and execution limitations.
+
+### Actual historical implementation and raw override observation (2026-12-30)
+
+The frozen 19-call observation ran once at 18:47:02–18:47:16 UTC
+against the public Base endpoint. All 19 requests returned HTTP 200,
+with at least 500 ms after each completed request; no retry or
+alternative provider was used. Archived receipts and exact result:
+[historical fee reference](evidence/base-2026-12-30-aero-volatile-fee-reference-result.json),
+SHA-256 `da999e74e8ba0c7ef9a0a6fb518e0d01f8ae4dc546d83c14bb87a156477e8e13`.
+Observed historical block 77,189,766 and its fixed hash match the
+preregistered declaration. Factory, minimal proxy, implementation
+(20,148 bytes) and fee module (1,503 bytes) all matched the previously
+frozen Keccak fingerprints. The module's factory binding and factory
+implementation/module references matched. The pinned pool's raw custom
+fee override was 0, meaning **no override**, not zero fee. Historical
+factory default remained 30 bps, fee module gas limit 60,000, and MEV
+module zero address; factory unpaused as declared. These are on-chain
+historical configuration observations, not an observed effective fee,
+quote, reserve, liquidity, arbitrage profit, or present configuration.
+No trade, funds, signing or transaction was involved.
+
+A separate bounded historical parity declaration is the next step.
+Use the previously specified fixed 100 USDC and 0.05 WETH directions at
+that same block. Read only after the public-provider cooldown with
+no retries. Compare direct fee and quote views in their exact caller
+contexts with stored reserves and the reviewed integer arithmetic,
+without admitting a graph edge or claiming a successful atomic swap.
+
+Verification: build passed; 269 monitor, 69 local EVM and 16 legacy
+characterization tests passed (354 total, no monitor failures or skips).

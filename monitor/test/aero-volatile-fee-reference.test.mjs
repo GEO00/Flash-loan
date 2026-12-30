@@ -85,3 +85,31 @@ if(process.env.FLASH_AERO_VOLATILE_METADATA_JSON&&process.env.FLASH_AERO_IMPL_RU
   }
  });
 }
+
+test('actual fixed historical fee observation retains 19 paced receipts and no quote or execution admission',()=>{
+ const raw=readFileSync(new URL('../../docs/evidence/base-2026-12-30-aero-volatile-fee-reference-result.json',import.meta.url));
+ assert.equal(createHash('sha256').update(raw).digest('hex'),'da999e74e8ba0c7ef9a0a6fb518e0d01f8ae4dc546d83c14bb87a156477e8e13');
+ const a=JSON.parse(raw),r=a.result;
+ assert.equal(a.sourceCommit,'cd6fdc5f5f98a2478af0d571b0a24b0ac184def1');
+ assert.equal(a.endpoint,'https://mainnet.base.org');assert.equal(a.error,null);assert.equal(a.retries,0);
+ assert.equal(a.requestCount,19);assert.equal(r.rpcCalls,19);
+ assert.deepEqual(a.requests.map(x=>x.method),['eth_chainId','eth_getBlockByNumber','eth_getBlockByNumber',...Array(4).fill('eth_getCode'),...Array(10).fill('eth_call'),'eth_getBlockByNumber','eth_getBlockByNumber']);
+ let last=Date.parse(a.startedAt);
+ for(const [i,x] of a.requests.entries()){
+  const start=Date.parse(x.startedAt),end=Date.parse(x.completedAt);
+  assert.equal(x.httpStatus,200);assert.ok(start-last>=(i?500:0));assert.ok(end>=start);last=end;
+  assert.ok(!Object.hasOwn(x,'error'));
+ }
+ assert.equal(Date.parse(a.finishedAt),last);assert.equal(r.observedAt,a.finishedAt);
+ assert.equal(a.declarationSHA256,r.declarationSHA256);
+ assert.equal(r.chainId,8453);assert.equal(r.block.number,d.targetBlock);assert.equal(r.block.hash,d.targetBlockHash);assert.equal(r.block.timestampSeconds,1798628328);
+ assert.equal(r.factory,d.factory);assert.equal(r.pool,d.pool);assert.equal(r.implementation,impl.address);assert.equal(r.feeModule,module.address);
+ assert.deepEqual(r.factoryRuntime,{bytes:d.factoryRuntimeBytes,keccak256:d.factoryRuntimeKeccak256});
+ assert.deepEqual(r.poolRuntime,{bytes:d.poolRuntimeBytes,keccak256:d.poolRuntimeKeccak256});
+ for(const [role,x] of [['implementationRuntime',impl],['feeModuleRuntime',module]])assert.deepEqual(r[role],{bytes:x.runtimeBytes,keccak256:x.storedRuntimeKeccak256});
+ assert.equal(r.factoryBindingsVerified,true);assert.equal(r.proxyBytesMatched,true);
+ assert.equal(r.rawPoolFeeOverride,'0');assert.equal(r.rawOverrideInterpretation,'no_custom_override');
+ assert.equal(r.defaultFeeBps,d.defaultFeeBps);assert.equal(r.feeModuleGasLimit,d.feeModuleGasLimit);assert.equal(r.mevTaxModule,d.expectedMevTaxModule);
+ for(const k of ['effectiveFeeVerified','quoteAttempted','quoteSemanticsVerified','executionEligible'])assert.equal(r[k],false);
+ assert.ok(!Object.hasOwn(r,'estimatedNetUsdcUnits'));
+});
