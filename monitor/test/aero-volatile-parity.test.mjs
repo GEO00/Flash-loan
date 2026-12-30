@@ -113,3 +113,76 @@ if(Object.values(paths).every(Boolean)){
   ]){const f=fixture({code,...opts});await assert.rejects(f.run());assert.ok(f.calls.length<=38);}
  });
 }
+
+const actualRaw=readFileSync(new URL('base-2026-12-30-aero-volatile-parity-result.json',root));
+const actual=JSON.parse(actualRaw);
+test('actual historical quote receipt binds exact calldata, raw responses, time and independently computed outputs',()=>{
+ assert.equal(sha(actualRaw),'516332b4a98e4fa81c246b1365b319f60a52193d56233b198f4746c0f25219eb');
+ assert.equal(actual.sourceCommit,'bddbb2ccf88703b11ffd204ce67c908558dd8110');
+ assert.equal(actual.sourceTree,'fa3159bcaf757e8c7f6ea5cb032c1b6aa09068aa');
+ assert.equal(actual.probeSHA256,'71b498b0a9a050cb0ea102b734daa8ed6655fa8998585fc9d674c9e685423359');
+ assert.equal(actual.declarationSHA256,sha(bytes));assert.equal(actual.endpoint,'https://mainnet.base.org');assert.equal(actual.retries,0);assert.equal(actual.error,null);
+ assert.equal(actual.requestCount,38);assert.equal(actual.requests.length,38);
+ const result=actual.result;assert.deepEqual(result.block,d.block);assert.equal(result.rpcCalls,38);
+ let lastTime=Date.parse(actual.startedAt);
+ for(const [i,row] of actual.requests.entries()){
+  const start=Date.parse(row.startedAt),end=Date.parse(row.completedAt);
+  assert.ok(start-lastTime>=(i?500:0));assert.ok(end>=start);lastTime=end;
+  assert.equal(row.httpStatus,200);assert.ok(!Object.hasOwn(row,'error'));
+  if(row.method==='eth_call'||row.method==='eth_getCode')assert.equal(row.params[1],q(d.block.number));
+ }
+ assert.ok(Date.parse(actual.finishedAt)>=lastTime);assert.equal(result.observedAt,actual.finishedAt);
+ assert.deepEqual(actual.requests.map(x=>x.method),['eth_chainId','eth_getBlockByNumber','eth_getBlockByNumber',...Array(5).fill('eth_getCode'),...Array(28).fill('eth_call'),'eth_getBlockByNumber','eth_getBlockByNumber']);
+ assert.equal(actual.requests[0].response,'0x2105');
+ for(const [i,x] of d.contracts.filter(x=>!x.runtimeReusedFromSameBlockArchive).entries()){
+  const a=actual.requests[i+3];assert.equal(a.params[0],x.address);assert.deepEqual(a.response,{bytes:x.bytes,keccak256:x.keccak256});
+ }
+ const calls=actual.requests.filter(x=>x.method==='eth_call').map(x=>({row:x,f:abi.parseTransaction({data:x.params[0].data})}));
+ assert.deepEqual(calls.map(x=>x.f.name),[
+  'getPool','isPool','factory','POOL_TYPE','metadata','getReserves','decimals','decimals','targetToFactory','isPaused','implementation','feeModule','mevTaxModule','defaultFee','feeModuleGasLimit','customFee',
+  ...Array.from({length:2},()=>['getBaseFee','getFee','getFee','getAmountOut','getAmountOutWithTotalFee','quoteExactInputSingleV2']).flat()
+ ]);
+ const reserves=abi.decodeFunctionResult('getReserves',calls[5].row.response);
+ const [reserve0,reserve1,updated]=reserves;
+ assert.deepEqual([reserve0,reserve1,updated],[1627236099964689881407n,2562334667827n,1798628078n]);
+ assert.deepEqual(result.storedReserves,{reserve0Units:String(reserve0),reserve1Units:String(reserve1),lastUpdatedTimestampSeconds:String(updated)});
+ for(const [i,t] of d.fixedInputs.entries()){
+  const {tokenInIndex:n,grossInputUnits}=t,gross=BigInt(grossInputUnits),token=d.tokens[n].address;
+  const entries=calls.slice(16+6*i,22+6*i),[base,total,meta,baseQ,totalQ,metaQ]=entries;
+  const fees=[base,total,meta];
+  for(const [idx,{row,f}] of fees.entries()){
+   assert.equal(row.params[0].to,c.factory);assert.equal(f.args[0],c.pool);assert.equal(f.args[1],idx===2?c.metaquoter:ZeroAddress);
+   assert.deepEqual([...f.args.slice(2)],n===0?[gross,0n,reserve0,reserve1]:[0n,gross,reserve0,reserve1]);
+   assert.ok(!Object.hasOwn(row.params[0],'from'));
+   const val=abi.decodeFunctionResult(f.name,row.response);assert.deepEqual([...val],idx?[30n,0n,false]:[30n]);
+  }
+  const fee=gross*30n/10000n, net=gross-fee;
+  const [rin,rout]=n===0?[reserve0,reserve1]:[reserve1,reserve0];
+  const expected=(net*rout)/(rin+net);
+  assert.equal(expected,i===0?63313012502270939n:78494122n);
+  for(const [idx,{row,f}] of [baseQ,totalQ,metaQ].entries()){
+   assert.equal(row.params[0].to,idx===2?c.metaquoter:c.pool);assert.equal(row.params[0].from,ZeroAddress);
+   assert.deepEqual([...f.args],idx===2?[c.pool,token,gross]:[gross,token]);
+   assert.equal(abi.decodeFunctionResult(f.name,row.response)[0],expected);
+  }
+  const a=result.rows[i];assert.equal(a.tokenIn,token);assert.equal(a.grossInputUnits,grossInputUnits);
+  assert.deepEqual([a.baseQuoteUnits,a.directTotalQuoteUnits,a.metaquoterQuoteUnits],Array(3).fill(String(expected)));
+  assert.deepEqual(a.feeUnits,Array(3).fill(String(fee)));assert.equal(a.exactParity,true);
+ }
+ assert.equal(result.readOnlyQuoteParityVerified,true);
+ for(const k of ['actualReceivedBalancesVerified','executionFeeVerified','graphAdmission','executionEligible','profitDetermined'])assert.equal(result[k],false);
+});
+if(Object.values(paths).every(Boolean)){
+ test('replay actual raw read receipts offline through unchanged pinned probe and exact known code preimages',async()=>{
+  const code=Object.fromEntries(Object.entries(paths).map(([role,path])=>[c[role],JSON.parse(readFileSync(path)).runtimeBytecode.onchainBytecode]));
+  code[c.pool]=minimalProxyRuntime(c.implementation);
+  let index=0;const waits=[];
+  const rpc=async(method,params)=>{
+   const row=actual.requests[index++];assert.ok(row);assert.equal(method,row.method);assert.deepEqual(params,row.params);
+   if(method==='eth_getCode'){const raw=code[params[0]];assert.deepEqual(row.response,{bytes:(raw.length-2)/2,keccak256:keccak256(raw)});return raw;}
+   return row.response;
+  };
+  const replay=await observeVolatileParity({rpc,now:()=>Date.parse(actual.finishedAt),wait:async ms=>waits.push(ms)});
+  assert.equal(index,38);assert.deepEqual(waits,Array(37).fill(500));assert.deepEqual(replay,actual.result);
+ });
+}

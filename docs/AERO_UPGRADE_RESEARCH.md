@@ -601,3 +601,51 @@ Verification: build passed; 273 monitor, 69 local EVM, and 16 legacy
 characterization tests passed (358 distinct; no monitor skips or failures).
 Independent reviewer reran all four parity tests with exact verifier bytes
 and found no material fail-closed defect; no actual chain reads.
+
+### Actual fixed historical quote parity result (2026-12-30)
+
+Actual Base read-only run completed at 20:14:21–20:14:51 UTC against
+the public endpoint. All **38 requests returned HTTP 200**, at least
+503 ms between prior completion and next start; no retry or alternate
+provider. The unchanged predeclared probe and exact pinned block
+77,189,766 matched. [Actual archive with calldata and raw responses](evidence/base-2026-12-30-aero-volatile-parity-result.json),
+SHA-256 `516332b4a98e4fa81c246b1365b319f60a52193d56233b198f4746c0f25219eb`.
+The separate append-only journal (38 request/receipt pairs plus start/end)
+agreed exactly with the JSON archive. The five direct runtime
+fingerprints matched; registry runtime stayed explicitly sourced from
+the earlier same-block observation and current binding matched.
+
+Stored reserve getters agreed: token0 WETH raw 1627236099964689881407,
+token1 USDC raw 2562334667827, last reserve update 1798628078 Unix
+seconds (250 seconds before the pinned block timestamp). This is
+historical stored reserve data, not current liquidity or actual
+balance validation. All six direct fee-view calls agreed at 30 bps with
+zero MEV and false toxic flags in the tested contexts.
+
+| Fixed historical input | Base-only pool view | Direct total-fee pool view | Metaquoter view | Integer formula |
+|---|---:|---:|---:|---:|
+| 100 USDC | 0.063313012502270939 WETH | same | same | exact |
+| 0.05 WETH | 78.494122 USDC | same | same | exact |
+
+The archived response values are raw integers 63313012502270939
+and 78494122, respectively. Each value matches the checked whole-unit
+fee-floor arithmetic exactly. Each input is an independently fixed
+quote, not a round trip, trade result or profit. The observation checks
+sender-argument versus literal zero-address quote context, not the
+actual sender, origin, fee transfer behavior, receiver, gas, balances or
+atomic execution. No loan, transfer, signing, purchase, transaction or
+deployment was attempted. No graph edge or execution candidate was
+admitted by this probe. Modern Basic route discovery can now be
+considered as a separate scoped **read-only research** integration,
+subject to configuration/quote identity at each sampled block,
+explicit execution inadmissibility until router-context validation,
+and the existing candidate/economic/security gates.
+
+Two additional archive tests validate exact receipt order, timing,
+method/calldata, decoded direct fees, raw outputs, independent
+arithmetic, and an offline deterministic replay of all 38 receipts
+through the unchanged production research probe with exact verifier
+code preimages; this replay is not a second actual observation.
+
+Verification: build passed; 275 monitor, 69 local EVM and 16 legacy
+characterization tests passed (360 total, no monitor skips or failures).
