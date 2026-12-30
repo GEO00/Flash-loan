@@ -860,7 +860,7 @@ bounded historical research, not exhaustive market coverage or a live signal.
 Exact receipt archive: [base-2026-12-30-size-holdout-0-result.json](docs/evidence/base-2026-12-30-size-holdout-0-result.json)
 (SHA-256 `b843771ad0553f7705d01fe451749b568b337b07edac841ee196527a335fad7c`).
 Regression: `node --test monitor/test/size-holdout-actual.test.mjs`.
-The next two blocks remain unobserved; no substitutions or cherry-picking.
+At this first checkpoint, the next two blocks were unobserved; see the later second holdout below.
 
 ## Dedicated Alchemy connection — real Base evidence
 
@@ -896,3 +896,29 @@ Artifact: `docs/evidence/base-2026-12-30-canonical-log-alchemy-result.json` (SHA
 `f4a3408751c943ff3acbbd15bea770c07cb88538180f5f942281f51256ba0912`).
 No provider secrets, signing, transactions, or trades are recorded. This is
 a bounded historical event sample, not sustained live operation or profitability.
+
+### Second frozen four-size holdout — dedicated Alchemy
+
+The second predeclared block, 77,198,766 (11:28:48 UTC, hash
+`0x51667060a167e10a1db35bb80833a31d92b8f51cd1e2233b57155edb7db78847`),
+was observed from 23:46:57.285 to 23:48:12.793 UTC using the dedicated
+provider, with the same frozen declaration and probe. All 116 requests returned
+HTTP 200, no retries, minimum measured pacing 502 ms. All 48 path/size rows
+were quoted and none were gross-positive or positive after assumed costs.
+The best $10 USDbC route was gross -0.000851 USDC, net -0.055851 under the
+observed 5 bps fee and assumed $0.05 gas, or -0.105851 with the extra
+illustrative margin. Actual gas and execution remain unknown. Combined
+with the first holdout, 96/96 predeclared rows were observed, all negative.
+The third original fixed block remains unobserved. These samples are not
+exhaustive market coverage and the serial runtime is not actionable at
+200 ms blocks.
+
+Exact archive: `docs/evidence/base-2026-12-30-size-holdout-1-alchemy-result.json.gz`.
+Decompressed SHA-256 `e85234310ad9dc0c2b1241164f49dc2294c24dfaf514fd609abed492846ec4fd`.
+The original dedicated runner, independent audit, and compressed raw journal
+are in `docs/evidence/size-holdout-1-alchemy/`. For standalone offline audit,
+use the frozen source tree from the declaration and restore these files to
+its sibling directory named `flash-holdout1-alchemy-evidence`, decompress the
+archive to `actual.json` and the journal to `actual.jsonl`, then run the
+auditor with `--audit-recorded` from that checkout. The integrated regression
+test replays all 116 requests without network access on the current tree.

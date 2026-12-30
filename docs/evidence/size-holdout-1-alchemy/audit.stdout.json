@@ -1,0 +1,480 @@
+{
+  "sourceCommit": "869ffe4ea35aea6e228a4baa70d7ba5c030e3d95",
+  "sourceTree": "616fd03d514c69de128d9081033269405a58858b",
+  "declarationSHA256": "1901e8a4cdd7055985ea94caccb3e3cedfca371e2e9529a9b942aee479acca06",
+  "probeSHA256": "2eccec47344f96ebbfd0de1c0f02eb03702fb3289930da3cfaa493bb02cbdf6f",
+  "runnerSHA256": "5ffed0faedb98104d6a4475f0e5d0028415be136466dcf7aad045ed364c7209a",
+  "expectedRows": 48,
+  "provider": "alchemy_base_mainnet_api_key",
+  "networkUsed": false,
+  "actualArchiveSHA256": "e85234310ad9dc0c2b1241164f49dc2294c24dfaf514fd609abed492846ec4fd",
+  "journalSHA256": "77d77a051ca43a7af855962e7be318a550e0bd2abee0aa20ee99bd73aba55874",
+  "requestCount": 116,
+  "startedAt": "2026-12-30T23:46:57.285Z",
+  "finishedAt": "2026-12-30T23:48:12.793Z",
+  "status": "exact_receipt_replay_matched",
+  "block": {
+    "number": "77198766",
+    "tag": "0x499f5ae",
+    "hash": "0x51667060a167e10a1db35bb80833a31d92b8f51cd1e2233b57155edb7db78847",
+    "timestamp": "2026-12-30T11:28:48.000Z"
+  },
+  "coverage": {
+    "declaredRows": 48,
+    "quotedRows": 48,
+    "unavailableRows": 0,
+    "allDeclaredRowsRecorded": true,
+    "allDeclaredRowsQuoted": true,
+    "exhaustiveMarketCoverage": false
+  },
+  "additionalAssumedMarginUsdcUnits": "50000",
+  "gasBasis": "0.05 USDC assumed, actual cost unknown",
+  "grossPositive": 0,
+  "knownAfterMargin": 48,
+  "positiveResearchCandidates": 0,
+  "bestKnown": {
+    "key": "USDbC|10|0x29ed55b18af0add137952cb3e29fb77b32fce426|0x06959273e9a65433de71f5a452d529544e07ddd0",
+    "status": "quoted",
+    "grossUsdcUnits": "-851",
+    "netWithAssumedGasUsdcUnits": "-55851",
+    "netWithGasAndExtraAssumedMarginUsdcUnits": "-105851",
+    "positiveResearchCandidate": false,
+    "actualExecutionVerified": false
+  },
+  "rows": [
+    {
+      "key": "USDbC|10|0x29ed55b18af0add137952cb3e29fb77b32fce426|0x06959273e9a65433de71f5a452d529544e07ddd0",
+      "status": "quoted",
+      "grossUsdcUnits": "-851",
+      "netWithAssumedGasUsdcUnits": "-55851",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-105851",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|10|0x29ed55b18af0add137952cb3e29fb77b32fce426|0x98c7a2338336d2d354663246f64676009c7bda97",
+      "status": "quoted",
+      "grossUsdcUnits": "-1923",
+      "netWithAssumedGasUsdcUnits": "-56923",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-106923",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|10|0x06959273e9a65433de71f5a452d529544e07ddd0|0x29ed55b18af0add137952cb3e29fb77b32fce426",
+      "status": "quoted",
+      "grossUsdcUnits": "-3161",
+      "netWithAssumedGasUsdcUnits": "-58161",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-108161",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|10|0x06959273e9a65433de71f5a452d529544e07ddd0|0x98c7a2338336d2d354663246f64676009c7bda97",
+      "status": "quoted",
+      "grossUsdcUnits": "-3078",
+      "netWithAssumedGasUsdcUnits": "-58078",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-108078",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|10|0x98c7a2338336d2d354663246f64676009c7bda97|0x29ed55b18af0add137952cb3e29fb77b32fce426",
+      "status": "quoted",
+      "grossUsdcUnits": "-2085",
+      "netWithAssumedGasUsdcUnits": "-57085",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-107085",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|10|0x98c7a2338336d2d354663246f64676009c7bda97|0x06959273e9a65433de71f5a452d529544e07ddd0",
+      "status": "quoted",
+      "grossUsdcUnits": "-930",
+      "netWithAssumedGasUsdcUnits": "-55930",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-105930",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|100|0x29ed55b18af0add137952cb3e29fb77b32fce426|0x06959273e9a65433de71f5a452d529544e07ddd0",
+      "status": "quoted",
+      "grossUsdcUnits": "-8954",
+      "netWithAssumedGasUsdcUnits": "-108954",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-158954",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|100|0x29ed55b18af0add137952cb3e29fb77b32fce426|0x98c7a2338336d2d354663246f64676009c7bda97",
+      "status": "quoted",
+      "grossUsdcUnits": "-19479",
+      "netWithAssumedGasUsdcUnits": "-119479",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-169479",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|100|0x06959273e9a65433de71f5a452d529544e07ddd0|0x29ed55b18af0add137952cb3e29fb77b32fce426",
+      "status": "quoted",
+      "grossUsdcUnits": "-32543",
+      "netWithAssumedGasUsdcUnits": "-132543",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-182543",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|100|0x06959273e9a65433de71f5a452d529544e07ddd0|0x98c7a2338336d2d354663246f64676009c7bda97",
+      "status": "quoted",
+      "grossUsdcUnits": "-31545",
+      "netWithAssumedGasUsdcUnits": "-131545",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-181545",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|100|0x98c7a2338336d2d354663246f64676009c7bda97|0x29ed55b18af0add137952cb3e29fb77b32fce426",
+      "status": "quoted",
+      "grossUsdcUnits": "-21105",
+      "netWithAssumedGasUsdcUnits": "-121105",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-171105",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|100|0x98c7a2338336d2d354663246f64676009c7bda97|0x06959273e9a65433de71f5a452d529544e07ddd0",
+      "status": "quoted",
+      "grossUsdcUnits": "-9582",
+      "netWithAssumedGasUsdcUnits": "-109582",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-159582",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|1000|0x29ed55b18af0add137952cb3e29fb77b32fce426|0x06959273e9a65433de71f5a452d529544e07ddd0",
+      "status": "quoted",
+      "grossUsdcUnits": "-134548",
+      "netWithAssumedGasUsdcUnits": "-684548",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-734548",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|1000|0x29ed55b18af0add137952cb3e29fb77b32fce426|0x98c7a2338336d2d354663246f64676009c7bda97",
+      "status": "quoted",
+      "grossUsdcUnits": "-220909",
+      "netWithAssumedGasUsdcUnits": "-770909",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-820909",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|1000|0x06959273e9a65433de71f5a452d529544e07ddd0|0x29ed55b18af0add137952cb3e29fb77b32fce426",
+      "status": "quoted",
+      "grossUsdcUnits": "-496530",
+      "netWithAssumedGasUsdcUnits": "-1046530",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-1096530",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|1000|0x06959273e9a65433de71f5a452d529544e07ddd0|0x98c7a2338336d2d354663246f64676009c7bda97",
+      "status": "quoted",
+      "grossUsdcUnits": "-469912",
+      "netWithAssumedGasUsdcUnits": "-1019912",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-1069912",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|1000|0x98c7a2338336d2d354663246f64676009c7bda97|0x29ed55b18af0add137952cb3e29fb77b32fce426",
+      "status": "quoted",
+      "grossUsdcUnits": "-237256",
+      "netWithAssumedGasUsdcUnits": "-787256",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-837256",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|1000|0x98c7a2338336d2d354663246f64676009c7bda97|0x06959273e9a65433de71f5a452d529544e07ddd0",
+      "status": "quoted",
+      "grossUsdcUnits": "-124266",
+      "netWithAssumedGasUsdcUnits": "-674266",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-724266",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|10000|0x29ed55b18af0add137952cb3e29fb77b32fce426|0x06959273e9a65433de71f5a452d529544e07ddd0",
+      "status": "quoted",
+      "grossUsdcUnits": "-3495846472",
+      "netWithAssumedGasUsdcUnits": "-3500896472",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-3500946472",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|10000|0x29ed55b18af0add137952cb3e29fb77b32fce426|0x98c7a2338336d2d354663246f64676009c7bda97",
+      "status": "quoted",
+      "grossUsdcUnits": "-1924344162",
+      "netWithAssumedGasUsdcUnits": "-1929394162",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-1929444162",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|10000|0x06959273e9a65433de71f5a452d529544e07ddd0|0x29ed55b18af0add137952cb3e29fb77b32fce426",
+      "status": "quoted",
+      "grossUsdcUnits": "-7566952364",
+      "netWithAssumedGasUsdcUnits": "-7572002364",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-7572052364",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|10000|0x06959273e9a65433de71f5a452d529544e07ddd0|0x98c7a2338336d2d354663246f64676009c7bda97",
+      "status": "quoted",
+      "grossUsdcUnits": "-7566715490",
+      "netWithAssumedGasUsdcUnits": "-7571765490",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-7571815490",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|10000|0x98c7a2338336d2d354663246f64676009c7bda97|0x29ed55b18af0add137952cb3e29fb77b32fce426",
+      "status": "quoted",
+      "grossUsdcUnits": "-5099697198",
+      "netWithAssumedGasUsdcUnits": "-5104747198",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-5104797198",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "USDbC|10000|0x98c7a2338336d2d354663246f64676009c7bda97|0x06959273e9a65433de71f5a452d529544e07ddd0",
+      "status": "quoted",
+      "grossUsdcUnits": "-3414855808",
+      "netWithAssumedGasUsdcUnits": "-3419905808",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-3419955808",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|10|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38|0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "status": "quoted",
+      "grossUsdcUnits": "-1516",
+      "netWithAssumedGasUsdcUnits": "-56516",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-106516",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|10|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59",
+      "status": "quoted",
+      "grossUsdcUnits": "-2350",
+      "netWithAssumedGasUsdcUnits": "-57350",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-107350",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|10|0xb4cb800910b228ed3d0834cf79d697127bbb00e5|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "status": "quoted",
+      "grossUsdcUnits": "-2608",
+      "netWithAssumedGasUsdcUnits": "-57608",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-107608",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|10|0xb4cb800910b228ed3d0834cf79d697127bbb00e5|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59",
+      "status": "quoted",
+      "grossUsdcUnits": "-2933",
+      "netWithAssumedGasUsdcUnits": "-57933",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-107933",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|10|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "status": "quoted",
+      "grossUsdcUnits": "-2463",
+      "netWithAssumedGasUsdcUnits": "-57463",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-107463",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|10|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59|0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "status": "quoted",
+      "grossUsdcUnits": "-1955",
+      "netWithAssumedGasUsdcUnits": "-56955",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-106955",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|100|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38|0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "status": "quoted",
+      "grossUsdcUnits": "-20705",
+      "netWithAssumedGasUsdcUnits": "-120705",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-170705",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|100|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59",
+      "status": "quoted",
+      "grossUsdcUnits": "-25850",
+      "netWithAssumedGasUsdcUnits": "-125850",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-175850",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|100|0xb4cb800910b228ed3d0834cf79d697127bbb00e5|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "status": "quoted",
+      "grossUsdcUnits": "-31621",
+      "netWithAssumedGasUsdcUnits": "-131621",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-181621",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|100|0xb4cb800910b228ed3d0834cf79d697127bbb00e5|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59",
+      "status": "quoted",
+      "grossUsdcUnits": "-35070",
+      "netWithAssumedGasUsdcUnits": "-135070",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-185070",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|100|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "status": "quoted",
+      "grossUsdcUnits": "-26985",
+      "netWithAssumedGasUsdcUnits": "-126985",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-176985",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|100|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59|0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "status": "quoted",
+      "grossUsdcUnits": "-25289",
+      "netWithAssumedGasUsdcUnits": "-125289",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-175289",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|1000|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38|0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "status": "quoted",
+      "grossUsdcUnits": "-761363",
+      "netWithAssumedGasUsdcUnits": "-1311363",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-1361363",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|1000|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59",
+      "status": "quoted",
+      "grossUsdcUnits": "-493989",
+      "netWithAssumedGasUsdcUnits": "-1043989",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-1093989",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|1000|0xb4cb800910b228ed3d0834cf79d697127bbb00e5|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "status": "quoted",
+      "grossUsdcUnits": "-835893",
+      "netWithAssumedGasUsdcUnits": "-1385893",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-1435893",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|1000|0xb4cb800910b228ed3d0834cf79d697127bbb00e5|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59",
+      "status": "quoted",
+      "grossUsdcUnits": "-928367",
+      "netWithAssumedGasUsdcUnits": "-1478367",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-1528367",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|1000|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "status": "quoted",
+      "grossUsdcUnits": "-466902",
+      "netWithAssumedGasUsdcUnits": "-1016902",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-1066902",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|1000|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59|0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "status": "quoted",
+      "grossUsdcUnits": "-826779",
+      "netWithAssumedGasUsdcUnits": "-1376779",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-1426779",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|10000|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38|0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "status": "quoted",
+      "grossUsdcUnits": "-59424471",
+      "netWithAssumedGasUsdcUnits": "-64474471",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-64524471",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|10000|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59",
+      "status": "quoted",
+      "grossUsdcUnits": "-28460927",
+      "netWithAssumedGasUsdcUnits": "-33510927",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-33560927",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|10000|0xb4cb800910b228ed3d0834cf79d697127bbb00e5|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "status": "quoted",
+      "grossUsdcUnits": "-62754136",
+      "netWithAssumedGasUsdcUnits": "-67804136",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-67854136",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|10000|0xb4cb800910b228ed3d0834cf79d697127bbb00e5|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59",
+      "status": "quoted",
+      "grossUsdcUnits": "-67215045",
+      "netWithAssumedGasUsdcUnits": "-72265045",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-72315045",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|10000|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59|0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "status": "quoted",
+      "grossUsdcUnits": "-26548178",
+      "netWithAssumedGasUsdcUnits": "-31598178",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-31648178",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    },
+    {
+      "key": "WETH|10000|0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59|0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "status": "quoted",
+      "grossUsdcUnits": "-61981173",
+      "netWithAssumedGasUsdcUnits": "-67031173",
+      "netWithGasAndExtraAssumedMarginUsdcUnits": "-67081173",
+      "positiveResearchCandidate": false,
+      "actualExecutionVerified": false
+    }
+  ],
+  "executed": false,
+  "notice": "Replay of actual receipts only, not chain reauthentication, measured gas or atomic execution."
+}
