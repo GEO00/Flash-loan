@@ -330,3 +330,41 @@ rejections. The positive test is deliberately enabled only by passing
 `FLASH_AERO_VOLATILE_METADATA_JSON` pointing to that exact saved metadata
 file. No new pool registration, fee configuration or quote is inferred
 from the tests.
+
+### Actual fixed-pair configuration observation (2026-12-30 17:20 UTC)
+
+The frozen declaration was executed once via the public Base RPC after its
+cooldown. All 24 serial reads completed HTTP 200 without retry, with at least
+500 ms between the previous completion and the next start (15.606 seconds
+overall). Historical block 77189766 and its declared hash were reconfirmed;
+the prevalidated factory runtime matched. The actual archived
+[result and transport receipts](evidence/base-2026-12-30-aero-volatile-config-result.json)
+have SHA-256 `b4bed41490d8613ae7e81b2499caf0cabf228cc5ca2fb9a234cad60bb49d0816`.
+
+- Registered native WETH/USDC volatile pool
+  `0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2`: factory/registry membership,
+  pool type, ordered tokens and factory binding observed.
+- Factory not paused at that block; default fee 30 bps (0.30%), configured
+  maximum 2000 bps (20%). Neither is the effective fee for a swap.
+- Nonzero fee module `0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A`
+  (configured gas limit 60000); nonzero discount registry
+  `0xaA48AAef655FB7CD7Acc04717f66022a4771a345`. MEV tax module address
+  zero, with configured gas limit 15000. A zero module address does not by
+  itself verify all fee paths or discounts.
+- Registry runtime 8285 bytes; pool runtime 45 bytes. These are observed
+  fingerprints, not independently verified implementations or proof of
+  proxy/clone semantics.
+
+This is meaningful registration and configuration evidence, not evidence of
+liquidity, quoting semantics, available profit or implementation safety.
+The pool remains outside the executable graph. Next obtain independently
+verified implementation and fee-module/discount-registry source identities,
+then examine actual caller-dependent fee semantics before considering a
+separately declared local simulation. No live quote or swap was attempted.
+
+Archive verification: the new test checks the exact bytes, 24 ordered
+transport receipts, pacing, configuration values and all no-admission flags.
+All 260 monitor tests passed with the prior verified archived factory
+metadata and triangle-review fixture enabled. No execution code changed;
+the prior 69 local EVM and 16 legacy checks were not repeated in this
+evidence-only pass.

@@ -1,0 +1,210 @@
+{
+  "sourceCommit": "7040b41c42012e26f914a9b8c6ea99fc50ff78d0",
+  "declarationSHA256": "4f26e805718397446dff2f242e51bdb31e9289d1ec557e298daca3cc1b00f737",
+  "startedAt": "2026-12-30T17:19:55.661Z",
+  "finishedAt": "2026-12-30T17:20:11.267Z",
+  "requestCount": 24,
+  "requests": [
+    {
+      "method": "eth_chainId",
+      "startedAt": "2026-12-30T17:19:55.670Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:19:57.137Z"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T17:19:57.638Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:19:57.737Z"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T17:19:58.238Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:19:58.349Z"
+    },
+    {
+      "method": "eth_getCode",
+      "startedAt": "2026-12-30T17:19:58.850Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:19:58.964Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:19:59.477Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:19:59.578Z"
+    },
+    {
+      "method": "eth_getCode",
+      "startedAt": "2026-12-30T17:20:00.081Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:00.184Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:00.687Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:00.778Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:01.279Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:01.376Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:01.877Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:01.977Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:02.479Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:02.573Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:03.074Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:03.175Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:03.677Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:03.993Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:04.494Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:04.592Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:05.093Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:05.182Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:05.684Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:05.780Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:06.281Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:06.414Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:06.917Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:07.012Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:07.515Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:07.643Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:08.147Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:08.269Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:08.769Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:08.864Z"
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T17:20:09.365Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:09.467Z"
+    },
+    {
+      "method": "eth_getCode",
+      "startedAt": "2026-12-30T17:20:09.969Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:10.066Z"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T17:20:10.566Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:10.662Z"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T17:20:11.165Z",
+      "httpStatus": 200,
+      "completedAt": "2026-12-30T17:20:11.267Z"
+    }
+  ],
+  "result": {
+    "mode": "historical_aero_volatile_config_reference",
+    "chainId": 8453,
+    "block": {
+      "number": "77189766",
+      "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+      "timestampSeconds": 1798628328
+    },
+    "observedHead": {
+      "number": "77304178",
+      "hash": "0x7fc34747af300569ebf006fcf9cadb941d167a1f964793f856fd73cfe33c5590",
+      "timestampSeconds": 1798651211
+    },
+    "observedAt": "2026-12-30T17:20:11.267Z",
+    "declarationSHA256": "4f26e805718397446dff2f242e51bdb31e9289d1ec557e298daca3cc1b00f737",
+    "rpcCalls": 24,
+    "factory": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+    "factoryRuntime": {
+      "bytes": 11002,
+      "keccak256": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0"
+    },
+    "registry": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+    "registryRuntime": {
+      "bytes": 8285,
+      "keccak256": "0xcd0b88f96b36edf4d58c6b41119653e25d12bf52d1ea1cd7f636eab29cdb0bd1"
+    },
+    "token0": "0x4200000000000000000000000000000000000006",
+    "token1": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "pool": {
+      "address": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+      "poolType": "V2_VOLATILE",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "runtime": {
+        "bytes": 45,
+        "keccak256": "0x7604f8b17690bd85de7be0b616a0c999322a6d44ae6f6786c314e5644c78a06a"
+      },
+      "registryBindingObserved": true
+    },
+    "config": {
+      "paused": false,
+      "defaultFeeBps": "30",
+      "feeModule": "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+      "feeModuleGasLimit": "60000",
+      "discountRegistry": "0xaA48AAef655FB7CD7Acc04717f66022a4771a345",
+      "mevTaxModule": "0x0000000000000000000000000000000000000000",
+      "mevTaxModuleGasLimit": "15000",
+      "maxFeeBps": "2000"
+    },
+    "status": "registered_config_observed",
+    "quoteAttempted": false,
+    "quoteSemanticsVerified": false,
+    "feeContextVerified": false,
+    "executionEligible": false,
+    "notice": "Historical factory configuration and registration only. Registry and pool fingerprints are observations, not independent code matches. Default and maximum fees are not actual swap fees. No liquidity, price, profit, execution or security determination."
+  },
+  "error": null
+}

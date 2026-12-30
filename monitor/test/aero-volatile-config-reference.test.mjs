@@ -82,3 +82,33 @@ test('frozen actual public source metadata record distinguishes selected content
  assert.equal(x.selectedSources.length,4);assert.ok(x.selectedSources.every(a=>a.match&&a.metadataKeccak256===a.locallyComputedKeccak256));
  assert.equal(x.fullCompilerRebuild,false);assert.equal(x.runtimeExactMatch,false);assert.equal(x.quoteOrExecutionEligible,false);
 });
+
+test('actual pinned Aero configuration archive records registration, pacing and no quote admission',()=>{
+ const raw=readFileSync(new URL('../../docs/evidence/base-2026-12-30-aero-volatile-config-result.json',import.meta.url));
+ assert.equal(createHash('sha256').update(raw).digest('hex'),'b4bed41490d8613ae7e81b2499caf0cabf228cc5ca2fb9a234cad60bb49d0816');
+ const x=JSON.parse(raw),r=x.result;
+ assert.equal(x.sourceCommit,'7040b41c42012e26f914a9b8c6ea99fc50ff78d0');
+ assert.equal(x.declarationSHA256,r.declarationSHA256);assert.equal(x.error,null);
+ assert.equal(x.requestCount,24);assert.equal(x.requests.length,24);assert.equal(r.rpcCalls,24);
+ assert.deepEqual(x.requests.map(a=>a.method),[
+ 'eth_chainId','eth_getBlockByNumber','eth_getBlockByNumber','eth_getCode','eth_call','eth_getCode',
+ ...Array(15).fill('eth_call'),'eth_getCode','eth_getBlockByNumber','eth_getBlockByNumber']);
+ for(let i=0;i<x.requests.length;i++){
+  const a=x.requests[i];assert.equal(a.httpStatus,200);assert.ok(Date.parse(a.completedAt)>=Date.parse(a.startedAt));
+  if(i)assert.ok(Date.parse(a.startedAt)-Date.parse(x.requests[i-1].completedAt)>=500);
+ }
+ assert.equal(r.block.number,d.targetBlock);assert.equal(r.block.hash,d.targetBlockHash);
+ assert.equal(r.factory,d.factory);assert.equal(r.factoryRuntime.keccak256,d.factoryRuntimeKeccak256);
+ assert.equal(r.registry,d.registry);assert.equal(r.status,'registered_config_observed');
+ assert.equal(r.pool.address,'0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2');
+ assert.equal(r.pool.poolType,d.poolType);assert.equal(r.pool.registryBindingObserved,true);
+ assert.equal(r.pool.token0,d.token0);assert.equal(r.pool.token1,d.token1);
+ assert.deepEqual(r.config,{
+  paused:false,defaultFeeBps:'30',feeModule:'0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A',
+  feeModuleGasLimit:'60000',discountRegistry:'0xaA48AAef655FB7CD7Acc04717f66022a4771a345',
+  mevTaxModule:ZeroAddress,mevTaxModuleGasLimit:'15000',maxFeeBps:'2000'
+ });
+ assert.equal(r.quoteAttempted,false);assert.equal(r.quoteSemanticsVerified,false);
+ assert.equal(r.feeContextVerified,false);assert.equal(r.executionEligible,false);
+ assert.ok(!Object.hasOwn(r,'estimatedNetUsdcUnits'));
+});
