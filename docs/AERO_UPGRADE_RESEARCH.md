@@ -449,3 +449,66 @@ canonical ABI/bytecode guards, abort behavior and no graph or quote
 admission. Its default offline invocation passed two tests; integration
 separately enabled and passed both archived-reference tests. No
 independent security-audit or execution clearance claim.
+
+### Source-derived offline volatile arithmetic (2026-12-30)
+
+The matched VolatilePool and Pool source establish a non-interchangeable
+rounding rule for exact input. In raw token units, fee is first floored
+against 10,000 basis points; the remaining input is then used in the
+constant-product output division. The usual fractional-scaled V2
+calculation is not identical when the deducted fee has a remainder.
+For an **illustrative small integer** reserve ratio 1,000:1,000,000,
+gross input 1 and assumed fee 30 bps, the whole-unit fee is 0 and the
+formula output is 999 raw units, versus 996 from a fractional-fee
+mathematical comparator. No dollar/profit significance is implied.
+
+The isolated `monitor/aero-volatile-arithmetic.mjs` helper checks uint256
+input types, orientation, positive reserves/input, assumed total-fee
+ceiling, checked fee and output multiplications, gross balance and
+post-fee denominator, and both checked invariant products. For an
+assumed one-sided exact received input, the floor result is the maximum
+integer output preserving the product invariant. A zero output is
+identified, not admitted. The test enumerates 28,800 constructed raw-unit
+cases in both orientations, compares the result to an independently
+computed brute-force invariant frontier, and verifies fractional
+rounding, domain rejection and overflow. These are four offline tests,
+not 28,800 live observations.
+
+Important semantic limits from independent source review: the overload
+with explicit supplied reserves can differ from the actual stored
+reserve view. The base-fee function uses a zero caller and the total-fee
+view uses the caller of that view; an unrelated token address can fall
+into the token1 branch and must be rejected by any future adapter. Actual
+swap execution requires unpaused factory, positive output strictly below
+reserves, valid recipient, actual received balances (including any
+donation or token behavior), fee transfers, callbacks when present,
+post-fee invariant check, pool-tape and oracle processing, and sufficient
+gas. Checked cumulative/index arithmetic, transfer behavior, uint128
+tape casts, changing state and gas can create additional execution
+differences despite arithmetic parity. A configured discount registry's
+existence does not establish its use in the matched Basic fee path.
+
+The helper is not connected to discovery or execution. It supplies
+neither a reserve state nor a fee assumption, no output is an actual
+quote, and every result explicitly withholds fee/balance/reserve
+verification, execution eligibility and profit determination. No Base
+RPC calls, quote requests or transactions were made in this pass.
+
+Observed offline enumeration: 2,602 of the 28,800 deliberately small
+constructed cases had a nonzero integer rounding delta, and 3,998 had
+zero formula output; these counts are not a market opportunity rate.
+The next fixed real-chain step remains the previously frozen 19-read
+identity/override observation. Only if that succeeds may a separate
+historical comparison read stored reserves and direct exact-input views.
+For the subsequent comparison, predeclare both directions using
+100,000,000 raw USDC units and 50,000,000,000,000,000 raw WETH units,
+same pinned block, not best-after-the-fact sizes. Compare base and total
+view behavior to the integer arithmetic with separately observed
+same-context fee values; reject any identity/state/maths discrepancy and
+never equate a read-only view with a successful atomic swap. No automatic
+query or candidate admission is wired to these research instructions.
+
+Verification: build passed; 268 monitor tests, 69 local EVM tests and
+16 legacy characterization tests passed (353 distinct tests, all optional
+archive fixtures enabled, no monitor skip or failure). Independent source
+review corroborated the rounding, checked math and execution limitations.
