@@ -77,8 +77,8 @@ was attempted; the search was partial, not exhaustive.
 `node --test monitor/test/triangle-wsteth-actual.test.mjs` replays all
 152 original read receipts offline through the same graph and validates
 every route, assessment and coverage counter. Replay pacing and clock
-are explicitly different from actual acquisition. The prior dashboard
-summary remains the original fixed 81-quote archive and does not
-silently aggregate this additional result. The new sample has 21
+are explicitly different from actual acquisition. The dashboard preserves the original fixed 81-quote summary and presents this
+additional sample in a separate validated section; it does not silently aggregate
+this result. The new sample has 21
 distinct completed paths involving wstETH, separate from the older
 six-family repeat comparison.

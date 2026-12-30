@@ -1,0 +1,19 @@
+{
+  "purpose": "New fixed historical event observation after recorded HTTP 429; not retrying or filling in the unavailable prior result. Scheduling/provenance research only, no trading or current pool state claim.",
+  "chainId": 8453,
+  "sourceArchiveSHA256": "59ff2a723ee5d184535c19c5fb0029752cfc41947e5ceb512ebbd9d7bc349c36",
+  "sourceRegistryBlock": "77189766",
+  "sourceRegistryBlockHash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+  "anchorBlock": "77189767",
+  "nextBlock": "77189768",
+  "anchorHash": null,
+  "nextHash": null,
+  "filter": "Only the same fixed 39 pool addresses from the exact source archive. Known registry provenance is historical at 77189766, not presumed reverified at either queried block. Each log request is exact block hash and exact address scope; no range, wildcard or generated address.",
+  "readOrder": ["chain ID", "fresh latest header", "anchor header", "next header", "anchor exact-scope logs", "next exact-scope logs", "anchor header recheck", "next header recheck", "fresh latest header recheck"],
+  "minimumSerialPostCompletionMs": 500,
+  "maxRpcReads": 9,
+  "noRetries": true,
+  "acceptance": "Chain 8453, anchor parent hash matches known source registry block hash, next parent matches anchor hash, both exact block identities stable on rechecks, valid bounded ordered logs entirely inside declared filter, latest chain heads nonregressing and fresh, no transport/provider-limit error. Unknown returned block hashes are not prefilled. Preserve all original receipts and any failure; no inferred missing logs.",
+  "onFailure": "Stop on first transport, provider-limit, header-identity or scope failure, retain unavailable attempt, no alternate endpoint or repeat under this declaration.",
+  "limitations": "One bounded historical sample only; RPC results do not independently prove completeness. Event labels are invalidation hints. Every new accepted block invalidates old quotes even when the exact-scope log list is empty. No receipt-cache population unless independent same-head registry and pinned read verification are also supplied. Actual prior unavailable attempt remains unchanged."
+}

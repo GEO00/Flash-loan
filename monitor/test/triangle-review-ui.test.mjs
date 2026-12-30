@@ -150,3 +150,23 @@ if(process.env.FLASH_TRIANGLE_REVIEW_JSON)test('actual expanded archive invalid 
   assert.doesNotMatch(section.textContent,/123.214 s/);
  }
 });
+
+test('actual wstETH sample is separately rendered with all 21 routes; invalid archive does not replace baseline',async()=>{
+ const {readTriangleReview}=await import('../triangle-review.mjs');
+ const payload=await readTriangleReview();
+ const {ids,calls,change}=await load(payload),section=ids.get('#triangle-review');
+ assert.match(section.textContent,/All 81 recorded quotes had negative gross spread/);
+ assert.match(section.textContent,/All 21 additional quotes had negative gross spread/);
+ assert.match(section.textContent,/101\.705 s/);
+ assert.match(section.textContent,/-303\.323224 USDC/);
+ assert.match(section.textContent,/-303\.873224 USDC/);
+ assert.equal(elements(section,n=>n.className==='triangle-path expanded-asset-path').length,21);
+ assert.equal(elements(section,n=>n.className==='triangle-sample').length,4);
+ for(const alter of [x=>x.expandedAsset=null,x=>x.expandedAsset.counts.quotedCycles=22,x=>x.expandedAsset.paths[1]=x.expandedAsset.paths[0],x=>x.expandedAsset.paths[0].grossUsdcUnits='1',x=>x.expandedAsset.executable=true]){
+  const bad=structuredClone(payload);alter(bad);change(bad);await ids.get('#triangle-refresh').click();await settle();
+  assert.match(section.textContent,/Additional asset archive unavailable/);
+  assert.match(section.textContent,/All 81 recorded quotes/);
+  assert.doesNotMatch(section.textContent,/-303\.873224 USDC/);
+ }
+ assert.ok(calls.every(c=>c.method==='GET'&&['/api/history','/api/triangle-review'].includes(c.url)));
+});

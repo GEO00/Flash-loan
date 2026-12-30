@@ -298,3 +298,23 @@ the least-negative quote returned 696.676776 USDC. The full 152-read
 receipt archive, coverage limits, and offline replay test are described
 in [the evidence notes](docs/evidence/README.md#predeclared-weth--wsteth-historical-sample).
 This is not an execution or a trading return.
+The local dashboard shows this new sample separately under **Additional asset research**,
+including all 21 exact ordered paths; the original 81-quote archive and the six-family
+repeat-comparison denominators remain unchanged.
+
+## Profitability research foundations
+
+`npm run events:replay` replays the recorded canonical-event capture
+attempt offline. That actual attempt returned HTTP 429 with no usable
+logs: unavailable is not zero activity. The new bounded event cache
+invalidates stale receipts and pending reads on every accepted head,
+including empty event lists. No live event subscription is verified.
+
+`npm run triangle:sizes -- 50000 docs/evidence/base-2026-12-30-triangle-result.json`
+compares observed exact ordered paths at the two historical sizes with
+a separate assumed 0.05 USDC margin. All ten comparable paths had worse
+gross loss ratios at 1,000 versus 100 USDC; none had positive net.
+39 other paths lacked a second successful size. No price interpolation
+or executable candidate is created.
+
+See [profitability research and evidence gates](docs/PROFITABILITY_RESEARCH.md).

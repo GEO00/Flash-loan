@@ -142,6 +142,6 @@ footer strong{color:var(--fg);display:block;margin-bottom:5px}
 .triangle-pools{padding-left:20px;margin:4px 0 9px}
 .triangle-pools li{overflow-wrap:anywhere}
 
-.six-family-review { padding: 18px 0; border-block: 1px solid var(--line, #283040); margin: 12px 0; }
-.six-family-review code { overflow-wrap: anywhere; }
-.six-family-review .triangle-path { margin-block: 12px; }
+.six-family-review,.expanded-asset-review { padding: 18px 0; border-block: 1px solid var(--line, #283040); margin: 12px 0; }
+.six-family-review code,.expanded-asset-review code { overflow-wrap: anywhere; }
+.six-family-review .triangle-path,.expanded-asset-review .triangle-path { margin-block: 12px; }

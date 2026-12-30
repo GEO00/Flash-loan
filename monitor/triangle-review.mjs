@@ -12,6 +12,7 @@ const FILES=Object.freeze([
  {name:'base-2026-12-30-triangle-result.json',sha:'9964e04c61553901fbcd8feb7244209d9a4690d4f3c1a6a606b3577c7cba7e46'},
  {name:'base-2026-12-30-expanded-triangle-0-result.json',sha:'59ff2a723ee5d184535c19c5fb0029752cfc41947e5ceb512ebbd9d7bc349c36'}
 ]);
+const WSTETH_FILE=Object.freeze({name:'base-2026-12-30-expanded-triangle-1-result.json',sha:'bfa39fdcc188c7e2ae3c168b8e15468b0f5bbba572fd72c69fb8a9b2039edc46'});
 const SIX_FILE=Object.freeze({name:'base-2026-12-30-six-family-result.json',sha:'cf800fc31ab9735fe125bfc387e40511794628bdff726ea3cbfe36d997cd0701'});
 const fail=()=>{throw Error('Historical triangle review evidence invalid or unavailable');};
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -131,6 +132,43 @@ async function readSixFamilyReview(prior){
  try{return buildSixFamilyReview(await readFixed(SIX_FILE),prior);}
  catch{return null;}
 }
+// The original 81-quote aggregate and six-family baseline are immutable.
+// A new asset/size sample gets its own separately validated observation.
+export function buildWstethReview(archive){
+ const a=analyzeTriangleArchive(archive.report),s=a.samples[0];
+ if(a.samples.length!==1||s.status!=='analyzed'||s.block.number!==PIN||s.block.hash!==HASH||s.block.timestamp!==TIME||
+    !eq(s.requested.intermediates,['WETH','wstETH'])||s.requested.amount!=='1000'||s.requested.gasReserveUsdc!=='0.05'||
+    archive.sampleIndex!==1||archive.requestCount!==152||archive.requests?.length!==152||
+    archive.stopped!==null||archive.error!==null||archive.retries!==0||archive.networkUsed!==true||
+    archive.requests.some(r=>r.httpStatus!==200)||
+    s.validQuoted!==21||s.outcomes.some(o=>BigInt(o.grossUsdcUnits)>=0n)||
+    !eq(a,archive.analysis))fail();
+ const began=Date.parse(archive.startedAt),ended=Date.parse(archive.finishedAt);
+ if(!Number.isSafeInteger(began)||!Number.isSafeInteger(ended)||ended-began!==101705)fail();
+ let last=began;
+ for(const [i,r] of archive.requests.entries()){
+  const start=Date.parse(r.startedAt),end=Date.parse(r.completedAt);
+  if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start-last<(i?500:0)||end<start)fail();last=end;
+ }
+ if(last>ended)fail();
+ const rows=s.rankings.grossUsdcUnits.map(i=>{
+  const o=s.outcomes.find(x=>x.index===i),bestPath=quotedPath(archive.report,o);
+  if(!o||!bestPath||!signed(o.grossUsdcUnits)||!signed(o.afterObservedAaveFeeAndGasReserveUnits)||!signed(o.counterfactualZeroLoanFeeWithGasReserveUnits))fail();
+  return {bestPath,grossUsdcUnits:o.grossUsdcUnits,netUsdcUnits:o.afterObservedAaveFeeAndGasReserveUnits,zeroFeeWithGasUsdcUnits:o.counterfactualZeroLoanFeeWithGasReserveUnits};
+ });
+ const c=s.coverage;
+ if(c.possibleCycles!==c.unsearchedCycles+c.blockedBeforeClosingCycles+c.attemptedClosures||c.attemptedClosures!==c.quotedCycles+c.failedClosures||rows.length!==c.quotedCycles)fail();
+ return {mode:'historical_expanded_asset_sample',executable:false,blockNumber:PIN,blockTimestamp:TIME,assetPair:s.requested.intermediates,amountUsdc:s.requested.amount,
+  requestCount:archive.requestCount,elapsedMs:ended-began,startedAt:archive.startedAt,finishedAt:archive.finishedAt,
+  source:WSTETH_FILE.name,sourceSHA256:WSTETH_FILE.sha,
+  counts:{registeredPools:c.eligiblePools,unavailablePools:c.discoveryUnavailable,possibleCycles:c.possibleCycles,prunedCycles:c.unsearchedCycles,blockedCycles:c.blockedBeforeClosingCycles,attemptedClosures:c.attemptedClosures,quotedCycles:c.quotedCycles,failedClosures:c.failedClosures,grossPositive:s.positiveCounts.grossUsdcUnits.positive},
+  bestGrossUsdcUnits:max(s.outcomes,'grossUsdcUnits'),bestNetUsdcUnits:max(s.outcomes,'afterObservedAaveFeeAndGasReserveUnits'),
+  paths:rows,notice:'Distinct recorded asset/size sample, not merged with the original 81-quote archive or six-family comparison. All quotes are historical; gas reserve is an assumption. No executable opportunity or realized return.'};
+}
+async function readWstethReview(){
+ try{return buildWstethReview(await readFixed(WSTETH_FILE));}
+ catch{return null;}
+}
 export async function readTriangleReview(){
  const [prior,expanded]=await Promise.all(FILES.map(readFixed));
  const groups=[...buildPrevious(prior,FILES[0].name),buildExpanded(expanded,FILES[1].name)];
@@ -138,7 +176,7 @@ export async function readTriangleReview(){
  const total={completedSamples:samples.filter(x=>x.status!=='unavailable').length,unavailableSamples:samples.filter(x=>x.status==='unavailable').length,
   quotedCycles:samples.reduce((n,x)=>n+x.quotedCycles,0),grossPositiveCount:groups.reduce((n,g)=>n+g.grossPositive,0)};
  if(total.completedSamples!==3||total.unavailableSamples!==1||total.quotedCycles!==81||total.grossPositiveCount!==0)fail();
- const sixFamily=await readSixFamilyReview(prior);
- return {mode:'historical_triangle_review',sixFamily,chainId:8453,blockNumber:PIN,blockTimestamp:TIME,samples,total,executable:false,
+ const [sixFamily,expandedAsset]=await Promise.all([readSixFamilyReview(prior),readWstethReview()]);
+ return {mode:'historical_triangle_review',sixFamily,expandedAsset,chainId:8453,blockNumber:PIN,blockTimestamp:TIME,samples,total,executable:false,
  notice:'Historical exact quotes only, not live, not exhaustive, not atomic settlement. No gross-positive quote in these recorded samples. Gas reserve is an assumption; zero-fee value is a sensitivity estimate, not verified loan eligibility. Original gate mismatch remains visible.'};
 }

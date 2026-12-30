@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {readTriangleReview,buildSixFamilyReview} from '../triangle-review.mjs';
+import {readTriangleReview,buildSixFamilyReview,buildWstethReview} from '../triangle-review.mjs';
 import {makeServer} from '../server.mjs';
 test('actual archive summary preserves exact amounts, denominators, unavailable and corrected mismatch',async()=>{
  const r=await readTriangleReview();
@@ -56,5 +56,23 @@ test('named archive refuses tampered timing, response status, or incompatible bl
  assert.equal(buildSixFamilyReview(a,b).counts.additional,2);
  for(const mutate of [x=>x.finishedAt='2026-12-30T14:19:13.000Z',x=>x.requests[0].httpStatus=429,x=>x.report.block.hash='0x'+'1'.repeat(64)]){
   const bad=structuredClone(a);mutate(bad);assert.throws(()=>buildSixFamilyReview(bad,b));
+ }
+});
+
+test('wstETH observation has independent denominator and all 21 actual ordered paths',async()=>{
+ const r=await readTriangleReview(),w=r.expandedAsset;
+ assert.equal(r.total.quotedCycles,81);assert.equal(r.sixFamily.counts.additional,2);
+ assert.equal(w.requestCount,152);assert.equal(w.elapsedMs,101705);assert.equal(w.executable,false);
+ assert.deepEqual(w.counts,{registeredPools:37,unavailablePools:20,possibleCycles:2736,prunedCycles:1699,blockedCycles:1012,attemptedClosures:25,quotedCycles:21,failedClosures:4,grossPositive:0});
+ assert.equal(w.paths.length,21);assert.equal(w.bestGrossUsdcUnits,'-303323224');assert.equal(w.bestNetUsdcUnits,'-303873224');
+ assert.deepEqual(w.paths[0].bestPath.tokenOrder,['USDC','wstETH','WETH','USDC']);
+ assert.equal(new Set(w.paths.map(p=>JSON.stringify(p.bestPath))).size,21);
+ assert.ok(w.paths.every(p=>BigInt(p.grossUsdcUnits)<0n&&BigInt(p.netUsdcUnits)<0n));
+});
+test('additional archive refuses mismatched receipt timing and analysis',async()=>{
+ const a=JSON.parse(await readFile(new URL('../../docs/evidence/base-2026-12-30-expanded-triangle-1-result.json',import.meta.url)));
+ assert.equal(buildWstethReview(a).paths.length,21);
+ for(const alter of [x=>x.sampleIndex=2,x=>x.requests[1].startedAt=x.requests[0].completedAt,x=>x.finishedAt=x.startedAt,x=>x.requests[0].httpStatus=429,x=>x.analysis.samples[0].positiveCounts.grossUsdcUnits.positive=1,x=>x.report.block.hash='0x'+'1'.repeat(64)]){
+  const bad=structuredClone(a);alter(bad);assert.throws(()=>buildWstethReview(bad));
  }
 });
