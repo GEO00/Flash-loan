@@ -1,0 +1,17 @@
+{
+  "purpose": "Replay the first previously declared historical triangle sample after scheduler refactor; do not treat as new market opportunities or count as additional distinct samples.",
+  "priorSourceSHA256": "f0e6861c4c2cdbc80bd4e5405c370fe29af52aeab16964d92f4185a509ed7b57",
+  "priorBlock": "77189766",
+  "priorBlockHash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+  "intermediates": ["WETH","cbBTC"],
+  "amount": "100",
+  "gasReserveUsdc": "0.05",
+  "beamWidth": 1,
+  "parallelism": 1,
+  "paceMsAfterCompletion": 500,
+  "provider": "Base public read endpoint (best effort, rate limited)",
+  "maxRpc": 280,
+  "noRetries": true,
+  "passCriterion": "Exact block identity, pool discovery, quote amounts, route ordering and coverage equal where provider results are available; compare failures separately. No speed claim from unequal pacing or private-provider synthetic test.",
+  "stopCriterion": "HTTP 429/503 or two transport errors opens circuit; final check required; no retries."
+}

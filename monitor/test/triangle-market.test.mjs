@@ -6,6 +6,7 @@ import {makeTriangleMarket} from '../triangle-market.mjs';
 import {INTERMEDIATES} from '../market-matrix.mjs';
 import {searchTriangles} from '../triangle-search.mjs';
 import {classifyTriangleCandidate} from '../triangle-candidate-gate.mjs';
+import {runHistoricalTriangleCampaign} from '../triangle-campaign.mjs';
 const at=Date.parse('2026-12-30T11:36:00.000Z');
 const head={number:'0x1000',timestamp:'0x'+Math.floor(at/1000-3).toString(16),hash:'0x'+'11'.repeat(32)};
 const old={number:'0x123',timestamp:'0x'+Math.floor(at/1000-3600).toString(16),hash:'0x'+'22'.repeat(32)};
@@ -16,13 +17,13 @@ const usdc=lower(BASE.usdc),weth=lower(BASE.weth),btc=lower(INTERMEDIATES.cbBTC.
 const pair=(a,b)=>[lower(a),lower(b)].sort().join('|');
 const edges=[pair(usdc,weth),pair(usdc,btc),pair(weth,btc)];
 const loan={status:'observed_supported',supported:true,feeReferenceStatus:'observed',feeBasisPoints:'5',availableLiquidityUnits:'1000000000000',reserve:{flashLoanEnabled:true,paused:false,active:true}};
-function fixture({reorg=false,badPrecision=false,aliased=false,maxRpc=280}={}){
+function fixture({reorg=false,badPrecision=false,aliased=false,maxRpc=280,stableHead=false}={}){
  const calls=[],legCalls=[];let olds=0,heads=0;
  const rpc=async(method,params)=>{
   calls.push([method,params]);
   if(method==='eth_chainId')return '0x2105';
   if(method==='eth_getBlockByNumber'){
-   if(params[0]==='latest'){heads++;return {...head,timestamp:'0x'+Math.floor(at/1000-3+heads).toString(16)};}
+   if(params[0]==='latest'){heads++;if(stableHead)return head;return {...head,timestamp:'0x'+Math.floor(at/1000-3+heads).toString(16)};}
    if(params[0]===old.number){olds++;return reorg&&olds>1?{...old,hash:'0x'+'33'.repeat(32)}:old;}
   }
   if(method==='eth_call'){
@@ -47,7 +48,7 @@ function fixture({reorg=false,badPrecision=false,aliased=false,maxRpc=280}={}){
   assert.ok(amountIn===3000n||amountIn===3001n);return amountIn*2n;
  }}));
  const run=makeTriangleMarket({venues,loanReader:async()=>loan,search:searchTriangles,classify:classifyTriangleCandidate,maxRpc});
- return {calls,legCalls,run:(opts={})=>run({intermediates:['WETH','cbBTC'],amount:'100',targetBlock:'291',gasReserveUsdc:'0.05',beamWidth:1,rpc,now:()=>at,paceMs:0,...opts})};
+ return {calls,legCalls,rpc,run:(opts={})=>run({intermediates:['WETH','cbBTC'],amount:'100',targetBlock:'291',gasReserveUsdc:'0.05',beamWidth:1,rpc,now:()=>at,paceMs:0,...opts})};
 }
 test('pinned triangular integration: all three edges and both permutations, exact source and actual amount continuity through gate',async()=>{
  const f=fixture(),r=await f.run();assert.equal(r.status,'complete');
@@ -77,4 +78,26 @@ test('limited budget reserves both exact block and fresh head rechecks',async()=
  const f=fixture({maxRpc:14}),r=await f.run();
  assert.equal(r.rpcCalls,14);assert.equal(r.budgetExhausted,true);assert.ok(r.status!=='complete');
  assert.equal(f.calls.at(-2)[1][0],old.number);assert.equal(f.calls.at(-1)[1][0],'latest');
+});
+test('parallel discovery and scheduled reading match serial exact result and order',async()=>{
+ const serial=fixture(),parallel=fixture(),a=await serial.run(),b=await parallel.run({parallelism:2});
+ for(const key of ['block','coverage','routes','discovery','discoveryFailures','loanAvailability','rpcCalls','uniqueQuoteRequests'])assert.deepEqual(b[key],a[key]);
+ assert.equal(b.rpcScheduling.parallelism,2);assert.ok(b.rpcScheduling.peakInFlight<=2);
+ const limited=await fixture({maxRpc:14}).run({parallelism:2});
+ assert.equal(limited.rpcCalls,14);assert.equal(limited.budgetExhausted,true);
+ assert.notEqual(limited.status,'complete');
+});
+
+test('actual market search integrates bounded two-size historical campaign without changing exact rows',async()=>{
+ const f=fixture({stableHead:true}),r=await runHistoricalTriangleCampaign({intermediates:['WETH','cbBTC'],amounts:['100','1000'],targetBlock:'291',gasReserveUsdc:'0.05',rpc:f.rpc,
+  scan:f.run,paceMs:0,now:()=>at});
+ assert.ok(r.samples.every(x=>x.status==='observed'),JSON.stringify(r.samples.map(x=>({status:x.status,reason:x.reason,stats:x.readStats}))));assert.ok(r.cacheStats.cacheHits>0);assert.ok(r.originReads<r.cacheStats.logicalReads);
+ assert.equal(r.originReads,f.calls.length);
+ for(const sample of r.samples){
+  const independent=await fixture().run({amount:sample.requested.amount});
+  const normalized=x=>x.routes.map(({candidateEvidence,...route})=>route);
+  assert.deepEqual(normalized(sample.report),normalized(independent));
+  assert.deepEqual(sample.report.coverage,independent.coverage);
+  assert.deepEqual(sample.report.discovery,independent.discovery);
+ }
 });

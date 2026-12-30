@@ -1,0 +1,21 @@
+{
+  "purpose": "First bounded scan of additional documented triangle research identities; not execution permission.",
+  "targetBlock": "77189766",
+  "targetBlockHash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+  "selectionBasis": "Same previously fixed historical block, chosen before adding these four subgraphs. No quote outcomes were observed for these subgraphs when declared.",
+  "samples": [
+    {"intermediates":["WETH","cbETH"],"amount":"1000"},
+    {"intermediates":["WETH","wstETH"],"amount":"1000"},
+    {"intermediates":["WETH","rETH"],"amount":"1000"},
+    {"intermediates":["bridgedDAI","bridgedUSDT"],"amount":"1000"}
+  ],
+  "gasReserveUsdc": "0.05",
+  "loanBasis": "Observed Aave basis only; separate Morpho balance is not route eligibility.",
+  "beamWidth": 1,
+  "parallelism": 1,
+  "paceMsAfterCompletion": 500,
+  "maxRpcPerSample": 280,
+  "execution": "None. Historical exact quotes only; preserved all failures and negatives.",
+  "schedule": "At most one sample each nonoverlapping engineering pass on the public endpoint. Stop if provider rate-limits or transport circuit trips; keep every failure, no same-sample automatic retries.",
+  "exclusions": "No claim of liquidity; no same-asset nominal parity; no bridge operations. No additional lender or asset in local settlement registry."
+}

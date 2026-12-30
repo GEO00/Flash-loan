@@ -1,0 +1,57 @@
+{
+  "mode": "read_only",
+  "scope": "historical_lender_reference",
+  "provider": "Morpho Blue",
+  "network": "Base Mainnet",
+  "chainId": 8453,
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "block": {
+    "tag": "0x499d286",
+    "number": "77189766",
+    "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+    "timestampSeconds": 1798628328,
+    "timestamp": "2026-12-30T10:58:48.000Z"
+  },
+  "headAtStart": {
+    "tag": "0x49a0d93",
+    "number": "77204883",
+    "hash": "0x1760f8b2396d72a760fe1f165214bdc995c4e20acc797675bac9ec4dcb070a25",
+    "timestampSeconds": 1798631352,
+    "timestamp": "2026-12-30T11:49:12.000Z"
+  },
+  "headAtEnd": {
+    "tag": "0x49a0da0",
+    "number": "77204896",
+    "hash": "0x9da86c0205d02fe3c63a36d5de36c266ee933dc61ccd55fff51e5e9e88a710f7",
+    "timestampSeconds": 1798631354,
+    "timestamp": "2026-12-30T11:49:14.000Z"
+  },
+  "observedAt": "2026-12-30T11:49:15.381Z",
+  "deployment": {
+    "singleton": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+    "addressBasis": "official_documentation",
+    "codePresent": true,
+    "runtimeCodeKeccak256": "0xaa76348c0b91e5dfcece228ef6847b0c5081656d2def05c5617bcab659f0b819",
+    "identityVerified": false,
+    "bytecodeAuditPerformed": false
+  },
+  "feePolicy": {
+    "basisPoints": "0",
+    "status": "documented_zero_fee",
+    "observedOnChain": false
+  },
+  "liquidity": {
+    "status": "observed_token_balance",
+    "singletonTokenBalanceUnits": "145905358684755",
+    "documentedRawUpperReferenceUnits": "145905358684755",
+    "guaranteedBorrowable": false
+  },
+  "executionEligible": false,
+  "rpcCalls": 7,
+  "sources": {
+    "deployment": "https://docs.morpho.org/developers/contracts/addresses/#morpho-blue",
+    "feePolicy": "https://docs.morpho.org/developers/contracts/blue/#flashloan",
+    "implementation": "https://github.com/morpho-org/morpho-blue/blob/main/src/Morpho.sol"
+  },
+  "limitations": "A historical same-block token balance and runtime-code hash at the documented address. Bytecode presence/hash is not deployed implementation identity or an audit. Zero fee is source-documented policy, not an observed getter. The raw balance is not a guaranteed available loan, atomic simulation, gas estimate or route eligibility. No transaction simulated or sent."
+}

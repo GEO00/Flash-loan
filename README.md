@@ -89,12 +89,27 @@ npm run triangle -- EURC USDbC 1000 77189766 0.05 1
 
 Arguments are two distinct approved intermediate symbols, USDC principal,
 historical block or latest, optional explicit gas reserve, and beam width
-1 or 2. The three-leg candidate gate requires the exact registered pool
+1 or 2, and optional parallelism 1 or 2 (defaults to serial). The Base
+public read-only endpoint uses one in-flight request and a self-imposed
+500 ms delay after completion; 2-worker mode requires an explicitly
+configured separate endpoint whose documented limits the operator has
+verified. It spaces request starts globally and does not increase the
+280-request budget. Rate-limit/service errors stop the scan, with no
+automatic retry. Historical scans can take longer than live freshness
+allows; no change to the 120-second freshness check. The three-leg candidate gate requires the exact registered pool
 graph and full raw-unit continuity on the same block. Historical and
-live positives are separately labelled, never executable. Actual
-cross-intermediate router execution still requires fixed, independently
+live positives are separately labelled, never executable. The triangle research registry also accepts cbETH, wstETH, rETH,
+bridgedDAI, and bridgedUSDT; these are documented identities, not verified
+liquidity or execution approvals. Actual cross-intermediate router execution still requires fixed, independently
 verified local adapters and exact atomic replay; no public execution
 path is enabled.
+
+A separate lower-fee lender research command reads the documented Morpho Blue
+Base singleton runtime-code hash and native USDC token balance at a verified
+block: `npm run morpho:reference -- 0x499d286`. The zero-fee policy is
+source-documented, not a verified deployed fee getter; the balance is not a
+loan-availability guarantee. It never substitutes Morpho into the Aave gate
+nor enables execution.
 
 Replay reads caller-selected historical block state, not a historical execution or performance backtest. Cost estimates include Base execution, L1 data and operator fee references; the WETH/USDC oracle ratio is observed at that exact block, not an executable conversion. The estimate input measures no candidate gas. A separate read-only receipt command accepts a known public transaction hash: `npm run cost -- receipt <public-transaction-hash>`. That transaction is never evidence that a candidate arbitrage was executed.
 
@@ -162,3 +177,20 @@ remove the local chain guards or deploy these experiments publicly.
 
 [Base's current Foundry guidance](https://docs.base.org/sdks/base-anvil)
 documents hardfork support. See REVIEW.md for observed results.
+
+For bounded same-block two-size research, use
+`npm run triangle:campaign -- WETH cbBTC 100,1000 77189766 0.05 1`.
+Only the two declared distinct sizes run, sequentially. An in-memory exact
+historical response cache reuses successful ABI response bytes only after
+real block identity checks and never caches failed calls or chain metadata.
+The whole campaign is limited to 280 origin reads, which may stop a sample
+before completion; an unverified result is withheld. No cache survives an
+invocation or applies to live quotes. This is a provider-load optimization,
+not measured network speed.
+
+A separate offline evidence verifier can inspect previously downloaded
+Sourcify runtime metadata against a pinned observed bytecode hash:
+`npm run morpho:verify-source -- <metadata.json> <observed-runtime-keccak256>`.
+The actual stored runtime was matched to the historical observed hash,
+including reported immutable/metadata transformations. This is not
+an independent compiler rebuild, security audit, or successful loan.

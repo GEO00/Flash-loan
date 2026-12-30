@@ -1,0 +1,158 @@
+{
+  "declarationSHA256": "325b77ade95296fb7f05fd928814c6c31eb7656a7df48fee5ce6f22d1c3bfe08",
+  "priorRawSHA256": "f0e6861c4c2cdbc80bd4e5405c370fe29af52aeab16964d92f4185a509ed7b57",
+  "replayRawSHA256": "c17a8f3378f31d3cd9d9c5c56e57c7f71355b6e991f3b0515a09f0742275841a",
+  "priorElapsedSeconds": 78.32,
+  "replayElapsedSeconds": 109.349,
+  "priorPaceMs": 300,
+  "replayScheduling": {
+    "parallelism": 1,
+    "paceMs": 500,
+    "peakInFlight": 1
+  },
+  "exitStatus": 0,
+  "block": {
+    "number": "77189766",
+    "tag": "0x499d286",
+    "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+    "timestamp": "2026-12-30T10:58:48.000Z"
+  },
+  "observedHead": {
+    "number": "77204756",
+    "tag": "0x49a0d14",
+    "hash": "0x5f2806b378e25dd3cd5291fe1086d750eecad2275aad766cf93b2075ac7fda58",
+    "timestamp": "2026-12-30T11:48:46.000Z"
+  },
+  "startedAt": "2026-12-30T11:46:57.465Z",
+  "finishedAt": "2026-12-30T11:48:46.814Z",
+  "comparisonFields": {
+    "mode": true,
+    "chainId": true,
+    "block": true,
+    "status": true,
+    "rpcCalls": true,
+    "rpcCallLimit": true,
+    "budgetExhausted": true,
+    "uniqueQuoteRequests": true,
+    "discovery": true,
+    "discoveryFailures": true,
+    "loanAvailability": true,
+    "coverage": true,
+    "routes_excluding_new_observed_head_candidate_envelope": true
+  },
+  "priorNormalizedRowsSHA256": "c3d3be5223d988762f369dbde7db31c3aea6e74a1b55c0e502420abc273e7526",
+  "replayNormalizedRowsSHA256": "c3d3be5223d988762f369dbde7db31c3aea6e74a1b55c0e502420abc273e7526",
+  "rowCount": 44,
+  "completedQuotes": 30,
+  "quoteFailures": 14,
+  "rpcCalls": 176,
+  "coverage": {
+    "strategy": "exact_amount_bounded_beam",
+    "exhaustive": false,
+    "beamWidth": 1,
+    "submittedPools": 49,
+    "eligiblePools": 49,
+    "excludedAliasedPools": [],
+    "quoteAttempts": 98,
+    "quoteAttemptLimit": 190,
+    "failedQuoteAttempts": 14,
+    "possibleCycles": 8550,
+    "unsearchedCycles": 7274,
+    "blockedBeforeClosingCycles": 1242,
+    "attemptedClosures": 34,
+    "quotedCycles": 30,
+    "allRegisteredCyclesQuoted": false,
+    "permutations": [
+      {
+        "tokenOrder": [
+          "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "0x4200000000000000000000000000000000000006",
+          "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        ],
+        "hops": [
+          {
+            "poolCount": 19,
+            "attempted": 19,
+            "quoted": 19,
+            "failed": 0,
+            "retained": 1,
+            "pruned": 18
+          },
+          {
+            "poolCount": 15,
+            "attempted": 15,
+            "quoted": 12,
+            "failed": 3,
+            "retained": 1,
+            "pruned": 11
+          },
+          {
+            "poolCount": 15,
+            "attempted": 15,
+            "quoted": 11,
+            "failed": 4,
+            "retained": 11,
+            "pruned": 0
+          }
+        ],
+        "possibleCycles": 4275,
+        "prunedAfterFirst": 4050,
+        "prunedAfterSecond": 165,
+        "unsearchedCycles": 4215,
+        "blockedByFirstFailures": 0,
+        "blockedBySecondFailures": 45,
+        "blockedBeforeClosingCycles": 45,
+        "attemptedClosures": 15,
+        "failedClosures": 4,
+        "quotedCycles": 11
+      },
+      {
+        "tokenOrder": [
+          "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "0x4200000000000000000000000000000000000006",
+          "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        ],
+        "hops": [
+          {
+            "poolCount": 15,
+            "attempted": 15,
+            "quoted": 11,
+            "failed": 4,
+            "retained": 1,
+            "pruned": 10
+          },
+          {
+            "poolCount": 15,
+            "attempted": 15,
+            "quoted": 12,
+            "failed": 3,
+            "retained": 1,
+            "pruned": 11
+          },
+          {
+            "poolCount": 19,
+            "attempted": 19,
+            "quoted": 19,
+            "failed": 0,
+            "retained": 19,
+            "pruned": 0
+          }
+        ],
+        "possibleCycles": 4275,
+        "prunedAfterFirst": 2850,
+        "prunedAfterSecond": 209,
+        "unsearchedCycles": 3059,
+        "blockedByFirstFailures": 1140,
+        "blockedBySecondFailures": 57,
+        "blockedBeforeClosingCycles": 1197,
+        "attemptedClosures": 19,
+        "failedClosures": 0,
+        "quotedCycles": 19
+      }
+    ]
+  },
+  "source": "Actual Base public read-only RPC, repeated declared historical sample; not independent market opportunity count.",
+  "limitation": "Different self-imposed pacing. No inference of provider throughput, faster execution or profitability. New observed head and timestamps correctly differ; market data and complete normalized routes matched exactly."
+}

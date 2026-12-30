@@ -1,0 +1,110 @@
+{
+  "evidenceType": "public_verifier_runtime_hash_corroboration",
+  "observedBlock": "77189766",
+  "expectedPreviouslyObservedRuntimeKeccak256": "0xaa76348c0b91e5dfcece228ef6847b0c5081656d2def05c5617bcab659f0b819",
+  "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+  "chainId": "8453",
+  "references": [
+    {
+      "url": "https://sourcify.dev/server/v2/contract/8453/0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb?fields=runtimeBytecode,compilation,deployment",
+      "retrievedAt": "2026-12-30T11:50:54.015Z",
+      "rawResponseSha256": "71423e2e81ba2970c0feb5277b67affdcdc2e6e073697e134503bffd7dc7e414"
+    },
+    {
+      "url": "https://sourcify.dev/server/v2/contract/8453/0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb?fields=sources",
+      "retrievedAt": "2026-12-30T11:51:16.827Z",
+      "rawResponseSha256": "3c4a009452b77d7bb285fbbca5bdbca029d930e6c7684668a5b17d174c1ba1df"
+    },
+    {
+      "url": "https://docs.sourcify.dev/docs/exact-match-vs-match/",
+      "purpose": "Verifier match classification interpretation"
+    },
+    {
+      "url": "https://docs.morpho.org/developers/contracts/addresses/#morpho-blue",
+      "purpose": "Official deployment registry"
+    }
+  ],
+  "verification": {
+    "matchId": "96788",
+    "creationMatch": "match",
+    "runtimeMatch": "match",
+    "verifiedAt": "2025-04-11T10:54:11Z",
+    "match": "match",
+    "chainId": "8453",
+    "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb"
+  },
+  "deployment": {
+    "transactionHash": "0xeb52e92833fd45c9118f0f9d2580c54abccc8f3f6f646ca5ee5ffddef3689728",
+    "blockNumber": "13977148",
+    "transactionIndex": "47",
+    "deployer": "0x937Ce2d6c488b361825D2DB5e8A70e26d48afEd5"
+  },
+  "compilation": {
+    "language": "Solidity",
+    "compiler": "solc",
+    "compilerVersion": "0.8.19+commit.7dd6d404",
+    "compilerSettings": {
+      "viaIR": true,
+      "metadata": {
+        "bytecodeHash": "ipfs"
+      },
+      "libraries": {},
+      "optimizer": {
+        "runs": 999999,
+        "enabled": true
+      },
+      "evmVersion": "paris",
+      "remappings": [
+        ":ds-test/=lib/forge-std/lib/ds-test/src/",
+        ":forge-std/=lib/forge-std/src/",
+        ":halmos-cheatcodes/=lib/halmos-cheatcodes/src/"
+      ]
+    },
+    "name": "Morpho",
+    "fullyQualifiedName": "src/Morpho.sol:Morpho"
+  },
+  "runtime": {
+    "bytes": 15623,
+    "storedOnchainBytecodeKeccak256": "0xaa76348c0b91e5dfcece228ef6847b0c5081656d2def05c5617bcab659f0b819",
+    "storedRecompiledBytecodeKeccak256": "0x77dd49e5fc1dec0c1dc55e271ff1d04cf9bfd73de92f8f0f31d43447909d8827",
+    "transformations": [
+      {
+        "reason": "immutable",
+        "offsetBytes": 6282,
+        "lengthBytes": 32
+      },
+      {
+        "reason": "immutable",
+        "offsetBytes": 9401,
+        "lengthBytes": 32
+      },
+      {
+        "reason": "cborAuxdata",
+        "offsetBytes": 15570,
+        "lengthBytes": 53
+      }
+    ],
+    "transformedRecompiledBytecodeKeccak256": "0xaa76348c0b91e5dfcece228ef6847b0c5081656d2def05c5617bcab659f0b819",
+    "transformedBytesEqualStoredOnchainBytes": true,
+    "storedOnchainHashEqualsPinnedObservedHash": true
+  },
+  "verifiedSource": {
+    "sameVerificationRecord": true,
+    "sourcePath": "src/Morpho.sol",
+    "sourceContentSha256": "7f66c064ad0bdc046382fa65f449bb5a0b9181d5d03b65e3c8438226d437b9ce",
+    "method": "flashLoan(address,uint256,bytes)",
+    "observedSourceSemantics": "Reject zero principal; emit FlashLoan event; safeTransfer token assets to msg.sender; invoke onMorphoFlashLoan(assets,data) on msg.sender; safeTransferFrom exact assets from msg.sender to singleton. No premium calculation or premium transfer in this method.",
+    "feePolicy": "zero fee, source-documented and corroborated in matched source; not a runtime fee getter"
+  },
+  "limitations": {
+    "sourceMatchNotExactMatch": true,
+    "independentCompilerRebuild": false,
+    "independentSecurityAudit": false,
+    "independentChainStateVerification": false,
+    "publicRpcRequestsByEvidenceResearcher": 0,
+    "executionSimulationPerformed": false,
+    "callableLoanProven": false,
+    "executionEligible": false,
+    "explanation": "Sourcify stored verification artifacts were retrieved and compared locally. The matching source record is classified match, not exact_match, and declares metadata and immutable transformations. Reapplying those transformations reproduces stored onchain bytes exactly; their hash matches the separately observed pinned runtime. This does not independently recompile source, independently observe chain state, audit implementation or establish loan eligibility, available principal, repayment, route profit or successful execution."
+  }
+}

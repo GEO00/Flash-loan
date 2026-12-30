@@ -3,6 +3,7 @@
 // The caller supplies verified pools and an exact-block quote function.
 export const MAX_TRIANGLE_POOLS_PER_PAIR=19;
 export const MAX_TRIANGLE_BEAM_WIDTH=2;
+export const MAX_TRIANGLE_PARALLELISM=3;
 export const MAX_TRIANGLE_QUOTE_ATTEMPTS=2*MAX_TRIANGLE_POOLS_PER_PAIR*(1+2*MAX_TRIANGLE_BEAM_WIDTH);
 const MAX_UINT256=(1n<<256n)-1n;
 const ADDRESS=/^0x[0-9a-f]{40}$/i;
@@ -18,9 +19,28 @@ function compareStrings(a,b){return a<b?-1:a>b?1:0;}
 function rank(prefixes){
   return prefixes.slice().sort((a,b)=>a.output>b.output?-1:a.output<b.output?1:compareStrings(a.key,b.key));
 }
-function validateGraph({principalToken,intermediateTokens,pools,principalUnits,quote,beamWidth}){
+// Start at most `limit` requests at once within a hop. Results, including
+// failures, are collected by task index rather than completion time. On an
+// unexpected internal error, stop issuing work and wait for already-started
+// requests to settle before returning the error.
+async function mapOrderedBounded(items,limit,fn){
+  const results=new Array(items.length);
+  let next=0,stopped=false,internalError;
+  async function worker(){
+    while(!stopped&&next<items.length){
+      const index=next++;
+      try{results[index]=await fn(items[index]);}
+      catch(error){if(!stopped){stopped=true;internalError=error;}}
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(limit,items.length)},()=>worker()));
+  if(stopped)throw internalError;
+  return results;
+}
+function validateGraph({principalToken,intermediateTokens,pools,principalUnits,quote,beamWidth,parallelism}){
   if(!Array.isArray(intermediateTokens)||intermediateTokens.length!==2||!validUnits(principalUnits)||
-      typeof quote!=='function'||!Number.isInteger(beamWidth)||beamWidth<1||beamWidth>MAX_TRIANGLE_BEAM_WIDTH)
+      typeof quote!=='function'||!Number.isInteger(beamWidth)||beamWidth<1||beamWidth>MAX_TRIANGLE_BEAM_WIDTH||
+      !Number.isInteger(parallelism)||parallelism<1||parallelism>MAX_TRIANGLE_PARALLELISM)
     throw Error('Invalid triangle search arguments');
   const tokens=[principalToken,...intermediateTokens], keys=tokens.map(addressKey);
   if(new Set(keys).size!==3)throw Error('Triangle requires three distinct tokens');
@@ -54,9 +74,9 @@ function validateGraph({principalToken,intermediateTokens,pools,principalUnits,q
  *  miss a better downstream route (e.g. nonlinear or failed later quotes).
  */
 export async function searchTriangles({
-  principalToken,intermediateTokens,principalUnits,pools,quote,beamWidth=2
+  principalToken,intermediateTokens,principalUnits,pools,quote,beamWidth=2,parallelism=1
 }={}){
-  const {keys,tokens,pairs,excluded,records}=validateGraph({principalToken,intermediateTokens,pools,principalUnits,quote,beamWidth});
+  const {keys,tokens,pairs,excluded,records}=validateGraph({principalToken,intermediateTokens,pools,principalUnits,quote,beamWidth,parallelism});
   const routes=[],permutations=[];
   let attempts=0,failedAttempts=0,quotedCycles=0,totalPossible=0,totalPruned=0,totalBlocked=0,totalAttemptedClosures=0;
   const principalUnitsString=principalUnits.toString();
@@ -91,8 +111,7 @@ export async function searchTriangles({
       const legs=[...prefix.legs,leg];
       if(amountOut===null){
         failedAttempts++;hop.failed++;
-        unavailable(legs,`hop_${hopIndex+1}_quote_unavailable`);
-        return null;
+        return {legs,output:null};
       }
       hop.quoted++;
       return {legs,output:amountOut,used:new Set([...prefix.used,pool.address]),key:prefix.key+':'+pool.address};
@@ -100,21 +119,30 @@ export async function searchTriangles({
 
     // First hop always observes every available pool. The search does not
     // fabricate later legs if any required edge is missing or a quote fails.
-    const first=[];
-    for(const pool of edges[0]){
-      const result=await extend(begin,pool,0);if(result!==null)first.push(result);
+    async function hopStage(prefixes,hopIndex){
+      // Preserve the original nested iteration order. A stage barrier ensures
+      // every exact prefix output is known before ranking and creating the
+      // next hop's tasks, even when RPC completions arrive out of order.
+      const tasks=prefixes.flatMap(prefix=>edges[hopIndex].map(pool=>({prefix,pool})));
+      return mapOrderedBounded(tasks,parallelism,({prefix,pool})=>extend(prefix,pool,hopIndex));
     }
+    function retainQuoted(results,hopIndex){
+      const quoted=[];
+      for(const result of results){
+        if(result.output===null)unavailable(result.legs,`hop_${hopIndex+1}_quote_unavailable`);
+        else quoted.push(result);
+      }
+      return quoted;
+    }
+    const first=retainQuoted(await hopStage([begin],0),0);
     const retainedFirst=rank(first).slice(0,beamWidth);
     hops[0].retained=retainedFirst.length;hops[0].pruned=first.length-retainedFirst.length;
-    const second=[];
-    for(const prefix of retainedFirst)for(const pool of edges[1]){
-      const result=await extend(prefix,pool,1);if(result!==null)second.push(result);
-    }
+    const second=retainQuoted(await hopStage(retainedFirst,1),1);
     const retainedSecond=rank(second).slice(0,beamWidth);
     hops[1].retained=retainedSecond.length;hops[1].pruned=second.length-retainedSecond.length;
-    for(const prefix of retainedSecond)for(const pool of edges[2]){
-      const result=await extend(prefix,pool,2);
-      if(result!==null){
+    for(const result of await hopStage(retainedSecond,2)){
+      if(result.output===null)unavailable(result.legs,'hop_3_quote_unavailable');
+      else{
         quotedCycles++;
         routes.push({status:'quoted',tokenOrder:tokenOrder.slice(),principalUnits:principalUnitsString,
           returnedUnits:result.output.toString(),legs:result.legs});

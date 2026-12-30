@@ -355,3 +355,107 @@ The next valuable work is narrower faster exact quote acquisition,
 broader token-subgraph/amount/time sampling without silently dropping
 failed samples, and actual positive candidate execution in a disposable
 fork only if supported by the gate and fixed compatible adapters.
+
+## Bounded triangle read scheduling (incremental research)
+
+A single scheduler reserves RPC calls synchronously, protects the two final
+canonical-block/head checks, admits only fixed read methods and exact-block
+eth_call parameters, and caps concurrent reads. Discovery and exact quote
+stages retain deterministic registry order; neither starts the next hop
+before all candidate outputs in the previous hop resolve. Repeated exact
+quote requests share an in-flight promise. An HTTP 429 or 503, or two
+transport failures, stops the scan (including final verification) instead
+of retrying or publishing partially unverified evidence.
+
+The public endpoint remains serial, with a conservative self-imposed
+500 ms post-completion delay. Base describes the endpoint as rate limited
+and unsuitable for production, without publishing a numeric allowance:
+[connection docs](https://docs.base.org/get-started/connect-to-base),
+[rate-limit notice](https://status.base.org/incidents/jrs0dpj60tqz).
+Optional two-worker mode for a separately configured provider preserves
+the 280-request budget and a global start delay. It is not authorized by
+that documentation and is not an actual public-provider throughput
+benchmark. Offline tests establish ordering, exact amount parity,
+concurrency and budget limits, and circuit behavior; the same
+historical sample is separately replayed with the public safe serial pace.
+
+Reproduced the first previously declared historical triangle sample on
+the actual Base public endpoint, 176 reads, 30 completed and 14 failed
+quote attempts. All 44 route rows (including failures), pool identifiers,
+exact raw amounts, coverage, loan reference and block metadata matched
+the archived baseline. The new observed head correctly differs. Baseline
+78.320 seconds (300 ms post-completion) vs replay 109.349 seconds (500 ms):
+this is a reproducibility proof and **not** a speedup. It adds zero
+independent market observations to the earlier 59 completed quotes.
+See docs/evidence/base-2026-12-30-scheduler-{declaration,result}.json.
+
+### Separately sourced lower-fee lender and broader triangle candidates
+
+Actual Morpho reference read: the documented Base singleton had nonempty
+runtime bytecode (recorded keccak256) and 145,905,358.684755 native USDC
+token balance at the same historical block 77189766. The seven fixed
+reads completed with final block identity and current head rechecks.
+Official Morpho contract documentation and source specify a zero flash
+fee, but no audited identification of the deployed bytecode, callable
+loan amount, local callback implementation, swap, or payout is established.
+It is intentionally a distinct, non-executable balance reference,
+not an Aave candidate or an availability guarantee. See
+docs/evidence/base-2026-12-30-morpho-reference.json and the official sources
+included. All prior studied gross losses remain losses even with a
+hypothetical zero fee.
+
+Triangle-only research expands the fixed candidate token registry by
+five documented identities: cbETH, wstETH, rETH, bridged DAI and bridged
+USDT (not USDT0 or a claim of Tether-native issuance). Their sources are
+encoded beside the expected contract precisions in monitor/triangle-assets.mjs.
+Every scan checks actual decimals at the target block; no claim of
+liquidity or profitable path is made. The prior fixed two-leg registry
+and local settlement approvals remain unchanged. Additional assets
+and venue migration (including legacy Aerodrome pools) require actual
+block-pinned observations before any advancement.
+
+An independent offline comparison of the actual pinned Morpho runtime
+hash against Sourcify's stored verification metadata found an exact hash
+and transformed-byte equality. The source verification classification is
+**match**, not exact_match; two immutable transformations and the CBOR
+metadata difference were applied to stored recompilation bytes. The
+verified source flashLoan body transfers principal and pulls exactly
+principal after the callback, without a premium calculation. This
+corroborates the documented fee policy for the matched code; not an
+independent compilation, audit, available-loan guarantee or proof of
+successful execution. The live read-only command intentionally keeps
+its identityVerified flag false, since it does not retrieve or verify
+Sourcify metadata itself. Separate offline verification evidence:
+docs/evidence/MORPHO_SOURCIFY_RUNTIME.json and
+monitor/verify-morpho-source.mjs.
+
+### Two-size historical cache (software proof only)
+
+Invocation-local cache keyed by pinned block hash, exact target and calldata;
+bounded entries, bytes, scopes, and logical reads. The cache promotes
+successful response bytes across samples only after the initial and final
+canonical checks and caller acceptance. Chain/head/target metadata always
+reaches the original endpoint; malformed/failing responses are never cached.
+A block or response conflict poisons the cache and withholds any earlier
+result in the same campaign. The two-size CLI has a global 280-origin-read
+cap, serial public pacing, no retries or live cache. An integrated
+synthetic market fixture preserved the exact routes, coverage and discovery
+while reducing origin reads. Actual provider savings and speed remain
+unmeasured; the prior live historical replay was serial and uncached.
+The new token research set is predeclared in
+docs/evidence/base-2026-12-30-expanded-triangle-declaration.json, with
+one graph per nonoverlapping pass, not yet sampled.
+
+A full-suite run initially caught a timing issue under load: the scheduler
+recorded a start before a separate scheduled microtask could execute.
+It now records immediately before actual RPC invocation; the unchanged
+post-completion serial pacing was used in the recorded actual replay.
+The timing regression and full-suite tests were rerun without weakening
+expectations. The first build/test attempt also encountered read-only
+Hardhat XDG directories; redirecting XDG config, cache, data and state to
+an isolated writable directory recovered the existing checks.
+
+Integrated verification for this checkpoint: 179 Node tests (48 new),
+60 local EVM tests and 16 legacy characterizations, 255 distinct passing
+checks. Build/local compile passed. No public transaction, funds, signer,
+deployment, actual new asset liquidity claim, or positive atomic settlement.
