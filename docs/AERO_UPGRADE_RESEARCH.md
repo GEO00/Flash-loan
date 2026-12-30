@@ -1,0 +1,156 @@
+# Aero upgrade and market-coverage research
+Date: 2026-12-30. Primary-source desk research only. No RPC, wallet,
+transaction, trade, contract deployment, or observed market liquidity. These
+published identities are not independent on-chain verification.
+
+## Migration and legacy pools
+- Official [Aero overview](https://app.aero.xyz/docs/) and
+  [upgrade/launch hub](https://aero.xyz/aero-upgrade/) establish the migration
+  from Aerodrome and Velodrome at 2026-10-22 00:00 UTC (October 21 8 PM EDT).
+  Legacy pools stayed operational but lost emissions; the integration section
+  says aggregators continue to service Aerodrome liquidity. This establishes
+  legacy support, **not** present depth, execution or coverage.
+- The [legacy Aerodrome website](https://aerodrome.finance/) directs users to
+  Aero for current operations and retains the old app for migration.
+- The upgrade introduces new pools and contract identities; migration is not
+  a rename or automatic transfer of all liquidity. Preserve the existing
+  five-family archive declaration and legacy routes. Introduce any additional
+  graph profile/version separately with explicit discovery coverage and limits.
+
+### Legacy Slipstream generations (documented Base deployments)
+Source: [official legacy deployment tables](https://github.com/aerodrome-finance/slipstream#deployments).
+
+| Generation | Factory | Quoter |
+|---|---|---|
+| Initial (existing adapter) | 0x5e7BB104d84c7CB9B682AaC2F3d509f5F406809A | 0x254cF9E1E6e233aa1AC962CB9B05b2cfeAaE15b0 |
+| Gauge Caps (omitted) | 0xaDe65c38CD4849aDBA595a4323a8C7DdfE89716a | 0x3d4C22254F86f64B7eC90ab8F7aeC1FBFD271c6C |
+| Gauges V3 (omitted) | 0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef | 0x514c8B5f54112481E28028F1166Bd78501089259 |
+
+The legacy documentation also identifies mixed-route V3 quoter
+0xCd2A7D98e82D6107eac1828ce8DeAA6acB65b555 for three CL factories.
+No ABI or quote equivalence established for these additional deployments.
+The older README's historical gauge-status wording is superseded by the
+official migration announcement; do not infer active rewards.
+
+## Aero MetaDEX (new) Base
+Source: [official Aero security overview and addresses](https://app.aero.xyz/docs/security/).
+All listed as Base-specific or all-chain contracts by the official table;
+verify Base chain 8453 and exact identities at a future pinned block.
+
+| Contract | Published address |
+|---|---|
+| AERO token (new, not legacy AERO) | 0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee |
+| FactoryRegistry (Base) | 0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E |
+| StablePoolFactory | 0x78589E876edcEbdce72ee3436ab3c9AD3a7cEF2D |
+| VolatilePoolFactory | 0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2 |
+| StablePool implementation | 0xf525988f88B7D8b64631D86070FEC5BFDc50C174 |
+| VolatilePool implementation | 0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE |
+| Metarouter | 0x0fEf9e88A7b76BCDBF451780C6774FE32965Ee98 |
+| PoolTape | 0x34bdD64B19D8631F936c2D07F19AAa6B83515992 |
+| CustomFeeModule (stable) | 0x0195fC76Da986D66B2A468133a1be41E90893Da6 |
+| CustomFeeModule (volatile) | 0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A |
+| DiscountRegistry | 0xaA48AAef655FB7CD7Acc04717f66022a4771a345 |
+| TokenRegistry | 0x564665E023390097f46EA9662a6061a5d700A7E1 |
+| CLFactory (Base) | 0x9CB220581b91b0C83223012FE69688b92aD07a76 |
+| CLPool implementation | 0x1642634C8CB1C9f1B84c9a1a08534F8c3F4E89f8 |
+| Metaquoter | 0x1dDfeC5058180C207F55BB77D95AcDd0d8227868 |
+| SwapRouter (CL) | 0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418 |
+| DynamicSwapFeeHook | 0xC0ed888AfE87ed1AcF01D9f19bB850159e3ce434 |
+| CLPoolTape | 0x27D5EB73e7406675F6B0CbD037490ec3dba935a4 |
+
+### Verified source interface, not deployed code verification
+Official [ICLFactory interface](https://github.com/dromos-labs/metadex-slipstream-public/blob/main/contracts/core/interfaces/ICLFactory.sol)
+documents signed and unsigned overloads for lookup and a variable enabled-tick list:
+
+- `tickSpacings()` returns `int24[]`, unordered, enabled ticks cannot be removed.
+- `getPool(address,address,int24)` and `getPool(address,address,uint24)`
+  resolve a pair and spacing, returning zero for absence. Explicitly select
+  the signature; do not confuse the legacy fixed five ticks with a current
+  exhaustive pool inventory.
+- `isPool(address)` returns bool; `getPoolSwapHook(address)` resolves the
+  hook (dynamic/default override). Verify pool membership, pair, spacing,
+  hook, fee/caller context, factory registry, pinned chain/header and exact
+  input/output. Bound array decoding, maximum ticks and discovery RPC budget;
+  overflow or unavailable response is incomplete coverage, not zero pools.
+
+The root-linked public source repositories are
+[MetaDEX core](https://github.com/dromos-labs/metadex-public) and
+[MetaDEX Slipstream](https://github.com/dromos-labs/metadex-slipstream-public).
+The published security overview reports audit commit ranges; those reports
+were not independently audited here and are not a safety certification.
+The linked BaseScan code pages for Metaquoter and stable factory were
+inaccessible through the search tool. The guessed source paths
+`contracts/periphery/lens/MetaQuoter.sol`,
+`contracts/periphery/interfaces/IMetaQuoter.sol`,
+`V3/src/interfaces/pool/IPoolFactory.sol`,
+and `V3/src/interfaces/IPoolFactory.sol` were also inaccessible.
+Exact new Basic pool discovery and Metaquoter quotation signatures, quote
+return values, exact input consumption and fee/caller context remain unresolved.
+Do not reuse the old V1 QuoterV2 or classic lookup ABI by analogy.
+
+**License boundary:** New implementation files in both Dromos repositories
+use Dromos Restricted Use License 1.0, with non-production-use restrictions;
+per-file interfaces/inherited sources have different license headers.
+Review permitted use before integrating, use only necessary factual ABI
+information, and do not copy restricted protocol implementation code.
+No protocol code was copied or added by this research.
+
+## Other official deployments not in the frozen five-family graph
+- Uniswap V2:
+  [Base factory/router table](https://developers.uniswap.org/docs/protocols/v2/deployments),
+  [pair discovery](https://developers.uniswap.org/docs/protocols/v2/guides/getting-pair-addresses),
+  [factory ABI](https://github.com/Uniswap/v2-core/blob/master/contracts/interfaces/IUniswapV2Factory.sol),
+  [Router01 ABI](https://github.com/Uniswap/v2-periphery/blob/master/contracts/interfaces/IUniswapV2Router01.sol),
+  [Router02 inherited interface](https://github.com/Uniswap/v2-periphery/blob/master/contracts/interfaces/IUniswapV2Router02.sol).
+  Base factory 0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6 and Router02
+  0x4752ba5dbc23f44d87826276bf6fd6b1c372ad24. One registered pair per two
+  tokens; narrow separate read-only adapter implemented and fixture-tested.
+  No actual availability or quote confirmed. Root should verify Router02
+  factory identity once at pinned block before using a new graph profile.
+- Uniswap V4:
+  [Base deployment table](https://developers.uniswap.org/docs/protocols/v4/deployments#base-8453)
+  PoolManager 0x498581ff718922c3f8e6a244956af099b2652b2b, Quoter
+  0xE1A6C5803e3c44368b171BD680c7D32dfc92CA47 and StateView
+  0xa3c0c9b65bad0b08107aa264b0f3db444b867a71. A V4 pool is a bytes32
+  PoolId derived from PoolKey, not an address as in the current graph.
+  [Official identity documentation](https://developers.uniswap.org/docs/ecosystem/subgraphs/concepts/v4/queries)
+  and [quote guide](https://developers.uniswap.org/docs/sdks/v4/guides/swapping/quoting).
+  No arbitrary hook access. Requires separate graph identity version,
+  trusted initialization/key evidence and bounded hook policy. Unimplemented.
+- Curve:
+  [official Base deployment table](https://docs.curve.finance/developer/deployments/crosschain/)
+  lists MetaRegistry 0x87DD13Dd25a1DBde0E1EdcF5B8Fa6cfff7eABCaD.
+  [Registry API](https://docs.curve.finance/developer/registry/meta-registry-api/)
+  exposes pair discovery and coin indices. Direct versus underlying tokens,
+  pool-specific signed/unsigned indices, multiple tokens sharing same pool
+  identity, and bounded indexed enumeration require explicit handling.
+  Unimplemented.
+
+Prioritize independently validated Aero Basic/Slipstream or V2 in a separate
+opt-in profile; do not alter frozen research denominators, treat route prices
+as atomic execution, infer liquidity from listed deployments, or assert
+profitability. Physical on-chain evidence and qualified local execution
+verification are distinct future milestones.
+
+## Follow-up: public verifier ABI metadata recovered
+
+The earlier exact ABI access gap was partially resolved using bounded public
+Sourcify v2 metadata reads (`fields=abi,compilation`) for the official Base
+Metaquoter and stable/volatile factories. See
+[recorded ABI metadata and source hashes](evidence/base-2026-12-30-aero-sourcify-abi-reference.json).
+All three runtime verification records are classified `match`, not
+`exact_match`; no observed on-chain runtime hash comparison or independent
+compiler rebuild was made. Both Basic factories document
+`getPool(address,address)` (no classic boolean), `isPool(address)`, and
+`factoryRegistry()`. Metaquoter documents positional
+`quoteExactInputSingleV2(address pool,address tokenIn,uint256 amountIn)`
+returning uint256 amountOut, and
+`quoteExactInputSingleV3(address pool,address tokenIn,uint256 amountIn,uint160 sqrtPriceLimitX96)`
+returning amountOut, sqrtPriceX96After, initializedTicksCrossed. Neither
+returns a distinct consumed-input field. Factories expose caller-sensitive
+fee methods, including sender, MEV fee and toxic result; caller context,
+exact consumed input and price-limit behavior remain unestablished. This
+does not justify pretending the old V1 router ABI is interchangeable,
+or enabling a new execution path. Require independently verified pinned
+runtime identity, scope/registration/pair binding, fee context and local
+simulation before widening the actual market registry.

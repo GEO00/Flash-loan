@@ -48,12 +48,25 @@
     <div id="snapshot-context" hidden></div>
     <div id="quotes" class="empty">Market results appear here after a successful scan. No simulated prices are shown.</div>
   </section>
+  <section class="results triangle-section" aria-labelledby="triangle-title">
+    <div class="section-title">
+      <div><p class="eyebrow">03 / HISTORICAL RESEARCH</p><h2 id="triangle-title">Dynamic paths</h2></div>
+      <span id="triangle-block" class="block-label">Archived review</span>
+    </div>
+    <p class="quiet triangle-intro">Recorded three-leg USDC round trips through two intermediate assets. This is an archived, bounded search, not live market data.</p>
+    <div id="triangle-status" class="quiet" role="status" aria-live="polite" aria-atomic="true">Reading archived observations…</div>
+    <div id="triangle-review" class="empty">Loading local historical review…</div>
+    <div class="triangle-foot">
+      <p class="quiet">No dynamic market request is made here. Net estimates use recorded cost assumptions; zero loan fee is a counterfactual, not an available offer or actual execution cost.</p>
+      <button type="button" class="secondary" id="triangle-refresh">Reload record</button>
+    </div>
+  </section>
   <section class="results history-section" aria-labelledby="history-title">
-    <div class="section-title"><div><p class="eyebrow">03 / RECORDED SCANS</p><h2 id="history-title">Watch history</h2></div><button type="button" class="secondary" id="history-refresh">Refresh</button></div>
+    <div class="section-title"><div><p class="eyebrow">04 / RECORDED SCANS</p><h2 id="history-title">Watch history</h2></div><button type="button" class="secondary" id="history-refresh">Refresh</button></div>
     <p class="quiet history-note">Historical gross quotes only; costs and executable profit are not established.</p>
     <div id="history-status" role="status" aria-live="polite" aria-atomic="true" class="quiet">Reading local history…</div>
     <div id="history" class="empty">Loading locally recorded observations…</div>
-    <p class="quiet">To collect snapshots locally, run <code>npm run bot</code>. Recorded observations do not update automatically.</p>
+    <p class="quiet">With a read provider authorized for polling, run <code>npm run bot</code>. A public rate limit stops collection. Recorded observations do not update automatically.</p>
   </section>
   <footer><strong>Research only. Not executable opportunities.</strong> Gross spread is the returned quote minus the starting amount. Net estimates depend on your cost assumptions. The browser does not establish atomic repayment, slippage, gas, L1 fees or security at the quoted block. Never use this terminal as authorization to trade.</footer>
 </main>

@@ -97,3 +97,47 @@ footer strong{color:var(--fg);display:block;margin-bottom:5px}
 }
 @media(max-width:340px){main{padding-inline:11px}.scanner{padding:11px}.brand-mark{display:none}.network{max-width:105px}.block-label{max-width:115px}.snapshot-summary{grid-template-columns:1fr}.snapshot-summary .metric{display:flex;justify-content:space-between;gap:8px;align-items:center}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Historical dynamic paths. Compact archive output, never a trading panel. */
+.triangle-intro{margin:10px 0 2px;max-width:740px}
+#triangle-status{margin:5px 0 13px}
+#triangle-review{margin:0}
+.triangle-rollup,.triangle-money,.triangle-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.triangle-rollup{padding:16px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.triangle-rollup .number{font-size:23px}
+.triangle-result-note{font-size:13px;font-weight:650;color:var(--fg);margin:13px 0 4px;padding-left:10px;border-left:2px solid var(--bad)}
+.triangle-sample{padding:17px 0;border-bottom:1px solid var(--line);min-width:0}
+.triangle-sample-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.triangle-sample-head h3{font-size:16px;line-height:1.25;margin:0;overflow-wrap:anywhere}
+.triangle-sample-head .quiet{margin:3px 0}
+.triangle-state{font-size:11px;line-height:1.4;padding:5px 8px;border:1px solid var(--line);border-radius:6px;color:var(--muted);flex:0 0 auto;max-width:46%;text-align:right}
+.triangle-state-unavailable{color:var(--bad);border-color:#6b4641}
+.triangle-coverage-note{font-size:12px;color:var(--muted);margin:9px 0 11px}
+.triangle-money{margin:10px 0 6px}
+.triangle-money .number{font-size:16px}
+.triangle-correction{font-size:12px;line-height:1.55;color:#f4c992;margin:9px 0}
+.triangle-details{color:var(--muted);font-size:12px;margin-top:9px}
+.triangle-details summary{cursor:pointer;min-height:44px;padding:12px 0;color:var(--fg);font-weight:650}
+.triangle-details p{margin:7px 0;overflow-wrap:anywhere}
+.triangle-details code{color:var(--muted);overflow-wrap:anywhere}
+.triangle-counts{background:#0c141e;padding:11px 14px;border-radius:7px;margin:3px 0 12px}
+.triangle-counts .number{font-size:15px}
+.triangle-limits{border-bottom:1px solid var(--line);padding-bottom:6px}
+.triangle-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.triangle-foot p{margin:9px 0}
+@media(max-width:720px){
+  .triangle-rollup{gap:8px;padding:13px 0}
+  .triangle-rollup .number{font-size:19px}
+  .triangle-money{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .triangle-money .metric:last-child{grid-column:1/-1}
+  .triangle-counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}
+  .triangle-foot{align-items:flex-start;flex-direction:column;gap:3px}
+  .triangle-foot p{margin-bottom:0}
+}
+
+.triangle-path{margin:12px 0 7px;padding:9px 0 3px;border-top:1px solid var(--line)}
+.triangle-path small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.35px}
+.triangle-path strong{display:block;font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+.triangle-path p{margin:3px 0}
+.triangle-pools{padding-left:20px;margin:4px 0 9px}
+.triangle-pools li{overflow-wrap:anywhere}

@@ -4,7 +4,7 @@ A working **read-only** Base market monitor and isolated local flash-loan settle
 
 ## Start the working application
 
-Requires Node.js 22+ and npm. No wallet, private key, paid API or deployment needed. Start with the isolated monitor package: it installs only the active read-only runtime dependencies, not the legacy trading/GUI toolchain.
+Requires Node.js 22+ and npm. No wallet, private key, paid API or deployment needed to open the dashboard and review the archived research. Public RPC availability is best effort. Start with the isolated monitor package: it installs only the active read-only runtime dependencies, not the legacy trading/GUI toolchain.
 
 ```bash
 git clone --branch review/read-only-base-monitor https://github.com/GEO00/Flash-loan.git
@@ -13,15 +13,15 @@ npm ci --prefix monitor --omit=dev --ignore-scripts
 npm start
 ```
 
-Open **http://127.0.0.1:3000**. The terminal asks for a USDC input amount and optionally the lender fee (basis points) and total gas reserve (USDC). Select **Scan Base** to read the actual market.
+Open **http://127.0.0.1:3000**. The browser asks for a USDC input amount and optionally lender fee (basis points) and total gas reserve (USDC). Select **Scan Base** for a bounded read-only market snapshot. The separate **Dynamic paths** section displays actual archived triangle quotes, exact best quoted tokens and venues, coverage and unavailable results. It does not initiate new RPC reads.
 
-For an ongoing **read-only** watcher with locally recorded observations:
+For an ongoing **read-only** watcher with locally recorded observations, use an explicitly configured authorized read provider whose limits permit polling. Do not keep restarting the watcher against a throttled public endpoint:
 
 ```bash
 npm run bot -- 1000 5 1 30
 ```
 
-The final argument is a polling delay in seconds (30–3600). Stop with Ctrl+C; an in-flight read can finish first. Watch history is saved in the ignored local `monitor-data/scans.jsonl` file and displayed by the dashboard on refresh. It is historical gross-spread evidence, not current price or profit. Recording stops at a 2 MiB limit; archive the file before recording more. Only one watcher may write to the history. If a forced termination leaves a stale .lock file, verify no watcher is running before removing it.
+The final argument is a polling delay in seconds (30–3600). A rate/service limit or transport failure stops the watcher without an automatic restart. Stop with Ctrl+C; an in-flight read can finish first. Watch history is saved in the ignored local `monitor-data/scans.jsonl` file and displayed by the dashboard on refresh. It is historical gross-spread evidence, not current price or profit. Recording stops at a 2 MiB limit; archive the file before recording more. Only one watcher may write to the history. If a forced termination leaves a stale .lock file, verify no watcher is running before removing it.
 
 For one terminal scan:
 
@@ -35,7 +35,7 @@ The second example's costs are inputs, not asserted current lender/gas fees. The
 
 The interface also displays the current Aave V3 protocol fee from the same block as a reference; it is not automatically applied and does not establish loan availability.
 
-Default public RPC: `https://mainnet.base.org`. Override with a trusted HTTPS read-only `BASE_RPC_URL` in your shell if necessary. The public endpoint is rate-limited; it is not a production service. The app binds only to loopback and exposes no transaction or signing endpoint.
+Default public RPC: `https://mainnet.base.org`. Override with a trusted HTTPS read-only `BASE_RPC_URL` in your shell if necessary. Rate/service limit stops the process-lifetime client; repeated click does not reset it. Do not restart to bypass a provider limit. The public endpoint is rate-limited; it is not a production service. The app binds only to loopback and exposes no transaction or signing endpoint.
 
 ## Explore more routes and measure cost evidence
 
@@ -225,3 +225,38 @@ balances and zero remaining allowance in synthetic local EVM fixtures.
 It does not execute a swap or prove an actual Morpho loan; any future
 real-state disposable fork must independently recheck source/runtime
 identity and use a local development account only.
+
+### Modern venue research (separate compatibility track)
+
+The Aerodrome/Velodrome migration launched Aero on October 22, 2026.
+Official documentation states legacy liquidity pools remain accessible,
+but emissions ended; the older five venue families are not comprehensive
+current coverage. [Aero upgrade research](docs/AERO_UPGRADE_RESEARCH.md)
+lists the new published Base deployments and explicitly unresolved quote
+and factory interfaces. Do not copy restrictively licensed implementations
+or assume compatibility of different Quoter generations.
+
+Official Uniswap V2 Base factory and Router02 now have a strictly bounded
+read-only adapter; its fixed historical compatibility experiment
+`npm run v2:reference` is predeclared (native USDC 1,000 → WETH at block
+77189766). It checks exact block, token precisions, router/factory identity,
+factory pair discovery and one exact-input quote. It has not yet been run
+against public chain data and is **not** added to the previous five-venue
+campaign or executor registry. Do not run it to bypass the prior HTTP
+429 cooldown or substitute any alternate public endpoint.
+
+The optional fixed **local Morpho repayment fork harness** is intentionally
+blocked without a dedicated archival read-only endpoint. It does not use
+the default Base public endpoint, wallet, production signer, or arbitrary
+transaction target. After a separately authorized provider is available
+and its limits confirmed, the local operator may configure
+`MORPHO_FORK_RPC_URL` privately in their shell,
+`MORPHO_FORK_PROVIDER_CONFIRMATION=dedicated-archival-read-only`, and the
+absolute pinned Anvil binary `ANVIL_PATH`. Do not paste provider credentials
+in chat or commit them. Use `npm run morpho:fork-proof` with no arguments.
+This would start an isolated loopback chain 31337, independently recheck
+fixed archived block/chain/runtime/USDC facts, deploy only the pinned
+probe compilation, perform one static no-op repayment check then one
+local-only repayment transaction. It cannot trade or broadcast to Base.
+No actual provider or fork repayment has yet been validated by this
+specific harness; the default denial and offline evidence guards passed.

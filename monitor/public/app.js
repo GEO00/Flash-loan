@@ -148,3 +148,164 @@ async function loadHistory(){
 }
 historyButton.addEventListener('click',loadHistory);
 loadHistory();
+
+// Historical local summary of the bounded dynamic path archive. This section
+// never requests a live dynamic scan; the backend serves the recorded review.
+const triangleEl=document.querySelector('#triangle-review');
+const triangleStatus=document.querySelector('#triangle-status');
+const triangleBlock=document.querySelector('#triangle-block');
+const triangleButton=document.querySelector('#triangle-refresh');
+const triangleCounts=['possibleCycles','prunedCycles','blockedCycles','attemptedClosures','quotedCycles','failedClosures'];
+const triangleMoney=['bestGrossUsdcUnits','bestNetUsdcUnits','counterfactualZeroFeeWithGasUnits'];
+const triangleAssets=new Set(['WETH','cbBTC','EURC','USDbC','cbETH','wstETH','rETH','bridgedDAI','bridgedUSDT']);
+let triangleLoading=false;
+function countValue(value){return Number.isSafeInteger(value)&&value>=0;}
+function rawUsdc(value){
+  return typeof value==='string'&&/^(?:0|-?[1-9]\d{0,77})$/.test(value);
+}
+function rawUnitText(value){
+  if(value===null)return 'Unavailable';
+  const n=BigInt(value),abs=n<0n?-n:n;
+  const whole=abs/1000000n,rest=String(abs%1000000n).padStart(6,'0').replace(/0+$/,'');
+  return (n<0n?'-':n>0n?'+':'')+whole+(rest?'.'+rest:'')+' USDC';
+}
+function unitStyle(value){
+  if(value===null)return 'unsupported';
+  const n=BigInt(value);return n<0n?'negative':n>0n?'positive':'neutral';
+}
+function validHistoricalTime(value){
+  return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value)&&
+    Number.isFinite(Date.parse(value))&&new Date(value).toISOString()===value;
+}
+function validTriangleReview(data){
+  if(!data||data.mode!=='historical_triangle_review'||data.chainId!==8453||data.executable!==false||
+    typeof data.blockNumber!=='string'||!/^[1-9]\d{0,15}$/.test(data.blockNumber)||!validHistoricalTime(data.blockTimestamp)||
+    typeof data.notice!=='string'||!data.notice||data.notice.length>4000||!Array.isArray(data.samples)||
+    data.samples.length<1||data.samples.length>12||!data.total)return false;
+  let completed=0,unavailable=0,quotesTotal=0,positiveLowerBound=0,positiveUpperBound=0;
+  for(const sample of data.samples){
+    if(!sample||typeof sample.label!=='string'||!sample.label||sample.label.length>100||
+      !decimal(sample.amountUsdc)||typeof sample.source!=='string'||!/^[a-zA-Z0-9_.-]{1,160}\.json$/.test(sample.source)||
+      !['observed_partial','observed_complete','unavailable'].includes(sample.status)||
+      !triangleMoney.every(key=>sample[key]===null||rawUsdc(sample[key])))return false;
+    if(sample.status==='unavailable'){
+      if(!triangleCounts.every(key=>sample[key]===null||(key==='quotedCycles'&&sample[key]===0))||!triangleMoney.every(key=>sample[key]===null)||
+        ![null,0].includes(sample.originalAssessmentMismatchCount))return false;
+      unavailable++;continue;
+    }
+    if(!triangleCounts.every(key=>countValue(sample[key]))||
+      !countValue(sample.originalAssessmentMismatchCount)||sample.originalAssessmentMismatchCount>sample.quotedCycles||
+      sample.possibleCycles!==sample.prunedCycles+sample.blockedCycles+sample.attemptedClosures||
+      sample.attemptedClosures!==sample.quotedCycles+sample.failedClosures)return false;
+    if((sample.quotedCycles===0&&triangleMoney.some(key=>sample[key]!==null))||
+      (sample.quotedCycles>0&&sample.bestGrossUsdcUnits===null))return false;
+    // Net and the zero-loan-fee counterfactual may be absent, but if known,
+    // neither can exceed gross when costs are nonnegative. These are maxima
+    // over recorded quotes only, not an exhaustive optimum.
+    const gross=sample.bestGrossUsdcUnits===null?null:BigInt(sample.bestGrossUsdcUnits);
+    if(gross!==null&&triangleMoney.slice(1).some(key=>sample[key]!==null&&BigInt(sample[key])>gross))return false;
+    completed++;quotesTotal+=sample.quotedCycles;
+    if(gross!==null&&gross>0n){positiveLowerBound++;positiveUpperBound+=sample.quotedCycles;}
+  }
+  const totals=data.total;
+  return countValue(totals.completedSamples)&&countValue(totals.unavailableSamples)&&countValue(totals.quotedCycles)&&countValue(totals.grossPositiveCount)&&
+    Number.isSafeInteger(quotesTotal)&&totals.completedSamples===completed&&totals.unavailableSamples===unavailable&&
+    totals.quotedCycles===quotesTotal&&totals.grossPositiveCount>=positiveLowerBound&&totals.grossPositiveCount<=positiveUpperBound;
+}
+function validBestPath(path){
+  if(!path||!Array.isArray(path.tokenOrder)||path.tokenOrder.length!==4||
+    path.tokenOrder[0]!=='USDC'||path.tokenOrder[3]!=='USDC'||
+    !triangleAssets.has(path.tokenOrder[1])||!triangleAssets.has(path.tokenOrder[2])||path.tokenOrder[1]===path.tokenOrder[2]||
+    !Array.isArray(path.venueOrder)||path.venueOrder.length!==3||
+    !Array.from(path.venueOrder).every(v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,79}$/.test(v))||
+    !Array.isArray(path.poolIds)||path.poolIds.length!==3||
+    !Array.from(path.poolIds).every(a=>typeof a==='string'&&/^0x[0-9a-f]{40}$/i.test(a)&&!/^(?:0x)0{40}$/i.test(a)))return false;
+  return new Set(path.poolIds.map(a=>a.toLowerCase())).size===3;
+}
+function coverageCell(title,value){return metric(title,value===null?'Unavailable':String(value));}
+function renderTriangleSample(sample,blockNumber,blockTimestamp){
+  const article=el('article','','triangle-sample');
+  const head=el('div','','triangle-sample-head');
+  const title=el('div');title.append(el('h3',sample.label),el('p',sample.amountUsdc+' USDC starting amount','quiet'));
+  const state=sample.status==='unavailable'?'Report unavailable':sample.status==='observed_partial'?'Observed · partial coverage':'Observed · bounded coverage';
+  head.append(title,el('span',state,'triangle-state'+(sample.status==='unavailable'?' triangle-state-unavailable':'')));
+  article.append(head);
+  if(sample.status==='unavailable'){
+    article.append(el('p','No recorded results for this sample. Outcomes and coverage are unavailable, not zero.','quiet'));
+  }else{
+    article.append(el('p',sample.quotedCycles+' quoted cycles of '+sample.possibleCycles+' possible at this registered graph.','triangle-coverage-note'));
+  }
+  const values=el('div','','triangle-money');
+  const corrected=sample.originalAssessmentMismatchCount>0;
+  values.append(
+    metric('Best gross spread',rawUnitText(sample.bestGrossUsdcUnits),unitStyle(sample.bestGrossUsdcUnits)),
+    metric(corrected?'Best net · reclassified':'Best net estimate',rawUnitText(sample.bestNetUsdcUnits),unitStyle(sample.bestNetUsdcUnits)),
+    metric('Zero-loan-fee case · after gas',rawUnitText(sample.counterfactualZeroFeeWithGasUnits),unitStyle(sample.counterfactualZeroFeeWithGasUnits))
+  );
+  article.append(values);
+  const path=sample.status!=='unavailable'&&sample.quotedCycles>0&&validBestPath(sample.bestPath)?sample.bestPath:null;
+  if(path){
+    const route=el('div','','triangle-path');
+    route.append(el('small','Best quoted path, not executed'),el('strong',path.tokenOrder.join(' → ')),
+      el('p',path.venueOrder.join(' → '),'quiet'));
+    article.append(route);
+  }else if(sample.status!=='unavailable'&&sample.quotedCycles>0)article.append(el('p','Best quoted path detail unavailable.','quiet'));
+  // A corrected label must be visible even when the details stay collapsed.
+  if(corrected)article.append(el('p','Offline reclassification: '+sample.originalAssessmentMismatchCount+' original assessment(s) differ from the current gate.','triangle-correction'));
+  const details=el('details','','triangle-details');
+  details.append(el('summary','Coverage & evidence'));
+  const coverage=el('div','','triangle-counts');
+  coverage.append(coverageCell('Possible cycles',sample.possibleCycles),coverageCell('Pruned / unsearched',sample.prunedCycles),
+    coverageCell('Blocked before closing',sample.blockedCycles),coverageCell('Attempted closures',sample.attemptedClosures),
+    coverageCell('Quoted cycles',sample.status==='unavailable'?null:sample.quotedCycles),coverageCell('Failed closing quotes',sample.failedClosures));
+  details.append(coverage);
+  if(sample.status!=='unavailable'){
+    details.append(el('p','Best values are maxima among observed quotes. Pruned, blocked or failed paths can hide other outcomes. The search is not exhaustive.','quiet'));
+    if(corrected){
+      details.append(el('p','Original stored assessment mismatch: '+sample.originalAssessmentMismatchCount+' route(s). Original records and labels are preserved. The net estimate above comes from offline reclassification by the current gate, not a changed quote, new RPC read or original stored assessment.','triangle-correction'));
+    }else details.append(el('p','Original/current gate mismatch count: '+sample.originalAssessmentMismatchCount+'.','quiet'));
+  }else details.append(el('p','No report was available to compare original and current gate assessments.','quiet'));
+  const provenance=el('p','Block '+blockNumber+' · ');provenance.append(timeNode(blockTimestamp));
+  const source=el('p','Archived source: ');source.append(el('code',sample.source));
+  details.append(provenance,source);
+  if(path){
+    const pools=el('ol','','triangle-pools');
+    for(const pool of path.poolIds){const item=el('li');item.append(el('code',pool));pools.append(item);}
+    details.append(el('p','Best quoted path · pool identifiers in leg order'),pools);
+  }
+  article.append(details);
+  return article;
+}
+function renderTriangleReview(data){
+  if(!validTriangleReview(data))throw Error('Invalid historical path review');
+  triangleBlock.replaceChildren(el('strong','Block '+data.blockNumber),timeNode(data.blockTimestamp));
+  triangleEl.replaceChildren();triangleEl.classList.remove('empty');
+  const {total}=data,summary=el('div','','triangle-rollup');
+  summary.append(metric('Observed samples',total.completedSamples+' / '+data.samples.length),
+    metric('Gross-quoted cycles',String(total.quotedCycles)),metric('Gross-positive cycles',String(total.grossPositiveCount),total.grossPositiveCount===0?'neutral':'positive'));
+  const allNegative=total.quotedCycles>0&&data.samples.every(s=>s.status==='unavailable'||s.quotedCycles===0||BigInt(s.bestGrossUsdcUnits)<0n);
+  triangleEl.append(summary);
+  if(allNegative)triangleEl.append(el('p','All '+total.quotedCycles+' recorded quotes had negative gross spread, before loan fees and execution costs.','triangle-result-note'));
+  else triangleEl.append(el('p','Gross-positive counts describe recorded quotes only, not executable opportunities or realized profit.','triangle-result-note'));
+  for(const sample of data.samples)triangleEl.append(renderTriangleSample(sample,data.blockNumber,data.blockTimestamp));
+  const limits=el('details','','triangle-details triangle-limits');limits.append(el('summary','Research limitations'),el('p',data.notice));
+  triangleEl.append(limits);
+  triangleStatus.textContent=total.completedSamples+' completed observations, '+total.unavailableSamples+' unavailable · Historical only';
+}
+async function loadTriangleReview(){
+  if(triangleLoading)return;
+  triangleLoading=true;triangleButton.disabled=true;triangleButton.textContent='Reading…';triangleEl.setAttribute('aria-busy','true');
+  triangleBlock.textContent='Archived review';triangleStatus.textContent='Reading archived observations…';triangleEl.classList.add('empty');triangleEl.textContent='Reading local historical review…';
+  try{
+    const response=await fetch('/api/triangle-review',{method:'GET',cache:'no-store',signal:AbortSignal.timeout(10000)});
+    if(!response.ok)throw Error('Historical review unavailable');
+    renderTriangleReview(await response.json());
+  }catch{
+    triangleBlock.textContent='Archived review';triangleStatus.textContent='Historical review unavailable';
+    triangleEl.classList.add('empty');triangleEl.textContent='No verified archived path summary is available. Reload the record to retry.';
+  }finally{
+    triangleLoading=false;triangleButton.disabled=false;triangleButton.textContent='Reload record';triangleEl.removeAttribute('aria-busy');
+  }
+}
+triangleButton.addEventListener('click',loadTriangleReview);
+loadTriangleReview();

@@ -45,3 +45,18 @@ test('canonical log RPC accepts only a bounded exact-block address filter, rejec
  assert.deepEqual(await rpc('eth_getLogs',[{blockHash,address}]),[]);
  assert.equal(called,1);
 });
+
+test('read-only client stops further requests after rate/service limit and two transport failures',async()=>{
+ for(const status of [429,503]){
+  let calls=0;
+  const rpc=createRpc(BASE.rpc,async()=>{calls++;return new Response('',{status});});
+  await assert.rejects(rpc('eth_chainId'),new RegExp('HTTP '+status));
+  await assert.rejects(rpc('eth_getBlockByNumber',['latest',false]),/stopped/);
+  assert.equal(calls,1);
+ }
+ let calls=0;
+ const timeout=createRpc(BASE.rpc,async()=>{calls++;throw Error('timeout');});
+ for(let i=0;i<2;i++)await assert.rejects(timeout('eth_chainId'),/unreachable or timed out/);
+ await assert.rejects(timeout('eth_chainId'),/stopped/);
+ assert.equal(calls,2);
+});

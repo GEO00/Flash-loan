@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { scan, createRpc, parseAmount, parseFee } from './scanner.mjs';
 import { readHistory } from './history.mjs';
+import { readTriangleReview } from './triangle-review.mjs';
 
 const assets = new Map([
   ['/', ['index.html','text/html; charset=utf-8']],
@@ -10,8 +11,8 @@ const assets = new Map([
   ['/styles.css', ['styles.css','text/css; charset=utf-8']],
 ]);
 const port = Number(process.env.PORT || '3000');
-export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL, historyFn=readHistory}={}) {
-  let running=false;
+export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL, historyFn=readHistory, triangleReviewFn=readTriangleReview,rpcFactory=createRpc}={}) {
+  let running=false, scanRpc=null;
   const server=createServer(async(req,res)=>{
     const send=(status,body,type='application/json; charset=utf-8')=>{
       res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'"});res.end(body);
@@ -26,6 +27,12 @@ export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL, hist
         if(url.search)return send(400,JSON.stringify({error:'Unexpected parameter'}));
         return send(200,JSON.stringify(await historyFn()));
       }
+      if(url.pathname==='/api/triangle-review'){
+        if(req.headers['sec-fetch-site'] && !['same-origin','none'].includes(req.headers['sec-fetch-site']))return send(403,JSON.stringify({error:'Cross-origin access refused'}));
+        if(url.search)return send(400,JSON.stringify({error:'Unexpected parameter'}));
+        try{return send(200,JSON.stringify(await triangleReviewFn()));}
+        catch{return send(503,JSON.stringify({error:'Historical triangle review unavailable'}));}
+      }
       if(url.pathname==='/api/scan'){
         if(req.headers['sec-fetch-site'] && !['same-origin','none'].includes(req.headers['sec-fetch-site']))return send(403,JSON.stringify({error:'Cross-origin access refused'}));
         if(running)return send(429,JSON.stringify({error:'A scan is already running. Try again shortly.'}));
@@ -35,7 +42,10 @@ export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL, hist
         try {parseAmount(amount);parseFee(loanFeeBps);if(gasUsdc!==null&&gasUsdc!=='')parseAmount(gasUsdc,'gas reserve',true);}catch(e){return send(400,JSON.stringify({error:e.message}));}
         running=true;
         try{
-          const output=await scanFn({amount,loanFeeBps,gasUsdc,rpc:createRpc(endpoint)});
+          // Keep the same process-lifetime transport circuit; a fresh button
+          // click must not reset a provider rate-limit stop.
+          if(scanRpc===null)scanRpc=rpcFactory(endpoint);
+          const output=await scanFn({amount,loanFeeBps,gasUsdc,rpc:scanRpc});
           return send(200,JSON.stringify(output));
         }catch(e){return send(502,JSON.stringify({error:e.message||'Scan unavailable'}));}
         finally{running=false;}

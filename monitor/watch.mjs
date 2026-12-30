@@ -20,7 +20,7 @@ try{
    console.log(result.scannedAt,'block',result.block.number,result.routes.map(r=>r.status==='quoted'?r.grossSpreadUsdc+' USDC gross':'unavailable').join(' | '));
   }catch(e){
    console.error('Scan unavailable or not retained:',e.message);
-   if(e.message.includes('History limit reached')){process.exitCode=1;break;}
+   if(e.message.includes('History limit reached')||/Base RPC (?:HTTP (?:429|503)|stopped|unreachable or timed out)/.test(e.message)){process.exitCode=1;break;}
   }
   if(!stop)await new Promise(resolve=>{const timer=setTimeout(()=>{wake=null;resolve();},interval*1000);wake=()=>{clearTimeout(timer);wake=null;resolve();};});
  }

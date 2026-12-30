@@ -100,3 +100,18 @@ test('recorded public snapshots survive reopen, invalid lines withheld, history 
  const response=await fetch('http://127.0.0.1:'+server.address().port+'/api/history');
  assert.equal(response.status,200);assert.deepEqual(await response.json(),history);
 });
+
+test('manual dashboard scan click does not silently reset provider circuit after a 429',async t=>{
+ let requests=0,factories=0;
+ const s=makeServer({endpoint:BASE.rpc,rpcFactory:(endpoint)=>{
+  factories++;
+  return createRpc(endpoint,async()=>{requests++;return new Response('',{status:429});});
+ },scanFn:async({rpc})=>rpc('eth_chainId')});
+ await new Promise(resolve=>s.listen(0,'127.0.0.1',resolve));t.after(()=>s.close());
+ const url='http://127.0.0.1:'+s.address().port;
+ const first=await fetch(url+'/api/scan');assert.equal(first.status,502);assert.match((await first.json()).error,/429/);
+ const second=await fetch(url+'/api/scan');assert.equal(second.status,502);assert.match((await second.json()).error,/stopped/);
+ assert.equal(requests,1);assert.equal(factories,1);
+ // Offline review stays available without resetting or using the RPC client.
+ assert.equal((await fetch(url+'/api/triangle-review')).status,200);assert.equal(requests,1);
+});

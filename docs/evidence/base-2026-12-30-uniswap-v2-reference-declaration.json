@@ -1,0 +1,13 @@
+{
+  "purpose": "First compatibility observation of official Uniswap V2 Base venue, not a trading opportunity",
+  "targetBlock": "77189766",
+  "targetBlockHash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+  "direction": "native USDC to WETH",
+  "amountUsdc": "1000",
+  "source": "Official Uniswap Base V2 factory/getPair and Router02/getAmountsOut",
+  "maxReads": 10,
+  "pacingMsAfterCompletion": 500,
+  "noRetries": true,
+  "scope": "Verify router factory identity and exact token decimals, one exact-input quote if registered, same block and final canonical checks. No swap, no roundtrip, no profitability assertion. No original five-venue campaign modifications.",
+  "provider": "Public Base read-only only after cooldown or explicitly configured authorized dedicated read provider."
+}

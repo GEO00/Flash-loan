@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readTriangleReview} from '../triangle-review.mjs';
+import {makeServer} from '../server.mjs';
+test('actual archive summary preserves exact amounts, denominators, unavailable and corrected mismatch',async()=>{
+ const r=await readTriangleReview();
+ assert.deepEqual(r.total,{completedSamples:3,unavailableSamples:1,quotedCycles:81,grossPositiveCount:0});
+ assert.equal(r.mode,'historical_triangle_review');assert.equal(r.executable,false);
+ assert.deepEqual(r.samples.map(x=>x.bestGrossUsdcUnits),['-25354','-669552',null,'-167222091']);
+ assert.deepEqual(r.samples.map(x=>x.bestNetUsdcUnits),['-125354','-1219552',null,'-167772091']);
+ assert.deepEqual(r.samples.map(x=>x.counterfactualZeroFeeWithGasUnits),['-75354','-719552',null,'-167272091']);
+ assert.deepEqual(r.samples.map(x=>x.originalAssessmentMismatchCount),[0,0,0,22]);
+ assert.deepEqual(r.samples[3].bestPath.tokenOrder,['USDC','cbETH','WETH','USDC']);
+ for(const s of r.samples){
+  if(s.status==='unavailable'){assert.equal(s.possibleCycles,null);assert.equal(s.quotedCycles,0);assert.equal(s.bestPath,null);continue;}
+  assert.equal(s.possibleCycles,s.prunedCycles+s.blockedCycles+s.attemptedClosures);
+  assert.equal(s.attemptedClosures,s.quotedCycles+s.failedClosures);
+  assert.equal(s.bestPath.tokenOrder[0],'USDC');assert.equal(s.bestPath.tokenOrder[3],'USDC');
+  assert.equal(new Set(s.bestPath.poolIds).size,3);assert.equal(s.bestPath.venueOrder.length,3);
+ }
+});
+test('loopback historical review route is read-only and does not start network scanning',async t=>{
+ let scanCalls=0;
+ const s=makeServer({scanFn:async()=>{scanCalls++;throw Error('RPC should not happen');}});
+ await new Promise(resolve=>s.listen(0,'127.0.0.1',resolve));t.after(()=>s.close());
+ const base='http://127.0.0.1:'+s.address().port;
+ assert.equal((await fetch(base+'/api/triangle-review?path=other')).status,400);
+ assert.equal((await fetch(base+'/api/triangle-review',{method:'POST'})).status,405);
+ assert.equal((await fetch(base+'/api/triangle-review',{headers:{'Sec-Fetch-Site':'cross-site'}})).status,403);
+ const res=await fetch(base+'/api/triangle-review');
+ assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');
+ assert.deepEqual(await res.json(),await readTriangleReview());assert.equal(scanCalls,0);
+});
+test('archive error is unavailable, never a fake empty or private error leak',async t=>{
+ const s=makeServer({triangleReviewFn:async()=>{throw Error('private local path');}});
+ await new Promise(resolve=>s.listen(0,'127.0.0.1',resolve));t.after(()=>s.close());
+ const resp=await fetch('http://127.0.0.1:'+s.address().port+'/api/triangle-review');
+ assert.equal(resp.status,503);assert.deepEqual(await resp.json(),{error:'Historical triangle review unavailable'});
+});

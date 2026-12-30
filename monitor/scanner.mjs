@@ -78,8 +78,9 @@ async function boundedResponseText(response) {
 export function createRpc(endpoint = BASE.rpc, fetchImpl = globalThis.fetch) {
   const url = new URL(endpoint);
   if (url.protocol !== 'https:' || url.username || url.password || url.hash) throw new Error('BASE_RPC_URL must be HTTPS (no embedded credentials or fragment)');
-  let nextId = 1;
+  let nextId = 1, stoppedReason=null, transportFailures=0;
   return async (method, params=[]) => {
+    if(stoppedReason!==null)throw new Error("Base RPC stopped: "+stoppedReason);
     if (!permitted.has(method)) throw new Error('Non-read-only RPC method refused');
     // Only exact block-hash, bounded address-filtered event reads. Never an
     // unbounded block range, wildcard subscription, or arbitrary RPC method.
@@ -96,8 +97,15 @@ export function createRpc(endpoint = BASE.rpc, fetchImpl = globalThis.fetch) {
     let response;
     try {
       response=await fetchImpl(url, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id,method,params}),redirect:'error',signal:AbortSignal.timeout(10_000)});
-    } catch { throw new Error('Base RPC unreachable or timed out'); }
-    if (!response.ok) { await response.body?.cancel().catch(()=>{}); throw new Error(`Base RPC HTTP ${response.status}`); }
+    } catch {
+      transportFailures++;
+      if(transportFailures>=2)stoppedReason='repeated transport failure';
+      throw new Error('Base RPC unreachable or timed out');
+    }
+    if (!response.ok) {
+      if(response.status===429||response.status===503)stoppedReason='provider rate or service limit';
+      await response.body?.cancel().catch(()=>{});throw new Error(`Base RPC HTTP ${response.status}`);
+    }
     const raw=await boundedResponseText(response);
     let obj;
     try { obj=JSON.parse(raw); } catch { throw new Error('RPC returned invalid JSON'); }

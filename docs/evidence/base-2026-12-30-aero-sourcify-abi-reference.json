@@ -1,0 +1,720 @@
+{
+  "purpose": "Current official Aero interface desk research; no deployed code hash or exact quote semantics verified",
+  "officialDeploymentSource": "https://app.aero.xyz/docs/security/",
+  "officialMigrationSource": "https://aero.xyz/aero-upgrade/",
+  "contracts": [
+    {
+      "role": "metaquoter",
+      "sourceURL": "https://sourcify.dev/server/v2/contract/8453/0x1dDfeC5058180C207F55BB77D95AcDd0d8227868?fields=abi,compilation",
+      "rawResponseSHA256": "b459bc0e291c26780f010bf020b056077db2bd8a92bbd07d7ef1d4101485d583",
+      "rawSize": 8029,
+      "chainId": "8453",
+      "address": "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+      "matchId": "56641937",
+      "match": "match",
+      "creationMatch": "match",
+      "runtimeMatch": "match",
+      "verifiedAt": "2026-10-21T03:18:49Z",
+      "compilation": {
+        "compiler": "solc",
+        "compilerVersion": "0.7.6+commit.7338295f",
+        "fullyQualifiedName": "contracts/periphery/lens/Metaquoter.sol:Metaquoter"
+      },
+      "selectedPublicABI": [
+        {
+          "name": "factoryRegistry",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "contract IV3FactoryRegistry"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "quoteExactInput",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "pools",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "tokenIn",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "amountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "sqrtPriceX96AfterList",
+              "type": "uint160[]",
+              "internalType": "uint160[]"
+            },
+            {
+              "name": "initializedTicksCrossedList",
+              "type": "uint32[]",
+              "internalType": "uint32[]"
+            }
+          ],
+          "stateMutability": "nonpayable"
+        },
+        {
+          "name": "quoteExactInputSingleV2",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "pool",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "tokenIn",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "amountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "quoteExactInputSingleV3",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "pool",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "tokenIn",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "amountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "sqrtPriceLimitX96",
+              "type": "uint160",
+              "internalType": "uint160"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "amountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "sqrtPriceX96After",
+              "type": "uint160",
+              "internalType": "uint160"
+            },
+            {
+              "name": "initializedTicksCrossed",
+              "type": "uint32",
+              "internalType": "uint32"
+            }
+          ],
+          "stateMutability": "nonpayable"
+        }
+      ]
+    },
+    {
+      "role": "stable",
+      "sourceURL": "https://sourcify.dev/server/v2/contract/8453/0x78589E876edcEbdce72ee3436ab3c9AD3a7cEF2D?fields=abi,compilation",
+      "rawResponseSHA256": "26ce5af76caf6dd55634e236ee2532d29e97be1621a2bb42d8aaf36a8dfba331",
+      "rawSize": 16356,
+      "chainId": "8453",
+      "address": "0x78589E876edcEbdce72ee3436ab3c9AD3a7cEF2D",
+      "matchId": "56639462",
+      "match": "match",
+      "creationMatch": null,
+      "runtimeMatch": "match",
+      "verifiedAt": "2026-10-21T02:25:01Z",
+      "compilation": {
+        "compiler": "solc",
+        "compilerVersion": "0.8.36+commit.8a079791",
+        "fullyQualifiedName": "V3/src/factories/StablePoolFactory.sol:StablePoolFactory"
+      },
+      "selectedPublicABI": [
+        {
+          "name": "discountRegistry",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "factoryRegistry",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "feeModule",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "getBaseFee",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "_pool",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_caller",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_amount0In",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_amount1In",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_reserve0",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_reserve1",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "getFee",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "_pool",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_sender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_amount0In",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_amount1In",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_reserve0",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_reserve1",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "_fee",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_mevFee",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_toxic",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "getFeeForAmountIn",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "_pool",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_caller",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_amount0InAfterFee",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_amount1InAfterFee",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_reserve0",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_reserve1",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "_fee",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "getPool",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "tokenA",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "tokenB",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "isPool",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "pool",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "poolsIndexPaginated",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "_start",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_end",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "_poolsIndexPaginated",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "pool",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "creationTimestamp",
+                  "type": "uint48",
+                  "internalType": "uint48"
+                }
+              ],
+              "internalType": "struct IPoolFactoryIndexation.PoolData[]"
+            }
+          ],
+          "stateMutability": "view"
+        }
+      ]
+    },
+    {
+      "role": "volatile",
+      "sourceURL": "https://sourcify.dev/server/v2/contract/8453/0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2?fields=abi,compilation",
+      "rawResponseSHA256": "dd8e33ec6903cccf470a4316626cd3aff6a716c5fa39cdaf9a360bb7a0637403",
+      "rawSize": 17643,
+      "chainId": "8453",
+      "address": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+      "matchId": "56639460",
+      "match": "match",
+      "creationMatch": "match",
+      "runtimeMatch": "match",
+      "verifiedAt": "2026-10-21T02:24:51Z",
+      "compilation": {
+        "compiler": "solc",
+        "compilerVersion": "0.8.36+commit.8a079791",
+        "fullyQualifiedName": "V3/src/factories/VolatilePoolFactory.sol:VolatilePoolFactory"
+      },
+      "selectedPublicABI": [
+        {
+          "name": "discountRegistry",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "factoryRegistry",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "feeModule",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "getBaseFee",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "_pool",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_caller",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_amount0In",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_amount1In",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_reserve0",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_reserve1",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "getFee",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "_pool",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_sender",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_amount0In",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_amount1In",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_reserve0",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_reserve1",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "_fee",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_mevFee",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_toxic",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "getFeeForAmountIn",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "_pool",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_caller",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_amount0InAfterFee",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_amount1InAfterFee",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_reserve0",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_reserve1",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "_fee",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "getPool",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "tokenA",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "tokenB",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "isPool",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "pool",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "poolsIndexPaginated",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "_start",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "_end",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "_poolsIndexPaginated",
+              "type": "tuple[]",
+              "components": [
+                {
+                  "name": "pool",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "creationTimestamp",
+                  "type": "uint48",
+                  "internalType": "uint48"
+                }
+              ],
+              "internalType": "struct IPoolFactoryIndexation.PoolData[]"
+            }
+          ],
+          "stateMutability": "view"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Sourcify runtime classification match, not exact_match, is not independent compiler rebuild or audit",
+    "No blockchain RPC calls or deployed bytecode hash comparison in this study",
+    "Factory fee interfaces include sender and MEV fee/toxic outputs; actual quote fee/caller context remains unresolved",
+    "Direct quote output gives amountOut, not a separate proof of exact consumed input; V3 price limit partial input may matter",
+    "No source implementation copied, no license clearance or execution approval",
+    "Do not integrate into quote graph until exact current identity, caller context, token/pool binding and semantics verified"
+  ]
+}

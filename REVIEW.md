@@ -557,3 +557,81 @@ Build compiled two newly integrated Solidity source files and syntax
 validation passed. The contributor also ran a separate synthetic non-fork
 wrong-chain deployment rejection; not double counted. No funds, external
 signer, real loan, public/testnet transaction or deployment.
+
+## Historical dynamic-path review and modern venue compatibility
+
+The local dashboard now reads a fixed SHA-256-bound archive summary via
+GET /api/triangle-review. No new market reads are initiated by this
+section. It independently validates archive closure counts and actual
+raw amounts; the 22 expanded-sample original/current gate mismatches
+are shown as offline reclassification, not treated as original output.
+Four recorded samples remain visible (three observed partial searches,
+one unavailable report), 81 complete exact gross quotes and zero
+gross-positive. Each observed sample shows the best quoted token order,
+venue order and optional exact pool identifiers, best gross/net and
+explicit hypothetical zero-fee after supplied gas reserve. Unavailable
+sample fields remain unavailable. Actual local HTTP test served the
+archive with no market calls, and Chromium 390×844 and 1440×900 verified
+the 81/0 rollup, actual best route details, corrected negative net,
+unavailable report, expandable coverage, reload, no overflow, no
+external calls and no scan invocation. Existing fixed-pair scanner and
+watch history remain. This is an actual archived evidence dashboard,
+not dynamic live trading or a synthetic price fixture.
+
+Public provider HTTP 429 motivated a RED/GREEN regression: the generic
+read-only RPC transport previously made additional calls after a 429.
+Now one process-lifetime transport stops on 429/503 (or two transport
+failures), dashboard scan clicks do not reset that circuit, and ongoing
+watcher stops on rate/service/transport failure instead of looping.
+The offline review remains available. No public read, retry or quota
+evasion in this pass.
+
+Verified official primary-source research on Aero migration October 22,
+2026 found old Aerodrome liquidity pools remain live but emissions
+ended; the original five-family registry is therefore incomplete,
+not evidence that every legacy pool is invalid. New Aero factory and
+Metaquoter addresses and documented signatures retained in
+docs/AERO_UPGRADE_RESEARCH.md and public Sourcify ABI metadata reference.
+The three public verification records are runtime `match`, not
+`exact_match`. Exact new Basic getPool and direct quote ABIs established,
+but separate consumed-input proof, caller-sensitive fee semantics,
+exact runtime identity and applicable license remain unresolved.
+No Aero implementation source copied, no execution approval.
+
+Added Uniswap V2 read-only factory/router compatibility adapter from
+official Base deployments (distinct from existing V3), strict fixed
+approved-address registry, exact ABI result and caller-pinned descriptor
+binding. New fixed-reference CLI checks router factory identity, token
+precision, exact predeclared block and one USDC→WETH quote if registered.
+This small future observation has not been remotely run; no claimed
+liquidity or profit and no changes to the original five-venue triangular
+campaign or execution allowlist. Predeclared research:
+docs/evidence/base-2026-12-30-uniswap-v2-reference-declaration.json.
+
+### Fixed dedicated-provider-only Morpho fork harness
+
+A separate opt-in CLI ties the archived Morpho read and Sourcify match to
+exact fixed file hashes, block/hash/time, token balance, published source
+runtime hash and pinned previously compiled local repayment-probe artifact.
+It refuses shared public/default endpoint, unsupported URL/credential
+options or missing explicit dedicated archival read-only attestation.
+The URL/attestation alone cannot prove service limits or provider quality.
+It revalidates exact independent archival header/code/USDC reads before
+any local deployment, checks copied pinned Anvil binary, spawns only
+fixed loopback port 38548 chain 31337 with isolated environment, verifies
+Linux listener ownership and canonical pinned local state. The fixed
+creation/runtime template and four immutable codehash words are checked;
+local transport permits only intended transaction destinations,
+one deployment and one exact 1,000 USDC no-op repayment send after static
+check. No external signer/key, arbitrary calldata target, swaps or public
+broadcast. Receipt validation checks exact event, transfers, balances,
+nonce, allowance, gas and local chain. Offline validator tests and actual
+CLI missing-provider refusal passed; no public RPC, fork, deployment,
+loan or locally executed transaction on this pass. Actual Morpho fork
+validation remains pending separate authorized dedicated read access.
+
+Integrated verification: **313 distinct tests passed** (228 Node, including
+24 new, 69 local EVM and 16 legacy characterizations); build and local
+compile passed, no new Solidity changes. Actual archive-only browser
+interaction checked 390px and 1440px widths, no public requests.
+Public RPC cooldown preserved; no new chain queries on this pass.
