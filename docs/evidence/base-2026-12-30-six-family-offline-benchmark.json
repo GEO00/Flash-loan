@@ -1,0 +1,48 @@
+{
+  "mode": "offline_recorded_archive_validation_benchmark",
+  "observedAt": "2026-12-30T16:17:44.939Z",
+  "sourceSHA256": {
+    "six": "cf800fc31ab9735fe125bfc387e40511794628bdff726ea3cbfe36d997cd0701",
+    "baseline": "9964e04c61553901fbcd8feb7244209d9a4690d4f3c1a6a606b3577c7cba7e46",
+    "declaration": "319c18db3e737188d54e3e0a500936e0db7ace4defa907340e02c677dc418a0c"
+  },
+  "analysisResultSHA256": "9a63d3b23639df06cbf23111415e37ed837f7e7eb4160f47b062f581f49c6d56",
+  "measurements": {
+    "analysisAndResultHash": {
+      "samples": [
+        38.45706800000005,
+        44.72954500000003,
+        36.156443999999965,
+        40.63883800000008,
+        40.8804819999998
+      ],
+      "medianMs": 40.63883800000008,
+      "minMs": 36.156443999999965,
+      "maxMs": 44.72954500000003
+    },
+    "readParseHashAnalysisAndResultHash": {
+      "samples": [
+        78.35318900000004,
+        52.935608,
+        126.71019100000001,
+        81.2234390000001,
+        58.56115999999997
+      ],
+      "medianMs": 78.35318900000004,
+      "minMs": 52.935608,
+      "maxMs": 126.71019100000001
+    }
+  },
+  "historicalAcquisition": {
+    "requestCount": 186,
+    "elapsedMs": 123214,
+    "mandatoryPacingLowerBoundMs": 92500,
+    "unallocatedRemainderUpperBoundMs": 30714,
+    "pacingFractionLowerBound": 0.7507263784959501,
+    "note": "Pacing lower bound is 185 required intervals of 500 ms. Remainder includes RPC transport, response handling, search, scheduling and timer overshoot; not isolated network or compute time."
+  },
+  "measurementOrder": "five alternating pairs after one untimed validation per lane",
+  "nodeVersion": "v24.24.0",
+  "executable": false,
+  "notice": "Fixed local replay of completed historical graph evidence only; no RPC, discovery, new quotes, graph search, fee measurement, or proof of real-time execution. Host load/cache/scheduling affect observed wall times."
+}

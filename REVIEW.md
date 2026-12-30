@@ -792,3 +792,32 @@ and [venue research](docs/AERO_UPGRADE_RESEARCH.md). No code in the
 graph, execution contract or admission gate was changed; no quotes,
 trades, funds, signing, deployment, fee semantics or security claims.
 The original 81 quotes + 2 additional V2 paths remain unchanged.
+
+### 2026-12-30 16:17 UTC — separate local replay cost from historical acquisition
+
+The fixed six-family archive and exact baseline/declaration SHA-256
+were checked by `npm run triangle:archive-benchmark`. It validates the
+same 32 quotes, 30 exact repeats, two additional paths, zero conflicts
+and zero gross-positive outcomes on every run. Five alternating
+pairs with untimed validation in both lanes; Node v24.24.0, shared
+cloud host during separate software verification (not a dedicated
+latency lab). The measured wall-time medians: 40.639 ms for
+in-memory completed-archive analysis + result hash (36.156–44.730 ms);
+78.353 ms including archive read/parse/hash and analysis + result hash
+(52.936–126.710 ms). The exact result digest was invariant
+9a63d3b23639df06cbf23111415e37ed837f7e7eb4160f47b062f581f49c6d56.
+[Recorded benchmark](docs/evidence/base-2026-12-30-six-family-offline-benchmark.json)
+retains individual times; do not subtract separate wall-time samples
+to infer I/O or production compute.
+
+The actual earlier acquisition lasted 123.214 seconds for 186
+requests, serial post-completion delay of 500 ms. The 185 intervals
+imply at least 92.5 seconds configured pacing (75.07% of elapsed).
+The remaining at most 30.714 seconds includes actual RPC transport,
+response handling, graph search, scheduling and timer overshoot,
+not an isolated network/CPU measurement. This supports optimizing
+authorized acquisition architecture rather than archive rendering;
+does not establish paid provider improvement, graph search latency,
+real-time execution or profit. No public RPC in this benchmark,
+no live trading or execution. Two focused actual-archive tests pass;
+prior full suite unchanged.

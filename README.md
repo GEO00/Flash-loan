@@ -284,3 +284,10 @@ six-family sample separately from the original 81 quoted cycles. Expand the
 comparison to inspect both newly observed Uniswap V2 paths, pool identifiers,
 estimated costs, coverage and source hashes. The 30 exact repeats are not
 counted as new paths. Reloading the archive does not request Base.
+
+Run `npm run triangle:archive-benchmark` to validate and time the exact
+recorded expanded and baseline archives offline, with no RPC. The
+historical 123.214-second acquisition included at least 92.5 seconds
+of configured serial pacing; the rest is not isolated network or
+search latency. The offline replay measures completed evidence
+validation only, not real-time path discovery or execution.
