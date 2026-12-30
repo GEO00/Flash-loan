@@ -1,0 +1,131 @@
+import { Interface, formatUnits, parseUnits } from 'ethers';
+
+export const BASE = Object.freeze({
+  chainId: 8453n,
+  rpc: 'https://mainnet.base.org',
+  usdc: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+  weth: '0x4200000000000000000000000000000000000006',
+  uniswapQuoter: '0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a',
+  aerodromeRouter: '0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43',
+  aavePool: '0xA238Dd80C259a72e81d7e4664a9801593F98d1c5',
+  aerodromeFactory: '0x420DD381b31aEf6683db6B902084cB0FFECe40Da',
+});
+const uniswap = new Interface(['function quoteExactInputSingle((address tokenIn,address tokenOut,uint256 amountIn,uint24 fee,uint160 sqrtPriceLimitX96)) returns (uint256 amountOut,uint160 sqrtPriceX96After,uint32 initializedTicksCrossed,uint256 gasEstimate)']);
+const aero = new Interface(['function getAmountsOut(uint256 amountIn,(address from,address to,bool stable,address factory)[] routes) view returns (uint256[] amounts)']);
+const aave = new Interface(['function FLASHLOAN_PREMIUM_TOTAL() view returns (uint128)']);
+const erc20 = new Interface(['function decimals() view returns (uint8)']);
+const permitted = new Set(['eth_chainId', 'eth_getBlockByNumber', 'eth_call', 'eth_getCode']);
+const MAX_AMOUNT = 100_000n * 1_000_000n;
+const MAX_BLOCK_AGE = 120;
+const wordHex = /^0x[0-9a-f]+$/i;
+export function parseAmount(value, name='amount', allowZero=false) {
+  if (typeof value !== 'string' || !/^\d{1,6}(?:\.\d{1,6})?$/.test(value)) {
+    throw new Error(`${name}: enter a decimal USDC amount with up to 6 decimal places`);
+  }
+  const n = parseUnits(value, 6);
+  if (n < (allowZero ? 0n : 1n) || n > MAX_AMOUNT) throw new Error(`${name}: outside supported range (max 100000 USDC)`);
+  return n;
+}
+export function parseFee(value) {
+  if (value === undefined || value === null || value === '') return null;
+  if (typeof value !== 'string' || !/^\d{1,4}$/.test(value) || Number(value) > 1000) throw new Error('loan fee: expected 0–1000 whole basis points');
+  return BigInt(value);
+}
+export function calculateEconomics(principal, returned, loanFeeBps=null, gasUsdc=null) {
+  if (typeof principal !== 'bigint' || principal <= 0n || typeof returned !== 'bigint' || returned <= 0n) throw new Error('Invalid quote amounts');
+  const gross = returned - principal;
+  const fee = loanFeeBps === null ? null : (principal * loanFeeBps + 9999n) / 10000n;
+  const net = fee === null || gasUsdc === null ? null : gross - fee - gasUsdc;
+  return {
+    inputUsdc: formatUnits(principal, 6), outputUsdc: formatUnits(returned, 6),
+    grossSpreadUsdc: formatUnits(gross, 6),
+    assumedLoanFeeUsdc: fee === null ? null : formatUnits(fee, 6),
+    assumedGasUsdc: gasUsdc === null ? null : formatUnits(gasUsdc, 6),
+    estimatedNetUsdc: net === null ? null : formatUnits(net, 6),
+    assessment: net === null ? 'costs_unknown' : net > 0n ? 'positive_estimate_only' : 'non_positive_estimate',
+  };
+}
+/** Public, read-only JSON-RPC. No signer, wallet, private key or send method. */
+export function createRpc(endpoint = BASE.rpc, fetchImpl = globalThis.fetch) {
+  const url = new URL(endpoint);
+  if (url.protocol !== 'https:' || url.username || url.password || url.hash) throw new Error('BASE_RPC_URL must be HTTPS (no embedded credentials or fragment)');
+  let nextId = 1;
+  return async (method, params=[]) => {
+    if (!permitted.has(method)) throw new Error('Non-read-only RPC method refused');
+    const id=nextId++;
+    let response;
+    try {
+      response=await fetchImpl(url, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id,method,params}),redirect:'error',signal:AbortSignal.timeout(10_000)});
+    } catch { throw new Error('Base RPC unreachable or timed out'); }
+    if (!response.ok) throw new Error(`Base RPC HTTP ${response.status}`);
+    const raw=await response.text();
+    if (raw.length>600_000) throw new Error('RPC response too large');
+    let obj;
+    try { obj=JSON.parse(raw); } catch { throw new Error('RPC returned invalid JSON'); }
+    if (obj?.jsonrpc !== '2.0' || obj.id !== id || obj.error || !Object.hasOwn(obj,'result')) throw new Error(`RPC ${method} failed or returned mismatched response`);
+    return obj.result;
+  };
+}
+const quoteRoutes = [
+  { id:'uniswap-v3-500', label:'Uniswap V3 · 0.05%', quote:async(rpc, tokenIn, tokenOut, amount, block)=>{
+    const data=uniswap.encodeFunctionData('quoteExactInputSingle',[[tokenIn, tokenOut, amount, 500, 0]]);
+    const raw=await rpc('eth_call',[{to:BASE.uniswapQuoter,data},block]);
+    if(typeof raw!=='string'|| !wordHex.test(raw)||raw.length!==258)throw new Error('Malformed Uniswap quote');
+    const decoded=uniswap.decodeFunctionResult('quoteExactInputSingle',raw);
+    if(decoded[0]<=0n)throw new Error('No usable Uniswap quote');
+    return decoded[0];
+  }},
+  { id:'aerodrome-volatile', label:'Aerodrome · volatile', quote:async(rpc, tokenIn, tokenOut, amount, block)=>{
+    const data=aero.encodeFunctionData('getAmountsOut',[amount,[[tokenIn,tokenOut,false,BASE.aerodromeFactory]]]);
+    const raw=await rpc('eth_call',[{to:BASE.aerodromeRouter,data},block]);
+    if(typeof raw!=='string'||!wordHex.test(raw)||raw.length!==258)throw new Error('Malformed Aerodrome quote');
+    const [out]=aero.decodeFunctionResult('getAmountsOut',raw);
+    if(out.length!==2||out[0]!==amount||out[1]<=0n)throw new Error('No usable Aerodrome quote');
+    return out[1];
+  }},
+];
+function verifyBlock(block, now) {
+  if(!block || !wordHex.test(block.number)||!wordHex.test(block.timestamp)||!/^0x[0-9a-f]{64}$/i.test(block.hash)) throw new Error('Missing canonical block metadata');
+  const time=Number(BigInt(block.timestamp));
+  if(!Number.isSafeInteger(time)||time>now/1000+15||now/1000-time>MAX_BLOCK_AGE)throw new Error('RPC block timestamp is stale or invalid');
+  return { number:BigInt(block.number).toString(), tag:block.number, hash:block.hash, timestamp:new Date(time*1000).toISOString() };
+}
+export async function scan({ amount='1000', loanFeeBps=null, gasUsdc=null, rpc=createRpc(), now=Date.now } = {}) {
+  const input=parseAmount(amount);
+  const fee=parseFee(loanFeeBps);
+  const gas=gasUsdc===null||gasUsdc===''?null:parseAmount(gasUsdc,'gas reserve',true);
+  const chain=await rpc('eth_chainId');
+  if (typeof chain!=='string'||!wordHex.test(chain)||BigInt(chain)!==BASE.chainId) throw new Error('Wrong network: Base mainnet (8453) required');
+  const block=verifyBlock(await rpc('eth_getBlockByNumber',['latest',false]),now());
+  // Verify the documented token precision against the exact block.
+  for (const [token,expected] of [[BASE.usdc,6n],[BASE.weth,18n]]) {
+    const raw=await rpc('eth_call',[{to:token,data:erc20.encodeFunctionData('decimals')},block.tag]);
+    if(typeof raw!=='string'||!wordHex.test(raw)||raw.length!==66||erc20.decodeFunctionResult('decimals',raw)[0]!==expected)throw new Error('Unexpected token decimals');
+  }
+  let loanFeeReference={status:'unavailable',provider:'Aave V3',basisPoints:null};
+  try {
+    const raw=await rpc('eth_call',[{to:BASE.aavePool,data:aave.encodeFunctionData('FLASHLOAN_PREMIUM_TOTAL')},block.tag]);
+    if(typeof raw==='string'&&wordHex.test(raw)&&raw.length===66){
+      const bps=aave.decodeFunctionResult('FLASHLOAN_PREMIUM_TOTAL',raw)[0];
+      if(bps<=1000n)loanFeeReference={status:'observed',provider:'Aave V3',basisPoints:bps.toString()};
+    }
+  }catch{} // Fee reference unavailable does not invent a number or prevent public quotes.
+  const results=[];
+  for (const [first,second] of [[quoteRoutes[0],quoteRoutes[1]],[quoteRoutes[1],quoteRoutes[0]]]) {
+    const route={buy:first.label,sell:second.label};
+    try {
+      const weth=await first.quote(rpc,BASE.usdc,BASE.weth,input,block.tag);
+      const returned=await second.quote(rpc,BASE.weth,BASE.usdc,weth,block.tag);
+      Object.assign(route,{status:'quoted',intermediateWeth:formatUnits(weth,18),...calculateEconomics(input,returned,fee,gas)});
+    } catch { Object.assign(route,{status:'unavailable',reason:'One or both quote calls failed or returned no usable amount'}); }
+    results.push(route);
+  }
+  // Detect a reorg or inconsistent endpoint before displaying any quote.
+  const final=await rpc('eth_getBlockByNumber',[block.tag,false]);
+  const checked=verifyBlock(final,now());
+  if(checked.hash!==block.hash||checked.tag!==block.tag) throw new Error('Block changed during scan; discarded quotes');
+  return {mode:'read_only',network:'Base Mainnet',chainId:8453,block,scannedAt:new Date(now()).toISOString(),inputUsdc:formatUnits(input,6),
+    loanFeeReference,assumptions:{loanFeeBps:fee===null?null:fee.toString(),gasUsdc:gas===null?null:formatUnits(gas,6)},
+    status:results.every(x=>x.status==='quoted')?'complete':results.some(x=>x.status==='quoted')?'partial':'unavailable',routes:results,
+    notice:'Independent read-only swap quotes at one block; not an atomic execution simulation, guaranteed profit, or a transaction. Gas reserve and supplied loan fee are user assumptions. Separate Aave V3 on-chain fee reference does not verify loan availability or execution costs. No wallet is connected.'};
+}

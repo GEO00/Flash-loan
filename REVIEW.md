@@ -1,0 +1,38 @@
+# Review checkpoint — 2026-12-30
+
+Original reviewed commit: `7859a81b1e81b18239e140a1e1ae0c0f68d904dd`.
+
+## What now works
+
+- A dependency-installed, local read-only web app. Actual Base mainnet JSON-RPC queries pin the two independent swap quotes to the same block and validate the chain, block age/hash and token decimals. Both route directions use the first leg's actual output amount. The separate Aave V3 premium reference is read at the same block, but does not imply permission, liquidity or successful borrowing. Costs are not invented; estimates require explicit fee and gas assumptions.
+- The new local-only settlement experiment is actual Solidity/EVM execution. It uses a mocked lender and adapters, an owner-only initiation, one expected callback, fixed assets/adapters, min-return and min-profit bounds, bounded deadline and premium, exact balance accounting, repayment before profit, and reset allowances. The constructor rejects nonlocal chain IDs. This is not a live Aave or DEX adapter.
+- Root npm start and scan no longer start a wallet-enabled legacy bot. Root deployment/integration scripts deliberately fail closed. Existing legacy source is untouched except for the root configuration and documentation. The local deployment tooling has no live networks or private-key configuration.
+
+## Evidence
+
+| Check | Actual result |
+|---|---|
+| Lockfile install | `npm ci --ignore-scripts` succeeded with a writable npm cache; earlier default cache failed because the environment was read-only. |
+| Monitor tests | 6 passed: precision, route input and same-block correctness, wrong-chain/stale/reorg refusal, unavailable quote, RPC method/response rejection, loopback HTTP. |
+| Local EVM tests | 8 passed: exact repayment/profit and retained balances, loss rollback, authorization, fee/deadline/pause, slippage/mismatch/missing repayment, reverse direction, duplicate callback rejection, recovery permissions. |
+| Build | Syntax checks and local Solidity compile passed. |
+| Retained Solidity | Original 53 files compiled successfully; full tree also compiles with local research additions. |
+| Historical test suite | 0 passed, 16 failed in the old FlashLoanArbitrage suite. Its test fixture calls the current eight-argument constructor with three arguments. Not silently counted as green. |
+| Real browser | Chromium at 390×844 and 1440×900, both actually rendered live read-only quotes with correct unknown-cost state and no horizontal overflow/page exception. Initial consecutive public-RPC request failed; subsequent spaced scans worked. |
+| Mainnet sample | At Base block 77,173,331, 1,000 USDC independently quoted round-trips returned 994.027784 and 988.321750 USDC respectively (gross −5.972216 and −11.678250). Observed Aave V3 fee reference 5 bps. Gas not assessed, net withheld. Sample only, not current advice. |
+| Deployment, live trading, audited profitability | Not performed or established. |
+
+Tests use deterministic local fixtures where appropriate; public market quotes and browser interactions above are actual execution with real read-only market inputs. No private key, wallet, funds, transaction broadcast or production deployment used.
+
+## Why the historical executor stays disabled
+
+The repository contains two divergent flash-loan contracts, legacy and newer bot paths, inconsistent ABI and constructor/deployment configuration, and separate dashboards. The original deployment path includes placeholder protocol addresses. Callback trust, exact same-asset repayment, slippage, accounting and live adapter compatibility need independent review. Merely compiling is not proof that money-handling code is correct. No production fix is claimed for the historical executor.
+
+## Next implementation gates
+
+1. Add a verified public ABI/chain adapter registry, more *independently validated* routes, health/rate-limit controls, persisted timestamped scan observations and a real fee/gas pipeline. Avoid unsupported claims from stale/off-chain price estimates.
+2. Build a single conservative executor using real, documented venue adapter interfaces; verify protocol/asset/liquidity and fee at the selected state. Exercise exact fork-state atomic simulation before testnet.
+3. Independent smart-contract security review, paid/unpaid cost measurements, slippage/MEV/latency analysis, and a separately approved isolated testnet pilot.
+4. Only after those gates consider a live signer and real funds. The present dashboard does not request them.
+
+The original frontend and ancillary AI/monitoring modules remain in source as historical prototypes; they are not part of the supported review entry point.

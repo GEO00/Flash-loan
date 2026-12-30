@@ -1,92 +1,62 @@
-# Flash Loan Arbitrage Bot for Base
+# Flash Loan — Base arbitrage research
 
-This repository contains a flash loan arbitrage bot designed to execute profitable trading opportunities on the Base network using flash loans.
+A working **read-only** Base market monitor and isolated local flash-loan settlement experiment. The original multi-protocol bot, dashboards, contracts and deployment scripts are retained for review. They are **not** a production-ready trading system.
 
-## Features
+## Start the working application
 
-- Automated flash loan arbitrage execution
-- Price discovery across multiple DEXes
-- Profit calculation and gas optimization
-- Real-time monitoring dashboard
-- Configurable parameters for risk management
-
-## Prerequisites
-
-- Node.js (v14 or higher)
-- Hardhat
-- Base network RPC access
-- MetaMask or another Web3 wallet
-
-## Installation
-
-1. Clone the repository:
-```bash
-git clone <your-repo-url>
-cd <repo-name>
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Configure environment variables:
-   - Copy `.env.example` to `.env`
-   - Fill in your configuration values
-   ```bash
-   cp .env.example .env
-   ```
-
-## Configuration
-
-Create a `.env` file with the following variables (see `.env.example` for template):
-
-- `BASE_RPC_URL`: Your Base network RPC URL
-- `PRIVATE_KEY`: Your wallet private key (keep this secure!)
-- `DEPLOYED_CONTRACT_ADDRESS`: Address of deployed FlashLoanArbitrage contract
-- `POLLING_INTERVAL`: Bot polling interval in milliseconds
-- `MIN_PROFIT_USD`: Minimum profit threshold in USD
-- `GAS_PRICE_LIMIT`: Maximum gas price limit
-- `BASESCAN_API_KEY`: Your Basescan API key
-
-## Usage
-
-1. Deploy the contracts:
-```bash
-npx hardhat run scripts/deploy.js --network base
-```
-
-2. Run the arbitrage bot:
-```bash
-npm run start:bot
-```
-
-3. Start the monitoring dashboard:
-```bash
-npm run start:dashboard
-```
-
-## Testing
+Requires Node.js 20+ and npm. No wallet, private key, paid API or deployment needed.
 
 ```bash
-npx hardhat test
+git clone https://github.com/GEO00/Flash-loan.git
+cd Flash-loan
+npm ci
+npm start
 ```
 
-## Security Considerations
+Open **http://127.0.0.1:3000**. The terminal asks for a USDC input amount and optionally the lender fee (basis points) and total gas reserve (USDC). Select **Scan Base** to read the actual market.
 
-- Never commit your `.env` file
-- Keep your private keys secure
-- Monitor gas prices and set appropriate limits
-- Test thoroughly on testnet before mainnet deployment
+For one terminal scan:
 
-## License
+```bash
+npm run scan -- 1000
+# Optional assumptions: principal, lender fee bps, USDC gas reserve
+npm run scan -- 1000 5 1
+```
 
-MIT
+The second example's costs are inputs, not asserted current lender/gas fees. The monitor checks Base chain ID, anchors both quote legs at one recent block, validates token precision, compares Uniswap V3's 0.05% pool and Aerodrome volatile route in both directions, and rejects stale/reorganized blocks. Calculations use integer token units. An unavailable quote is not zero or a profitable opportunity. Net results remain unknown unless both cost inputs are supplied.
 
-## Contributing
+The interface also displays the current Aave V3 protocol fee from the same block as a reference; it is not automatically applied and does not establish loan availability.
 
-1. Fork the repository
-2. Create your feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a new Pull Request
+Default public RPC: `https://mainnet.base.org`. Override with a trusted HTTPS read-only `BASE_RPC_URL` in your shell if necessary. The public endpoint is rate-limited; it is not a production service. The app binds only to loopback and exposes no transaction or signing endpoint.
+
+## Verify
+
+```bash
+npm test                   # read-only monitor + isolated local execution tests
+npm run build              # syntax checks and local research contract compilation
+npm run compile            # compile the retained Solidity tree
+npm run test:legacy        # historical test suite (known incompatible; see review)
+```
+
+The local settlement experiment runs on Hardhat chain ID 31337 against explicitly labeled mock tokens, lender and swap adapters. It exercises actual EVM execution, repayment and rollback, not a live trade. No testnet or mainnet deployment is performed. The contract constructor intentionally refuses nonlocal chain IDs.
+
+If developing in a constrained environment, Hardhat/npm caches must be writable; for example set XDG_CACHE_HOME, XDG_CONFIG_HOME, XDG_DATA_HOME and npm's cache location to a writable directory.
+
+## What is not ready
+
+- A real-lender/real-router atomic execution path: the local contract tests do not verify any real adapter or flash-loan pool, and the independent read-only quotes are not an atomic transaction simulation.
+- Real execution costs: lender fee, Base execution and L1 data fees, slippage, gas, state changes and MEV are not estimated by the local experiment.
+- Legacy bot/deployment entry points: multiple incompatible interfaces, config and constructor/test mismatches, and repayment and callback security concerns need independent review. The npm deploy and integration commands are deliberately blocked. The historical source is preserved, not a supported executable workflow. Do not run it with a funded wallet.
+- No claim of profitability or financial performance. Do not deploy or fund any contract without current protocol verification, local/fork testing and independent security review.
+
+See [REVIEW.md](REVIEW.md) for measured verification and next milestones.
+
+### Primary references
+
+- [Base RPC and chain IDs](https://docs.base.org/get-started/connect-to-base)
+- [Base WETH](https://docs.base.org/specifications/reference/base-contracts) and [Circle USDC](https://developers.circle.com/wallets/tokens)
+- [Uniswap V3 Base deployments](https://developers.uniswap.org/docs/protocols/v3/deployments/v3-base-deployments) and [QuoterV2 interface](https://github.com/Uniswap/v3-periphery/blob/main/contracts/interfaces/IQuoterV2.sol)
+- [Aerodrome official contracts/deployments](https://github.com/aerodrome-finance/contracts/blob/main/README.md) and [Router interface](https://github.com/aerodrome-finance/contracts/blob/main/contracts/interfaces/IRouter.sol)
+- [Aave V3 simple loan receiver interface](https://github.com/aave/aave-v3-core/blob/master/contracts/flashloan/interfaces/IFlashLoanSimpleReceiver.sol) (callback shape used by the local experiment, not a live integration)
+
+- [Aave V3 Base address book](https://github.com/aave-dao/aave-address-book/blob/main/src/AaveV3Base.sol) and [pool interface](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/interfaces/IPool.sol) (read-only premium reference)
