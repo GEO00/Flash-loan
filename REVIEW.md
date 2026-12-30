@@ -13,7 +13,7 @@ Original reviewed commit: `7859a81b1e81b18239e140a1e1ae0c0f68d904dd`.
 | Check | Actual result |
 |---|---|
 | Lockfile install | `npm ci --ignore-scripts` succeeded with a writable npm cache; earlier default cache failed because the environment was read-only. |
-| Monitor tests | 6 passed: precision, route input and same-block correctness, wrong-chain/stale/reorg refusal, unavailable quote, RPC method/response rejection, loopback HTTP. |
+| Monitor tests | 7 passed: historical log persistence/reopen and invalid-row rejection, precision, route input and same-block correctness, wrong-chain/stale/reorg refusal, unavailable quote, RPC method/response rejection, loopback HTTP. |
 | Local EVM tests | 8 passed: exact repayment/profit and retained balances, loss rollback, authorization, fee/deadline/pause, slippage/mismatch/missing repayment, reverse direction, duplicate callback rejection, recovery permissions. |
 | Build | Syntax checks and local Solidity compile passed. |
 | Retained Solidity | Original 53 files compiled successfully; full tree also compiles with local research additions. |
@@ -30,9 +30,24 @@ The repository contains two divergent flash-loan contracts, legacy and newer bot
 
 ## Next implementation gates
 
-1. Add a verified public ABI/chain adapter registry, more *independently validated* routes, health/rate-limit controls, persisted timestamped scan observations and a real fee/gas pipeline. Avoid unsupported claims from stale/off-chain price estimates.
+1. Extend the verified public ABI/chain adapter registry with more *independently validated* routes, improved health/rate-limit controls, and a real fee/gas pipeline. The read-only watcher now persists bounded timestamped public observations. Avoid unsupported claims from stale/off-chain price estimates.
 2. Build a single conservative executor using real, documented venue adapter interfaces; verify protocol/asset/liquidity and fee at the selected state. Exercise exact fork-state atomic simulation before testnet.
 3. Independent smart-contract security review, paid/unpaid cost measurements, slippage/MEV/latency analysis, and a separately approved isolated testnet pilot.
 4. Only after those gates consider a live signer and real funds. The present dashboard does not request them.
 
 The original frontend and ancillary AI/monitoring modules remain in source as historical prototypes; they are not part of the supported review entry point.
+
+## Follow-up: actual watcher and history
+
+The local watcher recorded two actual successful Base snapshots on distinct
+blocks 77,174,424 and 77,174,612, then stopped cleanly (exit 0). No transaction
+or signer was used. Historical records are bounded, local, ignored by Git,
+and contain only public quote observations, not credentials or wallet data.
+An additional history test passes, for seven monitor tests plus eight EVM
+tests (15 passing). Historical performance is not an execution backtest.
+
+A subsequent actual scan recorded block 77,174,809 and released the exclusive
+writer lock on graceful termination. The local history endpoint and mobile
+browser retained the first two recorded snapshots after a page reload;
+the fresh scan queried block 77,174,696. History is kept distinct from
+current quotes. No recorded data was committed.

@@ -24,3 +24,25 @@ form.addEventListener('submit',async e=>{
   catch(e){document.querySelector('#fee-reference').textContent='No verified current fee reference.';status.textContent='Scan unavailable: '+e.message;quotes.textContent='No current market result. Try again.';block.textContent='No verified current block';}
   finally{button.disabled=false;}
 });
+
+const historyEl=document.querySelector('#history');
+async function loadHistory(){
+ historyEl.classList.add('empty');historyEl.textContent='Reading local history…';
+ try{
+  const result=await fetch('/api/history',{cache:'no-store'});
+  if(!result.ok)throw Error('History unavailable');
+  const data=await result.json();
+  if(!data.records.length){historyEl.textContent='No recorded watcher scans yet.';return;}
+  historyEl.replaceChildren();historyEl.classList.remove('empty');
+  for(const scan of data.records){
+   const row=el('article','','route');
+   const title=el('div');title.append(el('strong','Block '+scan.block.number),el('small',scan.block.timestamp+' · '+scan.inputUsdc+' USDC'));
+   row.append(title);
+   for(const route of scan.routes)row.append(metric(route.buy.split(' · ')[0]+' first',route.status==='quoted'?route.grossSpreadUsdc+' USDC gross':'Unavailable'));
+   historyEl.append(row);
+  }
+  if(data.rejected)historyEl.append(el('p',data.rejected+' invalid record(s) ignored.'));
+ }catch{historyEl.textContent='Local history could not be loaded.';}
+}
+document.querySelector('#history-refresh').addEventListener('click',loadHistory);
+loadHistory();

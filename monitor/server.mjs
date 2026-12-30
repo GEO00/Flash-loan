@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { scan, createRpc, parseAmount, parseFee } from './scanner.mjs';
+import { readHistory } from './history.mjs';
 
 const assets = new Map([
   ['/', ['index.html','text/html; charset=utf-8']],
@@ -9,7 +10,7 @@ const assets = new Map([
   ['/styles.css', ['styles.css','text/css; charset=utf-8']],
 ]);
 const port = Number(process.env.PORT || '3000');
-export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL}={}) {
+export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL, historyFn=readHistory}={}) {
   let running=false;
   const server=createServer(async(req,res)=>{
     const send=(status,body,type='application/json; charset=utf-8')=>{
@@ -21,6 +22,10 @@ export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL}={}) 
       if(!["127.0.0.1:"+bound,"localhost:"+bound].includes(host)) return send(403,JSON.stringify({error:'Local access only'}));
       if(req.method!=='GET')return send(405,JSON.stringify({error:'Read-only GET requests only'}));
       const url=new URL(req.url,'http://localhost');
+      if(url.pathname==='/api/history'){
+        if(url.search)return send(400,JSON.stringify({error:'Unexpected parameter'}));
+        return send(200,JSON.stringify(await historyFn()));
+      }
       if(url.pathname==='/api/scan'){
         if(req.headers['sec-fetch-site'] && !['same-origin','none'].includes(req.headers['sec-fetch-site']))return send(403,JSON.stringify({error:'Cross-origin access refused'}));
         if(running)return send(429,JSON.stringify({error:'A scan is already running. Try again shortly.'}));

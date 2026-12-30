@@ -81,3 +81,22 @@ test('actual loopback HTTP rejects mutation, malformed query and cross-origin, s
  assert.equal(response.status,200);const data=await response.json();assert.equal(data.routes[0].estimatedNetUsdc,'8.5');
  assert.equal(data.mode,'read_only');
 });
+
+test('recorded public snapshots survive reopen, invalid lines withheld, history HTTP returns historical records',async(t)=>{
+ const {mkdtemp,appendFile,rm}=await import('node:fs/promises');
+ const {tmpdir}=await import('node:os');const {join}=await import('node:path');
+ const {appendScan,readHistory,lockHistory}=await import('../history.mjs');
+ const dir=await mkdtemp(join(tmpdir(),'flash-history-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const file=join(dir,'scans.jsonl');
+ assert.deepEqual(await readHistory(file),{records:[],rejected:0});
+ const release=await lockHistory(file);await assert.rejects(()=>lockHistory(file),/already active/);await release();
+ const again=await lockHistory(file);await again();
+ const result=await scan({rpc:fixture().rpc,now:()=>now});
+ await appendScan(result,file);await appendFile(file,'not-json\n');
+ const history=await readHistory(file);assert.equal(history.records.length,1);assert.equal(history.rejected,1);
+ assert.equal(history.records[0].block.hash,block.hash);assert.equal(history.records[0].routes[0].grossSpreadUsdc,'10.0');
+ await assert.rejects(()=>appendScan({mode:'mock'},file),/Invalid history/);
+ const server=makeServer({historyFn:()=>readHistory(file)});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(()=>server.close());
+ const response=await fetch('http://127.0.0.1:'+server.address().port+'/api/history');
+ assert.equal(response.status,200);assert.deepEqual(await response.json(),history);
+});

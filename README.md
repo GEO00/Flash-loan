@@ -15,6 +15,14 @@ npm start
 
 Open **http://127.0.0.1:3000**. The terminal asks for a USDC input amount and optionally the lender fee (basis points) and total gas reserve (USDC). Select **Scan Base** to read the actual market.
 
+For an ongoing **read-only** watcher with locally recorded observations:
+
+```bash
+npm run bot -- 1000 5 1 30
+```
+
+The final argument is a polling delay in seconds (30–3600). Stop with Ctrl+C; an in-flight read can finish first. Watch history is saved in the ignored local `monitor-data/scans.jsonl` file and displayed by the dashboard on refresh. It is historical gross-spread evidence, not current price or profit. Recording stops at a 2 MiB limit; archive the file before recording more. Only one watcher may write to the history. If a forced termination leaves a stale .lock file, verify no watcher is running before removing it.
+
 For one terminal scan:
 
 ```bash
