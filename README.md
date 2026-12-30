@@ -52,7 +52,7 @@ If developing in a constrained environment, Hardhat/npm caches must be writable;
 
 ## What is not ready
 
-- A real-lender/real-router atomic execution path: the local contract tests do not verify any real adapter or flash-loan pool, and the independent read-only quotes are not an atomic transaction simulation.
+- A profitable real-lender/real-router atomic execution path: the separate pinned Base fork proof below verifies actual lender repayment and losing-route rejection only; the independent read-only quotes are not an atomic transaction simulation.
 - Real execution costs: lender fee, Base execution and L1 data fees, slippage, gas, state changes and MEV are not estimated by the local experiment.
 - Legacy bot/deployment entry points: multiple incompatible interfaces, config and constructor/test mismatches, and repayment and callback security concerns need independent review. The npm deploy and integration commands are deliberately blocked. The historical source is preserved, not a supported executable workflow. Do not run it with a funded wallet.
 - No claim of profitability or financial performance. Do not deploy or fund any contract without current protocol verification, local/fork testing and independent security review.
@@ -68,3 +68,32 @@ See [REVIEW.md](REVIEW.md) for measured verification and next milestones.
 - [Aave V3 simple loan receiver interface](https://github.com/aave/aave-v3-core/blob/master/contracts/flashloan/interfaces/IFlashLoanSimpleReceiver.sol) (callback shape used by the local experiment, not a live integration)
 
 - [Aave V3 Base address book](https://github.com/aave-dao/aave-address-book/blob/main/src/AaveV3Base.sol) and [pool interface](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/interfaces/IPool.sol) (read-only premium reference)
+
+## Actual protocol integration on an isolated Base fork
+
+The research adapters and lender probe remain **local-chain-only**. This
+workflow uses Foundry **v1.9.0 or later** with Base Denim, not the older
+Hardhat fork engine. It forks the public Base state into a disposable
+Anvil node bound to loopback; all deploys and transactions are local to
+chain 31337. It uses only locally funded development accounts, never a
+wallet/private key supplied by the user.
+
+Install an official [Foundry release](https://github.com/foundry-rs/foundry/releases)
+and verify its publisher checksum. Set a specific known block and the
+local binary path, then run:
+
+```bash
+ANVIL_PATH=anvil FORK_BLOCK=77174809 npm run test:fork
+```
+
+Optional `FORK_RPC_URL` must be a trusted HTTPS archival/read RPC. The
+public provider may be rate-limited or stop retaining the chosen block.
+This test is intentionally a **negative arbitrage** check at the documented
+block. It rejects both real swap routes, then proves a lender-only flash
+loan is borrowed and repaid using locally funded fee tokens. That is
+actual protocol interaction on forked state, not evidence of a profitable
+route. The test refuses a nonlocal chain or mismatched block. Do not
+remove the local chain guards or deploy these experiments publicly.
+
+[Base's current Foundry guidance](https://docs.base.org/sdks/base-anvil)
+documents hardfork support. See REVIEW.md for observed results.

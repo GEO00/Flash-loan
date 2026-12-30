@@ -51,3 +51,35 @@ writer lock on graceful termination. The local history endpoint and mobile
 browser retained the first two recorded snapshots after a page reload;
 the fresh scan queried block 77,174,696. History is kept distinct from
 current quotes. No recorded data was committed.
+
+## Actual pinned Base fork protocol proof
+
+An attempted older Hardhat fork failed on the current Base hardfork
+activation history rather than a contract assertion. The current official
+[Base tooling guidance](https://docs.base.org/sdks/base-anvil) recommends
+Foundry v1.9.0+ for Denim. The official Foundry v1.9.0 Linux archive was
+downloaded and matched the publisher release SHA-256
+`8d17599b42e3139f1a9c171be3798c4ed8e743ae17b84cc3435e57bf2a51ae99`.
+No external tool binary is committed.
+
+The disposable Anvil fork was pinned at actual Base block **77,174,809**,
+with local chain ID 31337. Actual Aave V3 data-provider calls confirmed
+USDC flash loans enabled, reserve not paused, fee 5 bps. The real
+Uniswap and Aerodrome router adapters were deployed exclusively to the
+local fork, fixed to the verified pair and addresses. Both real swap
+directions were rejected at the second router's minimum-output guard:
+gross quoted returns 994.037773 and 988.318419 USDC against 1,000 USDC
+principal and 0.5 USDC lender premium. No retained balances or lender
+allowance changed after the failed calls.
+
+A separate real Aave lender repayment probe used local development ETH
+to acquire the USDC premium through the real Uniswap router on forked
+state. It borrowed **1,000 USDC**, repaid **1,000.5 USDC**, local receipt
+status 1, zero remaining probe balance/allowance, and only 0.5 USDC
+deducted from the local development account. This proves actual callback
+and lender repayment on that pinned state, not a profitable arbitrage.
+All deploys and transactions were local to the disposable fork. The local
+guard refuses any nonlocal chain. No live wallet, funding, broadcast,
+mainnet gas cost or signed public release verified. Real profitable-path
+simulation, current liquidity/gas, additional venues, independent
+security review and any external deployment remain separate gates.

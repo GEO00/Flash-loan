@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node monitor/server.mjs",
     "install:all": "npm install && cd web && npm install",
-    "build": "node --check monitor/scanner.mjs && node --check monitor/server.mjs && node --check monitor/history.mjs && node --check monitor/watch.mjs && node --check monitor/public/app.js && hardhat compile --config hardhat.local.config.ts",
+    "build": "node --check monitor/scanner.mjs && node --check monitor/server.mjs && node --check monitor/history.mjs && node --check monitor/watch.mjs && node --check monitor/fork-proof.mjs && node --check monitor/public/app.js && hardhat compile --config hardhat.local.config.ts",
     "start": "node monitor/server.mjs",
     "compile": "hardhat compile",
     "test": "npm run test:monitor && npm run test:local",
@@ -19,7 +19,8 @@
     "test:monitor": "node --test monitor/test/*.test.mjs",
     "test:local": "hardhat test --config hardhat.local.config.ts",
     "test:legacy": "hardhat test test/FlashLoanArbitrage.test.ts",
-    "legacy:web:build": "cd web && npm run build"
+    "legacy:web:build": "cd web && npm run build",
+    "test:fork": "hardhat compile --config hardhat.local.config.ts && node monitor/fork-proof.mjs"
   },
   "dependencies": {
     "@aave/core-v3": "^1.18.0",
