@@ -4,12 +4,12 @@ A working **read-only** Base market monitor and isolated local flash-loan settle
 
 ## Start the working application
 
-Requires Node.js 20+ and npm. No wallet, private key, paid API or deployment needed.
+Requires Node.js 22+ and npm. No wallet, private key, paid API or deployment needed. Start with the isolated monitor package: it installs only the active read-only runtime dependencies, not the legacy trading/GUI toolchain.
 
 ```bash
-git clone https://github.com/GEO00/Flash-loan.git
+git clone --branch review/read-only-base-monitor https://github.com/GEO00/Flash-loan.git
 cd Flash-loan
-npm ci
+npm ci --prefix monitor --omit=dev --ignore-scripts
 npm start
 ```
 
@@ -37,13 +37,32 @@ The interface also displays the current Aave V3 protocol fee from the same block
 
 Default public RPC: `https://mainnet.base.org`. Override with a trusted HTTPS read-only `BASE_RPC_URL` in your shell if necessary. The public endpoint is rate-limited; it is not a production service. The app binds only to loopback and exposes no transaction or signing endpoint.
 
-## Verify
+## Explore more routes and measure cost evidence
+
+The read-only research CLI is separate from the dashboard's fixed pair comparison. It verifies the four supported Uniswap V3 fee tiers against the Base factory, reuses identical quote legs, compares eight cross-venue directions, and retains the exact block identity. It never interprets a pool registration as proof of liquidity.
 
 ```bash
-npm test                   # read-only monitor + isolated local execution tests
+npm run explore -- 1000
+npm run replay -- 1000 77174000 77174500 77175000
+# Proposed gas usage, priority fee (wei/gas), unsigned tx bytes:
+npm run cost -- estimate 77174809 350000 1000000 512
+# Omit assumptions to get an explicitly incomplete cost reference:
+npm run cost -- estimate 77174809
+```
+
+Replay reads caller-selected historical block state, not a historical execution or performance backtest. Cost estimates include Base execution, L1 data and operator fee references; the WETH/USDC oracle ratio is observed at that exact block, not an executable conversion. The estimate input measures no candidate gas. A separate read-only receipt command accepts a known public transaction hash: `npm run cost -- receipt <public-transaction-hash>`. That transaction is never evidence that a candidate arbitrage was executed.
+
+## Verify
+
+For the full development and historical Solidity toolchain, install root dependencies separately. Legacy dependencies still have reported advisories; they are not needed for the read-only monitor. See [dependency audit](docs/DEPENDENCY_AUDIT.md).
+
+```bash
+npm ci --ignore-scripts
+npm test                   # monitor + isolated local execution + truthful legacy characterization
 npm run build              # syntax checks and local research contract compilation
 npm run compile            # compile the retained Solidity tree
-npm run test:legacy        # historical test suite (known incompatible; see review)
+npm run test:legacy        # current local-only legacy characterization
+npm run test:legacy:baseline # original obsolete suite, expected 16 failures; never trading
 ```
 
 The local settlement experiment runs on Hardhat chain ID 31337 against explicitly labeled mock tokens, lender and swap adapters. It exercises actual EVM execution, repayment and rollback, not a live trade. No testnet or mainnet deployment is performed. The contract constructor intentionally refuses nonlocal chain IDs.
@@ -53,7 +72,7 @@ If developing in a constrained environment, Hardhat/npm caches must be writable;
 ## What is not ready
 
 - A profitable real-lender/real-router atomic execution path: the separate pinned Base fork proof below verifies actual lender repayment and losing-route rejection only; the independent read-only quotes are not an atomic transaction simulation.
-- Real execution costs: lender fee, Base execution and L1 data fees, slippage, gas, state changes and MEV are not estimated by the local experiment.
+- Real profitable execution costs: the read-only cost tool exposes block-specific fee and oracle observations, but candidate gas/size, slippage, transaction inclusion, state changes and MEV remain unverified. An on-chain revert can still consume gas.
 - Legacy bot/deployment entry points: multiple incompatible interfaces, config and constructor/test mismatches, and repayment and callback security concerns need independent review. The npm deploy and integration commands are deliberately blocked. The historical source is preserved, not a supported executable workflow. Do not run it with a funded wallet.
 - No claim of profitability or financial performance. Do not deploy or fund any contract without current protocol verification, local/fork testing and independent security review.
 

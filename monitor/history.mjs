@@ -1,21 +1,60 @@
 import { mkdir, appendFile, open, stat, unlink } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
+import { parseUnits } from 'ethers';
+import { parseAmount } from './scanner.mjs';
 
 const DEFAULT = resolve(process.cwd(),'monitor-data','scans.jsonl');
 const MAX_BYTES=2*1024*1024;
 const MAX_ROW=16000;
 export const historyPath=()=>DEFAULT;
 
+const routeDirections=[
+  ['Uniswap V3 · 0.05%','Aerodrome · volatile'],
+  ['Aerodrome · volatile','Uniswap V3 · 0.05%']
+];
+const unitPattern=/^-?\d{1,78}(?:\.\d{1,6})?$/;
+const maxUint=(1n<<256n)-1n;
+function units(value){
+  if(typeof value!=='string'||!unitPattern.test(value))throw new Error('Invalid history record');
+  const n=parseUnits(value,6);
+  if(n < -maxUint || n > maxUint)throw new Error('Invalid history record');
+  return n;
+}
+function exactTime(value){
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value))throw new Error('Invalid history record');
+  const n=Date.parse(value);
+  if(!Number.isFinite(n)||new Date(n).toISOString()!==value)throw new Error('Invalid history record');
+  return n;
+}
 function validateRecord(r){
-  if(!r||r.mode!=='read_only'||r.chainId!==8453||!['complete','partial','unavailable'].includes(r.status)||!r.block||
-      !/^\d+$/.test(r.block.number)||!/^0x[0-9a-f]{64}$/i.test(r.block.hash)||
-      !Number.isFinite(Date.parse(r.block.timestamp))||!Number.isFinite(Date.parse(r.scannedAt))||
-      typeof r.inputUsdc!=='string'||!/^\d+(?:\.\d{1,6})?$/.test(r.inputUsdc)||
-      !Array.isArray(r.routes)||r.routes.length!==2||!r.routes.every(x=>x&&typeof x.buy==='string'&&typeof x.sell==='string'&&['quoted','unavailable'].includes(x.status)&&
-      (x.status==='unavailable'||['outputUsdc','grossSpreadUsdc'].every(k=>typeof x[k]==='string'&&/^-?\d+(?:\.\d+)?$/.test(x[k])))))throw new Error('Invalid history record');
-  // Keep only public quote information; no arbitrary raw RPC or user credentials.
-  return {mode:'read_only',chainId:8453,status:r.status,block:{number:r.block.number,hash:r.block.hash,timestamp:r.block.timestamp},scannedAt:r.scannedAt,inputUsdc:r.inputUsdc,
-   routes:r.routes.map(x=>({buy:x.buy,sell:x.sell,status:x.status,...(x.status==='quoted'?{outputUsdc:x.outputUsdc,grossSpreadUsdc:x.grossSpreadUsdc}:{})}))};
+  try{
+    if(!r||r.mode!=='read_only'||r.chainId!==8453||!r.block||
+       typeof r.block.number!=='string'||!/^\d{1,19}$/.test(r.block.number)||
+       BigInt(r.block.number)<=0n||BigInt(r.block.number)>BigInt(Number.MAX_SAFE_INTEGER)||
+       typeof r.block.hash!=='string'||!/^0x[0-9a-f]{64}$/i.test(r.block.hash)||
+       !Array.isArray(r.routes)||r.routes.length!==2)throw Error();
+    const principal=parseAmount(r.inputUsdc);
+    const age=exactTime(r.scannedAt)-exactTime(r.block.timestamp);
+    // Same clock bound as the live scanner, not a claim that stored data remains fresh.
+    if(age < -15000 || age > 120000)throw Error();
+    let quoted=0;
+    const routes=r.routes.map((x,i)=>{
+      const [buy,sell]=routeDirections[i];
+      if(!x||x.buy!==buy||x.sell!==sell||!['quoted','unavailable'].includes(x.status))throw Error();
+      if(x.status==='unavailable'){
+        if(Object.hasOwn(x,'outputUsdc')||Object.hasOwn(x,'grossSpreadUsdc'))throw Error();
+        return {buy,sell,status:x.status};
+      }
+      const output=units(x.outputUsdc),gross=units(x.grossSpreadUsdc);
+      if(output<=0n||gross!==output-principal)throw Error();
+      quoted++;
+      return {buy,sell,status:x.status,outputUsdc:x.outputUsdc,grossSpreadUsdc:x.grossSpreadUsdc};
+    });
+    const status=quoted===2?'complete':quoted===1?'partial':'unavailable';
+    if(r.status!==status)throw Error();
+    // Only reviewed public quote fields; no arbitrary raw RPC or credentials.
+    return {mode:'read_only',chainId:8453,status,block:{number:r.block.number,hash:r.block.hash,timestamp:r.block.timestamp},scannedAt:r.scannedAt,inputUsdc:r.inputUsdc,routes};
+  }catch{throw new Error('Invalid history record');}
 }
 export async function lockHistory(path=DEFAULT) {
  const lock=path+'.lock';

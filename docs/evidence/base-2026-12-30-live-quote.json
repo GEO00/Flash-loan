@@ -1,0 +1,52 @@
+{
+  "mode": "read_only",
+  "network": "Base Mainnet",
+  "chainId": 8453,
+  "block": {
+    "number": "77189219",
+    "tag": "0x499d063",
+    "hash": "0xd7f89a7d09bd568885406d66d063df5c30e7376cf9f76467bebba582db208b6f",
+    "timestamp": "2026-12-30T10:56:59.000Z"
+  },
+  "scannedAt": "2026-12-30T10:57:00.704Z",
+  "inputUsdc": "1000.0",
+  "loanFeeReference": {
+    "status": "observed",
+    "provider": "Aave V3",
+    "basisPoints": "5"
+  },
+  "assumptions": {
+    "loanFeeBps": null,
+    "gasUsdc": null
+  },
+  "status": "complete",
+  "routes": [
+    {
+      "buy": "Uniswap V3 · 0.05%",
+      "sell": "Aerodrome · volatile",
+      "status": "quoted",
+      "intermediateWeth": "0.633075838542092222",
+      "inputUsdc": "1000.0",
+      "outputUsdc": "992.647828",
+      "grossSpreadUsdc": "-7.352172",
+      "assumedLoanFeeUsdc": null,
+      "assumedGasUsdc": null,
+      "estimatedNetUsdc": null,
+      "assessment": "costs_unknown"
+    },
+    {
+      "buy": "Aerodrome · volatile",
+      "sell": "Uniswap V3 · 0.05%",
+      "status": "quoted",
+      "intermediateWeth": "0.627219066224317277",
+      "inputUsdc": "1000.0",
+      "outputUsdc": "989.716434",
+      "grossSpreadUsdc": "-10.283566",
+      "assumedLoanFeeUsdc": null,
+      "assumedGasUsdc": null,
+      "estimatedNetUsdc": null,
+      "assessment": "costs_unknown"
+    }
+  ],
+  "notice": "Independent read-only swap quotes at one block; not an atomic execution simulation, guaranteed profit, or a transaction. Gas reserve and supplied loan fee are user assumptions. Separate Aave V3 on-chain fee reference does not verify loan availability or execution costs. No wallet is connected."
+}

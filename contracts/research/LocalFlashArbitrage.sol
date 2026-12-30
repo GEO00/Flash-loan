@@ -71,8 +71,15 @@ contract LocalFlashArbitrage is Ownable, Pausable, ReentrancyGuard {
         profit=expectedAfterRepayment-startAsset;
         require(profit>=r.minProfit,"Profit below floor");
         uint256 premium=actualPremium;
-        stage=0;activeRequest=bytes32(0);startAsset=0;startIntermediate=0;expectedAfterRepayment=0;actualPremium=0;
+        // A successful token call is not evidence of an exact payout. Check
+        // both the owner's received amount and retained executor balances
+        // before reporting settlement or returning to the idle stage.
+        uint256 ownerBefore=asset.balanceOf(msg.sender);
         asset.safeTransfer(msg.sender,profit);
+        require(asset.balanceOf(msg.sender)==ownerBefore+profit &&
+                asset.balanceOf(address(this))==startAsset &&
+                intermediate.balanceOf(address(this))==startIntermediate,"Profit payout mismatch");
+        stage=0;activeRequest=bytes32(0);startAsset=0;startIntermediate=0;expectedAfterRepayment=0;actualPremium=0;
         emit Settled(msg.sender,r.amount,premium,profit,r.reverse);
     }
 
@@ -102,6 +109,7 @@ contract LocalFlashArbitrage is Ownable, Pausable, ReentrancyGuard {
         tokenIn.safeApprove(address(adapter),amount);
         uint256 stated=adapter.swap(address(tokenIn),address(tokenOut),amount,floor,address(this));
         tokenIn.safeApprove(address(adapter),0);
+        require(tokenIn.allowance(address(this),address(adapter))==0,"Swap allowance remains");
         require(tokenIn.balanceOf(address(this))==inBefore-amount,"Input mismatch");
         output=tokenOut.balanceOf(address(this))-outBefore;
         require(output>=floor && output==stated,"Output mismatch");

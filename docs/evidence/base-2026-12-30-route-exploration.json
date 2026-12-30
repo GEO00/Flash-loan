@@ -1,0 +1,176 @@
+{
+  "mode": "read_only_route_exploration",
+  "network": "Base Mainnet",
+  "chainId": 8453,
+  "startedAt": "2026-12-30T10:54:48.604Z",
+  "finishedAt": "2026-12-30T10:55:02.300Z",
+  "block": {
+    "number": "77188583",
+    "tag": "0x499cde7",
+    "hash": "0x8cf04f2e5f0356124830b2d6391e8628df7c75192adc1419a708b61cbefa1831",
+    "timestamp": "2026-12-30T10:54:52.000Z"
+  },
+  "inputUsdc": "1000.0",
+  "loanFeeReference": {
+    "status": "observed",
+    "provider": "Aave V3",
+    "basisPoints": "5"
+  },
+  "rpcCalls": 23,
+  "rpcCallLimit": 23,
+  "uniqueLegRequests": 13,
+  "uniswapPools": [
+    {
+      "tier": 100,
+      "poolAddress": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+      "poolStatus": "registered_at_block"
+    },
+    {
+      "tier": 500,
+      "poolAddress": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+      "poolStatus": "registered_at_block"
+    },
+    {
+      "tier": 3000,
+      "poolAddress": "0x6c561B446416E1A00E8E93E221854d6eA4171372",
+      "poolStatus": "registered_at_block"
+    },
+    {
+      "tier": 10000,
+      "poolAddress": "0x0b1C2DCbBfA744ebD3fC17fF1A96A1E1Eb4B2d69",
+      "poolStatus": "registered_at_block"
+    }
+  ],
+  "status": "complete",
+  "routes": [
+    {
+      "uniswapFeeTier": 100,
+      "uniswapPoolAddress": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+      "buy": "Uniswap V3 · 0.01%",
+      "sell": "Aerodrome · volatile",
+      "status": "quoted",
+      "inputUsdc": "1000.0",
+      "outputUsdc": "992.132165",
+      "grossSpreadUsdc": "-7.867835",
+      "intermediateWeth": "0.633006217553630071",
+      "estimatedLoanFeeUsdc": "0.5",
+      "spreadAfterEstimatedLoanFeeBeforeGasUsdc": "-8.367835",
+      "gasUsdc": null,
+      "estimatedNetUsdc": null,
+      "assessment": "gas_execution_and_loan_availability_unverified"
+    },
+    {
+      "uniswapFeeTier": 100,
+      "uniswapPoolAddress": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+      "buy": "Aerodrome · volatile",
+      "sell": "Uniswap V3 · 0.01%",
+      "status": "quoted",
+      "inputUsdc": "1000.0",
+      "outputUsdc": "990.108459",
+      "grossSpreadUsdc": "-9.891541",
+      "intermediateWeth": "0.627476419345969474",
+      "estimatedLoanFeeUsdc": "0.5",
+      "spreadAfterEstimatedLoanFeeBeforeGasUsdc": "-10.391541",
+      "gasUsdc": null,
+      "estimatedNetUsdc": null,
+      "assessment": "gas_execution_and_loan_availability_unverified"
+    },
+    {
+      "uniswapFeeTier": 500,
+      "uniswapPoolAddress": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+      "buy": "Uniswap V3 · 0.05%",
+      "sell": "Aerodrome · volatile",
+      "status": "quoted",
+      "inputUsdc": "1000.0",
+      "outputUsdc": "992.457308",
+      "grossSpreadUsdc": "-7.542692",
+      "intermediateWeth": "0.633214776669396473",
+      "estimatedLoanFeeUsdc": "0.5",
+      "spreadAfterEstimatedLoanFeeBeforeGasUsdc": "-8.042692",
+      "gasUsdc": null,
+      "estimatedNetUsdc": null,
+      "assessment": "gas_execution_and_loan_availability_unverified"
+    },
+    {
+      "uniswapFeeTier": 500,
+      "uniswapPoolAddress": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+      "buy": "Aerodrome · volatile",
+      "sell": "Uniswap V3 · 0.05%",
+      "status": "quoted",
+      "inputUsdc": "1000.0",
+      "outputUsdc": "989.905265",
+      "grossSpreadUsdc": "-10.094735",
+      "intermediateWeth": "0.627476419345969474",
+      "estimatedLoanFeeUsdc": "0.5",
+      "spreadAfterEstimatedLoanFeeBeforeGasUsdc": "-10.594735",
+      "gasUsdc": null,
+      "estimatedNetUsdc": null,
+      "assessment": "gas_execution_and_loan_availability_unverified"
+    },
+    {
+      "uniswapFeeTier": 3000,
+      "uniswapPoolAddress": "0x6c561B446416E1A00E8E93E221854d6eA4171372",
+      "buy": "Uniswap V3 · 0.3%",
+      "sell": "Aerodrome · volatile",
+      "status": "quoted",
+      "inputUsdc": "1000.0",
+      "outputUsdc": "992.463236",
+      "grossSpreadUsdc": "-7.536764",
+      "intermediateWeth": "0.63321857954083492",
+      "estimatedLoanFeeUsdc": "0.5",
+      "spreadAfterEstimatedLoanFeeBeforeGasUsdc": "-8.036764",
+      "gasUsdc": null,
+      "estimatedNetUsdc": null,
+      "assessment": "gas_execution_and_loan_availability_unverified"
+    },
+    {
+      "uniswapFeeTier": 3000,
+      "uniswapPoolAddress": "0x6c561B446416E1A00E8E93E221854d6eA4171372",
+      "buy": "Aerodrome · volatile",
+      "sell": "Uniswap V3 · 0.3%",
+      "status": "quoted",
+      "inputUsdc": "1000.0",
+      "outputUsdc": "984.991589",
+      "grossSpreadUsdc": "-15.008411",
+      "intermediateWeth": "0.627476419345969474",
+      "estimatedLoanFeeUsdc": "0.5",
+      "spreadAfterEstimatedLoanFeeBeforeGasUsdc": "-15.508411",
+      "gasUsdc": null,
+      "estimatedNetUsdc": null,
+      "assessment": "gas_execution_and_loan_availability_unverified"
+    },
+    {
+      "uniswapFeeTier": 10000,
+      "uniswapPoolAddress": "0x0b1C2DCbBfA744ebD3fC17fF1A96A1E1Eb4B2d69",
+      "buy": "Uniswap V3 · 1%",
+      "sell": "Aerodrome · volatile",
+      "status": "quoted",
+      "inputUsdc": "1000.0",
+      "outputUsdc": "989.512195",
+      "grossSpreadUsdc": "-10.487805",
+      "intermediateWeth": "0.631325692898183316",
+      "estimatedLoanFeeUsdc": "0.5",
+      "spreadAfterEstimatedLoanFeeBeforeGasUsdc": "-10.987805",
+      "gasUsdc": null,
+      "estimatedNetUsdc": null,
+      "assessment": "gas_execution_and_loan_availability_unverified"
+    },
+    {
+      "uniswapFeeTier": 10000,
+      "uniswapPoolAddress": "0x0b1C2DCbBfA744ebD3fC17fF1A96A1E1Eb4B2d69",
+      "buy": "Aerodrome · volatile",
+      "sell": "Uniswap V3 · 1%",
+      "status": "quoted",
+      "inputUsdc": "1000.0",
+      "outputUsdc": "972.31652",
+      "grossSpreadUsdc": "-27.68348",
+      "intermediateWeth": "0.627476419345969474",
+      "estimatedLoanFeeUsdc": "0.5",
+      "spreadAfterEstimatedLoanFeeBeforeGasUsdc": "-28.18348",
+      "gasUsdc": null,
+      "estimatedNetUsdc": null,
+      "assessment": "gas_execution_and_loan_availability_unverified"
+    }
+  ],
+  "notice": "Independent block-pinned quotes only; not atomic simulation, confirmed liquidity, profitability or execution. Factory registration is not proof of usable liquidity. Loan fees conservatively estimated from the observed same-block Aave V3 premium, if available; gas, net profit, MEV, latency and loan availability are unverified. Quoter gas estimates are not transaction execution estimates. No wallet or signer is used."
+}

@@ -1,0 +1,21 @@
+{
+  "name": "flash-loan-read-only-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only Base market monitor; no wallet or transaction execution",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "scan": "node cli.mjs",
+    "bot": "node watch.mjs",
+    "test": "node --test test/*.test.mjs",
+    "replay": "node replay.mjs",
+    "cost": "node cost-cli.mjs",
+    "explore": "node explore.mjs"
+  },
+  "dependencies": {
+    "ethers": "6.18.0"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "base_cost_estimate",
+  "status": "estimate_only",
+  "chainId": 8453,
+  "reference": {
+    "blockTag": "0x4999819",
+    "blockHash": "0x5ed1da4f76bc29de515ce445017ce87a2d616a8b385cf220b86c554533457d71",
+    "blockTimestampSeconds": "1798625337",
+    "baseFeePerGasWei": "5000000"
+  },
+  "inputs": {
+    "gasUnits": "350000",
+    "gasBasis": "assumed",
+    "priorityFeePerGasWei": "1000000",
+    "unsignedTransactionBytes": "512",
+    "unsignedBytesBasis": "assumed",
+    "gasBasisVerification": "caller_declared_not_independently_verified"
+  },
+  "components": [
+    {
+      "id": "l2_execution",
+      "wei": "2100000000000",
+      "basis": "gas units × (same-block base fee + supplied priority fee)"
+    },
+    {
+      "id": "l1_data",
+      "wei": "8852568598",
+      "basis": "GasPriceOracle getL1FeeUpperBound for assumed unsigned byte count at same block"
+    },
+    {
+      "id": "operator",
+      "wei": "0",
+      "basis": "GasPriceOracle getOperatorFee for supplied gas units at same block"
+    }
+  ],
+  "totalWei": "2108852568598",
+  "referenceValueUsdcUnits": "3321",
+  "priceReference": {
+    "addressProvider": "0xe20fCBdBfFC4Dd138cE8b2E6FBb6CB49777ad64D",
+    "oracle": "0x2Cc0Fc26eD4563A5ce5e8bdcfe1A2878676Ae156",
+    "baseCurrency": "USD",
+    "currencyUnit": "100000000",
+    "wethPrice": "157429290500",
+    "usdcPrice": "99974000",
+    "basis": "Aave oracle reference observed at pinned block; no feed freshness or executable exchange rate verified"
+  },
+  "notice": "Indicative block-specific fee budget, not an atomic execution result, future fee cap or proof of profitability. Gas units/size/priority may differ; the oracle value is not an executable swap."
+}

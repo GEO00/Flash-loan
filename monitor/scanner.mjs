@@ -14,9 +14,10 @@ const uniswap = new Interface(['function quoteExactInputSingle((address tokenIn,
 const aero = new Interface(['function getAmountsOut(uint256 amountIn,(address from,address to,bool stable,address factory)[] routes) view returns (uint256[] amounts)']);
 const aave = new Interface(['function FLASHLOAN_PREMIUM_TOTAL() view returns (uint128)']);
 const erc20 = new Interface(['function decimals() view returns (uint8)']);
-const permitted = new Set(['eth_chainId', 'eth_getBlockByNumber', 'eth_call', 'eth_getCode']);
+const permitted = new Set(['eth_chainId', 'eth_getBlockByNumber', 'eth_call', 'eth_getCode', 'eth_getTransactionReceipt']);
 const MAX_AMOUNT = 100_000n * 1_000_000n;
 const MAX_BLOCK_AGE = 120;
+const MAX_RPC_RESPONSE_BYTES = 600_000;
 const wordHex = /^0x[0-9a-f]+$/i;
 export function parseAmount(value, name='amount', allowZero=false) {
   if (typeof value !== 'string' || !/^\d{1,6}(?:\.\d{1,6})?$/.test(value)) {
@@ -33,6 +34,8 @@ export function parseFee(value) {
 }
 export function calculateEconomics(principal, returned, loanFeeBps=null, gasUsdc=null) {
   if (typeof principal !== 'bigint' || principal <= 0n || typeof returned !== 'bigint' || returned <= 0n) throw new Error('Invalid quote amounts');
+  if ((loanFeeBps !== null && (typeof loanFeeBps !== 'bigint' || loanFeeBps < 0n || loanFeeBps > 1000n)) ||
+      (gasUsdc !== null && (typeof gasUsdc !== 'bigint' || gasUsdc < 0n || gasUsdc > MAX_AMOUNT))) throw new Error('Invalid cost assumptions');
   const gross = returned - principal;
   const fee = loanFeeBps === null ? null : (principal * loanFeeBps + 9999n) / 10000n;
   const net = fee === null || gasUsdc === null ? null : gross - fee - gasUsdc;
@@ -44,6 +47,32 @@ export function calculateEconomics(principal, returned, loanFeeBps=null, gasUsdc
     estimatedNetUsdc: net === null ? null : formatUnits(net, 6),
     assessment: net === null ? 'costs_unknown' : net > 0n ? 'positive_estimate_only' : 'non_positive_estimate',
   };
+}
+// Bound both declared and actually delivered bytes (including decompressed data).
+// response.text() alone only checks after buffering the entire response.
+async function boundedResponseText(response) {
+  const declared=response.headers.get('content-length');
+  if(declared!==null && (!/^\d{1,20}$/.test(declared)||BigInt(declared)>BigInt(MAX_RPC_RESPONSE_BYTES))){
+    await response.body?.cancel().catch(()=>{});
+    throw new Error('RPC response too large or malformed length');
+  }
+  if(!response.body)throw new Error('RPC returned empty response');
+  const reader=response.body.getReader();
+  const decoder=new TextDecoder('utf-8',{fatal:true});
+  let size=0, text='', done=false;
+  try {
+    while(true){
+      const part=await reader.read();
+      if(part.done){done=true;break;}
+      size+=part.value.byteLength;
+      if(size>MAX_RPC_RESPONSE_BYTES)throw new Error('RPC response too large');
+      try{text+=decoder.decode(part.value,{stream:true});}catch{throw new Error('RPC returned invalid UTF-8');}
+    }
+    try{return text+decoder.decode();}catch{throw new Error('RPC returned invalid UTF-8');}
+  }finally{
+    if(!done)await reader.cancel().catch(()=>{});
+    reader.releaseLock();
+  }
 }
 /** Public, read-only JSON-RPC. No signer, wallet, private key or send method. */
 export function createRpc(endpoint = BASE.rpc, fetchImpl = globalThis.fetch) {
@@ -57,9 +86,8 @@ export function createRpc(endpoint = BASE.rpc, fetchImpl = globalThis.fetch) {
     try {
       response=await fetchImpl(url, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id,method,params}),redirect:'error',signal:AbortSignal.timeout(10_000)});
     } catch { throw new Error('Base RPC unreachable or timed out'); }
-    if (!response.ok) throw new Error(`Base RPC HTTP ${response.status}`);
-    const raw=await response.text();
-    if (raw.length>600_000) throw new Error('RPC response too large');
+    if (!response.ok) { await response.body?.cancel().catch(()=>{}); throw new Error(`Base RPC HTTP ${response.status}`); }
+    const raw=await boundedResponseText(response);
     let obj;
     try { obj=JSON.parse(raw); } catch { throw new Error('RPC returned invalid JSON'); }
     if (obj?.jsonrpc !== '2.0' || obj.id !== id || obj.error || !Object.hasOwn(obj,'result')) throw new Error(`RPC ${method} failed or returned mismatched response`);

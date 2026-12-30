@@ -3,10 +3,12 @@ import { ethers } from "hardhat";
 import { loadFixture } from "@nomicfoundation/hardhat-network-helpers";
 
 describe("Local flash loan settlement experiment", function () {
-  async function fixture() {
+  async function makeFixture(adversarial=false) {
     const [owner, other]=await ethers.getSigners();
     const tokenFactory=await ethers.getContractFactory("ResearchToken");
-    const asset=await tokenFactory.deploy("ResearchAsset","RA");
+    const asset=adversarial
+      ? await (await ethers.getContractFactory("ResearchSettlementToken")).deploy("ResearchAsset","RA")
+      : await tokenFactory.deploy("ResearchAsset","RA");
     const intermediate=await tokenFactory.deploy("ResearchIntermediate","RI");
     const pool=await (await ethers.getContractFactory("ResearchPool")).deploy();
     const adapterFactory=await ethers.getContractFactory("ResearchAdapter");
@@ -23,6 +25,12 @@ describe("Local flash loan settlement experiment", function () {
     await intermediate.mint(arbAddress,13);
     const request={amount:1000n,minIntermediate:1900n,minReturn:1070n,maxPremium:5n,minProfit:60n,deadline:BigInt((await ethers.provider.getBlock("latest"))!.timestamp+120),reverse:false};
     return { owner,other,asset,intermediate,pool,a,b,arb,arbAddress,poolAddress,aAddress,bAddress,request };
+  }
+  async function fixture(){return makeFixture(false);}
+  async function adversarialFixture(){
+    const f=await makeFixture(true);
+    const asset=await ethers.getContractAt("ResearchSettlementToken",await f.asset.getAddress());
+    return {...f,asset};
   }
   it("repays principal and premium, pays only realized token profit, preserves prior balances and clears approvals",async()=>{
     const f=await loadFixture(fixture);
@@ -87,4 +95,27 @@ describe("Local flash loan settlement experiment", function () {
     await f.arb.recover(await f.asset.getAddress(),f.owner.address);
     expect(await f.asset.balanceOf(f.owner.address)).to.equal(17);
   });
+  for (const fault of [1,2]) {
+    it(`rejects dishonest profit payout (fault ${fault}), rolling retained balances and lender repayment back`,async()=>{
+      const f=await loadFixture(adversarialFixture);
+      await f.asset.mint(f.owner.address,29);
+      await f.asset.setPayoutFault(f.arbAddress,f.owner.address,fault);
+      await expect(f.arb.execute(f.request)).to.be.revertedWith("Profit payout mismatch");
+      expect(await f.asset.balanceOf(f.owner.address)).to.equal(29);
+      expect(await f.asset.balanceOf(f.poolAddress)).to.equal(100000);
+      expect(await f.asset.balanceOf(f.arbAddress)).to.equal(17);
+      expect(await f.intermediate.balanceOf(f.arbAddress)).to.equal(13);
+      expect(await f.asset.allowance(f.arbAddress,f.poolAddress)).to.equal(0);
+    });
+  }
+  it("rejects dishonest swap allowance cleanup before continuing to repayment",async()=>{
+    const f=await loadFixture(adversarialFixture);
+    await f.asset.setStickyApproval(f.arbAddress,f.aAddress);
+    await expect(f.arb.execute(f.request)).to.be.revertedWith("Swap allowance remains");
+    expect(await f.asset.allowance(f.arbAddress,f.aAddress)).to.equal(0);
+    expect(await f.asset.balanceOf(f.poolAddress)).to.equal(100000);
+    expect(await f.asset.balanceOf(f.arbAddress)).to.equal(17);
+    expect(await f.intermediate.balanceOf(f.arbAddress)).to.equal(13);
+  });
+
 });

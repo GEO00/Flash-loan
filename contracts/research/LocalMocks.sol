@@ -45,3 +45,55 @@ contract ResearchAdapter {
         if(lie)return out+1;
     }
 }
+
+// Local adversarial test token: opt-in behavior scoped to a selected owner,
+// spender or payout recipient. Defaults to unchanged ERC20 behavior.
+contract ResearchSettlementToken is ResearchToken {
+    address private payoutSender;
+    address private payoutRecipient;
+    uint8 private payoutFault; // 1 underpay, 2 additionally debit retained balance
+    address private stickyOwner;
+    address private stickySpender;
+    constructor(string memory name_,string memory symbol_) ResearchToken(name_,symbol_) {}
+    function setPayoutFault(address sender,address recipient,uint8 fault) external {
+        require(fault<=2,"Unknown test fault");
+        payoutSender=sender;payoutRecipient=recipient;payoutFault=fault;
+    }
+    function setStickyApproval(address owner,address spender) external {
+        stickyOwner=owner;stickySpender=spender;
+    }
+    function approve(address spender,uint256 amount) public override returns(bool) {
+        if(msg.sender==stickyOwner && spender==stickySpender && amount==0)return true;
+        return super.approve(spender,amount);
+    }
+    function _spendAllowance(address owner,address spender,uint256 amount) internal override {
+        if(owner==stickyOwner && spender==stickySpender){
+            require(allowance(owner,spender)>=amount,"Test allowance insufficient");
+            return;
+        }
+        super._spendAllowance(owner,spender,amount);
+    }
+    function _transfer(address from,address to,uint256 amount) internal override {
+        if(from==payoutSender && to==payoutRecipient && payoutFault!=0){
+            if(payoutFault==1)super._transfer(from,to,amount-1);
+            else super._transfer(from,to,amount);
+            _burn(from,1);
+        }else super._transfer(from,to,amount);
+    }
+}
+
+// ABI-compatible local fake router used only to exercise the fixed adapter
+// with an adversarial token on an empty, non-forked Hardhat chain.
+contract ResearchV3Router {
+    using SafeERC20 for IERC20;
+    struct Params {
+        address tokenIn; address tokenOut; uint24 fee; address recipient;
+        uint256 amountIn; uint256 amountOutMinimum; uint160 sqrtPriceLimitX96;
+    }
+    function exactInputSingle(Params calldata p) external payable returns(uint256) {
+        require(p.amountIn>=p.amountOutMinimum,"Test slippage");
+        IERC20(p.tokenIn).safeTransferFrom(msg.sender,address(this),p.amountIn);
+        IERC20(p.tokenOut).safeTransfer(p.recipient,p.amountIn);
+        return p.amountIn;
+    }
+}

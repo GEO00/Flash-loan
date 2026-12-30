@@ -1,13 +1,61 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flash Loan | Market monitor</title><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script></head>
-<body><main>
-<header><div><p class="eyebrow">GEO00 / BASE RESEARCH</p><h1>Flash<span>Loan</span></h1><p class="sub">Arbitrage research terminal</p></div><span class="pill">READ ONLY · NO WALLET</span></header>
-<section class="intro"><div><p class="eyebrow">01 / MARKET SCAN</p><h2>Find the spread.<br>Verify the costs.</h2><p>Compare actual USDC → WETH → USDC quotes at one Base block.</p></div><svg class="signal" aria-hidden="true" viewBox="0 0 240 128" fill="none"><path d="M24 92H64L108 34h89" stroke="#69dcab" stroke-width="3" stroke-linecap="round"/><path d="m184 21 13 13-13 13" stroke="#69dcab" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M216 92H176L132 58H43" stroke="#789cc3" stroke-width="3" stroke-linecap="round"/><path d="m56 45-13 13 13 13" stroke="#789cc3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="92" r="5" fill="#69dcab"/><circle cx="216" cy="92" r="5" fill="#789cc3"/></svg></section>
-<form id="scan"><label>Starting amount <span>USDC</span><input name="amount" value="1000" inputmode="decimal" required></label><label>Loan fee <span>basis points · optional</span><input name="loanFeeBps" placeholder="Unknown" inputmode="numeric"></label><label>Gas reserve <span>USDC · optional</span><input name="gasUsdc" placeholder="Unknown" inputmode="decimal"></label><button type="submit">Scan Base <b>→</b></button></form>
-<p id="fee-reference" class="fee-reference">Aave V3 fee reference appears after a scan.</p><div id="status" role="status" aria-live="polite">Ready for a read-only market scan.</div>
-<section class="results" aria-labelledby="route-title"><div class="section-title"><div><p class="eyebrow">02 / ROUND TRIPS</p><h2 id="route-title">Route comparison</h2></div><span id="block">No block queried</span></div>
-<div id="quotes" class="empty">Market results appear here after a successful scan. No simulated prices are shown.</div></section>
-<section class="results" aria-labelledby="history-title"><div class="section-title"><div><p class="eyebrow">03 / RECORDED SCANS</p><h2 id="history-title">Watch history</h2></div><button type="button" class="secondary" id="history-refresh">Refresh</button></div><div id="history" class="empty" aria-live="polite">Loading locally recorded observations…</div><p class="fee-reference">Run the read-only watcher with <code>npm run bot</code> to record market snapshots. Previous observations are historical, not current opportunities.</p></section>
-<footer><strong>Estimates, not executable opportunities.</strong> The two swaps are independently quoted; atomic repayment, slippage, execution gas, L1 fees and security have not been validated. Never use this terminal as authorization to trade.</footer>
-</main></body></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d13">
+  <title>Flash Loan | Market monitor</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#scan">Skip to market scan</a>
+<main>
+  <header>
+    <div class="brand">
+      <svg class="brand-mark" aria-hidden="true" viewBox="0 0 38 38" fill="none"><path d="M22 4 7 22h13l-4 12 15-18H18l4-12Z" fill="currentColor"/></svg>
+      <div><p class="eyebrow">GEO00 / MARKET RESEARCH</p><h1>Flash<span>Loan</span></h1></div>
+    </div>
+    <div class="network"><span class="base-mark" aria-hidden="true"></span> Base Mainnet <span class="pill">READ ONLY</span></div>
+  </header>
+  <section class="intro" aria-labelledby="intro-title">
+    <div>
+      <p class="eyebrow">PRICE DISCOVERY</p>
+      <h2 id="intro-title">Find the spread.<br><span>Know the costs.</span></h2>
+      <p>Compare two independent USDC → WETH → USDC routes at the same block. No wallet, orders or trades.</p>
+    </div>
+    <svg class="signal" aria-hidden="true" viewBox="0 0 240 128" fill="none">
+      <path d="M24 92H64L108 34h89" stroke="#69dcab" stroke-width="3" stroke-linecap="round"/>
+      <path d="m184 21 13 13-13 13" stroke="#69dcab" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M216 92H176L132 58H43" stroke="#789cc3" stroke-width="3" stroke-linecap="round"/>
+      <path d="m56 45-13 13 13 13" stroke="#789cc3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="24" cy="92" r="5" fill="#69dcab"/><circle cx="216" cy="92" r="5" fill="#789cc3"/>
+    </svg>
+  </section>
+  <section class="scanner" aria-labelledby="scan-title">
+    <div class="section-title"><div><p class="eyebrow">01 / SCAN SETTINGS</p><h2 id="scan-title">New market snapshot</h2></div></div>
+    <form id="scan">
+      <div class="field"><label for="amount">Starting amount <span>USDC</span></label><input id="amount" name="amount" value="1000" inputmode="decimal" maxlength="13" autocomplete="off" spellcheck="false" aria-describedby="amount-help" required><small id="amount-help">0.000001–100,000 USDC</small></div>
+      <div class="field"><label for="fee">Loan fee <span>bps · optional</span></label><input id="fee" name="loanFeeBps" placeholder="Unknown" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="fee-help"><small id="fee-help">100 bps = 1%</small></div>
+      <div class="field"><label for="gas">Gas reserve <span>USDC · optional</span></label><input id="gas" name="gasUsdc" placeholder="Unknown" inputmode="decimal" maxlength="13" autocomplete="off" aria-describedby="gas-help"><small id="gas-help">Your cost estimate</small></div>
+      <button type="submit" id="scan-button">Scan Base <span aria-hidden="true">→</span></button>
+    </form>
+    <p id="fee-reference" class="quiet">Aave V3 fee reference appears after a scan. It is separate from your fee assumption.</p>
+    <div class="status-band" id="status" role="status" aria-live="polite" aria-atomic="true">Ready for a read-only market scan.</div>
+  </section>
+  <section class="results" aria-labelledby="route-title">
+    <div class="section-title"><div><p class="eyebrow">02 / ROUND TRIPS</p><h2 id="route-title">Route comparison</h2></div><span id="block" class="block-label">No block queried</span></div>
+    <div id="snapshot-context" hidden></div>
+    <div id="quotes" class="empty">Market results appear here after a successful scan. No simulated prices are shown.</div>
+  </section>
+  <section class="results history-section" aria-labelledby="history-title">
+    <div class="section-title"><div><p class="eyebrow">03 / RECORDED SCANS</p><h2 id="history-title">Watch history</h2></div><button type="button" class="secondary" id="history-refresh">Refresh</button></div>
+    <p class="quiet history-note">Historical gross quotes only; costs and executable profit are not established.</p>
+    <div id="history-status" role="status" aria-live="polite" aria-atomic="true" class="quiet">Reading local history…</div>
+    <div id="history" class="empty">Loading locally recorded observations…</div>
+    <p class="quiet">To collect snapshots locally, run <code>npm run bot</code>. Recorded observations do not update automatically.</p>
+  </section>
+  <footer><strong>Research only. Not executable opportunities.</strong> Gross spread is the returned quote minus the starting amount. Net estimates depend on your cost assumptions. The browser does not establish atomic repayment, slippage, gas, L1 fees or security at the quoted block. Never use this terminal as authorization to trade.</footer>
+</main>
+</body>
+</html>

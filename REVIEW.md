@@ -83,3 +83,115 @@ guard refuses any nonlocal chain. No live wallet, funding, broadcast,
 mainnet gas cost or signed public release verified. Real profitable-path
 simulation, current liquidity/gas, additional venues, independent
 security review and any external deployment remain separate gates.
+
+## Modernization checkpoint — December 30 follow-up
+
+The original objective is unchanged: identify real cross-venue opportunities,
+account for cost and execution uncertainty, and reject unprofitable paths.
+No new live execution path was enabled. This pass is a further review
+checkpoint, not a release for trading.
+
+### Concrete fixes and verification
+
+- **Dependency hygiene.** Pin maintained Ethers 6.18.0, Axios 1.23.0,
+  ws 8.23.4, and OpenZeppelin 4.9.6. Root registry audit findings fell
+  from 137 to 78 (critical 22 to 8); residual historical toolchain and
+  alternative frontends are not production-safe. The new separate monitor
+  lock installs nine packages and had zero reported npm advisories at
+  the recorded audit time. This is not a security certification.
+  A fresh root install first hit corrupted network tarball responses, then
+  succeeded offline using the separately verified dependency cache; no
+  integrity bypass. See docs/DEPENDENCY_AUDIT.md.
+- **Legacy reconciliation.** The unmodified old test still calls a
+  three-argument constructor with an eight-argument ABI. All 16 fail at
+  that boundary; the original is intentionally retained behind
+  test:legacy:baseline. A new 16-test local characterization verifies
+  current actual behavior, including documented adverse behavior
+  (unsupported path map, risk limits, untrusted recorder). It does not
+  assert legacy flash-loan execution or repair the unsafe historical
+  callbacks. See docs/LEGACY_CONTRACT_CHARACTERIZATION.md.
+- **Settlement correctness.** Four actual EVM regressions showed that
+  successful token-return values alone could underpay profit, debit retained
+  funds, or leave swap or router allowances intact. Added exact recipient
+  balance, retained balance and allowance postconditions. All eight original
+  local cases plus five new local cases pass; the four adverse RED cases
+  now revert. Trusted fixed token and adapter contracts remain assumptions.
+- **Data integrity.** Reproduced history allowing inconsistent gross
+  amounts, then required fixed directions, exact integer arithmetic,
+  canonical source/time/availability and output precision. The three
+  prior real watcher records remain readable; malformed retained entries
+  are withheld. Bounded actual response streaming and declared-size checks
+  fix unbounded buffering, and negative/malformed direct cost inputs are
+  rejected. No unsupported RPC send/sign method exposed.
+- **Owner interface.** Redesigned the existing dashboard with explicit
+  source/block and frozen scan assumptions, distinct history, input validation,
+  single in-flight scan, loading/partial/error recovery, keyboard focus
+  and responsive controls. Actual Chromium interactions at 320, 390,
+  768 and 1440 pixels passed (deterministic scanner fixtures using
+  actual local server assets and history endpoint); separate actual prior
+  watcher records were inspected at 390 and 1440. No simulated quote
+  is shown in ordinary operation.
+
+### Actual market and fee observations
+
+Machine-readable public evidence: docs/evidence/README.md and the four
+corresponding small JSON observations. The preselected historical blocks
+77,174,000 / 77,174,500 / 77,175,000 provided six quotes at 1,000 USDC,
+all negative before gas or lender premium. The bounded route explorer
+at block 77,188,583 verified all four fee-tier pool registrations;
+all eight directions returned usable independent quotes with 23 total RPC
+requests and 13 distinct quote legs. Gross spreads at 1,000 USDC:
+
+| Uniswap fee tier | Uniswap → Aerodrome | Aerodrome → Uniswap |
+|---|---:|---:|
+| 0.01% | −7.867835 | −9.891541 |
+| 0.05% | −7.542692 | −10.094735 |
+| 0.30% | −7.536764 | −15.008411 |
+| 1.00% | −10.487805 | −27.683480 |
+
+Observed Aave premium reference 5 bps; conservative estimated fee 0.50 USDC.
+The independent hardened live scanner then succeeded at block 77,189,219:
+gross −7.352172 / −10.283566 USDC. An earlier public RPC request failed
+under contention, which is surfaced as unavailable. No positive result
+or actual profitable route was found in these selected samples.
+
+The separate cost command read the historical Base fee oracle and Aave
+WETH/USDC oracle ratio at block 77,174,809. For explicitly assumed
+350,000 gas, 1,000,000 wei/gas priority and 512 unsigned bytes, the
+indicative fee is 2,108,852,568,598 wei (0.003321 USDC reference value).
+This is an example assumption, not measured candidate gas or executable
+price. The separate public receipt observer was exercised on an ordinary
+historical transaction; its gas is not a strategy cost. Unknown components
+withhold aggregate and net estimates. See docs/ECONOMICS.md.
+
+### Final integrated checks
+
+| Verification | Result |
+|---|---|
+| Root fresh install from verified cache | Pass |
+| Standalone monitor install, 9 dependencies | Pass |
+| Root automated suite | 33 Node + 13 local EVM + 16 truthful legacy characterization = 62 |
+| Independently installed standalone monitor tests | 33/33, same tests, not counted twice |
+| Build, full forced Solidity compilation | Pass; 59 Solidity files and 80 artifact types |
+| Four actual browser viewports | Pass, scanner fixtures explicitly labeled |
+| Current read-only Base quote | Pass, both routes negative; separate actual 390px browser scan returned HTTP 200 and withheld net cost |
+| Historical replay, route explorer, cost evidence | Actual public protocol queries, not trades |
+| Integrated pinned Base fork | Actual Aave lender repayment and both loss-route rejections repeated with updated dependencies/guards |
+| Public trade, security audit, real profitability | Not established; no wallet, funds or public deployment |
+
+The current fork used the checksummed official Foundry 1.9.0 binary on
+local 31337 at block 77,174,809: actual Aave principal 1,000 USDC plus
+0.50 USDC repaid (separate lender-only probe), both real router loss
+routes rejected at their output guards, no retained balances or lender
+allowances altered by rejected calls. No positive real-state atomic
+arbitrage is yet demonstrated. A local fork and the new arithmetic
+guards do not guarantee that a public failed transaction would be free;
+gas, changing state, slippage and MEV can still cause loss.
+
+The next high-value milestone is evidence-led opportunity discovery
+across more documented venues/pairs and trade sizes, then exact fork
+atomic simulation of preselected *positive* historical candidates with
+measured execution gas/serialization, independent contract/security
+review, and only then a separately authorized limited test environment.
+Blood remains an experimental language candidate for isolated off-chain
+pure calculations, not financial execution or a rewrite.

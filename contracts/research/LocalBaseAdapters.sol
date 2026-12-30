@@ -38,6 +38,7 @@ abstract contract LocalBaseAdapter is ReentrancyGuard {
         input.safeApprove(router,amountIn);
         uint256 stated=_execute(tokenIn,tokenOut,amountIn,minOut,recipient);
         input.safeApprove(router,0);
+        require(input.allowance(address(this),router)==0,"Router allowance remains");
         require(input.balanceOf(address(this))==beforeInput,"Input not consumed exactly");
         output=out.balanceOf(recipient)-beforeOut;
         require(output==stated && output>=minOut,"Output mismatch");
