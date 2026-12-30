@@ -1,0 +1,28 @@
+{
+  "purpose":"Fixed historical volatile WETH/USDC pool implementation and custom fee configuration reference, not a quote",
+  "chainId":8453,
+  "targetBlock":"77189766",
+  "targetBlockHash":"0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+  "factory":"0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+  "factoryRuntimeBytes":11002,
+  "factoryRuntimeKeccak256":"0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0",
+  "pool":"0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+  "poolRuntimeBytes":45,
+  "poolRuntimeKeccak256":"0x7604f8b17690bd85de7be0b616a0c999322a6d44ae6f6786c314e5644c78a06a",
+  "defaultFeeBps":"30",
+  "feeModuleGasLimit":"60000",
+  "expectedPaused":false,
+  "expectedMevTaxModule":"0x0000000000000000000000000000000000000000",
+  "maxRpcReads":19,
+  "minimumSerialPostCompletionMs":500,
+  "moduleMaxFeeBps":"300",
+  "zeroFeeIndicator":"420",
+  "contracts":[
+    {"role":"implementation","address":"0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE","rawSize":173704,"rawResponseSHA256":"614c0d8fdfbcc5762c2c184f563b25d134846cdfeb60d8fb1c59195fe9ac79e3","matchId":"56639390","compilationTarget":"V3/src/pools/VolatilePool.sol:VolatilePool","runtimeBytes":20148,"storedRuntimeKeccak256":"0x15269fbb3aca4305485be2669a8394ec6a14c75181e1eb4c2d46c5b1ee2a7782","transformationCount":2,"immutableValues":{}},
+    {"role":"fee-module","address":"0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A","rawSize":10783,"rawResponseSHA256":"54317ccdf82eeac314d82b1f0f99965fe3fe899692fed2c4e273747f110650d1","matchId":"56639419","compilationTarget":"V3/src/fees/CustomFeeModule.sol:CustomFeeModule","runtimeBytes":1503,"storedRuntimeKeccak256":"0xa56614fe447178e62c473ff1333d660c1dbb70965b4a059fae228bf52457c0f2","transformationCount":4,"immutableValues":{"13":"0x0000000000000000000000008e6a9fcd1d638cc760ffba397605fe3355de76d2"}}
+  ],
+  "sourceRevision":"2ce1816b20948c26a2eec52419c9eccac3857136",
+  "executionEligible":false,
+  "quoteAttempted":false,
+  "scope":"Observe exact registered pool's clone runtime, implementation and fee module code bindings and raw pool fee override, recheck prior factory configuration. No discount/MEV execution-context determination, no reserve reads, quote, candidate path or admission."
+}

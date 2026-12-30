@@ -368,3 +368,84 @@ All 260 monitor tests passed with the prior verified archived factory
 metadata and triangle-review fixture enabled. No execution code changed;
 the prior 69 local EVM and 16 legacy checks were not repeated in this
 evidence-only pass.
+
+### Source-specific fee path and clone identity (2026-12-30 17:49 UTC)
+
+No Base RPC reads were made in this pass. Two independent reviewers and the
+integration pass retrieved bounded public Sourcify records. The exact
+[fingerprints and matched official file identifiers](evidence/base-2026-12-30-aero-volatile-fee-source-reference.json)
+(SHA-256 `40b3a3988b9103dc9b425edcfd4250323a91c6779cfb9ccd13278225bc5e8130`)
+are tied to Dromos Labs [immutable source revision](https://github.com/dromos-labs/metadex-public/tree/2ce1816b20948c26a2eec52419c9eccac3857136).
+No protocol source files were copied into this repository.
+
+| Public verifier record | Match ID | Selected source files exact Keccak match | Classification |
+|---|---:|---:|---|
+| Volatile factory | 56639460 | 6/25 | match |
+| Pool implementation | 56639390 | 8/23 | match |
+| Custom fee module | 56639419 | 5/5 | match |
+| Discount registry | 56639418 | 1/13 | match |
+
+All four classifications are `match`, not `exact_match`. These are
+selected exact source-content comparisons, not a full independent compiler
+rebuild or audit. The single pool-address metadata lookup returned HTTP 404
+with null match fields. That is not evidence of malicious code. Instead,
+the already verified volatile factory's immutable implementation address
+and standard 45-byte minimal proxy preimage give exactly the previously
+observed pool runtime hash. The implementation candidate is
+`0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE`. The historical implementation
+runtime itself has not yet been read. The public verifier's transformed
+runtime records for that implementation and the configured custom fee
+module independently reproduced their recorded bytes and Keccak
+fingerprints (20,148 and 1,503 bytes respectively). These are verifier
+references, **not historical Base observations** of those two addresses.
+
+The [matched factory source](https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/factories/PoolFactory.sol)
+and [custom fee module](https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/fees/CustomFeeModule.sol)
+narrow the previous generic caller-dependent-fee concern. This particular
+module reads a pool-keyed override, ignores caller, direction and amounts
+in the matched source, and uses a raw 420 sentinel for explicit zero fee.
+Raw zero indicates no override and reverts to the factory's fallback;
+1–300 are permitted override bps. The matched factory validates module
+response shape and upper bound, otherwise uses default fee; its ordinary
+fee path adds no MEV fee when the module address is zero. Gas sufficiency
+and exact state still matter. The matched
+[pool implementation](https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/pools/Pool.sol)
+uses the factory fee in swap and exposes distinct base/total/exact-out
+quote paths. The separately matched
+[discount registry](https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/fees/DiscountRegistry.sol)
+does depend on caller, origin, pool and configured state, but its presence
+alone does not prove its use in this particular Basic fee path: the reviewed
+factory `getBaseFee/getFee` and custom module do not call the registry.
+Other execution paths may differ; discount state and exact route semantics
+remain unverified. Do not infer an effective fee from a stored default,
+nonzero module address or the zero sentinel before actual code and state
+validation.
+
+Next fixed [historical declaration](evidence/base-2026-12-30-aero-volatile-fee-reference-declaration.json)
+uses 19 serial reads, 500 ms after completion, with no retries. The
+`npm run aero:volatile-fee-reference` command is eligible only after public
+provider cooldown or on an appropriately authorized archival provider.
+It rechecks exact historical factory and pool runtime, matches the two
+verifier runtime references, checks the pool clone bytes and immutable
+bindings, rechecks the same-block fee configuration, reads raw override
+and module constants, revalidates the pinned block, and terminates on
+any discrepancy. It does not invoke a fee function, inspect reserves or
+request quotes. Every result keeps effective fee, quote semantics and
+execution eligibility unverified. No historical observation from this
+command was made in this pass.
+
+Offline tests exercise the actual archived verifier reference bytes with
+simulated pinned transport, zero/no override, explicit override and
+sentinel, identity/config mutations and provider-limit aborts. This
+does not prove liquidity, gas, execution, or profitability.
+
+Verification: build passed; 264 distinct monitor tests, 69 isolated local
+EVM tests and 16 legacy characterization tests passed (349 total), with all
+optional archived metadata and triangle-review fixtures enabled and no
+monitor skips or failures. This still does not validate an actual swap.
+
+Independent static review confirmed exactly 19 serial read operations,
+canonical ABI/bytecode guards, abort behavior and no graph or quote
+admission. Its default offline invocation passed two tests; integration
+separately enabled and passed both archived-reference tests. No
+independent security-audit or execution clearance claim.

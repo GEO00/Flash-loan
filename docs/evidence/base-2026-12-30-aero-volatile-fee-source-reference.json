@@ -1,0 +1,249 @@
+{
+  "sourceRevision": "2ce1816b20948c26a2eec52419c9eccac3857136",
+  "historicalBlock": "77189766",
+  "historicalConfigResultSHA256": "b4bed41490d8613ae7e81b2499caf0cabf228cc5ca2fb9a234cad60bb49d0816",
+  "poolVerifierLookup": {
+    "httpStatus": 404,
+    "bytes": 127,
+    "sha256": "366454e4be4dee6447c2f38f312f8a5e531fdfbadeada37d5bcec3371878e1dc",
+    "meaning": "No match returned; not a security judgement."
+  },
+  "records": {
+    "factory": {
+      "metadataSHA256": "c71acd548f3d1131e71fb19747e1b8cbeb5123b698d1e194608638ab75409c95",
+      "metadataBytes": 40431,
+      "matchId": "56639460",
+      "verifiedAt": "2026-10-21T02:24:51Z",
+      "match": "match",
+      "creationMatch": "match",
+      "runtimeMatch": "match",
+      "compilationTarget": {
+        "V3/src/factories/VolatilePoolFactory.sol": "VolatilePoolFactory"
+      },
+      "metadataSourceFileCount": 25,
+      "matches": [
+        {
+          "path": "V3/src/interfaces/factories/IPoolFactory.sol",
+          "blob": "25841b37c3d42aa66df35105d617d189551b2778",
+          "bytes": 18400,
+          "metadataKeccak256": "0x1f8dc8eab9ed8c2af9fdc70a79ad87fa32c0b944ad264dbfa0ff73840b1eb5cd",
+          "localKeccak256": "0x1f8dc8eab9ed8c2af9fdc70a79ad87fa32c0b944ad264dbfa0ff73840b1eb5cd",
+          "match": true
+        },
+        {
+          "path": "V3/src/factories/VolatilePoolFactory.sol",
+          "blob": "5cb68c25c0462419a03e64d2c9b649e177f51a24",
+          "bytes": 793,
+          "metadataKeccak256": "0x23ada81befceaaed0a5c7d03d09d5128b277c328e6dd58b366fc59bd1e3344ee",
+          "localKeccak256": "0x23ada81befceaaed0a5c7d03d09d5128b277c328e6dd58b366fc59bd1e3344ee",
+          "match": true
+        },
+        {
+          "path": "V3/src/factories/PoolFactory.sol",
+          "blob": "818c4b090325788965a7083085b3a0fbfff40427",
+          "bytes": 14993,
+          "metadataKeccak256": "0xcc1b21504ea561889bf2140ee53e84081b51d006d5331486d8716e5429c05832",
+          "localKeccak256": "0xcc1b21504ea561889bf2140ee53e84081b51d006d5331486d8716e5429c05832",
+          "match": true
+        },
+        {
+          "path": "V3/src/interfaces/fees/IFeeModule.sol",
+          "blob": "db1adb74aaac155be51c60c9e277d28de532148f",
+          "bytes": 1181,
+          "metadataKeccak256": "0x7124b031c70f145effe9b48edcb3c97a25497877542be12f621521255ab4b3d8",
+          "localKeccak256": "0x7124b031c70f145effe9b48edcb3c97a25497877542be12f621521255ab4b3d8",
+          "match": true
+        },
+        {
+          "path": "V3/src/interfaces/pools/tape/IPoolTape.sol",
+          "blob": "223ca48de69e9a263dcadd96e7eb3a37908288e4",
+          "bytes": 6976,
+          "metadataKeccak256": "0xbafec7377a6f67eafa045e7395c59cdbab75e2a517207868cb216c69289d1b36",
+          "localKeccak256": "0xbafec7377a6f67eafa045e7395c59cdbab75e2a517207868cb216c69289d1b36",
+          "match": true
+        },
+        {
+          "path": "V3/src/interfaces/pools/IPool.sol",
+          "blob": "0a61094038abcab10918898bd0eb14e2cba8aed0",
+          "bytes": 16435,
+          "metadataKeccak256": "0x4ac3d8b3381f9f0b24516a34f28a25c36a3f11448b72e11155a8fb47e33cf65c",
+          "localKeccak256": "0x4ac3d8b3381f9f0b24516a34f28a25c36a3f11448b72e11155a8fb47e33cf65c",
+          "match": true
+        }
+      ],
+      "notCompared": 19
+    },
+    "fee-module": {
+      "metadataSHA256": "ef8233080111c40c4a4968a8c788093db189c0c71b2b4df26c86d7c414e430c5",
+      "metadataBytes": 8189,
+      "matchId": "56639419",
+      "verifiedAt": "2026-10-21T02:24:06Z",
+      "match": "match",
+      "creationMatch": "match",
+      "runtimeMatch": "match",
+      "compilationTarget": {
+        "V3/src/fees/CustomFeeModule.sol": "CustomFeeModule"
+      },
+      "metadataSourceFileCount": 5,
+      "matches": [
+        {
+          "path": "V3/src/interfaces/factories/IPoolFactory.sol",
+          "blob": "25841b37c3d42aa66df35105d617d189551b2778",
+          "bytes": 18400,
+          "metadataKeccak256": "0x1f8dc8eab9ed8c2af9fdc70a79ad87fa32c0b944ad264dbfa0ff73840b1eb5cd",
+          "localKeccak256": "0x1f8dc8eab9ed8c2af9fdc70a79ad87fa32c0b944ad264dbfa0ff73840b1eb5cd",
+          "match": true
+        },
+        {
+          "path": "V3/src/interfaces/fees/IFeeModule.sol",
+          "blob": "db1adb74aaac155be51c60c9e277d28de532148f",
+          "bytes": 1181,
+          "metadataKeccak256": "0x7124b031c70f145effe9b48edcb3c97a25497877542be12f621521255ab4b3d8",
+          "localKeccak256": "0x7124b031c70f145effe9b48edcb3c97a25497877542be12f621521255ab4b3d8",
+          "match": true
+        },
+        {
+          "path": "V3/src/interfaces/pools/tape/IPoolTape.sol",
+          "blob": "223ca48de69e9a263dcadd96e7eb3a37908288e4",
+          "bytes": 6976,
+          "metadataKeccak256": "0xbafec7377a6f67eafa045e7395c59cdbab75e2a517207868cb216c69289d1b36",
+          "localKeccak256": "0xbafec7377a6f67eafa045e7395c59cdbab75e2a517207868cb216c69289d1b36",
+          "match": true
+        },
+        {
+          "path": "V3/src/interfaces/fees/ICustomFeeModule.sol",
+          "blob": "ea6b02336d4a084f0e2b139605a18ff83a2f207b",
+          "bytes": 1553,
+          "metadataKeccak256": "0x758a97cef2cbb22b4ee8d082c2662c81223e687b0d56915f75099c525c198b91",
+          "localKeccak256": "0x758a97cef2cbb22b4ee8d082c2662c81223e687b0d56915f75099c525c198b91",
+          "match": true
+        },
+        {
+          "path": "V3/src/fees/CustomFeeModule.sol",
+          "blob": "12239591470d0d8d48fae2c8d40fff535892e610",
+          "bytes": 1516,
+          "metadataKeccak256": "0x831586c6a19d13ff0f75e61ae37b270fcb6a19f1d2be3e9d28e720d9741ac424",
+          "localKeccak256": "0x831586c6a19d13ff0f75e61ae37b270fcb6a19f1d2be3e9d28e720d9741ac424",
+          "match": true
+        }
+      ],
+      "notCompared": 0
+    },
+    "discount-registry": {
+      "metadataSHA256": "bd2869264d73e2cd712a4be12010138225146550251f5fcbc75bb2d041125f4d",
+      "metadataBytes": 16669,
+      "matchId": "56639418",
+      "verifiedAt": "2026-10-21T02:24:01Z",
+      "match": "match",
+      "creationMatch": "match",
+      "runtimeMatch": "match",
+      "compilationTarget": {
+        "V3/src/fees/DiscountRegistry.sol": "DiscountRegistry"
+      },
+      "metadataSourceFileCount": 13,
+      "matches": [
+        {
+          "path": "V3/src/fees/DiscountRegistry.sol",
+          "blob": "68845c40158742e92a869529a2e39ff09c9a3b58",
+          "bytes": 5872,
+          "metadataKeccak256": "0xe8ec544a26fc8f9880de44919178f75a6339eebddca471860c0d8aed7f4fabcf",
+          "localKeccak256": "0xe8ec544a26fc8f9880de44919178f75a6339eebddca471860c0d8aed7f4fabcf",
+          "match": true
+        }
+      ],
+      "notCompared": 12
+    },
+    "implementation": {
+      "metadataSHA256": "614c0d8fdfbcc5762c2c184f563b25d134846cdfeb60d8fb1c59195fe9ac79e3",
+      "metadataBytes": 173704,
+      "matchId": "56639390",
+      "verifiedAt": "2026-10-21T02:23:42Z",
+      "match": "match",
+      "creationMatch": "match",
+      "runtimeMatch": "match",
+      "compilationTarget": {
+        "V3/src/pools/VolatilePool.sol": "VolatilePool"
+      },
+      "metadataSourceFileCount": 23,
+      "matches": [
+        {
+          "path": "V3/src/interfaces/factories/IPoolFactory.sol",
+          "blob": "25841b37c3d42aa66df35105d617d189551b2778",
+          "bytes": 18400,
+          "metadataKeccak256": "0x1f8dc8eab9ed8c2af9fdc70a79ad87fa32c0b944ad264dbfa0ff73840b1eb5cd",
+          "localKeccak256": "0x1f8dc8eab9ed8c2af9fdc70a79ad87fa32c0b944ad264dbfa0ff73840b1eb5cd",
+          "match": true
+        },
+        {
+          "path": "V3/src/interfaces/pools/tape/IPoolTape.sol",
+          "blob": "223ca48de69e9a263dcadd96e7eb3a37908288e4",
+          "bytes": 6976,
+          "metadataKeccak256": "0xbafec7377a6f67eafa045e7395c59cdbab75e2a517207868cb216c69289d1b36",
+          "localKeccak256": "0xbafec7377a6f67eafa045e7395c59cdbab75e2a517207868cb216c69289d1b36",
+          "match": true
+        },
+        {
+          "path": "V3/src/pools/Pool.sol",
+          "blob": "7d0a1273ec4ad951353e6cebb150a7680aaf58c3",
+          "bytes": 24519,
+          "metadataKeccak256": "0xe9f9e84d0714dccf6e244c4deda76b2b1b7520b8758204655c2b3f57c0a33874",
+          "localKeccak256": "0xe9f9e84d0714dccf6e244c4deda76b2b1b7520b8758204655c2b3f57c0a33874",
+          "match": true
+        },
+        {
+          "path": "V3/src/interfaces/pools/IPool.sol",
+          "blob": "0a61094038abcab10918898bd0eb14e2cba8aed0",
+          "bytes": 16435,
+          "metadataKeccak256": "0x4ac3d8b3381f9f0b24516a34f28a25c36a3f11448b72e11155a8fb47e33cf65c",
+          "localKeccak256": "0x4ac3d8b3381f9f0b24516a34f28a25c36a3f11448b72e11155a8fb47e33cf65c",
+          "match": true
+        },
+        {
+          "path": "V3/src/pools/VolatilePool.sol",
+          "blob": "2c6dabcee34cbdd8528f6415372efa920cf35224",
+          "bytes": 1751,
+          "metadataKeccak256": "0x6d5e273c969f8e16c3f4512fa00029c2f54ffd6d378476cf6a9a814ce02670a2",
+          "localKeccak256": "0x6d5e273c969f8e16c3f4512fa00029c2f54ffd6d378476cf6a9a814ce02670a2",
+          "match": true
+        },
+        {
+          "path": "V3/src/pools/PoolFees.sol",
+          "blob": "70c1475d4c96c4b0ee94d7d329363a357a1ad1f4",
+          "bytes": 1165,
+          "metadataKeccak256": "0xcacae30b57729c48c074d85d95be72137b15beb64e52cc85a8f9947b9ca49882",
+          "localKeccak256": "0xcacae30b57729c48c074d85d95be72137b15beb64e52cc85a8f9947b9ca49882",
+          "match": true
+        },
+        {
+          "path": "V3/src/libraries/PoolOracle.sol",
+          "blob": "9701e5e60ee9aecf8c4123fa2ba4dd5a48ec52f5",
+          "bytes": 13517,
+          "metadataKeccak256": "0x149aeb7e33e8a25357632ce0dede4c614e377eb3158755954869152f4cbdeffe",
+          "localKeccak256": "0x149aeb7e33e8a25357632ce0dede4c614e377eb3158755954869152f4cbdeffe",
+          "match": true
+        },
+        {
+          "path": "V3/src/interfaces/pools/IPoolCallee.sol",
+          "blob": "7d8fd22d74a042f1cb413ac65df11c5388923938",
+          "bytes": 180,
+          "metadataKeccak256": "0xc1e83c75cb704ca137543fd48127b5f3904d2644d13093d678c4edf6a618cfa9",
+          "localKeccak256": "0xc1e83c75cb704ca137543fd48127b5f3904d2644d13093d678c4edf6a618cfa9",
+          "match": true
+        }
+      ],
+      "notCompared": 15
+    }
+  },
+  "proxyPreimage": {
+    "implementation": "0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE",
+    "factoryImmutableId": "46",
+    "runtimeBytes": 45,
+    "runtimeKeccak256": "0x7604f8b17690bd85de7be0b616a0c999322a6d44ae6f6786c314e5644c78a06a",
+    "equalsPreviouslyObservedFingerprint": true
+  },
+  "historicalImplementationRuntimeObserved": false,
+  "historicalFeeModuleRuntimeObserved": false,
+  "effectiveFeeVerified": false,
+  "quoteAttempted": false,
+  "executionEligible": false
+}
