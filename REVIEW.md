@@ -861,3 +861,21 @@ Exact receipt archive: [base-2026-12-30-size-holdout-0-result.json](docs/evidenc
 (SHA-256 `b843771ad0553f7705d01fe451749b568b337b07edac841ee196527a335fad7c`).
 Regression: `node --test monitor/test/size-holdout-actual.test.mjs`.
 The next two blocks remain unobserved; no substitutions or cherry-picking.
+
+## Dedicated Alchemy connection — real Base evidence
+
+Alchemy's API-key route was provisioned and tested on 2026-12-30. The
+read-only HTTPS connection returned chain ID 8453 and exactly matched the
+previously recorded block 77,194,266 hash. The configured network proxy
+supported a bounded WebSocket `newHeads` subscription; it received consecutive
+blocks 77,411,674, 77,411,675 and 77,411,676; unsubscription succeeded.
+Neither operation used a wallet, signing or transaction broadcast.
+A one-off existing scanner run on dedicated HTTPS returned both quotes at
+block 77,411,824 (2026-12-30 23:19:00 UTC), both gross-negative
+(-6.273180 and -11.339158 USDC on 1,000 USDC), with illustrative costs
+(5 bps and 0.05 USDC) net -6.823180 and -11.889158 USDC. The exact archived
+scanner report is [base-2026-12-30-alchemy-first-scan.json](docs/evidence/base-2026-12-30-alchemy-first-scan.json)
+(SHA-256 `46e68273ec8aca151e4026dd59bbf685ec96ae5bc9afd7cea7e4dee404a191ef`).
+This is one provider capability and market observation, not sustained
+stream reliability, actual gas cost, validated execution or profit.
+Credentials were excluded from the archive.

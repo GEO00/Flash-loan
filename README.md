@@ -39,6 +39,26 @@ The interface also displays the current Aave V3 protocol fee from the same block
 
 Default public RPC: `https://mainnet.base.org`. Override with a trusted HTTPS read-only `BASE_RPC_URL` in your shell if necessary. Rate/service limit stops the process-lifetime client; repeated click does not reset it. Do not restart to bypass a provider limit. The public endpoint is rate-limited; it is not a production service. The app binds only to loopback and exposes no transaction or signing endpoint.
 
+### Dedicated Alchemy RPC (optional)
+
+Use the free API-key route, not wallet-based payment. Set `BASE_RPC_URL`
+to your dedicated Base Mainnet HTTPS endpoint in a **local, ignored** `.env`
+file (mode 0600). Never commit, paste, print, or include keys in evidence.
+Run the existing monitor with the environment explicitly loaded:
+
+```bash
+node --env-file=.env monitor/server.mjs
+node --env-file=.env monitor/cli.mjs 1000 5 0.05
+```
+
+These commands only read chain data. Verify the plan and rate limits before
+ongoing polling. The official Alchemy API skill is useful for provider
+integration, but its gateway/wallet and payment instructions are not part
+of this research build. Dedicated HTTPS and bounded WebSocket new-head
+subscription were verified on Base Mainnet; continuous monitoring and
+actual profitable execution remain unverified.
+
+
 ## Explore more routes and measure cost evidence
 
 The read-only research CLI is separate from the dashboard's fixed pair comparison. It verifies the four supported Uniswap V3 fee tiers against the Base factory, reuses identical quote legs, compares eight cross-venue directions, and retains the exact block identity. It never interprets a pool registration as proof of liquidity.
