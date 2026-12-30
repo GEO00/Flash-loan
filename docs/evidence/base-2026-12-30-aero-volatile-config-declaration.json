@@ -1,0 +1,22 @@
+{
+  "purpose": "Fixed historical modern Aero volatile native USDC/WETH registration and fee configuration observation; never quotes or execution",
+  "chainId": 8453,
+  "targetBlock": "77189766",
+  "targetBlockHash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+  "factory": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+  "factoryRuntimeBytes": 11002,
+  "factoryRuntimeKeccak256": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0",
+  "registry": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+  "token0": "0x4200000000000000000000000000000000000006",
+  "token1": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "poolType": "V2_VOLATILE",
+  "maxRpcReads": 24,
+  "minimumSerialPostCompletionMs": 500,
+  "registeredReadCount": 24,
+  "absentReadCount": 17,
+  "executionEligible": false,
+  "quoteAttempted": false,
+  "sourceCommit": "f99f2095918cab69eafeffa2c3d0a8762de737b7",
+  "coreInterfaceCommit": "2ce1816b20948c26a2eec52419c9eccac3857136",
+  "scope": "One fixed pair and volatile factory only. Registry and any discovered pool observed code fingerprints are not independent verified runtime identities. No fee calculation or quote; source inspection establishes quoter and execution caller context may differ."
+}

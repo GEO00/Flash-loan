@@ -1,0 +1,59 @@
+{
+  "purpose": "One actual public verifier metadata read, exact four selected source content hashes; no Base RPC or quote",
+  "sourceURL": "https://sourcify.dev/server/v2/contract/8453/0x1dDfeC5058180C207F55BB77D95AcDd0d8227868?fields=metadata",
+  "sha256": "3b22591086609654984b614fe2456f46359833aeb95d6a5bdeea80591a03153f",
+  "responseBytes": 31231,
+  "chainId": "8453",
+  "address": "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+  "matchId": "56641937",
+  "runtimeMatch": "match",
+  "compilerVersion": "0.7.6+commit.7338295f",
+  "metadataSourceFileCount": 33,
+  "githubRepository": "dromos-labs/metadex-slipstream-public",
+  "githubCommit": "f99f2095918cab69eafeffa2c3d0a8762de737b7",
+  "selectedSources": [
+    {
+      "path": "contracts/periphery/lens/Metaquoter.sol",
+      "githubBlobSHA1": "a219f08190ddd8643eec76f7c52dd9ade4f8ea89",
+      "metadataKeccak256": "0x6c6b5dbfe2261c11c0191879547ddb8263963915c4af0c9b71a67fdfe33add46",
+      "locallyComputedKeccak256": "0x6c6b5dbfe2261c11c0191879547ddb8263963915c4af0c9b71a67fdfe33add46",
+      "match": true,
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "path": "contracts/periphery/interfaces/IMetaquoter.sol",
+      "githubBlobSHA1": "64dcce30b9757b4481849c1b66d53372c59dd777",
+      "metadataKeccak256": "0x6a6e94f076b968d02a0754c298b65168898a0778ffdb63f183b4790a63647b9b",
+      "locallyComputedKeccak256": "0x6a6e94f076b968d02a0754c298b65168898a0778ffdb63f183b4790a63647b9b",
+      "match": true,
+      "license": "MIT"
+    },
+    {
+      "path": "contracts/periphery/interfaces/IV2Pool.sol",
+      "githubBlobSHA1": "ca4e5201a03ad76126c8114430ff1c21f55d756d",
+      "metadataKeccak256": "0xdfacb6491aa980a21573200141459bdeaad194f14d2dbbd50226375fd8e60b9a",
+      "locallyComputedKeccak256": "0xdfacb6491aa980a21573200141459bdeaad194f14d2dbbd50226375fd8e60b9a",
+      "match": true,
+      "license": "MIT"
+    },
+    {
+      "path": "contracts/periphery/interfaces/IV3FactoryRegistry.sol",
+      "githubBlobSHA1": "95f11a9b607eafddb1bcd6aad1146c54b4914db0",
+      "metadataKeccak256": "0x64368a145128404e83f5b3cb2a0f2f0676248f44e7b69be9e224b24683a173fc",
+      "locallyComputedKeccak256": "0x64368a145128404e83f5b3cb2a0f2f0676248f44e7b69be9e224b24683a173fc",
+      "match": true,
+      "license": "MIT"
+    }
+  ],
+  "sourceFilesMatched": 4,
+  "sourceFilesNotCompared": 29,
+  "fullCompilerRebuild": false,
+  "runtimeExactMatch": false,
+  "quoteOrExecutionEligible": false,
+  "findings": [
+    "Basic quoter uses its own caller context, not necessarily the execution router context.",
+    "CL exact-input callback returns output but no separately checked consumed input; nonzero limit or directional extreme can leave input unspent.",
+    "Priority-fee-dependent MEV tax and sender/origin discounts can differ from execution.",
+    "Registry authentication and V2 pause checks are necessary, not proof of executable route."
+  ]
+}

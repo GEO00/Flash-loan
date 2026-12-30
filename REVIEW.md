@@ -821,3 +821,22 @@ does not establish paid provider improvement, graph search latency,
 real-time execution or profit. No public RPC in this benchmark,
 no live trading or execution. Two focused actual-archive tests pass;
 prior full suite unchanged.
+
+### Modern Aero source-context and inventory readiness, December 30 (16:45 UTC pass)
+
+Four exact selected official Metaquoter source files matched the single
+public verifier compiler-metadata response; the prior historical runtime
+identity comparison remains distinct. The matched quoter establishes
+that caller-context fees and full CL input consumption cannot be assumed.
+See [Aero research](docs/AERO_UPGRADE_RESEARCH.md). New fixed historical
+volatile USDC/WETH registration/configuration probe is predeclared and
+tested offline, not yet run on Base. No quote, effective fee, route
+admission, trade, execution approval or security audit.
+
+Full isolated source suite: 259 Node tests (including the two enabled
+actual archive rendering checks and two enabled exact archived factory
+bytecode/simulated transport checks), 69 local EVM and 16 legacy
+characterizations, 344 distinct passes, no failures or skips. Build
+passed. The two extra bytecode fixture checks do not prove actual pool
+registration or fee configuration. Prior public requests remain the
+last Base observations; no public Base RPC in this pass.

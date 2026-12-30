@@ -272,3 +272,61 @@ establish modern Aero fee context, caller-dependent behavior, exact
 input consumption, pair eligibility, profitability, security or
 compatibility with the existing execution registry. No graph expansion
 or quote allowed on the strength of identity alone. No transaction.
+
+### Verified Metaquoter source context (2026-12-30, offline chain research)
+
+One bounded public verifier **metadata-only** request succeeded, match ID
+56641937 (same observed runtime reference; runtime classification remains
+`match`, not `exact_match`). The recorded 31,231-byte response SHA-256 is
+`3b22591086609654984b614fe2456f46359833aeb95d6a5bdeea80591a03153f`.
+Using the official [Slipstream repository revision f99f209](https://github.com/dromos-labs/metadex-slipstream-public/tree/f99f2095918cab69eafeffa2c3d0a8762de737b7),
+we computed Keccak-256 of four exact files and matched each to that
+compiler-metadata source entry: Metaquoter, IMetaquoter, IV2Pool and
+IV3FactoryRegistry. [Source fingerprint record](evidence/base-2026-12-30-aero-metaquoter-source-reference.json).
+This establishes four file-content matches, not every dependency (29
+other entries unexamined), an independent compiler rebuild, an exact
+runtime metadata match or an audit. No protocol source was copied into
+Flash-loan.
+
+The [matched Metaquoter source](https://github.com/dromos-labs/metadex-slipstream-public/blob/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/periphery/lens/Metaquoter.sol)
+documents the following concrete barriers to numerical admission:
+
+- Basic quote calls resolve their fee in the quoter's caller context;
+  execution through a different router may obtain a different fee. The
+  official Basic [factory interface](https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/factories/IPoolFactory.sol)
+  documents caller, direction, input amounts, reserves, MEV fee and toxic-flow
+  result. The configuration is mutable. No default fee can stand in for the
+  fee actually charged.
+- CL quoting uses a revert-based callback and returns output for exact
+  input, without checking or returning the actual consumed input. Even the
+  zero price-limit convention selects a directional extreme; it does not
+  establish full input consumption. The actual execution sender, origin,
+  priority fee, discount and hook context require independent validation.
+- The quoter authenticates recorded registry membership and factory
+  membership, reads pool type and tokens, rejects unsupported pool types,
+  and excludes paused Basic swaps. None of that establishes executable
+  amounts, liquidity or profit.
+
+Therefore no modern Aero quote is added to a candidate graph. The next
+fixed observation is the volatile native USDC/WETH **registration and
+configuration only**. The [declaration](evidence/base-2026-12-30-aero-volatile-config-declaration.json)
+is frozen before observing anything, uses the same previously observed
+historical block/hash, checks the already identified factory runtime,
+registry and pool membership/pair/type, fingerprints registry/pool
+runtime as observations (not independent matches), and reads only default
+and maximum fee plus configured modules/gas limits/pause. It never invokes
+the Metaquoter or a swap, asserts no effective fee, and is not connected to
+the execution registry, candidate gate, or default graph. At most 24
+sequential calls (17 if pair absent), 500 ms post-completion pacing,
+strict canonical word decoding, no retries. Use `npm run aero:volatile-config-reference`
+only after the public provider cooldown or with an appropriately authorized
+dedicated read-only endpoint. No actual config observation was performed
+in this research pass.
+
+Actual archived volatile factory verifier bytes were restored from the
+previous hash-checked QA archive; synthetic block/provider responses
+around those bytes exercised both presence and absence plus mutation
+rejections. The positive test is deliberately enabled only by passing
+`FLASH_AERO_VOLATILE_METADATA_JSON` pointing to that exact saved metadata
+file. No new pool registration, fee configuration or quote is inferred
+from the tests.
