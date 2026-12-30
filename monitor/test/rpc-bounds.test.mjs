@@ -31,3 +31,17 @@ test('direct economics rejects malformed and negative costs, without inventing p
    assert.throws(()=>calculateEconomics(100n,101n,...costs),/Invalid cost/);
  }
 });
+
+test('canonical log RPC accepts only a bounded exact-block address filter, rejects ranges or wildcards before fetch',async()=>{
+ let called=0;
+ const rpc=createRpc('https://example.invalid',async(_u,options)=>{
+  called++;const req=JSON.parse(options.body);
+  assert.equal(req.method,'eth_getLogs');
+  return new Response(JSON.stringify({jsonrpc:'2.0',id:req.id,result:[]}),{status:200});
+ });
+ const address=['0x'+'12'.repeat(20)],blockHash='0x'+'34'.repeat(32);
+ for(const f of [{fromBlock:'0x1',toBlock:'latest',address},{blockHash},{blockHash,address:[]},{blockHash,address:[...address,...address]},{blockHash,address,topics:[]},{blockHash:'latest',address},{blockHash,address:Array.from({length:65},(_,i)=>'0x'+(i+1).toString(16).padStart(40,'0'))}])await assert.rejects(rpc('eth_getLogs',[f]));
+ assert.equal(called,0);
+ assert.deepEqual(await rpc('eth_getLogs',[{blockHash,address}]),[]);
+ assert.equal(called,1);
+});

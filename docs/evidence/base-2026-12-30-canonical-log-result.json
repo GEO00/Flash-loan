@@ -1,0 +1,11 @@
+{
+  "declarationSHA256": "3ff07c3de145956dcc66af621483a208fa7bf2865868b553e6b190b33bf02322",
+  "status": "unavailable",
+  "exitStatus": 1,
+  "error": "Canonical log observation unavailable: Base RPC HTTP 429",
+  "startedAt": "2026-12-30T12:19:55,960798240+00:00",
+  "finishedAt": "2026-12-30T12:20:01,533960650+00:00",
+  "observation": null,
+  "retry": false,
+  "note": "Public provider HTTP 429. Stopped on first error. No log result, no inferred absence of events, no additional RPC in this pass."
+}

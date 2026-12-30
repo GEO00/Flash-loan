@@ -98,7 +98,12 @@ export function makeTriangleMarket({venues,loanReader,search,classify,maxRpc=MAX
   const final=blockInfo(await read('eth_getBlockByNumber',[block.tag,false],true));
   if(!sameBlock(block,final))throw Error('Pinned block changed; discard graph');
   const observedHead=blockInfo(await read('eth_getBlockByNumber',['latest',false],true));current(observedHead,clock(now));
-  if(mode==='live')current(final,clock(now));else if(BigInt(observedHead.number)<=BigInt(block.number)||Date.parse(observedHead.timestamp)<Date.parse(block.timestamp))throw Error('Invalid observed head');
+  const headLag=BigInt(observedHead.number)-BigInt(block.number);
+  if(mode==='live'){
+   current(final,clock(now));
+   if(headLag<0n||Date.parse(observedHead.timestamp)<Date.parse(block.timestamp)||
+      (headLag===0n&&!sameBlock(block,observedHead))||(headLag>0n&&observedHead.hash===block.hash))throw Error('Invalid observed head');
+  }else if(headLag<=0n||Date.parse(observedHead.timestamp)<Date.parse(block.timestamp))throw Error('Invalid observed head');
   const bps=loan.feeReferenceStatus==='observed'&&typeof loan.feeBasisPoints==='string'&&/^\d{1,4}$/.test(loan.feeBasisPoints)?BigInt(loan.feeBasisPoints):null;
   const fee=bps!==null&&bps<=1000n?(input*bps+9999n)/10000n:null;
   const routes=searchResult.routes.map(row=>{
@@ -116,8 +121,8 @@ export function makeTriangleMarket({venues,loanReader,search,classify,maxRpc=MAX
   });
   const quoted=routes.filter(r=>r.status==='quoted').length;
   const {calls,budgetExhausted,peak}=scheduler.stats();
-  const partial=searchResult.status!=='complete'||budgetExhausted||discoveryFailures.length>0||discovered.some(p=>p.status==='unavailable'&&p.reason!=='not_registered_at_block');
-  return {mode,chainId:8453,requested:{intermediates,amount,targetBlock,gasReserveUsdc,beamWidth,parallelism},block,observedHead,startedAt:new Date(start).toISOString(),finishedAt:new Date(clock(now)).toISOString(),status:quoted===0?'unavailable':partial?'partial':'complete',
+  const partial=searchResult.status!=='complete'||(mode==='live'&&headLag>0n)||budgetExhausted||discoveryFailures.length>0||discovered.some(p=>p.status==='unavailable'&&p.reason!=='not_registered_at_block');
+  return {mode,chainId:8453,requested:{intermediates,amount,targetBlock,gasReserveUsdc,beamWidth,parallelism},block,observedHead,startedAt:new Date(start).toISOString(),finishedAt:new Date(clock(now)).toISOString(),headLagBlocks:String(headLag),liveAssessment:mode==='historical'?'historical_only':headLag===0n?'same_observed_head_unverified_execution':'withheld_head_advanced',status:quoted===0?'unavailable':partial?'partial':'complete',
    assetRegistry:intermediates.map(symbol=>({symbol,...INTERMEDIATES[symbol]})),rpcCalls:calls,rpcCallLimit:maxRpc,budgetExhausted,rpcScheduling:{parallelism,paceMs,peakInFlight:peak},uniqueQuoteRequests:quoteCache.size,discovery:discovered.map(brief),discoveryFailures,loanAvailability:loan,coverage:searchResult.coverage,routes,executable:false,
    notice:'Bounded dynamic three-leg exact-input graph beam search, not exhaustive or executable. Paths use distinct verified pools and actual chained outputs; skipped prefixes and unavailable quotes remain explicit. Only native USDC principal, explicit loan/gas evidence and a separately qualified local atomic simulation can support further testing. No wallet or trading.'};
  };

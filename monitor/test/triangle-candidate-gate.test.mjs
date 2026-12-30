@@ -28,6 +28,7 @@ function fixture({block=B,mode='live',a=BASE.weth,b=BASE.cbbtc,amountA=RAW_A,amo
     loanAvailability:{status:'observed_available',provider:'Aave V3',asset:BASE.usdc,
       active:true,paused:false,flashLoanEnabled:true,block:clone(block),availableLiquidityUnits:'2000000000'}
   };
+  if(mode==="live")candidate.observedHead=clone(block);
   return {candidate,options:{nowMs:NOW,verifiedPools:pools}};
 }
 function run(f){
@@ -270,4 +271,26 @@ test('malformed object does not throw or surface caller-provided error text',()=
   const out=classifyTriangleCandidate({get mode(){throw Error('must not propagate');}});
   assert.equal(out.status,'withheld');assert.equal(out.executable,false);
   assert.deepEqual(out.reasonCodes,['malformed_evidence']);
+});
+
+test('expanded fixed research assets classify without loosening legacy two-leg registry',async()=>{
+ const {TRIANGLE_INTERMEDIATES}=await import('../triangle-assets.mjs');
+ for(const symbol of ['cbETH','wstETH','rETH','bridgedDAI','bridgedUSDT']){
+  const a=TRIANGLE_INTERMEDIATES[symbol].address;
+  const old={number:'70000000',hash:B.hash,timestamp:'2025-12-01T00:00:00.000Z'};
+  const f=fixture({a,b:BASE.weth,mode:'historical',block:old});
+  f.candidate.observedHead={...B,hash:'0x'+'ef'.repeat(32)};
+  assert.equal(run(f).status,'historical_positive_estimate_only',symbol);
+  assert.equal(run(f).grossUsdcUnits,'8000000',symbol);
+ }
+});
+test('live triangle quotes require the final observed head and withhold advanced head even at same second',()=>{
+ const f=fixture();
+ delete f.candidate.observedHead;
+ withheld(f,'invalid_live_observed_head');
+ f.candidate.observedHead=clone(B);assert.equal(run(f).status,'positive_estimate_only');
+ f.candidate.observedHead={...B,number:(BigInt(B.number)+1n).toString(),hash:'0x'+'ef'.repeat(32)};
+ withheld(f,'live_head_advanced');
+ f.candidate.observedHead={...B,hash:'0x'+'ef'.repeat(32)};
+ withheld(f,'invalid_live_observed_head');
 });

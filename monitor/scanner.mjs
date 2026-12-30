@@ -14,7 +14,7 @@ const uniswap = new Interface(['function quoteExactInputSingle((address tokenIn,
 const aero = new Interface(['function getAmountsOut(uint256 amountIn,(address from,address to,bool stable,address factory)[] routes) view returns (uint256[] amounts)']);
 const aave = new Interface(['function FLASHLOAN_PREMIUM_TOTAL() view returns (uint128)']);
 const erc20 = new Interface(['function decimals() view returns (uint8)']);
-const permitted = new Set(['eth_chainId', 'eth_getBlockByNumber', 'eth_call', 'eth_getCode', 'eth_getTransactionReceipt']);
+const permitted = new Set(['eth_chainId', 'eth_getBlockByNumber', 'eth_call', 'eth_getCode', 'eth_getTransactionReceipt', 'eth_getLogs']);
 const MAX_AMOUNT = 100_000n * 1_000_000n;
 const MAX_BLOCK_AGE = 120;
 const MAX_RPC_RESPONSE_BYTES = 600_000;
@@ -81,6 +81,17 @@ export function createRpc(endpoint = BASE.rpc, fetchImpl = globalThis.fetch) {
   let nextId = 1;
   return async (method, params=[]) => {
     if (!permitted.has(method)) throw new Error('Non-read-only RPC method refused');
+    // Only exact block-hash, bounded address-filtered event reads. Never an
+    // unbounded block range, wildcard subscription, or arbitrary RPC method.
+    if(method==='eth_getLogs'){
+      const f=Array.isArray(params)&&params.length===1?params[0]:null;
+      if(!f||typeof f!=='object'||Array.isArray(f)||Object.keys(f).sort().join(',')!=='address,blockHash'||
+         typeof f.blockHash!=='string'||!/^0x[0-9a-f]{64}$/i.test(f.blockHash)||/^0x0+$/i.test(f.blockHash)||
+         !Array.isArray(f.address)||f.address.length<1||f.address.length>64||
+         !f.address.every(a=>typeof a==='string'&&/^0x[0-9a-f]{40}$/i.test(a)&&!/^0x0+$/i.test(a))||
+         new Set(f.address.map(a=>a.toLowerCase())).size!==f.address.length)
+        throw new Error('Bounded exact block-hash address filter required');
+    }
     const id=nextId++;
     let response;
     try {

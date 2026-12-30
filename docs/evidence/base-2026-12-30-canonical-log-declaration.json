@@ -1,0 +1,11 @@
+{
+  "purpose": "A bounded historical event-invalidation observation, not a live monitor or trade",
+  "sourceArchiveSHA256": "59ff2a723ee5d184535c19c5fb0029752cfc41947e5ceb512ebbd9d7bc349c36",
+  "anchorBlock": "77189766",
+  "anchorHash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+  "nextBlock": "77189767",
+  "filter": "Only the 39 registered factory-discovered pools recorded in the actual source archive, one exact block hash per request; no wildcard or range.",
+  "source": "Base public read-only HTTP, 500ms between completed requests, maximum 9 origin reads, no automatic retry",
+  "acceptance": "Exact contiguous parent/hash identity, final canonical rechecks and fresh head, valid ordered bounded log batches; demonstrate old quote key invalidation even if there are no watched logs.",
+  "limitations": "No proof of completeness beyond provider results. A missing event never establishes unchanged prices; all quote amounts must be requoted at a fresh canonical block."
+}

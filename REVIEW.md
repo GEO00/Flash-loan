@@ -459,3 +459,101 @@ Integrated verification for this checkpoint: 179 Node tests (48 new),
 60 local EVM tests and 16 legacy characterizations, 255 distinct passing
 checks. Build/local compile passed. No public transaction, funds, signer,
 deployment, actual new asset liquidity claim, or positive atomic settlement.
+
+## Expanded graph, canonical head correction and Morpho repayment research
+
+First predeclared expanded sample, WETH/cbETH, 1,000 native USDC,
+block 77189766 with same block hash and explicit 0.05 USDC gas reserve,
+beam width one. Actual public Base reads: 156 requests, 101.535 seconds,
+39 registered pools, 3,648 possible registered cycles. 2,682 pruned,
+939 blocked before closure, 27 closure attempts (22 completed, 5 failed).
+There were 11 failed quote attempts across all three hop stages.
+
+**Reproduced defect:** the expanded market registry accepted the five
+new documented assets, but the triangle arithmetic gate still had
+only the original four addresses. All 22 actual complete quote rows
+were correctly non-executable but incorrectly withheld with
+invalid_triangle_intermediates. The original raw report is kept unchanged,
+including the erroneous classifications, in the separate recorded
+evidence. The fixed gate now uses the same triangle-only registry; no
+two-leg or settlement allowlist widening. The new explicit historical
+fixture failed on the old gate and passed after correction, plus actual
+market-to-gate fixture with cbETH.
+
+Offline exact reclassification of the original 22 completed quotes,
+using the recorded final observation time and same-block factory
+registration, found all 22 non-positive after-cost estimates. Best
+gross −167.222091 USDC, best after observed Aave fee and supplied reserve
+−167.772091 USDC; counterfactual zero fee but same reserve −167.272091
+USDC. No positive result; no quote amounts or original classifications
+were overwritten or repeated over RPC. Combined with earlier 59,
+81 distinct completed historical triangle quotes across three completed
+samples at this fixed block are gross negative; one previously declared
+different graph failed, and three new expanded subgraphs remain unobserved.
+This is not an exhaustive search or a conclusion that arbitrage never exists.
+
+The offline archive analyzer independently checked the 59 original
+quotes, 17,100 possible cycles, 14,529 pruned, 2,503 blocked before closing,
+9 failed closures, and one unavailable report. It preserves the new
+sample's 22 original/current gate mismatches separately, refuses to rank
+those rows as original outputs, and detects malformed evidence and
+coverage. The root explicitly preserved and verified the offline
+correction in docs/evidence/base-2026-12-30-expanded-triangle-0-result.json.
+
+### Canonical 200 ms blocks, not retired Flashblocks
+
+Official [Base Denim migration guide](https://docs.base.org/upgrades/denim/migrate-from-flashblocks)
+describes canonical 200 ms blocks replacing Flashblocks from November 5,
+2026 and former Flashblocks WS endpoints shutting down November 19.
+[Subscriptions](https://docs.base.org/base-chain/api-reference/ethereum-json-rpc-api/eth_subscribe)
+require a WebSocket-capable provider or own node; public Base HTTP-only
+does not provide that connection. [Log query docs](https://docs.base.org/base-chain/api-reference/ethereum-json-rpc-api/eth_getLogs)
+support address filters and exact block hash. No pending/preconfirmation
+RPC or transaction subscription is introduced.
+
+Red/green test proved a live triangle previously accepted an estimate
+with no observed final head; now the observed head is mandatory and any
+head advancement withholds live assessment even if timestamp is the same
+whole second. Number/hash/time are compared, not timestamps alone.
+Report explicitly exposes head lag and withheld status. The legacy
+two-leg read-only gate remains unchanged, and neither gate is execution.
+
+Pure bounded canonical event invalidation tracks contiguous headers and
+ordered filtered logs, detects reorg, conflicting duplicate, gap,
+transport loss, removed/malformed log and capacity limits, and requires
+explicit re-anchor. A new head invalidates every quote key even when
+there are no observed events; dirty addresses can prioritize but not
+authorize reused prices. Same-block reanchor changes generation, so
+pre-disconnect keys remain invalid. No current WS stream or actual
+fast quote acquisition established.
+
+A predeclared small nine-read maximum historical canonical log
+observation (prior fixed graph 39 watched pools; two contiguous blocks)
+was attempted on the public Base endpoint after the actual expanded
+sample. It returned HTTP 429; the command stopped on the first error,
+no retry, no result or inferred absence of events. No further public
+RPC was attempted on this engineering pass. Source-only and local
+fixture coverage passes; actual log-event pipeline is unverified.
+See docs/evidence/base-2026-12-30-canonical-log-{declaration,result}.json.
+A dedicated read provider or own node with verified limits is a real
+prerequisite for production-latency experiments; do not evade rate limits.
+
+### Morpho principal-only local prototype
+
+Fixed documented Base addresses, contract and runtime chain 31337
+guards, exact callback lender/active request/nonce, exact incoming and
+outgoing principal, preserved probe/lender/owner token balances,
+exact approval consumed to zero, atomic failure on wrong or missing
+callback, replay, altered terms, short or excess delivery, fee attempt
+or remaining allowance. Dedicated mock at fixed local addresses verifies
+repayment without a swap or owner funds. Code-hash capture is an
+additional within-run boundary, not proof of deployed source identity.
+Actual Morpho fork repayment, actual route-specific settlement, measured
+Base fee and real profitable execution are not demonstrated.
+
+Integrated checkpoint verification: 204 Node tests (25 new), 69 local EVM
+tests (9 new), 16 legacy characterizations = **289 distinct passed tests**.
+Build compiled two newly integrated Solidity source files and syntax
+validation passed. The contributor also ran a separate synthetic non-fork
+wrong-chain deployment rejection; not double counted. No funds, external
+signer, real loan, public/testnet transaction or deployment.

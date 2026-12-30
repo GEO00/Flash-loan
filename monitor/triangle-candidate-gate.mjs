@@ -17,11 +17,12 @@
  * (injectable only for deterministic tests); historical mode never substitutes
  * a historical clock for now. All results are expressly non-executable.
  */
-// Reuse the reviewed asset/address allowlist from the independent two-leg
-// classifier; do not manufacture a shortened two-leg record from a triangle.
+// Triangle research and its arithmetic gate share one fixed asset registry.
+// The two-leg lender/settlement registry remains unchanged.
 import { CANDIDATE_GATE_CONSTANTS } from './candidate-gate.mjs';
+import { TRIANGLE_INTERMEDIATES } from './triangle-assets.mjs';
 const C=CANDIDATE_GATE_CONSTANTS;
-const INTERMEDIATES=new Set([C.weth,C.cbbtc,C.eurc,C.usdbc]);
+const INTERMEDIATES=new Set(Object.values(TRIANGLE_INTERMEDIATES).map(x=>x.address.toLowerCase()));
 const U256=(1n<<256n)-1n, MAX_PRINCIPAL=100_000n*1_000_000n;
 const MAX_BLOCK_NUMBER=BigInt(Number.MAX_SAFE_INTEGER);
 const MAX_FRESHNESS=120_000, FUTURE_TOLERANCE=15_000;
@@ -141,6 +142,14 @@ function classify(candidate,options){
   if(expected===null)return reject('invalid_block');
   if(mode==='live'){
     if(!fresh(expected.time,nowMs,maxAge))return reject('stale_or_future_live_block');
+    // A recent timestamp is not a current canonical head. Base's 200 ms
+    // blocks can share a whole-second timestamp. Match number/hash/time
+    // against the final head, or withhold the live assessment.
+    const head=blockId(candidate.observedHead,true);
+    if(head===null||!fresh(head.time,nowMs,maxAge)||head.number<expected.number||
+       head.time<expected.time||(head.number===expected.number&&(head.idHash!==expected.idHash||head.time!==expected.time))||
+       (head.number>expected.number&&head.idHash===expected.idHash))return reject('invalid_live_observed_head');
+    if(head.number>expected.number)return reject('live_head_advanced');
   }else{
     const head=blockId(candidate.observedHead,true);
     if(head===null||!fresh(head.time,nowMs,maxAge)||expected.number>=head.number||

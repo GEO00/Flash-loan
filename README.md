@@ -194,3 +194,34 @@ Sourcify runtime metadata against a pinned observed bytecode hash:
 The actual stored runtime was matched to the historical observed hash,
 including reported immutable/metadata transformations. This is not
 an independent compiler rebuild, security audit, or successful loan.
+
+Inspect the recorded historical triangle archive offline with
+`npm run triangle:analyze -- docs/evidence/base-2026-12-30-triangle-result.json`.
+It verifies exact quote continuity, coverage denominators, and archived
+versus current diagnostic classification. A mismatch is surfaced, not
+silently rewritten or ranked. The zero-fee column is counterfactual,
+not a Morpho loan-availability assertion.
+
+**Live triangle safety:** recent timestamps alone no longer qualify an
+assessment. The final observed canonical block must match the entire
+pinned block identity, including number and hash. If a later Base block
+arrives (even within the same second), the live assessment is withheld.
+Raw quote legs remain a historical investigation artifact. This does not
+make the public endpoint suitable for real-time execution.
+
+Base's official Denim migration retired Flashblocks and the prior WS
+endpoints. The new pure canonical invalidation component handles ordered
+block/log observations, sequence gaps, reorgs, transport loss and bounded
+coalescing. Dirty pool hints only prioritize work; **every new head
+invalidates all old quote amounts**, even with no events. No WS feed
+or real-time throughput is established. The fixed historical test
+`npm run canonical:observe` was predeclared and stopped at HTTP 429;
+do not retry it automatically. A documented dedicated read provider
+or owned node is needed for production-oriented low-latency validation.
+
+The fixed-address **local-only** Morpho repayment probe exercises the
+documented callback shape, exact fee-free principal repayment, retained
+balances and zero remaining allowance in synthetic local EVM fixtures.
+It does not execute a swap or prove an actual Morpho loan; any future
+real-state disposable fork must independently recheck source/runtime
+identity and use a local development account only.
