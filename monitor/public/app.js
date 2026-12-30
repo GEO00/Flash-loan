@@ -276,6 +276,51 @@ function renderTriangleSample(sample,blockNumber,blockTimestamp){
   article.append(details);
   return article;
 }
+function renderSixFamilyReview(data,blockNumber,blockTimestamp,originalQuotes){
+  const section=el('section','','six-family-review');
+  section.append(el('h3','Expanded six-family search'));
+  const c=data?.counts;
+  const valid=data?.mode==='historical_six_family_comparison'&&data.graphProfile==='base-historical-six-family-v1'&&
+    data.executable===false&&data.blockNumber===blockNumber&&data.blockTimestamp===blockTimestamp&&
+    data.amountUsdc==='100'&&Array.isArray(data.assetPair)&&data.assetPair.join('/')==='WETH/cbBTC'&&
+    c&&['possibleCycles','prunedCycles','blockedCycles','attemptedClosures','quotedCycles','failedClosures','repeated','additional','conflicting','grossPositive'].every(k=>countValue(c[k]))&&
+    c.possibleCycles===c.prunedCycles+c.blockedCycles+c.attemptedClosures&&c.attemptedClosures===c.quotedCycles+c.failedClosures&&
+    c.quotedCycles===c.repeated+c.additional+c.conflicting&&c.conflicting===0&&c.grossPositive===0&&c.additional===2&&c.repeated<=originalQuotes&&
+    countValue(data.requestCount)&&countValue(data.elapsedMs)&&data.elapsedMs>0&&
+    rawUsdc(data.bestGrossUsdcUnits)&&rawUsdc(data.bestNetUsdcUnits)&&BigInt(data.bestGrossUsdcUnits)<0n&&
+    BigInt(data.bestNetUsdcUnits)<=BigInt(data.bestGrossUsdcUnits)&&
+    Array.isArray(data.additionalPaths)&&data.additionalPaths.length===c.additional&&c.additional<=10&&
+    data.additionalPaths.every(r=>validBestPath(r.bestPath)&&r.bestPath.venueOrder.includes('uniswap-v2')&&
+      [r.grossUsdcUnits,r.netUsdcUnits,r.zeroFeeWithGasUsdcUnits].every(rawUsdc)&&BigInt(r.grossUsdcUnits)<0n&&
+      BigInt(r.netUsdcUnits)<=BigInt(r.zeroFeeWithGasUsdcUnits)&&BigInt(r.zeroFeeWithGasUsdcUnits)<=BigInt(r.grossUsdcUnits))&&
+    [data.source,data.baselineSource].every(v=>typeof v==='string'&&/^[a-zA-Z0-9_.-]{1,160}\.json$/.test(v))&&
+    [data.sourceSHA256,data.baselineSHA256].every(v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v))&&
+    typeof data.notice==='string'&&data.notice.length<1500;
+  if(!valid){section.append(el('p','Expanded archived comparison unavailable. Prior results are unchanged.','quiet'));return section;}
+  section.append(el('p','WETH / cbBTC · 100 USDC · same historical block · partial coverage','quiet'));
+  const counts=el('div','','triangle-rollup');
+  counts.append(metric('Repeated exactly',String(c.repeated)),metric('Additional paths',String(c.additional)),metric('Gross-positive',String(c.grossPositive)));
+  section.append(counts,el('p',c.quotedCycles+' total expanded quotes; repeats are not added to the original '+originalQuotes+'. Both additional paths lost money before costs.','triangle-result-note'));
+  const metrics=el('div','','triangle-money');
+  metrics.append(metric('Best gross',rawUnitText(data.bestGrossUsdcUnits),'negative'),metric('Best net estimate',rawUnitText(data.bestNetUsdcUnits),'negative'),
+    metric('Recorded read duration',(data.elapsedMs/1000).toFixed(3)+' s'));
+  section.append(metrics,el('p',data.requestCount+' historical RPC reads. This is measured archive acquisition, not live execution speed.','quiet'));
+  const details=el('details','','triangle-details');details.append(el('summary','Compare additional paths & evidence'));
+  for(const row of data.additionalPaths){
+    const route=el('div','','triangle-path');
+    route.append(el('strong',row.bestPath.tokenOrder.join(' → ')),el('p',row.bestPath.venueOrder.join(' → '),'quiet'));
+    const money=el('div','','triangle-money');money.append(metric('Gross',rawUnitText(row.grossUsdcUnits),'negative'),
+      metric('Net estimate',rawUnitText(row.netUsdcUnits),'negative'),metric('Zero loan fee · with gas',rawUnitText(row.zeroFeeWithGasUsdcUnits),'negative'));
+    route.append(money);const pools=el('ol','','triangle-pools');
+    for(const pool of row.bestPath.poolIds){const li=el('li');li.append(el('code',pool));pools.append(li);}
+    route.append(pools);details.append(route);
+  }
+  const coverage=el('div','','triangle-counts');
+  for(const [label,k] of [['Possible','possibleCycles'],['Pruned','prunedCycles'],['Blocked','blockedCycles'],['Attempted closures','attemptedClosures'],['Quoted','quotedCycles'],['Failed closures','failedClosures']])coverage.append(coverageCell(label,c[k]));
+  details.append(coverage,el('p',data.notice,'quiet'),el('p','Expanded archive: '+data.source,'quiet'),el('code',data.sourceSHA256),
+    el('p','Baseline archive: '+data.baselineSource,'quiet'),el('code',data.baselineSHA256));
+  section.append(details);return section;
+}
 function renderTriangleReview(data){
   if(!validTriangleReview(data))throw Error('Invalid historical path review');
   triangleBlock.replaceChildren(el('strong','Block '+data.blockNumber),timeNode(data.blockTimestamp));
@@ -287,6 +332,7 @@ function renderTriangleReview(data){
   triangleEl.append(summary);
   if(allNegative)triangleEl.append(el('p','All '+total.quotedCycles+' recorded quotes had negative gross spread, before loan fees and execution costs.','triangle-result-note'));
   else triangleEl.append(el('p','Gross-positive counts describe recorded quotes only, not executable opportunities or realized profit.','triangle-result-note'));
+  if(Object.hasOwn(data,'sixFamily'))triangleEl.append(renderSixFamilyReview(data.sixFamily,data.blockNumber,data.blockTimestamp,total.quotedCycles));
   for(const sample of data.samples)triangleEl.append(renderTriangleSample(sample,data.blockNumber,data.blockTimestamp));
   const limits=el('details','','triangle-details triangle-limits');limits.append(el('summary','Research limitations'),el('p',data.notice));
   triangleEl.append(limits);

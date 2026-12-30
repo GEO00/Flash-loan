@@ -2,6 +2,7 @@
 // from HTTP, no prices generated, no trade or live opportunity projection.
 import {open} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {analyzeSixFamilyArchive} from './triangle-six-family-analysis.mjs';
 import {analyzeTriangleArchive} from './triangle-analysis.mjs';
 import {TRIANGLE_INTERMEDIATES} from './triangle-assets.mjs';
 import {BASE} from './scanner.mjs';
@@ -11,6 +12,7 @@ const FILES=Object.freeze([
  {name:'base-2026-12-30-triangle-result.json',sha:'9964e04c61553901fbcd8feb7244209d9a4690d4f3c1a6a606b3577c7cba7e46'},
  {name:'base-2026-12-30-expanded-triangle-0-result.json',sha:'59ff2a723ee5d184535c19c5fb0029752cfc41947e5ceb512ebbd9d7bc349c36'}
 ]);
+const SIX_FILE=Object.freeze({name:'base-2026-12-30-six-family-result.json',sha:'cf800fc31ab9735fe125bfc387e40511794628bdff726ea3cbfe36d997cd0701'});
 const fail=()=>{throw Error('Historical triangle review evidence invalid or unavailable');};
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const signed=x=>typeof x==='string'&&/^-?(?:0|[1-9][0-9]{0,77})$/.test(x);
@@ -90,6 +92,45 @@ function buildExpanded(archive,source){
  });
  return observed(archive.report,analysis,rows,analysis.assessmentMismatches.length,source);
 }
+// Separately scoped observation, never added to the original denominator.
+// Failure of the optional archive must not invalidate the prior record.
+export function buildSixFamilyReview(archive,prior){
+ const a=analyzeSixFamilyArchive(archive,prior),s=a.sample,c=a.comparison;
+ if(s.status!=='analyzed'||c.status!=='compared'||a.executable!==false||
+    s.block.number!==PIN||s.block.hash!==HASH||s.block.timestamp!==TIME||
+    !eq(s.requested.intermediates,['WETH','cbBTC'])||s.requested.amount!=='100'||
+    c.baselineQuoted!==30||c.exactRepeated!==30||c.unseenPaths!==2||c.samePathDifferentFlow!==0||
+    c.v2Quoted!==2||s.validQuoted!==32||s.outcomes.some(o=>BigInt(o.grossUsdcUnits)>=0n)||
+    !Array.isArray(archive.requests)||archive.requests.length!==archive.requestCount||
+    archive.requestCount!==186||archive.requests.some(r=>r.httpStatus!==200))fail();
+ const started=Date.parse(archive.startedAt),finished=Date.parse(archive.finishedAt);
+ if(!Number.isSafeInteger(started)||!Number.isSafeInteger(finished)||finished-started!==123214)fail();
+ const rows=c.rows.filter(r=>r.category==='not_observed_in_baseline').map(r=>{
+  const o=s.outcomes.find(x=>x.index===r.index);
+  if(!o||!r.includesV2)fail();
+  const bestPath={tokenOrder:r.tokenOrder.map(x=>symbols.get(x.toLowerCase())),
+   venueOrder:r.flow.map(x=>x.venue),poolIds:r.poolIds};
+  if(bestPath.tokenOrder.some(x=>!x))fail();
+  return {bestPath,grossUsdcUnits:o.grossUsdcUnits,netUsdcUnits:o.afterObservedAaveFeeAndGasReserveUnits,
+    zeroFeeWithGasUsdcUnits:o.counterfactualZeroLoanFeeWithGasReserveUnits};
+ });
+ const cov=s.coverage;
+ if(cov.possibleCycles!==cov.unsearchedCycles+cov.blockedBeforeClosingCycles+cov.attemptedClosures||
+    cov.attemptedClosures!==cov.quotedCycles+cov.failedClosures||rows.length!==2)fail();
+ return {mode:'historical_six_family_comparison',graphProfile:a.graphProfile,executable:false,
+  blockNumber:PIN,blockTimestamp:TIME,amountUsdc:s.requested.amount,assetPair:s.requested.intermediates,
+  elapsedMs:finished-started,requestCount:archive.requestCount,startedAt:archive.startedAt,finishedAt:archive.finishedAt,
+  source:SIX_FILE.name,sourceSHA256:SIX_FILE.sha,baselineSource:FILES[0].name,baselineSHA256:FILES[0].sha,
+  counts:{possibleCycles:cov.possibleCycles,prunedCycles:cov.unsearchedCycles,blockedCycles:cov.blockedBeforeClosingCycles,
+    attemptedClosures:cov.attemptedClosures,quotedCycles:cov.quotedCycles,failedClosures:cov.failedClosures,
+    repeated:c.exactRepeated,additional:c.unseenPaths,conflicting:c.samePathDifferentFlow,grossPositive:s.positiveCounts.grossUsdcUnits.positive},
+  bestGrossUsdcUnits:max(s.outcomes,'grossUsdcUnits'),bestNetUsdcUnits:max(s.outcomes,'afterObservedAaveFeeAndGasReserveUnits'),
+  additionalPaths:rows,notice:'Same historical block and principal; 30 identical paths are repeats, not new observations. Two paths were not observed in the incomplete baseline. Gas is a reserve assumption. No live, exhaustive or executable opportunity.'};
+}
+async function readSixFamilyReview(prior){
+ try{return buildSixFamilyReview(await readFixed(SIX_FILE),prior);}
+ catch{return null;}
+}
 export async function readTriangleReview(){
  const [prior,expanded]=await Promise.all(FILES.map(readFixed));
  const groups=[...buildPrevious(prior,FILES[0].name),buildExpanded(expanded,FILES[1].name)];
@@ -97,6 +138,7 @@ export async function readTriangleReview(){
  const total={completedSamples:samples.filter(x=>x.status!=='unavailable').length,unavailableSamples:samples.filter(x=>x.status==='unavailable').length,
   quotedCycles:samples.reduce((n,x)=>n+x.quotedCycles,0),grossPositiveCount:groups.reduce((n,g)=>n+g.grossPositive,0)};
  if(total.completedSamples!==3||total.unavailableSamples!==1||total.quotedCycles!==81||total.grossPositiveCount!==0)fail();
- return {mode:'historical_triangle_review',chainId:8453,blockNumber:PIN,blockTimestamp:TIME,samples,total,executable:false,
+ const sixFamily=await readSixFamilyReview(prior);
+ return {mode:'historical_triangle_review',sixFamily,chainId:8453,blockNumber:PIN,blockTimestamp:TIME,samples,total,executable:false,
  notice:'Historical exact quotes only, not live, not exhaustive, not atomic settlement. No gross-positive quote in these recorded samples. Gas reserve is an assumption; zero-fee value is a sensitivity estimate, not verified loan eligibility. Original gate mismatch remains visible.'};
 }

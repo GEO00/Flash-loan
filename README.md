@@ -278,3 +278,9 @@ The first six-family historical graph actually ran on Base. The offline
 audit verified 32 completed paths (30 exact repeats of prior observations;
 two additional V2 paths). All were gross-negative; no profit or
 execution evidence. [Recorded sample](docs/evidence/base-2026-12-30-six-family-result.json).
+
+The local dashboard's **Dynamic paths** section now presents the expanded
+six-family sample separately from the original 81 quoted cycles. Expand the
+comparison to inspect both newly observed Uniswap V2 paths, pool identifiers,
+estimated costs, coverage and source hashes. The 30 exact repeats are not
+counted as new paths. Reloading the archive does not request Base.

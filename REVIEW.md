@@ -757,3 +757,23 @@ candidate, public transaction, wallet or real funds. Real-time search
 is still not established: 123 seconds far exceeds canonical Base
 head cadence. Continue offline until sufficient provider cooldown;
 no more broad public queries within this window.
+
+### 2026-12-30 — historical expanded graph dashboard
+
+`GET /api/triangle-review` retains the original 81-cycle denominator and
+adds an independently hash-checked, optional `sixFamily` projection.
+It recomputes the validated named-profile comparison against the fixed prior
+archive; a missing or invalid optional archive does not hide the prior summary.
+The dashboard distinguishes 30 exact repeats and two additional negative V2
+paths, the original 81 quotes, and the 186 actual historical RPC reads in
+123.214 seconds. It exposes original pool order, exact USDC gross/net/zero-fee
+sensitivity, separate search coverage and both source hashes. This is not a
+new observation, live speed measurement, or executable opportunity.
+No public RPC calls, live trades, deployment or new market data in this change.
+
+Verification: the two API regression checks bind the exact named sample and
+reject a changed block, request status or timing. Actual archived JSON DOM
+tests cover the old/new denominator and optional comparison failure/recovery.
+The localhost Chromium interaction checks at 390 and 1440 CSS pixels expand
+both additional paths, inspect exact values and source hashes, reload the
+record, and assert no horizontal overflow or external or scan requests.

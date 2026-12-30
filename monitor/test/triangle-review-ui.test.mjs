@@ -132,9 +132,21 @@ if(process.env.FLASH_TRIANGLE_REVIEW_JSON)test('actual archived API summary rend
  const {ids}=await load(payload),section=ids.get('#triangle-review');
  assert.match(ids.get('#triangle-status').textContent,/3 completed observations, 1 unavailable/);
  assert.match(section.textContent,/All 81 recorded quotes had negative gross spread/);
- assert.equal(elements(section,n=>n.className==='triangle-path').length,3);
+ assert.equal(elements(section,n=>n.className==='triangle-path').length,5);
+ assert.match(section.textContent,/32 total expanded quotes; repeats are not added to the original 81/);
  assert.match(section.textContent,/USDC → cbETH → WETH → USDC/);
  assert.match(section.textContent,/pancakeswap-v3/);
  assert.match(section.textContent,/Best net · reclassified-167\.772091 USDC/);
  assert.match(section.textContent,/Original stored assessment mismatch: 22 route/);
+});
+
+if(process.env.FLASH_TRIANGLE_REVIEW_JSON)test('actual expanded archive invalid or absent does not conceal the original results',async()=>{
+ const payload=JSON.parse(await readFile(process.env.FLASH_TRIANGLE_REVIEW_JSON,'utf8'));
+ const {ids,change}=await load(payload),section=ids.get('#triangle-review');
+ for(const changeData of [x=>x.sixFamily=null,x=>x.sixFamily.counts.additional=32,x=>x.sixFamily.executable=true]){
+  const bad=structuredClone(payload);changeData(bad);change(bad);await ids.get('#triangle-refresh').click();await settle();
+  assert.match(section.textContent,/Expanded archived comparison unavailable/);
+  assert.match(section.textContent,/All 81 recorded quotes/);
+  assert.doesNotMatch(section.textContent,/123.214 s/);
+ }
 });

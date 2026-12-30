@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readTriangleReview} from '../triangle-review.mjs';
+import {readFile} from 'node:fs/promises';
+import {readTriangleReview,buildSixFamilyReview} from '../triangle-review.mjs';
 import {makeServer} from '../server.mjs';
 test('actual archive summary preserves exact amounts, denominators, unavailable and corrected mismatch',async()=>{
  const r=await readTriangleReview();
@@ -36,4 +37,24 @@ test('archive error is unavailable, never a fake empty or private error leak',as
  await new Promise(resolve=>s.listen(0,'127.0.0.1',resolve));t.after(()=>s.close());
  const resp=await fetch('http://127.0.0.1:'+s.address().port+'/api/triangle-review');
  assert.equal(resp.status,503);assert.deepEqual(await resp.json(),{error:'Historical triangle review unavailable'});
+});
+
+test('actual named profile independent denominator and exact new path costs',async()=>{
+ const {total,sixFamily:s}=await readTriangleReview();
+ assert.equal(total.quotedCycles,81);
+ assert.deepEqual(s.counts,{possibleCycles:10240,prunedCycles:8816,blockedCycles:1388,attemptedClosures:36,quotedCycles:32,failedClosures:4,repeated:30,additional:2,conflicting:0,grossPositive:0});
+ assert.equal(s.elapsedMs,123214);assert.equal(s.requestCount,186);
+ assert.equal(s.executable,false);
+ assert.deepEqual(s.additionalPaths.map(x=>x.grossUsdcUnits),['-7022567','-614146']);
+ assert.deepEqual(s.additionalPaths.map(x=>x.netUsdcUnits),['-7122567','-714146']);
+ assert.deepEqual(s.additionalPaths.map(x=>x.zeroFeeWithGasUsdcUnits),['-7072567','-664146']);
+ assert.ok(s.additionalPaths.every(x=>x.bestPath.venueOrder.includes('uniswap-v2')));
+});
+test('named archive refuses tampered timing, response status, or incompatible block',async()=>{
+ // The test lives in monitor/test; use explicit root-relative URLs.
+ const [a,b]=await Promise.all(['base-2026-12-30-six-family-result.json','base-2026-12-30-triangle-result.json'].map(async n=>JSON.parse(await readFile(new URL('../../docs/evidence/'+n,import.meta.url)))));
+ assert.equal(buildSixFamilyReview(a,b).counts.additional,2);
+ for(const mutate of [x=>x.finishedAt='2026-12-30T14:19:13.000Z',x=>x.requests[0].httpStatus=429,x=>x.report.block.hash='0x'+'1'.repeat(64)]){
+  const bad=structuredClone(a);mutate(bad);assert.throws(()=>buildSixFamilyReview(bad,b));
+ }
 });
