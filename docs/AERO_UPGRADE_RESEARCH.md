@@ -242,3 +242,11 @@ provider is available, respect the bounded public observation schedule
 and stop on a limit without retry. Existing archive analysis is scoped
 to the original profile; a separate validated analysis will be needed
 for actual six-family reports.
+
+The six-family sample is now observed at the exact declared Base block:
+186 successful public HTTP reads, 32 completed quotes including 30 exact
+previous raw-flow repeats and two additional negative V2 paths. The
+new named offline analyzer checks scope/coverage and never merges the
+prior archive denominator. See REVIEW.md for exact counts, costs and
+limitations. No further public RPC in this research pass. Modern Aero
+runtime identity and precise quote semantics remain separate and unverified.

@@ -715,3 +715,45 @@ Final integrated 243 Node +69 local EVM +16 legacy =328 distinct
 passing checks; build passed. No contract/settlement or wallet changes,
 no new public requests beyond the 10 actual V2 reference reads. No
 profitable route or production execution.
+
+### 2026-12-30 14:19 UTC — actual first six-family historical graph
+
+Ran the frozen 100 USDC WETH/cbBTC sample exactly once at block 77,189,766
+and declared hash, width 1, 500 ms serial pacing, 0.05 USDC gas reserve
+assumption. 186 actual HTTP 200 reads in 123.214 seconds, no retries.
+The [compact actual result](docs/evidence/base-2026-12-30-six-family-result.json)
+SHA-256 cf800fc31ab9735fe125bfc387e40511794628bdff726ea3cbfe36d997cd0701
+is numerically and structurally identical to raw recorded JSON SHA-256
+ee90e0bda7953c1bbbc42694b372bdb90e4136267f2e4e9f109bc1b46924735f.
+The offline analyzer's normalized output independently matches across raw
+and compact serialization (only input source hash differs).
+
+52 registered pools, 8 unavailable, zero discovery failures; 10,240
+possible simple cycles, 8,816 pruned, 1,388 blocked before closure,
+36 attempted closures, 32 completed, 4 failed closures; 104 logical
+quote attempts and 14 failed quote attempts. Overall partial, not
+exhaustive. Of the 32 completed quotes, 30 exactly repeat the original
+same-block/size ordered pool paths and raw flows, zero same-path flow
+differences, two previously unobserved paths include V2. These are
+additional observed paths relative to an incomplete old beam search, not
+new market opportunities or a new sample time.
+
+All 32 lose value before fees; best gross −0.025354 USDC,
+after observed Aave fee and assumed gas reserve −0.125354 USDC;
+zero-loan-fee counterfactual still −0.075354 USDC. Two additional V2
+closures gross −7.022567 and −0.614146 USDC, respectively. Old 81
+completed triangle quotes remain preserved; only two additional path
+observations, not 32 new market observations.
+
+New separate `npm run triangle:six-family:analyze -- docs/evidence/base-2026-12-30-six-family-result.json docs/evidence/base-2026-12-30-triangle-result.json`
+validates named registry/factory binding, exact flow and per-permutation
+coverage, historical provenance and categorical repeated vs previously
+unobserved path counts. Old default archive analysis explicitly rejects
+named profile evidence (old data/denominator unchanged). Conflict
+suspends rankings. Independent 12/12 focused/legacy tests passed;
+integrated 248 Node +69 local EVM +16 legacy characterization =333
+passing distinct tests; build passed. No actual atomic settlement
+candidate, public transaction, wallet or real funds. Real-time search
+is still not established: 123 seconds far exceeds canonical Base
+head cadence. Continue offline until sufficient provider cooldown;
+no more broad public queries within this window.

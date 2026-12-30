@@ -273,3 +273,8 @@ it adds documented Uniswap V2 discovery after a successful single actual
 same-block compatibility quote. The expanded graph itself remains
 fixture-tested only; the default five-family graph and execution
 boundaries are unchanged. See [the pinned sample declaration](docs/evidence/base-2026-12-30-six-family-declaration.json).
+
+The first six-family historical graph actually ran on Base. The offline
+audit verified 32 completed paths (30 exact repeats of prior observations;
+two additional V2 paths). All were gross-negative; no profit or
+execution evidence. [Recorded sample](docs/evidence/base-2026-12-30-six-family-result.json).
