@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node monitor/server.mjs",
     "install:all": "node monitor/legacy-disabled.mjs",
-    "build": "node --check monitor/scanner.mjs && node --check monitor/server.mjs && node --check monitor/history.mjs && node --check monitor/watch.mjs && node --check monitor/fork-proof.mjs && node --check monitor/replay.mjs && node --check monitor/costs.mjs && node --check monitor/cost-cli.mjs && node --check monitor/explore.mjs && node --check monitor/market-matrix.mjs && node --check monitor/campaign.mjs && node --check monitor/loan-availability.mjs && node --check monitor/candidate-gate.mjs && node --check monitor/fork-candidate.mjs && node --check monitor/public/app.js && hardhat compile --config hardhat.local.config.ts",
+    "build": "node --check monitor/scanner.mjs && node --check monitor/server.mjs && node --check monitor/history.mjs && node --check monitor/watch.mjs && node --check monitor/fork-proof.mjs && node --check monitor/replay.mjs && node --check monitor/costs.mjs && node --check monitor/cost-cli.mjs && node --check monitor/explore.mjs && node --check monitor/market-matrix.mjs && node --check monitor/campaign.mjs && node --check monitor/loan-availability.mjs && node --check monitor/candidate-gate.mjs && node --check monitor/fork-candidate.mjs && node --check monitor/triangle-market.mjs && node --check monitor/triangle-search.mjs && node --check monitor/triangle-candidate-gate.mjs && node --check monitor/public/app.js && hardhat compile --config hardhat.local.config.ts",
     "start": "node monitor/server.mjs",
     "compile": "hardhat compile",
     "test": "npm run test:monitor && npm run test:local && npm run test:legacy",
@@ -27,7 +27,8 @@
     "explore": "node monitor/explore.mjs",
     "matrix": "node monitor/market-matrix.mjs",
     "campaign": "node monitor/campaign.mjs",
-    "test:fork:candidate": "hardhat compile --config hardhat.local.config.ts && node monitor/fork-candidate.mjs"
+    "test:fork:candidate": "hardhat compile --config hardhat.local.config.ts && node monitor/fork-candidate.mjs",
+    "triangle": "node monitor/triangle-market.mjs"
   },
   "dependencies": {
     "@aave/core-v3": "^1.18.0",

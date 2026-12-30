@@ -1,0 +1,136 @@
+import {pathToFileURL} from 'node:url';
+import {Interface,getAddress,ZeroAddress} from 'ethers';
+import {BASE,createRpc,parseAmount} from './scanner.mjs';
+import {INTERMEDIATES} from './market-matrix.mjs';
+import {uniswapVenue,aerodromeVenue} from './venues/core.mjs';
+import {slipstreamVenue} from './venues/slipstream.mjs';
+import {pancakeVenue} from './venues/pancake.mjs';
+import {sushiVenue} from './venues/sushi.mjs';
+import {observeLoanAvailability} from './loan-availability.mjs';
+import {searchTriangles} from './triangle-search.mjs';
+import {classifyTriangleCandidate} from './triangle-candidate-gate.mjs';
+
+const VENUES=Object.freeze([uniswapVenue,aerodromeVenue,slipstreamVenue,pancakeVenue,sushiVenue]);
+const USDC={address:BASE.usdc,decimals:6};
+const U256=(1n<<256n)-1n;
+const MAX_AGE=120000;
+export const MAX_TRIANGLE_RPC=280;
+const quantity=/^0x(?:0|[1-9a-f][0-9a-f]*)$/i;
+const hash=/^0x[0-9a-f]{64}$/i;
+const tokenAbi=new Interface(['function decimals() view returns(uint8)']);
+const addr=a=>getAddress(a).toLowerCase();
+function blockInfo(raw){
+ if(!raw||typeof raw.number!=='string'||!quantity.test(raw.number)||typeof raw.timestamp!=='string'||!quantity.test(raw.timestamp)||typeof raw.hash!=='string'||!hash.test(raw.hash)||/^0x0+$/.test(raw.hash))throw Error('Invalid block metadata');
+ const n=BigInt(raw.number),s=BigInt(raw.timestamp);if(n<=0n||n>BigInt(Number.MAX_SAFE_INTEGER)||s>8640000000000n)throw Error('Invalid block metadata');
+ return {number:n.toString(),tag:'0x'+n.toString(16),hash:raw.hash.toLowerCase(),timestamp:new Date(Number(s)*1000).toISOString()};
+}
+function clock(now){const n=now();if(!Number.isSafeInteger(n)||n<0||n>8.64e15)throw Error('Invalid clock');return n;}
+function current(b,t){const age=t-Date.parse(b.timestamp);if(age< -15000||age>MAX_AGE)throw Error('Live block stale or invalid');}
+function sameBlock(a,b){return a.number===b.number&&a.hash===b.hash&&a.timestamp===b.timestamp;}
+function blockNumber(value){if(typeof value!=='string'||!/^[1-9]\d{0,15}$/.test(value)||BigInt(value)>BigInt(Number.MAX_SAFE_INTEGER))throw Error('Invalid historical block');return value;}
+function precision(raw,n){if(typeof raw!=='string'||!/^0x[0-9a-f]{64}$/i.test(raw))throw Error('Malformed token precision');const [x]=tokenAbi.decodeFunctionResult('decimals',raw);if(x!==BigInt(n)||tokenAbi.encodeFunctionResult('decimals',[x]).toLowerCase()!==raw.toLowerCase())throw Error('Unexpected token precision');}
+function brief(p){return {address:p.address,venue:p.venue,id:p.id,label:p.label,token0:p.token0,token1:p.token1,status:p.status,...(p.reason?{reason:p.reason}:{})};}
+
+// Test seam only; user-facing CLI binds the fixed reviewed registry below.
+export function makeTriangleMarket({venues,loanReader,search,classify,maxRpc=MAX_TRIANGLE_RPC}){
+ if(!Array.isArray(venues)||venues.length<1||venues.length>5||new Set(venues.map(v=>v.id)).size!==venues.length||typeof loanReader!=='function'||typeof search!=='function'||typeof classify!=='function'||!Number.isInteger(maxRpc)||maxRpc<3||maxRpc>MAX_TRIANGLE_RPC)throw Error('Invalid internal graph registry');
+ return async function run({intermediates=['WETH','cbBTC'],amount='100',targetBlock=null,gasReserveUsdc=null,rpc=createRpc(process.env.BASE_RPC_URL),paceMs=300,beamWidth=1,now=Date.now}={}){
+  if(!Array.isArray(intermediates)||intermediates.length!==2||new Set(intermediates).size!==2||!intermediates.every(s=>typeof s==='string'&&Object.hasOwn(INTERMEDIATES,s)))throw Error('Choose two distinct approved intermediates');
+  if(!Number.isInteger(beamWidth)||beamWidth<1||beamWidth>2||!Number.isInteger(paceMs)||paceMs<0||paceMs>5000||typeof rpc!=='function')throw Error('Invalid search settings');
+  const input=parseAmount(amount),gas=gasReserveUsdc===null?null:parseAmount(gasReserveUsdc,'gas reserve',true);
+  if(targetBlock!==null)blockNumber(targetBlock);
+  const mode=targetBlock===null?'live':'historical',start=clock(now);
+  let calls=0,budgetExhausted=false;
+  const read=async(method,params=[],final=false)=>{
+   if(!['eth_chainId','eth_getBlockByNumber','eth_call'].includes(method))throw Error('Read-only methods only');
+   // Reserve exact pinned-block and fresh-head rechecks even if search exhausts.
+   if(calls>=maxRpc-(final?0:2)){budgetExhausted=true;throw Error('Triangle RPC budget exhausted');}
+   if(calls&&paceMs)await new Promise(r=>setTimeout(r,paceMs));
+   calls++;return rpc(method,params);
+  };
+  if(await read('eth_chainId')!=='0x2105')throw Error('Wrong network: Base required');
+  const startHead=blockInfo(await read('eth_getBlockByNumber',['latest',false]));current(startHead,clock(now));
+  const block=targetBlock===null?startHead:blockInfo(await read('eth_getBlockByNumber',['0x'+BigInt(targetBlock).toString(16),false]));
+  if(targetBlock!==null&&(block.number!==targetBlock||BigInt(block.number)>=BigInt(startHead.number)||Date.parse(block.timestamp)>Date.parse(startHead.timestamp)))throw Error('Target is not an older verified block');
+  const call=(to,data)=>read('eth_call',[{to:getAddress(to),data},block.tag]);
+  const tokens=[USDC,...intermediates.map(s=>INTERMEDIATES[s])];
+  for(const token of tokens)precision(await call(token.address,tokenAbi.encodeFunctionData('decimals')),token.decimals);
+  let loan;
+  try{loan=await loanReader({call,asset:USDC.address});}catch{loan={status:'unknown',supported:null,feeReferenceStatus:'unavailable',availableLiquidityUnits:null};}
+  if(!loan||typeof loan!=='object')loan={status:'unknown',supported:null,feeReferenceStatus:'unavailable',availableLiquidityUnits:null};
+
+  // Build every undirected edge on the approved three-token subgraph. The
+  // graph's actual pools dictate which paths are possible; no venue sequence
+  // is fixed or hardcoded, and unavailable edges never acquire a fake pool.
+  const discovered=[],discoveryFailures=[];
+  for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){
+   const [token0,token1]=[addr(tokens[i].address),addr(tokens[j].address)].sort();
+   for(const venue of venues){
+    try{
+     const records=await venue.discover({call,tokenA:tokens[i].address,tokenB:tokens[j].address});
+     if(!Array.isArray(records)||records.length<1||records.length>5||new Set(records.map(x=>x.id)).size!==records.length)throw Error('Invalid venue discovery result');
+     const validated=records.map(p=>{
+      if(!p||typeof p.id!=='string'||!p.id.startsWith(venue.id+'-')||typeof p.label!=='string'||p.label.length>120||!['registered','unavailable'].includes(p.status))throw Error('Invalid venue pool');
+      const address=p.status==='registered'?addr(p.poolAddress):null;
+      if(address===ZeroAddress||tokens.some(t=>same(t.address,address))||same(BASE.aavePool,address))throw Error('Invalid registered pool');
+      return {address,venue:venue.id,id:p.id,label:p.label,token0,token1,status:p.status,...(p.reason?{reason:String(p.reason).slice(0,120)}:{}),descriptor:p,adapter:venue};
+     });
+     discovered.push(...validated);
+    }catch{discoveryFailures.push({venue:venue.id,token0,token1,status:'unavailable'});}
+   }
+  }
+  if(discovered.length>57)throw Error('Graph exceeds total pool bound');
+  const count=new Map();for(const p of discovered.filter(d=>d.status==='registered'))count.set(p.address,(count.get(p.address)||0)+1);
+  for(const p of discovered)if(p.address&&count.get(p.address)>1){p.status='unavailable';p.reason='aliased_pool_address';}
+  const pools=discovered.filter(p=>p.status==='registered');
+  const verifiedPools=pools.map(p=>({poolId:p.address,venue:p.venue,token0:p.token0,token1:p.token1,status:'registered_at_block',block}));
+  const quoteCache=new Map();
+  const quote=async(p,tokenIn,tokenOut,amountIn)=>{
+   if(!pools.includes(p)||typeof amountIn!=='bigint'||amountIn<=0n||amountIn>U256)throw Error('Unverified quote request');
+   const key=[p.address,addr(tokenIn),addr(tokenOut),String(amountIn)].join(':');
+   if(quoteCache.has(key))return quoteCache.get(key);
+   let output=null;
+   try{const out=await p.adapter.quote({call,pool:p.descriptor,tokenIn,tokenOut,amountIn});if(typeof out==='bigint'&&out>0n&&out<=U256)output=out;}catch{}
+   quoteCache.set(key,output);return output;
+  };
+  const searchResult=await search({principalToken:addr(USDC.address),intermediateTokens:tokens.slice(1).map(t=>addr(t.address)),principalUnits:input,pools,quote,beamWidth});
+  // Recheck pinned identity and get an actual new, current observed head. The
+  // historical gate uses this real wall clock, not a target-block fake clock.
+  const final=blockInfo(await read('eth_getBlockByNumber',[block.tag,false],true));
+  if(!sameBlock(block,final))throw Error('Pinned block changed; discard graph');
+  const observedHead=blockInfo(await read('eth_getBlockByNumber',['latest',false],true));current(observedHead,clock(now));
+  if(mode==='live')current(final,clock(now));else if(BigInt(observedHead.number)<=BigInt(block.number)||Date.parse(observedHead.timestamp)<Date.parse(block.timestamp))throw Error('Invalid observed head');
+  const bps=loan.feeReferenceStatus==='observed'&&typeof loan.feeBasisPoints==='string'&&/^\d{1,4}$/.test(loan.feeBasisPoints)?BigInt(loan.feeBasisPoints):null;
+  const fee=bps!==null&&bps<=1000n?(input*bps+9999n)/10000n:null;
+  const routes=searchResult.routes.map(row=>{
+   if(row.status!=='quoted')return {...row,assessment:'withheld',estimatedNetUsdcUnits:null,executable:false};
+   const record={mode,source:'pinned_read_only_quotes',chainId:8453,block,observedHead,
+    intermediateAssets:row.tokenOrder.slice(1,-1),poolIds:row.legs.map(l=>l.address),
+    legs:row.legs.map(l=>({source:'pinned_read_only_quote',block,poolId:l.address,venue:l.venue,tokenIn:l.tokenIn,tokenOut:l.tokenOut,amountInUnits:l.amountInUnits,amountOutUnits:l.amountOutUnits})),
+    principalUnits:String(input),returnedUnits:row.returnedUnits,feeCeilUnits:fee===null?null:String(fee),gasReserveUnits:gas===null?null:String(gas),
+    loanFeeReference:fee===null?null:{status:'observed',provider:'Aave V3',basisPoints:String(bps),block},
+    gasBasis:gas===null?null:{kind:'explicit_reserve',block,amountUnits:String(gas)},
+    loanAvailability:loan.status==='observed_supported'&&loan.supported===true||loan.status==='blocked'&&loan.supported===false?{status:loan.status==='blocked'?'observed_insufficient':'observed_available',provider:'Aave V3',block,asset:USDC.address,flashLoanEnabled:loan.reserve?.flashLoanEnabled,active:loan.reserve?.active,paused:loan.reserve?.paused,availableLiquidityUnits:loan.availableLiquidityUnits}:null
+   };
+   const c=classify(record,{nowMs:clock(now),verifiedPools});
+   return {...row,assessment:c.status,grossUsdcUnits:c.grossUsdcUnits,estimatedNetUsdcUnits:c.estimatedNetUsdcUnits,reasonCodes:c.reasonCodes,candidateEvidence:record,executable:false};
+  });
+  const quoted=routes.filter(r=>r.status==='quoted').length;
+  const partial=searchResult.status!=='complete'||budgetExhausted||discoveryFailures.length>0||discovered.some(p=>p.status==='unavailable'&&p.reason!=='not_registered_at_block');
+  return {mode,chainId:8453,requested:{intermediates,amount,targetBlock,gasReserveUsdc,beamWidth},block,observedHead,startedAt:new Date(start).toISOString(),finishedAt:new Date(clock(now)).toISOString(),status:quoted===0?'unavailable':partial?'partial':'complete',
+   rpcCalls:calls,rpcCallLimit:maxRpc,budgetExhausted,uniqueQuoteRequests:quoteCache.size,discovery:discovered.map(brief),discoveryFailures,loanAvailability:loan,coverage:searchResult.coverage,routes,executable:false,
+   notice:'Bounded dynamic three-leg exact-input graph beam search, not exhaustive or executable. Paths use distinct verified pools and actual chained outputs; skipped prefixes and unavailable quotes remain explicit. Only native USDC principal, explicit loan/gas evidence and a separately qualified local atomic simulation can support further testing. No wallet or trading.'};
+ };
+}
+function same(a,b){return typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();}
+export const scanTriangles=makeTriangleMarket({venues:VENUES,loanReader:observeLoanAvailability,search:searchTriangles,classify:classifyTriangleCandidate});
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ try{
+  const args=process.argv.slice(2);
+  if(args.length<3||args.length>6)throw Error('Usage: triangle <intermediate-A> <intermediate-B> <USDC amount> [block|latest] [gasReserveUsdc] [beamWidth]');
+  const [a,b,amount,target='latest',gas,width='1']=args;
+  if(!/^[12]$/.test(width))throw Error('Beam width must be 1 or 2');
+  const report=await scanTriangles({intermediates:[a,b],amount,targetBlock:target==='latest'?null:target,gasReserveUsdc:gas??null,beamWidth:Number(width)});
+  console.log(JSON.stringify(report,null,2));if(report.status==='unavailable')process.exitCode=1;
+ }catch(e){console.error('Triangle unavailable:',e.message);process.exitCode=1;}
+}

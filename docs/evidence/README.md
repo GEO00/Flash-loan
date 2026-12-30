@@ -34,3 +34,18 @@ and predeclared sample metadata. Offline validation verified identical
 coverage; it is historical, not fresh market evidence. No positive
 estimate or public trade is reported. This sample is deliberately bounded,
 not representative of every time, size, pool, or venue.
+
+## Founder-requested dynamic triangular research
+
+The predeclared three samples in base-2026-12-30-triangle-declaration.json
+used the same block and fixed 0.05 USDC assumed gas budget. The declaration
+file SHA-256 is b3efa7f35b7812cbd3eb268008af2dd33bd218354b6e924c89ddca0dfd992683.
+The compact combined base-2026-12-30-triangle-result.json contains the full
+two completed actual reports, original raw-output SHA-256 values and the
+third explicit public RPC timeout. Compact SHA-256
+9964e04c61553901fbcd8feb7244209d9a4690d4f3c1a6a606b3577c7cba7e46.
+Both completed graphs searched with width 1; 59 measured return routes,
+zero positive gross spreads. Unsearched combinations are explicitly
+counted, not assumed unprofitable; a timeout is missing evidence, not a
+zero quote. Independent offline reclassification checked every completed
+actual row. No public trade was requested or sent.

@@ -1,0 +1,5 @@
+[
+ {"intermediates":["WETH","cbBTC"],"amount":"100","targetBlock":"77189766","gasReserveUsdc":"0.05","beamWidth":1},
+ {"intermediates":["WETH","cbBTC"],"amount":"1000","targetBlock":"77189766","gasReserveUsdc":"0.05","beamWidth":1},
+ {"intermediates":["EURC","USDbC"],"amount":"1000","targetBlock":"77189766","gasReserveUsdc":"0.05","beamWidth":1}
+]

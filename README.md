@@ -72,6 +72,30 @@ campaign obtained 99 real round-trip quotes from four pairs and two sizes;
 all gross spreads were negative. See the actual evidence archive in
 [docs/evidence](docs/evidence/README.md).
 
+### Dynamic three-leg paths
+
+The triangular graph checks all three edges of an approved three-token
+subgraph, discovers registered pools at one block, explores both token
+orders and keeps only a bounded number of exact-input prefixes. It chains
+each actual returned raw token amount into the next call, with no repeated
+or aliased pool. Coverage distinguishes pruned combinations from quote
+failures. This is not a shortest-path heuristic based on nominal spot
+prices, nor an exhaustive search.
+
+```bash
+npm run triangle -- WETH cbBTC 100 77189766 0.05 1
+npm run triangle -- EURC USDbC 1000 77189766 0.05 1
+```
+
+Arguments are two distinct approved intermediate symbols, USDC principal,
+historical block or latest, optional explicit gas reserve, and beam width
+1 or 2. The three-leg candidate gate requires the exact registered pool
+graph and full raw-unit continuity on the same block. Historical and
+live positives are separately labelled, never executable. Actual
+cross-intermediate router execution still requires fixed, independently
+verified local adapters and exact atomic replay; no public execution
+path is enabled.
+
 Replay reads caller-selected historical block state, not a historical execution or performance backtest. Cost estimates include Base execution, L1 data and operator fee references; the WETH/USDC oracle ratio is observed at that exact block, not an executable conversion. The estimate input measures no candidate gas. A separate read-only receipt command accepts a known public transaction hash: `npm run cost -- receipt <public-transaction-hash>`. That transaction is never evidence that a candidate arbitrage was executed.
 
 ## Verify

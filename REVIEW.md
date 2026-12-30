@@ -280,3 +280,78 @@ run. The unverified trace harness is not included in the supported
 repository workflow. This does not change the earlier independently
 verified Aave/Uniswap/Aerodrome fork proof; it also does not substitute
 for real integration testing on the three newly documented venue families.
+
+## Dynamic three-leg graph research — founder follow-up
+
+The founder asked explicitly for dynamic trading paths. The new triangle
+engine discovers actual registered pools on all three edges of a selected
+three-asset subgraph (native USDC and any two distinct approved
+intermediates: WETH, cbBTC, EURC or USDbC), across the existing five fixed
+venue families. It searches both oriented cycles, measures each exact
+first-leg output, retains a bounded beam of best raw amounts at each
+intermediate, and quotes full return paths to the principal asset.
+Venue sequence is dynamic, and distinct pool identity is enforced; no
+arbitrary token, target, repeated pool, or transaction calldata comes
+from the user. The search is amount-dependent, so neither spot-price
+multiplication nor a hardcoded nominal exchange rate establishes profit.
+
+The bounded graph records possible registered combinations, beam-pruned
+unsearched paths, paths blocked by failed quote legs, actual attempted
+closures, completed exact-input quotes, and unavailable routes. Default
+beam width 1, optional width 2 with max 190 quote attempts and 280 total
+public read calls. Exact block and real fresh-head checks have reserved
+read budgets and are repeated after the search. The three-leg gate binds
+all pool records to the same block/hash/time, exact ordered token and
+raw-unit flow, Aave premium rounding and sufficient observed reserve,
+explicit gas reserve and non-executability. Historical positive estimates
+are distinct from current opportunities.
+
+### Actual predeclared triangular measurements
+
+Declaration was frozen before RPC with file SHA-256
+b3efa7f35b7812cbd3eb268008af2dd33bd218354b6e924c89ddca0dfd992683.
+Same historical Base block 77,189,766 as the two-leg campaign, assumed
+0.05 USDC gas reserve, width 1. All three requested samples are retained
+in docs/evidence/base-2026-12-30-triangle-result.json even when unavailable.
+
+| Intermediates | Principal | Registered simple cycles | Attempted closures | Actual completed quotes | Best gross / estimated net (USDC) |
+|---|---:|---:|---:|---:|---:|
+| WETH, cbBTC | 100 | 8,550 | 34 | 30 | -0.025354 / -0.125354 |
+| WETH, cbBTC | 1,000 | 8,550 | 34 | 29 | -0.669552 / -1.219552 |
+| EURC, USDbC | 1,000 | unknown | unavailable | 0 | unavailable |
+
+Each of the two completed public reads used 176 requests and took about
+78 seconds; 49 pools registered on the chosen subgraph. All 59 completed
+three-leg gross spreads were negative. The other predeclared sample
+failed with public RPC unreachable/timeout and was NOT retried or
+fabricated. These are actual public independent quotes, not an exhaustive
+engine, atomic transaction simulation, trading performance or strategy
+returns. All 59 archived candidate rows were separately reclassified
+offline from exact recorded quote flows and same-block evidence. The
+public endpoint and current serial quote latency do not establish a
+usable real-time trading system.
+
+### Local-only variable path settlement research
+
+The new LocalMultiHopArbitrage contract selects three linked registry
+entries at runtime from a sealed local-only approved registry, rather
+than accepting arbitrary call targets or runtime calldata. Only USDC
+principal and two distinct fixed intermediate tokens; three distinct
+adapter/pool bindings, lender/code/request checks, exact each-leg
+balance and raw amount conservation, retained balances, premium/deadline,
+payout and cleared allowance checks; all failures atomically revert.
+This new contract is exercised using **synthetic non-fork local EVM**
+fixtures, including alternate/reverse approved paths. Actual
+cross-intermediate router adapters, production signer, profitable actual
+atomic simulation, execution-specific gas and independent security
+review are not established. Existing verified fixed two-leg research
+contracts and historical records unchanged.
+
+Verification: 131 Node tests (previous 104 + 27 dynamic graph/gate/integration
+tests), 60 local EVM tests (previous 49 + 11 new multihop tests), 16 legacy
+characterizations = 207 distinct passing automated tests. Build and
+local compile passed. No public transaction, funds, or deployment.
+The next valuable work is narrower faster exact quote acquisition,
+broader token-subgraph/amount/time sampling without silently dropping
+failed samples, and actual positive candidate execution in a disposable
+fork only if supported by the gate and fixed compatible adapters.

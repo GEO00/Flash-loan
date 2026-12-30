@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Interface} from 'ethers';
+import {BASE} from '../scanner.mjs';
+import {makeTriangleMarket} from '../triangle-market.mjs';
+import {INTERMEDIATES} from '../market-matrix.mjs';
+import {searchTriangles} from '../triangle-search.mjs';
+import {classifyTriangleCandidate} from '../triangle-candidate-gate.mjs';
+const at=Date.parse('2026-12-30T11:36:00.000Z');
+const head={number:'0x1000',timestamp:'0x'+Math.floor(at/1000-3).toString(16),hash:'0x'+'11'.repeat(32)};
+const old={number:'0x123',timestamp:'0x'+Math.floor(at/1000-3600).toString(16),hash:'0x'+'22'.repeat(32)};
+const dec=new Interface(['function decimals() view returns(uint8)']);
+const addresses=[...Array(6)].map((_,i)=>'0x'+(i+1).toString(16).padStart(40,'0'));
+const lower=s=>s.toLowerCase();
+const usdc=lower(BASE.usdc),weth=lower(BASE.weth),btc=lower(INTERMEDIATES.cbBTC.address);
+const pair=(a,b)=>[lower(a),lower(b)].sort().join('|');
+const edges=[pair(usdc,weth),pair(usdc,btc),pair(weth,btc)];
+const loan={status:'observed_supported',supported:true,feeReferenceStatus:'observed',feeBasisPoints:'5',availableLiquidityUnits:'1000000000000',reserve:{flashLoanEnabled:true,paused:false,active:true}};
+function fixture({reorg=false,badPrecision=false,aliased=false,maxRpc=280}={}){
+ const calls=[],legCalls=[];let olds=0,heads=0;
+ const rpc=async(method,params)=>{
+  calls.push([method,params]);
+  if(method==='eth_chainId')return '0x2105';
+  if(method==='eth_getBlockByNumber'){
+   if(params[0]==='latest'){heads++;return {...head,timestamp:'0x'+Math.floor(at/1000-3+heads).toString(16)};}
+   if(params[0]===old.number){olds++;return reorg&&olds>1?{...old,hash:'0x'+'33'.repeat(32)}:old;}
+  }
+  if(method==='eth_call'){
+   assert.equal(params[1],old.number);
+   if(params[0].data===dec.encodeFunctionData('decimals')){
+    const t=lower(params[0].to);return dec.encodeFunctionResult('decimals',[t===usdc?6:t===btc?(badPrecision?9:8):18]);
+   }
+   return '0x'+'0'.repeat(64);
+  }
+  throw Error('Unexpected RPC');
+ };
+ const venues=[0,1].map(i=>({id:'fixture-'+i,label:'Fixture '+i,async discover({call,tokenA,tokenB}){
+  const n=edges.indexOf(pair(tokenA,tokenB));assert.ok(n>=0);
+  await call(addresses[n*2+i],'0x1234');
+  return [{id:'fixture-'+i+'-'+n,label:'fixture',status:'registered',poolAddress:aliased?addresses[0]:addresses[n*2+i]}];
+ },async quote({call,pool,tokenIn,tokenOut,amountIn}){
+  await call(pool.poolAddress,'0x1234');legCalls.push({tokenIn:lower(tokenIn),tokenOut:lower(tokenOut),amountIn});
+  // Two different raw intermediate decimal domains; synthetic exact values
+  // ensure the next leg uses predecessor output, not a fixed amount.
+  if(lower(tokenIn)===usdc)return 3000n+BigInt(i);
+  if(lower(tokenOut)===usdc)return 100200000n+BigInt(i);
+  assert.ok(amountIn===3000n||amountIn===3001n);return amountIn*2n;
+ }}));
+ const run=makeTriangleMarket({venues,loanReader:async()=>loan,search:searchTriangles,classify:classifyTriangleCandidate,maxRpc});
+ return {calls,legCalls,run:(opts={})=>run({intermediates:['WETH','cbBTC'],amount:'100',targetBlock:'291',gasReserveUsdc:'0.05',beamWidth:1,rpc,now:()=>at,paceMs:0,...opts})};
+}
+test('pinned triangular integration: all three edges and both permutations, exact source and actual amount continuity through gate',async()=>{
+ const f=fixture(),r=await f.run();assert.equal(r.status,'complete');
+ assert.equal(r.discovery.length,6);assert.equal(r.observedHead.number,'4096');assert.equal(r.block.number,'291');
+ assert.equal(r.routes.length,4);assert.ok(r.routes.every(x=>x.status==='quoted'&&x.assessment==='historical_positive_estimate_only'&&x.executable===false));
+ for(const row of r.routes){
+  assert.equal(row.legs.length,3);
+  assert.equal(row.legs[1].amountInUnits,row.legs[0].amountOutUnits);
+  assert.equal(row.legs[2].amountInUnits,row.legs[1].amountOutUnits);
+  assert.equal(new Set(row.legs.map(l=>l.address)).size,3);
+  assert.ok(BigInt(row.estimatedNetUsdcUnits)>0n);
+ }
+ assert.equal(f.calls.at(-2)[1][0],old.number);assert.equal(f.calls.at(-1)[1][0],'latest');
+ assert.equal(r.rpcCalls,f.calls.length);assert.equal(r.coverage.exhaustive,false);
+});
+test('reject invalid route roots, repeated assets, unknown precision and reorg; no arbitrary token addresses',async()=>{
+ for(const opts of [{intermediates:['WETH','WETH']},{intermediates:['WETH','0x'+'11'.repeat(20)]},{targetBlock:'0291'},{beamWidth:3},{amount:'-1'}]){
+  const f=fixture();await assert.rejects(()=>f.run(opts));assert.equal(f.calls.length,0);
+ }
+ await assert.rejects(()=>fixture({reorg:true}).run());
+ await assert.rejects(()=>fixture({badPrecision:true}).run());
+});
+test('all-pair pool aliases withheld before quotes',async()=>{
+ const f=fixture({aliased:true}),r=await f.run();assert.equal(r.status,'unavailable');assert.equal(f.legCalls.length,0);assert.ok(r.discovery.every(x=>x.reason==='aliased_pool_address'));
+});
+test('limited budget reserves both exact block and fresh head rechecks',async()=>{
+ const f=fixture({maxRpc:14}),r=await f.run();
+ assert.equal(r.rpcCalls,14);assert.equal(r.budgetExhausted,true);assert.ok(r.status!=='complete');
+ assert.equal(f.calls.at(-2)[1][0],old.number);assert.equal(f.calls.at(-1)[1][0],'latest');
+});

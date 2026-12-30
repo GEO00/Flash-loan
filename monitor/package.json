@@ -15,7 +15,8 @@
     "cost": "node cost-cli.mjs",
     "explore": "node explore.mjs",
     "matrix": "node market-matrix.mjs",
-    "campaign": "node campaign.mjs"
+    "campaign": "node campaign.mjs",
+    "triangle": "node triangle-market.mjs"
   },
   "dependencies": {
     "ethers": "6.18.0"
