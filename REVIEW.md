@@ -840,3 +840,24 @@ characterizations, 344 distinct passes, no failures or skips. Build
 passed. The two extra bytecode fixture checks do not prove actual pool
 registration or fee configuration. Prior public requests remain the
 last Base observations; no public Base RPC in this pass.
+
+## First frozen four-size holdout — actual historical Base reads
+
+The first predeclared sample (block 77,194,266, hash
+`0xb3ad11069cba1e844f57fee676b07b8ce3508866c5897124d1128e5cd3c3a8d3`,
+2026-12-30 11:13:48 UTC) completed on 2026-12-30 at 22:47:24 UTC.
+All 116 read-only RPC receipts returned HTTP 200. The runner used the exact
+frozen source tree `616fd03d514c69de128d9081033269405a58858b`, with no retries,
+at least 500 ms between calls. Independent receipt-level replay matched the
+complete report. The 48 predeclared ordered routes/sizes (both WETH and USDbC,
+10/100/1000/10000 USDC) were all quoted; **zero** were gross positive, and zero
+were positive after the observed Aave premium, assumed 0.05 USDC gas reserve,
+and additional illustrative 0.05 USDC margin. The least-negative estimated net
+was -0.055855 USDC (-0.105855 with the extra margin) for a 10 USDC USDbC route.
+Actual execution gas is unknown; no execution or trading occurred. This is
+bounded historical research, not exhaustive market coverage or a live signal.
+
+Exact receipt archive: [base-2026-12-30-size-holdout-0-result.json](docs/evidence/base-2026-12-30-size-holdout-0-result.json)
+(SHA-256 `b843771ad0553f7705d01fe451749b568b337b07edac841ee196527a335fad7c`).
+Regression: `node --test monitor/test/size-holdout-actual.test.mjs`.
+The next two blocks remain unobserved; no substitutions or cherry-picking.
