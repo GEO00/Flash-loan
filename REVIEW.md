@@ -777,3 +777,18 @@ tests cover the old/new denominator and optional comparison failure/recovery.
 The localhost Chromium interaction checks at 390 and 1440 CSS pixels expand
 both additional paths, inspect exact values and source hashes, reload the
 record, and assert no horizontal overflow or external or scan requests.
+
+### 2026-12-30 15:49 UTC — actual Aero identity-only reference
+
+The exact frozen declaration (SHA-256
+08f95f70f0c59abc5f429f6d40c03f6f1ff8f6912e4f80ce8a4031332056ebb0)
+ran once after the public endpoint cooldown: 8/8 HTTP 200 reads,
+9.543 seconds, same historical block 77189766 and canonical hash,
+ending observed head 77276932. All three actual returned runtime
+hashes and sizes matched the separately recorded public verifier
+metadata (Metaquoter and modern stable/volatile factories). See
+[the actual result](docs/evidence/base-2026-12-30-aero-runtime-reference-result.json)
+and [venue research](docs/AERO_UPGRADE_RESEARCH.md). No code in the
+graph, execution contract or admission gate was changed; no quotes,
+trades, funds, signing, deployment, fee semantics or security claims.
+The original 81 quotes + 2 additional V2 paths remain unchanged.

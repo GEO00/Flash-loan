@@ -1,7 +1,8 @@
 # Aero upgrade and market-coverage research
-Date: 2026-12-30. Primary-source desk research only. No RPC, wallet,
-transaction, trade, contract deployment, or observed market liquidity. These
-published identities are not independent on-chain verification.
+Date: 2026-12-30. The initial sections are primary-source desk research.
+The later dated observations are bounded read-only historical Base checks.
+Neither desk research nor those checks establishes a trade, contract deployment,
+current liquidity, independent security audit or execution approval.
 
 ## Migration and legacy pools
 - Official [Aero overview](https://app.aero.xyz/docs/) and
@@ -232,12 +233,12 @@ pinned factory binding accompany candidate evidence, and the classifier
 rejects it under a default or live profile. No execution registry or
 contract was expanded.
 
-The next actual comparison is frozen in
+The originally predeclared comparison is frozen in
 [the six-family declaration](evidence/base-2026-12-30-six-family-declaration.json),
 SHA-256 319c18db3e737188d54e3e0a500936e0db7ace4defa907340e02c677dc418a0c.
 It repeats the first original WETH/cbBTC 100 USDC graph, same historical
 block and width, reporting genuinely new V2 routes separately from
-repeated paths. Not run yet. Until a separately authorized dedicated
+repeated paths. The observation followed below. Until a separately authorized dedicated
 provider is available, respect the bounded public observation schedule
 and stop on a limit without retry. Existing archive analysis is scoped
 to the original profile; a separate validated analysis will be needed
@@ -249,4 +250,25 @@ previous raw-flow repeats and two additional negative V2 paths. The
 new named offline analyzer checks scope/coverage and never merges the
 prior archive denominator. See REVIEW.md for exact counts, costs and
 limitations. No further public RPC in this research pass. Modern Aero
-runtime identity and precise quote semantics remain separate and unverified.
+runtime identity and precise quote semantics remain separate; see the subsequent identity observation below.
+
+### Actual modern Aero runtime identity observation (2026-12-30 15:49 UTC)
+
+The fixed eight-read declaration was exercised once against the same
+public Base endpoint, after the historical graph cooldown, with 500 ms
+serial post-completion intervals. The actual [reference result](evidence/base-2026-12-30-aero-runtime-reference-result.json)
+contains eight HTTP 200 read receipts, from 15:49:12.541Z to
+15:49:22.084Z (9.543 seconds), no retry. File SHA-256
+2e992e769c083e73fa2da69c8517b9b6d0183956dcad8a845f82b2522448c3cb.
+Pinned block 77189766, previous fixed exact hash, observed ending
+canonical head 77276932. All three observed runtime byte lengths and
+Keccak-256 hashes matched the predeclared verifier records: Metaquoter
+15299 bytes, Basic stable and volatile factories 11002 bytes each.
+Both the pinned block and current-head consistency checks passed.
+
+This is a direct historical chain identity observation, not independent
+compiler verification, pool discovery, quote or execution. It does not
+establish modern Aero fee context, caller-dependent behavior, exact
+input consumption, pair eligibility, profitability, security or
+compatibility with the existing execution registry. No graph expansion
+or quote allowed on the strength of identity alone. No transaction.

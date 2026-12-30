@@ -1,0 +1,100 @@
+{
+  "sourceCommit": "036184141c425aa5d6afc65f78067b75cf56aa0c",
+  "declarationSHA256": "08f95f70f0c59abc5f429f6d40c03f6f1ff8f6912e4f80ce8a4031332056ebb0",
+  "startedAt": "2026-12-30T15:49:12.541Z",
+  "finishedAt": "2026-12-30T15:49:22.084Z",
+  "requestCount": 8,
+  "requests": [
+    {
+      "method": "eth_chainId",
+      "startedAt": "2026-12-30T15:49:12.548Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T15:49:17.814Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T15:49:18.465Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_getCode",
+      "startedAt": "2026-12-30T15:49:19.122Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_getCode",
+      "startedAt": "2026-12-30T15:49:19.791Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_getCode",
+      "startedAt": "2026-12-30T15:49:20.507Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T15:49:21.276Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T15:49:21.920Z",
+      "httpStatus": 200
+    }
+  ],
+  "result": {
+    "mode": "historical_runtime_reference",
+    "chainId": 8453,
+    "block": {
+      "number": "77189766",
+      "tag": "0x499d286",
+      "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+      "timestampSeconds": 1798628328
+    },
+    "observedHead": {
+      "number": "77276932",
+      "tag": "0x49b2704",
+      "hash": "0xac93a3613c37d4a9a977883c510b36365bc1a87422cd56172a8db745d3aa5584",
+      "timestampSeconds": 1798645762
+    },
+    "observedAt": "2026-12-30T15:49:22.084Z",
+    "rpcCalls": 8,
+    "declarationSHA256": "08f95f70f0c59abc5f429f6d40c03f6f1ff8f6912e4f80ce8a4031332056ebb0",
+    "contracts": [
+      {
+        "role": "metaquoter",
+        "address": "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+        "storedRuntimeKeccak256": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0",
+        "observedRuntimeKeccak256": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0",
+        "runtimeBytes": 15299,
+        "match": true
+      },
+      {
+        "role": "stable",
+        "address": "0x78589E876edcEbdce72ee3436ab3c9AD3a7cEF2D",
+        "storedRuntimeKeccak256": "0x3b34cd7ed303be01986b097c49f1a29d211783ef63f5e920db0ffb9291396cc2",
+        "observedRuntimeKeccak256": "0x3b34cd7ed303be01986b097c49f1a29d211783ef63f5e920db0ffb9291396cc2",
+        "runtimeBytes": 11002,
+        "match": true
+      },
+      {
+        "role": "volatile",
+        "address": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+        "storedRuntimeKeccak256": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0",
+        "observedRuntimeKeccak256": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0",
+        "runtimeBytes": 11002,
+        "match": true
+      }
+    ],
+    "status": "all_runtime_hashes_match",
+    "quoteSemanticsVerified": false,
+    "independentSecurityAudit": false,
+    "executionEligible": false,
+    "notice": "Recorded historical runtime identity comparison only. No pool discovery, quote, fee context, profitability, or execution approval."
+  },
+  "error": null
+}
