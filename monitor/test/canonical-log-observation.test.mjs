@@ -41,3 +41,36 @@ test('foreign log, noncontiguous parent, changed final block and provider error 
   if(opts.fail)assert.equal(f.calls.filter(([m])=>m==='eth_getLogs').length,1);
  }
 });
+
+test('second fixed sample verifies parent against original source hash, not assumed new hash',async()=>{
+ const {observeNextCanonicalLogs}=await import('../canonical-log-observation.mjs');
+ const second={...next,number:qt(77189768),hash:hash('f'),parentHash:next.hash};
+ const calls=[];
+ const rpc=async(m,p)=>{
+  calls.push([m,p]);
+  if(m==='eth_chainId')return '0x2105';
+  if(m==='eth_getLogs')return [];
+  return p[0]==='latest'?head:p[0]===next.number?next:second;
+ };
+ const r=await observeNextCanonicalLogs({rpc,addresses:[addr],now:()=>now,wait:async()=>{}});
+ assert.equal(r.anchor.hash,next.hash);assert.equal(r.next.hash,second.hash);
+ assert.equal(r.invalidateAllQuotes,true);assert.equal(calls.length,9);
+ assert.equal(r.priorQuoteKeyAccepted,false);
+ const bad=async(m,p)=>m==='eth_getBlockByNumber'&&p[0]===next.number?{...next,parentHash:hash('a')}:rpc(m,p);
+ await assert.rejects(observeNextCanonicalLogs({rpc:bad,addresses:[addr],now:()=>now,wait:async()=>{}}),/anchor changed/);
+});
+
+test('actual dedicated provider journal replays exact second fixed observation, rejects scope/pacing mutation',async()=>{
+ const {replayDedicated}=await import('../canonical-log-alchemy.mjs');
+ const bytes=await readFile(new URL('../../docs/evidence/base-2026-12-30-canonical-log-alchemy-result.json',import.meta.url));
+ const {createHash}=await import('node:crypto');
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),'f4a3408751c943ff3acbbd15bea770c07cb88538180f5f942281f51256ba0912');
+ const a=JSON.parse(bytes),r=await replayDedicated(a);
+ assert.equal(r.watchedPoolCount,39);assert.equal(r.rpcCalls,9);
+ assert.equal(r.anchorLogCount,0);assert.equal(r.nextLogCount,0);
+ assert.equal(r.invalidateAllQuotes,true);assert.equal(r.priorQuoteKeyAccepted,false);
+ const b=structuredClone(a);b.journal[4].params[0].address.pop();
+ await assert.rejects(replayDedicated(b),/scope mismatch/);
+ const c=structuredClone(a);c.journal[1].startedAt=c.journal[0].finishedAt;
+ await assert.rejects(replayDedicated(c),/pacing mismatch/);
+});

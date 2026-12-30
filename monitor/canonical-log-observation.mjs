@@ -31,7 +31,9 @@ export function sourcePools(bytes){
  if(ids.length!==39||new Set(ids).size!==ids.length||ids.some(x=>typeof x!=='string'||!A.test(x)||/^0x0+$/.test(x)))throw Error('Invalid recorded pool registry');
  return {addresses:ids.sort(),sourceSha:digest};
 }
-export async function observeCanonicalLogs({rpc,addresses,now=Date.now,wait=ms=>new Promise(r=>setTimeout(r,ms)),paceMs=500}={}){
+export function observeCanonicalLogs(options){return observeFixed(options,ANCHOR,NEXT,ANCHOR_HASH,null);}
+export function observeNextCanonicalLogs(options){return observeFixed(options,NEXT,'77189768',null,ANCHOR_HASH);}
+async function observeFixed({rpc,addresses,now=Date.now,wait=ms=>new Promise(r=>setTimeout(r,ms)),paceMs=500}={},anchorNumber,nextNumber,knownAnchorHash,knownParentHash){
  // Only the fixed CLI derives addresses from the hashed source. This seam
  // exists for tests; exact-block transport also enforces the filter bounds.
  if(typeof rpc!=='function'||!Array.isArray(addresses)||addresses.length<1||addresses.length>64||
@@ -42,16 +44,16 @@ export async function observeCanonicalLogs({rpc,addresses,now=Date.now,wait=ms=>
  let calls=0;const read=async(method,params)=>{if(calls>=9)throw Error('Read limit exceeded');if(calls)await wait(paceMs);calls++;return rpc(method,params);};
  if(await read('eth_chainId',[])!=='0x2105')throw Error('Wrong chain');
  const head=block(await read('eth_getBlockByNumber',['latest',false]));fresh(head,now);
- const anchor=block(await read('eth_getBlockByNumber',[tag(ANCHOR),false]),ANCHOR);
- const next=block(await read('eth_getBlockByNumber',[tag(NEXT),false]),NEXT);
- if(anchor.hash!==ANCHOR_HASH||next.parentHash!==anchor.hash||BigInt(next.timestamp)<BigInt(anchor.timestamp)||BigInt(head.number)<=BigInt(next.number)||BigInt(head.timestamp)<BigInt(next.timestamp))throw Error('Historical anchor changed or is not contiguous');
+ const anchor=block(await read('eth_getBlockByNumber',[tag(anchorNumber),false]),anchorNumber);
+ const next=block(await read('eth_getBlockByNumber',[tag(nextNumber),false]),nextNumber);
+ if((knownAnchorHash!==null&&anchor.hash!==knownAnchorHash)||(knownParentHash!==null&&anchor.parentHash!==knownParentHash)||next.parentHash!==anchor.hash||BigInt(next.timestamp)<BigInt(anchor.timestamp)||BigInt(head.number)<=BigInt(next.number)||BigInt(head.timestamp)<BigInt(next.timestamp))throw Error('Historical anchor changed or is not contiguous');
  const readLogs=async h=>{
   const logs=await read('eth_getLogs',[{blockHash:h.hash,address:addresses}]);
   if(!Array.isArray(logs)||logs.length>256||logs.some(l=>!l||typeof l.address!=='string'||!watch.has(l.address.toLowerCase())))throw Error('Unexpected or excessive filtered logs');
   return logs;
  };
  const anchorLogs=await readLogs(anchor),nextLogs=await readLogs(next);
- const a=block(await read('eth_getBlockByNumber',[anchor.number,false]),ANCHOR),b=block(await read('eth_getBlockByNumber',[next.number,false]),NEXT);
+ const a=block(await read('eth_getBlockByNumber',[anchor.number,false]),anchorNumber),b=block(await read('eth_getBlockByNumber',[next.number,false]),nextNumber);
  const finalHead=block(await read('eth_getBlockByNumber',['latest',false]));fresh(finalHead,now);
  if(!same(a,anchor)||!same(b,next)||BigInt(finalHead.number)<BigInt(head.number)||BigInt(finalHead.timestamp)<BigInt(head.timestamp)||
     (finalHead.number===head.number&&!same(finalHead,head)))throw Error('Canonical identity changed during observation');

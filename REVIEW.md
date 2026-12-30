@@ -879,3 +879,20 @@ scanner report is [base-2026-12-30-alchemy-first-scan.json](docs/evidence/base-2
 This is one provider capability and market observation, not sustained
 stream reliability, actual gas cost, validated execution or profit.
 Credentials were excluded from the archive.
+
+### Dedicated RPC: fixed canonical-log acquisition (2026-12-30 23:46 UTC)
+
+Following the existing SHA-256-pinned second declaration, the authorized dedicated
+Alchemy Base HTTPS endpoint completed all nine ordered reads, 500 ms minimum
+post-completion pacing, no retries. Blocks 77189767 and 77189768 were contiguous
+with the recorded registry parent, stable on recheck, and the exact 39-address
+filters returned zero logs in both blocks. Offline journal replay reproduced the
+result and rejected altered scope/pacing. All preceding quotes became stale even
+with zero watched events. The earlier public HTTP 429 remains an unavailable
+observation, not a zero-log batch. The registry is historical and not reverified
+at either new block, so this establishes only scheduling evidence, not current
+prices or usable cached receipts. The observation ran 23:46:51.082–23:46:58.400Z.
+Artifact: `docs/evidence/base-2026-12-30-canonical-log-alchemy-result.json` (SHA256
+`f4a3408751c943ff3acbbd15bea770c07cb88538180f5f942281f51256ba0912`).
+No provider secrets, signing, transactions, or trades are recorded. This is
+a bounded historical event sample, not sustained live operation or profitability.
