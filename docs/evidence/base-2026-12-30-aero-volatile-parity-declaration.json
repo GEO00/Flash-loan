@@ -1,0 +1,94 @@
+{
+  "purpose": "Fixed historical same-block exact-input read-only arithmetic parity, not swap execution or route admission",
+  "chainId": 8453,
+  "block": {
+    "number": "77189766",
+    "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+    "timestampSeconds": 1798628328
+  },
+  "archives": {
+    "base-2026-12-30-aero-runtime-reference-result.json": "2e992e769c083e73fa2da69c8517b9b6d0183956dcad8a845f82b2522448c3cb",
+    "base-2026-12-30-aero-volatile-config-result.json": "b4bed41490d8613ae7e81b2499caf0cabf228cc5ca2fb9a234cad60bb49d0816",
+    "base-2026-12-30-aero-volatile-fee-reference-result.json": "da999e74e8ba0c7ef9a0a6fb518e0d01f8ae4dc546d83c14bb87a156477e8e13",
+    "base-2026-12-30-aero-metaquoter-source-reference.json": "ffcdd1a6f66ebce6a754133389d1e20e23bae7ac52be8d1053b26a5e3ccc73c1",
+    "base-2026-12-30-aero-volatile-fee-source-reference.json": "40b3a3988b9103dc9b425edcfd4250323a91c6779cfb9ccd13278225bc5e8130"
+  },
+  "contracts": [
+    {
+      "role": "factory",
+      "address": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+      "bytes": 11002,
+      "keccak256": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0"
+    },
+    {
+      "role": "pool",
+      "address": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+      "bytes": 45,
+      "keccak256": "0x7604f8b17690bd85de7be0b616a0c999322a6d44ae6f6786c314e5644c78a06a"
+    },
+    {
+      "role": "implementation",
+      "address": "0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE",
+      "bytes": 20148,
+      "keccak256": "0x15269fbb3aca4305485be2669a8394ec6a14c75181e1eb4c2d46c5b1ee2a7782"
+    },
+    {
+      "role": "feeModule",
+      "address": "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+      "bytes": 1503,
+      "keccak256": "0xa56614fe447178e62c473ff1333d660c1dbb70965b4a059fae228bf52457c0f2"
+    },
+    {
+      "role": "metaquoter",
+      "address": "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+      "bytes": 15299,
+      "keccak256": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0"
+    },
+    {
+      "role": "registry",
+      "address": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+      "bytes": 8285,
+      "keccak256": "0xcd0b88f96b36edf4d58c6b41119653e25d12bf52d1ea1cd7f636eab29cdb0bd1",
+      "runtimeReusedFromSameBlockArchive": true
+    }
+  ],
+  "tokens": [
+    {
+      "index": 0,
+      "address": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "decimals": 18
+    },
+    {
+      "index": 1,
+      "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "symbol": "USDC",
+      "decimals": 6
+    }
+  ],
+  "fixedInputs": [
+    {
+      "tokenInIndex": 1,
+      "grossInputUnits": "100000000"
+    },
+    {
+      "tokenInIndex": 0,
+      "grossInputUnits": "50000000000000000"
+    }
+  ],
+  "poolType": "V2_VOLATILE",
+  "rawFeeOverride": "0",
+  "defaultFeeBps": "30",
+  "feeModuleGasLimit": "60000",
+  "expectedPaused": false,
+  "expectedMevTaxModule": "0x0000000000000000000000000000000000000000",
+  "directQuoteFrom": "0x0000000000000000000000000000000000000000",
+  "baseFeeSenderArgument": "0x0000000000000000000000000000000000000000",
+  "metaquoterFeeSenderArgument": "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+  "maxRpcReads": 38,
+  "minimumSerialPostCompletionMs": 500,
+  "balanceVerified": false,
+  "executionEligible": false,
+  "graphAdmission": false,
+  "profitDetermined": false
+}

@@ -542,3 +542,62 @@ without admitting a graph edge or claiming a successful atomic swap.
 
 Verification: build passed; 269 monitor, 69 local EVM and 16 legacy
 characterization tests passed (354 total, no monitor failures or skips).
+
+### Frozen direct quote and integer parity campaign (2026-12-30)
+
+The next campaign is a distinct research-only program, not a venue
+adapter. [Fixed declaration](evidence/base-2026-12-30-aero-volatile-parity-declaration.json),
+SHA-256 `67d0d72bfb4a93e618f4fee9a75cc2aa015b0f4b0745f51722d7558a08106ce6`.
+It binds the five earlier evidence archives by exact SHA-256 before any
+RPC. At the same historical block, re-read five runtime fingerprints
+(factory, clone, implementation, fee module, Metaquoter), recheck pool
+registration/type/factory and the registry binding. Registry runtime
+fingerprint is reused only from its exact same-block evidence archive,
+not represented as newly read. Check metadata token addresses and
+stored decimal scales against ERC-20 decimals; compare reserve fields
+to the independent stored-reserves getter and require positive values
+and a valid last-update time. Verify pause, implementation/module
+bindings, raw override and configuration. A pool reserve getter is not
+a reading of actual token balances.
+
+Two amounts are fixed before observing prices: 100,000,000 raw USDC
+(token1) and 50,000,000,000,000,000 raw WETH (token0). For each,
+directly observe base-fee return (explicit zero sender argument),
+total-fee return with explicit zero sender argument, and total-fee
+return with the Metaquoter's address as the sender **argument**. Those
+factory reads do not impersonate a pool and cannot reproduce nested
+execution context. Require the three measured fees to agree with the
+historically expected default, zero MEV fee and false toxic flags.
+Then compare three view outputs: two-argument base-only stored-reserve
+pool quote, direct total-fee pool quote with explicit zero-address
+`eth_call` context, and the Metaquoter's pool-specific exact-input
+view. Zero-address caller is a literal read-only context, not an
+execution account or a spoofed wallet. Compare each output exactly to
+its own observed fee using checked integer arithmetic. Never accept
+zero, inconsistent, noncanonical or malformed results. No overload
+with caller-supplied reserves is used. Fee agreement is not proof of
+fee under actual transaction sender, origin, gas or balance conditions.
+
+The immutable campaign budget is 38 serial RPC reads with minimum
+500 ms post-completion pacing, including start/end pinned and current
+head checks, and no retry. It accepts no arguments. Run only after the
+public provider cooldown or an owner-authorized dedicated endpoint.
+No actual parity campaign was performed in this offline pass.
+All output continues to explicitly withhold actual received balance,
+execution fee, graph admission, execution eligibility and profit.
+No code in the route graph or executor imports this research module.
+
+Verification can optionally use the exact retained verifier runtime
+archives (four JSON files and the locally reconstructed 45-byte clone)
+to exercise the whole read sequence with **constructed** reserves and
+test transport. Set `FLASH_AERO_VOLATILE_METADATA_JSON`,
+`FLASH_AERO_IMPL_RUNTIME_JSON`, `FLASH_AERO_FEE_MODULE_RUNTIME_JSON`
+and `FLASH_AERO_METAQUOTER_RUNTIME_JSON` to their verified files.
+This is not an actual RPC observation. It checks fixed direction,
+caller context, 38 requests/pacing, maths and provider/identity/
+fee/quote/reorg mutations, independently of the subsequent actual run.
+
+Verification: build passed; 273 monitor, 69 local EVM, and 16 legacy
+characterization tests passed (358 distinct; no monitor skips or failures).
+Independent reviewer reran all four parity tests with exact verifier bytes
+and found no material fail-closed defect; no actual chain reads.
