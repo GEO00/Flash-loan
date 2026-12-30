@@ -28,7 +28,7 @@ export function createBoundedReads({rpc,maxRpc,paceMs,parallelism=1}){
  }
  function observeError(error){
   const message=error instanceof Error?error.message:'';
-  if(/^Base RPC HTTP (?:429|503)$/.test(message)){stop('provider_rate_or_service_limit');return;}
+  if(/^Base RPC HTTP (?:429|503)$/.test(message)||message==='Base RPC provider rate or service limit'){stop('provider_rate_or_service_limit');return;}
   if(message==='Base RPC unreachable or timed out'){
    transportFailures++;
    if(transportFailures>=2)stop('repeated_transport_failure');

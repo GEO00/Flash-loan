@@ -154,3 +154,40 @@ does not justify pretending the old V1 router ABI is interchangeable,
 or enabling a new execution path. Require independently verified pinned
 runtime identity, scope/registration/pair binding, fee context and local
 simulation before widening the actual market registry.
+
+## Follow-up: actual public verifier runtime records (not Base RPC)
+
+On December 30, three bounded HTTPS reads to Sourcify returned HTTP 200
+for `runtimeBytecode,compilation` for the same official Base identities.
+The exact response fingerprints, match IDs, compiled lengths, immutable
+words and stored-runtime Keccak-256 hashes are frozen in the
+[8-read historical comparison declaration](evidence/base-2026-12-30-aero-runtime-reference-declaration.json).
+The recorded compiled runtime plus the verifier's listed replacements
+reproduced every stored runtime byte offline: Metaquoter 15,299 bytes
+(3 replacements), StablePoolFactory and VolatilePoolFactory 11,002 bytes
+(each 5). The common embedded registry word matches the published
+FactoryRegistry; the factories' embedded implementation words match
+the documented stable and volatile implementations respectively.
+Runtime match remains `match`, not `exact_match`; stable factory
+creation match is unavailable (null). These are actual public metadata
+responses, not separately observed on-chain bytecode, a compiler rebuild,
+or an audit. No implementation code was vendored.
+
+Reproduce the metadata comparison without contacting Base:
+`npm run aero:runtime-reference -- verify-metadata metaquoter /path/to/metaquoter.json`
+(and the fixed roles `stable`, `volatile`). Download source URLs in the
+declaration and compare the frozen SHA-256; changed metadata is rejected.
+The separate fixed `npm run aero:runtime-reference` command needs actual
+read-only Base access. It makes no more than eight sequential reads at
+500 ms post-completion pacing, checks the previously observed historical
+block hash, exact code hashes, and fresh start/end head consistency.
+All mismatches remain explicit and no quote or execution eligibility is
+produced. This command was **not run against Base** during the 429
+cooldown; a successful replay with saved metadata and constructed
+headers tested the software path only. Continue the earlier fixed V2
+quote observation first, after the cooldown; no automatic retry of
+either probe after a provider limit.
+
+An identity comparison is only the next prerequisite for a new Aero
+quote profile. Pair membership, exact consumed input, caller-dependent
+fees, and deployed quote semantics are still unverified.

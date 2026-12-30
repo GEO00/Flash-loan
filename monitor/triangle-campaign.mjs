@@ -29,7 +29,7 @@ export async function runHistoricalTriangleCampaign({
   try{return await rpc(method,params);}
   catch(error){
    if(error instanceof Error){
-    if(/^Base RPC HTTP (?:429|503)$/.test(error.message))blocked=true;
+    if(/^Base RPC HTTP (?:429|503)$/.test(error.message)||error.message==='Base RPC provider rate or service limit')blocked=true;
     if(error.message==='Base RPC unreachable or timed out'&&++transportFailures>=2)blocked=true;
    }
    throw error;

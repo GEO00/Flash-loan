@@ -635,3 +635,48 @@ Integrated verification: **313 distinct tests passed** (228 Node, including
 compile passed, no new Solidity changes. Actual archive-only browser
 interaction checked 390px and 1440px widths, no public requests.
 Public RPC cooldown preserved; no new chain queries on this pass.
+
+### 2026-12-30 — current Aero runtime research and provider-limit regression
+
+- Recovered the previously verified private tree `294a5fefc9fb401e8f08d60e4716f940aad3e3ce`
+  from its exact GitHub blob changes following workspace recovery; local
+  reconstructed tree matches. Main and the frozen previous quote archives
+  were unchanged.
+- Actual three HTTP 200 responses from the documented public Sourcify
+  verifier endpoints, not Base RPC, provide runtime bytes and compilation
+  metadata for the new Aero Metaquoter and Basic factories. All three
+  verifier transformations reproduced the recorded stored runtime bytes;
+  embedded official registry/implementation words agree with published
+  deployment identities. Each runtime is classified match (not exact
+  match); stable creation match missing. No independent compile or
+  historical Base observed code hash yet.
+- Added fixed 8-read historical runtime comparison and exact source-byte
+  verification with declaration SHA-256
+  `08f95f70f0c59abc5f429f6d40c03f6f1ff8f6912e4f80ce8a4031332056ebb0`.
+  Actual metadata replay using a constructed transport/header passed
+  3/3 matches; no external chain observation or quote was claimed.
+- Independent RED regression of the EIP-1474 proposed limit code -32005
+  (HTTP 200, matching JSON-RPC response ID) reproduced four failures
+  and one pass in the old transport. See
+  https://eips.ethereum.org/EIPS/eip-1474 (non-standard error code
+  classification). GREEN actual local triangle entry with controlled
+  response stops after six total requests (one limit); historical
+  campaign stops at four origin reads and retains failed/not-attempted.
+  Ordinary quote reverts and mismatched-ID errors remain distinct.
+  Serial test verifies precisely one limit call; parallel controlled
+  test confirms only two already-started requests can finish, with no
+  new requests or final verification after the limit. The first whole
+  suite exposed an invalid assumption that a parallel request could
+  never start before a slow error response arrived (2 started vs 1);
+  replaced the timing-dependent expectation with deterministic barriers
+  exercising both serial and parallel guarantees. The product invariant
+  was not weakened. Watcher and V2 reference recognize the typed stop.
+- Final integrated `npm test`: 237 Node + 69 local EVM + 16 legacy
+  characterization = 322 passing tests; build passed. No Base RPC,
+  actual loan, public/testnet deployment, wallet or trade this pass.
+  Previous rate-limited public campaign remains cooling down, first
+  eligible routine observation after 13:20:01 UTC is the next scheduled
+  13:45 UTC window. V2 fixed historical quote remains first; if the
+  service limits again, stop further public queries until an authorized
+  dedicated provider. No automatic alternative endpoint or retry.
+  No positive observed trading path or independent security clearance.

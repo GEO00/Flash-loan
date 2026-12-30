@@ -260,3 +260,9 @@ probe compilation, perform one static no-op repayment check then one
 local-only repayment transaction. It cannot trade or broadcast to Base.
 No actual provider or fork repayment has yet been validated by this
 specific harness; the default denial and offline evidence guards passed.
+
+For the next documented Aero venue-identity milestone see
+[modern Aero runtime research](docs/AERO_UPGRADE_RESEARCH.md). Actual public
+verifier runtime records were checked offline; a separate fixed eight-read
+Base comparison remains pending. Provider limits in a matching JSON-RPC
+error response now stop queued scanning, even when HTTP returned 200.

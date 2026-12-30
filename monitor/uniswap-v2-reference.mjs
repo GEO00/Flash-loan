@@ -34,7 +34,7 @@ export async function observeV2Reference({rpc,now=Date.now,wait=ms=>new Promise(
   try{return await rpc(method,params);}
   catch(e){
    // Unlike ordinary quote reversion, transport loss must stop all work.
-   if(e instanceof Error&&/Base RPC (?:HTTP (?:429|503)|unreachable or timed out|stopped)/.test(e.message))stop='provider transport unavailable';
+   if(e instanceof Error&&/Base RPC (?:HTTP (?:429|503)|provider rate or service limit|unreachable or timed out|stopped)/.test(e.message))stop='provider transport unavailable';
    throw e;
   }
  };

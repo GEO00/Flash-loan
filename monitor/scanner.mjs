@@ -109,6 +109,15 @@ export function createRpc(endpoint = BASE.rpc, fetchImpl = globalThis.fetch) {
     const raw=await boundedResponseText(response);
     let obj;
     try { obj=JSON.parse(raw); } catch { throw new Error('RPC returned invalid JSON'); }
+    // EIP-1474's structured Limit exceeded may arrive in an HTTP 200
+    // response. Only a matching JSON-RPC error-only envelope can trip this
+    // circuit; ordinary quote reverts and malformed replies remain distinct.
+    if(obj?.jsonrpc==='2.0'&&obj.id===id&&!Object.hasOwn(obj,'result')&&
+       obj.error&&typeof obj.error==='object'&&!Array.isArray(obj.error)&&
+       obj.error.code===-32005&&typeof obj.error.message==='string'){
+      stoppedReason='provider rate or service limit';
+      throw new Error('Base RPC provider rate or service limit');
+    }
     if (obj?.jsonrpc !== '2.0' || obj.id !== id || obj.error || !Object.hasOwn(obj,'result')) throw new Error(`RPC ${method} failed or returned mismatched response`);
     return obj.result;
   };

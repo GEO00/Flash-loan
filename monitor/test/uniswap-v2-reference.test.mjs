@@ -21,7 +21,7 @@ function fixture({absent=false,warn=false,reorg=false,wrongFactory=false}={}){
   const {to,data}=p[0],f=abi.parseTransaction({data});
   if(f.name==='decimals')return abi.encodeFunctionResult(f.name,[to.toLowerCase()===BASE.usdc.toLowerCase()?6:18]);
   if(f.name==='factory'){assert.equal(to,UNISWAP_V2_ROUTER);return abi.encodeFunctionResult(f.name,[wrongFactory?pool:UNISWAP_V2_FACTORY]);}
-  if(f.name==='getPair'){assert.equal(to,UNISWAP_V2_FACTORY);if(warn)throw Error('Base RPC HTTP 429');return abi.encodeFunctionResult(f.name,[absent?ZeroAddress:pool]);}
+  if(f.name==='getPair'){assert.equal(to,UNISWAP_V2_FACTORY);if(warn)throw Error(warn===true?'Base RPC HTTP 429':warn);return abi.encodeFunctionResult(f.name,[absent?ZeroAddress:pool]);}
   assert.equal(to,UNISWAP_V2_ROUTER);assert.equal(f.args[0],1000000000n);
   assert.deepEqual([...f.args[1]].map(x=>x.toLowerCase()),[BASE.usdc,BASE.weth].map(x=>x.toLowerCase()));
   return abi.encodeFunctionResult(f.name,[[1000000000n,123456789n]]);
@@ -36,7 +36,7 @@ test('pair absent stays unavailable, no quote, final canonical checks still made
  const f=fixture({absent:true}),r=await f.run();assert.equal(r.status,'unavailable');assert.equal(r.outputUnits,null);assert.equal(r.poolAddress,null);assert.equal(r.rpcCalls,9);
 });
 test('provider error, wrong router factory or reorg stops without fabricated result',async()=>{
- for(const opts of [{warn:true},{reorg:true},{wrongFactory:true}]){
+ for(const opts of [{warn:true},{warn:'Base RPC provider rate or service limit'},{reorg:true},{wrongFactory:true}]){
   const f=fixture(opts);await assert.rejects(f.run());assert.ok(f.calls.length<=10);
   if(opts.warn)assert.equal(f.calls.length,7);
  }

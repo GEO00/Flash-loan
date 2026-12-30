@@ -1,0 +1,75 @@
+{
+  "purpose": "Fixed historical runtime identity comparison for modern Aero Basic factories and Metaquoter; no quote or execution",
+  "chainId": 8453,
+  "targetBlock": "77189766",
+  "targetBlockHash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+  "maxRpcReads": 8,
+  "minimumSerialPostCompletionMs": 500,
+  "observedOnChain": false,
+  "independentCompilerRebuild": false,
+  "executionEligible": false,
+  "contracts": [
+    {
+      "role": "metaquoter",
+      "address": "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+      "sourceURL": "https://sourcify.dev/server/v2/contract/8453/0x1dDfeC5058180C207F55BB77D95AcDd0d8227868?fields=runtimeBytecode,compilation",
+      "rawResponseSHA256": "17078286606ffc915598034d3d36c636175f1ab5ea159860fcb18de10a6efb2d",
+      "rawSize": 95678,
+      "matchId": "56641937",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": "match",
+      "compilerVersion": "0.7.6+commit.7338295f",
+      "fullyQualifiedName": "contracts/periphery/lens/Metaquoter.sol:Metaquoter",
+      "runtimeBytes": 15299,
+      "storedRuntimeKeccak256": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0",
+      "transformationCount": 3,
+      "transformedRuntimeEqualsStored": true,
+      "immutableValues": {
+        "3179": "0x0000000000000000000000007b2a2c12dc5ea2a31455952a05031c3e4bb28f3e"
+      }
+    },
+    {
+      "role": "stable",
+      "address": "0x78589E876edcEbdce72ee3436ab3c9AD3a7cEF2D",
+      "sourceURL": "https://sourcify.dev/server/v2/contract/8453/0x78589E876edcEbdce72ee3436ab3c9AD3a7cEF2D?fields=runtimeBytecode,compilation",
+      "rawResponseSHA256": "d8d94ca4b7a6fa904e8b1da8b9b6ff4d92797cef85b47f3c8556c40735c04518",
+      "rawSize": 66033,
+      "matchId": "56639462",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": null,
+      "compilerVersion": "0.8.36+commit.8a079791",
+      "fullyQualifiedName": "V3/src/factories/StablePoolFactory.sol:StablePoolFactory",
+      "runtimeBytes": 11002,
+      "storedRuntimeKeccak256": "0x3b34cd7ed303be01986b097c49f1a29d211783ef63f5e920db0ffb9291396cc2",
+      "transformationCount": 5,
+      "transformedRuntimeEqualsStored": true,
+      "immutableValues": {
+        "46": "0x000000000000000000000000f525988f88b7d8b64631d86070fec5bfdc50c174",
+        "49": "0x0000000000000000000000007b2a2c12dc5ea2a31455952a05031c3e4bb28f3e"
+      }
+    },
+    {
+      "role": "volatile",
+      "address": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+      "sourceURL": "https://sourcify.dev/server/v2/contract/8453/0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2?fields=runtimeBytecode,compilation",
+      "rawResponseSHA256": "c6cc58163150ce1082208e0371d1d478e6f1d62b20fe1b7b4120d76f568ca13e",
+      "rawSize": 66747,
+      "matchId": "56639460",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": "match",
+      "compilerVersion": "0.8.36+commit.8a079791",
+      "fullyQualifiedName": "V3/src/factories/VolatilePoolFactory.sol:VolatilePoolFactory",
+      "runtimeBytes": 11002,
+      "storedRuntimeKeccak256": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0",
+      "transformationCount": 5,
+      "transformedRuntimeEqualsStored": true,
+      "immutableValues": {
+        "46": "0x0000000000000000000000000526cf035c1156b5c598b0d3c2445e38af2e8bde",
+        "49": "0x0000000000000000000000007b2a2c12dc5ea2a31455952a05031c3e4bb28f3e"
+      }
+    }
+  ]
+}
