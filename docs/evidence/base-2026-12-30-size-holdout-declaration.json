@@ -1,0 +1,33 @@
+{
+  "purpose": "Predeclared historical fixed-path exact-size holdout. Exploratory research only; not a trading instruction, live signal or evidence of profitability.",
+  "trainingArchive": "base-2026-12-30-matrix-result.json",
+  "trainingArchiveSHA256": "41cbc57505310dbbf6a4d1ff5d11529d1c2fc7ac9251acf0d1039e1f8d577042",
+  "trainingBlock": "77189766",
+  "trainingBlockHash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+  "selectionRule": "Select the two assets whose best completed 100-USDC gross round-trip quote at the training block is highest. Within each asset take the union of the ordered-pool winners at 100 and 1000 USDC. Test every ordered distinct pair of those pool identities, at every predeclared size. Training-negative route selection is exploratory and does not establish liquidity or representative profitability. Tie-breaking is lexicographic by asset and ordered pool addresses.",
+  "blocks": ["77194266", "77198766", "77207766"],
+  "blockSelection": "Training block number plus 4500, 9000 and 18000 canonical blocks (approximately 15, 30 and 60 minutes at 200ms on Base). Fixed before observing any holdout results; exact target identity is independently pinned before and after. No substitution, retries, or result-driven sample removal.",
+  "amountUsdc": ["10", "100", "1000", "10000"],
+  "principal": "Native Base USDC",
+  "assets": [
+    {"symbol":"USDbC","pools":[
+      {"venue":"pancakeswap-v3","id":"pancakeswap-v3-100","poolAddress":"0x29ed55b18af0add137952cb3e29fb77b32fce426"},
+      {"venue":"uniswap-v3","id":"uniswap-v3-100","poolAddress":"0x06959273e9a65433de71f5a452d529544e07ddd0"},
+      {"venue":"aerodrome-slipstream-v1","id":"aerodrome-slipstream-v1-1","poolAddress":"0x98c7a2338336d2d354663246f64676009c7bda97"}
+    ]},
+    {"symbol":"WETH","pools":[
+      {"venue":"pancakeswap-v3","id":"pancakeswap-v3-100","poolAddress":"0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"},
+      {"venue":"uniswap-v3","id":"uniswap-v3-100","poolAddress":"0xb4cb800910b228ed3d0834cf79d697127bbb00e5"},
+      {"venue":"aerodrome-slipstream-v1","id":"aerodrome-slipstream-v1-100","poolAddress":"0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59"}
+    ]}
+  ],
+  "declaredRowsPerBlock": 48,
+  "uniqueQuoteReadLimitPerBlock": 72,
+  "discoveryReadLimitPerBlock": 26,
+  "maxRpcPerBlock": 130,
+  "parallelism": 1,
+  "paceMsAfterCompletion": 500,
+  "assumedGasReserveUsdc": "0.05",
+  "economics": "Observed Aave fee and liquidity evidence required for official candidate classification under explicit gas reserve. Actual execution gas remains unknown. Zero loan fee plus the same gas reserve is only a counterfactual, not Morpho eligibility. No unsupported costs, prices or missing results may become zero. No extrapolation.",
+  "schedule": "One exact block per nonoverlapping authorized pass; no public reads during cooldown. Stop on first transport, HTTP or provider rate-limit failure. No automatic retry, wallet, transaction, deployment or expenditure."
+}

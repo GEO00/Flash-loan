@@ -84,3 +84,27 @@ successful canonical event receipts. The event state replay must retain
 that failure, not replace absence with zero activity. A genuine
 event-driven benchmark requires an authorized provider and captured
 source-bound canonical heads/logs with parent hashes.
+
+## Fixed path-size holdout (declared, not yet observed)
+
+The new [holdout declaration](evidence/base-2026-12-30-size-holdout-declaration.json)
+freezes training identity, asset and pool selection, exact blocks
+77194266 / 77198766 / 77207766, and native USDC sizes 10 / 100 / 1,000 /
+10,000. The SHA-256 bound training archive selects WETH and USDbC as the
+two least-negative $100 matrix asset groups; three fixed registered
+pool addresses per asset are the union of training winners at both
+sizes. This is exploratory selection bias, not representative liquidity
+or a positive-return guarantee.
+
+`observeHistoricalSizeHoldout` in `monitor/size-holdout.mjs` requires an
+explicitly supplied authorized read-only transport. Each fixed block uses
+the reviewed venue adapters with a 130-read hard bound and serial 500ms
+pacing; the six ordered distinct pool pairs per asset across four sizes
+produce 48 declared outcomes, including unavailable rows. The expected
+maximum is 116 actual reads, not a latency or availability guarantee.
+Pool identity changes cannot select replacements. Preserve actual gas
+as unknown, 0.05 USDC gas reserve as an assumption, Aave observed fee
+and liquidity separately, and zero-premium as a counterfactual only.
+The holdout has six offline fixture tests; no actual holdout results
+or new network requests have been made. A real result must preserve all
+read receipts and failures at the originally declared block.
