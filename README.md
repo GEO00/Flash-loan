@@ -266,3 +266,10 @@ For the next documented Aero venue-identity milestone see
 verifier runtime records were checked offline; a separate fixed eight-read
 Base comparison remains pending. Provider limits in a matching JSON-RPC
 error response now stop queued scanning, even when HTTP returned 200.
+
+A **separate historical research profile** is available as
+`npm run triangle:six-family -- WETH cbBTC 100 77189766 0.05 1`:
+it adds documented Uniswap V2 discovery after a successful single actual
+same-block compatibility quote. The expanded graph itself remains
+fixture-tested only; the default five-family graph and execution
+boundaries are unchanged. See [the pinned sample declaration](docs/evidence/base-2026-12-30-six-family-declaration.json).

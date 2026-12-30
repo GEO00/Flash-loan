@@ -1,0 +1,92 @@
+{
+  "sourceCommit": "7b7c1c01c52c915946845b56f0f36f4f964bb350",
+  "declarationSHA256": "96aa8c0d773a814033d54f93936022962fe4f160b897f5c8dd80cdab68191a22",
+  "startedAt": "2026-12-30T13:47:22.310Z",
+  "finishedAt": "2026-12-30T13:47:30.475Z",
+  "requestCount": 10,
+  "requests": [
+    {
+      "method": "eth_chainId",
+      "startedAt": "2026-12-30T13:47:22.312Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T13:47:25.299Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T13:47:25.933Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T13:47:26.564Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T13:47:27.197Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T13:47:27.826Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T13:47:28.456Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_call",
+      "startedAt": "2026-12-30T13:47:29.102Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T13:47:29.723Z",
+      "httpStatus": 200
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "startedAt": "2026-12-30T13:47:30.352Z",
+      "httpStatus": 200
+    }
+  ],
+  "result": {
+    "mode": "historical_venue_compatibility_reference",
+    "chainId": 8453,
+    "block": {
+      "number": "77189766",
+      "tag": "0x499d286",
+      "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+      "timestamp": "2026-12-30T10:58:48.000Z"
+    },
+    "observedHead": {
+      "number": "77240374",
+      "tag": "0x49a9836",
+      "hash": "0x3eadefa4f21f6fd6776852fc1ba211f575608d889f7aec3f051661943abe0fcd",
+      "timestamp": "2026-12-30T13:47:30.000Z"
+    },
+    "observedAt": "2026-12-30T13:47:30.475Z",
+    "rpcCalls": 10,
+    "status": "quoted",
+    "venue": "uniswap-v2",
+    "factory": "0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6",
+    "router": "0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24",
+    "poolAddress": "0x88A43bbDF9D098eEC7bCEda4e2494615dfD9bB9C",
+    "poolStatus": "registered",
+    "reason": null,
+    "tokenIn": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "tokenOut": "0x4200000000000000000000000000000000000006",
+    "inputUnits": "1000000000",
+    "outputUnits": "631967451769279721",
+    "executable": false,
+    "notice": "One independent historical exact-input quote, not a round trip, profit, availability guarantee, trade or execution approval. Existing five-venue search unchanged."
+  },
+  "error": null,
+  "executable": false
+}

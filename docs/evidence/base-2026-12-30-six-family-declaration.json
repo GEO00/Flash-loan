@@ -1,0 +1,19 @@
+{
+  "purpose": "First opt-in six-family historical graph compatibility and coverage comparison; not a live or execution candidate",
+  "graphProfile": "base-historical-six-family-v1",
+  "targetBlock": "77189766",
+  "targetBlockHash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+  "intermediates": ["WETH", "cbBTC"],
+  "amountUsdc": "100",
+  "gasReserveUsdc": "0.05",
+  "beamWidth": 1,
+  "parallelism": 1,
+  "pacingMsAfterCompletion": 500,
+  "maxLogicalRpcReads": 280,
+  "maxPoolsPerPair": 20,
+  "maxQuoteAttempts": 200,
+  "noRetries": true,
+  "comparison": "Repeat the original first predeclared five-family WETH/cbBTC 100 USDC historical graph, same block, exact inputs and beam width; separate profile and denominators. Classify new V2-containing paths distinctly from repeated five-family paths. Never count repeated quotes as new market opportunities.",
+  "provider": "Use only an explicitly authorized dedicated archival read provider or one bounded public observation after sufficient cooldown. Stop on first provider limit; no alternate endpoint or automatic retry.",
+  "executionEligible": false
+}

@@ -191,3 +191,54 @@ either probe after a provider limit.
 An identity comparison is only the next prerequisite for a new Aero
 quote profile. Pair membership, exact consumed input, caller-dependent
 fees, and deployed quote semantics are still unverified.
+
+## Actual Uniswap V2 reference after cooldown
+
+The predeclared fixed 10-read comparison returned a successful historical
+native USDC → WETH quote on December 30 at 13:47:30 UTC. The official
+Router02/factory binding, both token precisions and exact pinned historical
+Base block 77,189,766 were checked; all ten actual HTTP responses were 200.
+The selected factory registered pair was
+`0x88A43bbDF9D098eEC7bCEda4e2494615dfD9bB9C`.
+Exact input 1,000,000,000 raw USDC (1,000 USDC), exact output
+631,967,451,769,279,721 raw WETH (0.631967451769279721 WETH).
+The [actual reference result](evidence/base-2026-12-30-uniswap-v2-reference-result.json)
+retains request counts, timestamps, block hash and canonical end observation.
+SHA-256 dc2e033ace7e8c0517920b57f3b10de3daf08ed5e262b16083a743f046febb71.
+No return leg, current quote, guaranteed liquidity, execution or
+profitability is verified; this is an additional venue compatibility
+observation, not part of the prior five-family campaign denominator.
+
+Offline comparison against the exact same-block, same-input matrix
+archive found two distinct retained 1,000-USDC WETH buy-leg pool quotes:
+Pancake V3 0.633245812242847853 WETH and Aerodrome Slipstream V1
+0.633178652513366486 WETH. V2's output was 0.001278360473568132
+WETH less than the best retained leg (20.1874 basis points less);
+the archive retained only shortlisted buy legs, not every venue quote.
+This arithmetic cannot establish reverse direction or an atomic route.
+
+### Opt-in six-family historical graph candidate
+
+The separate `npm run triangle:six-family -- WETH cbBTC 100 77189766 0.05 1`
+entry combines the established five venue adapters with the fixed V2
+adapter. The named `base-historical-six-family-v1` profile is strictly
+historical and serial. Every invocation checks Router02's factory at its
+own pinned block; no independent V2 identity proof is inherited from the
+single earlier reference. The profile has 20 pool slots per edge (60
+total), maximum 200 quote attempts and the unchanged 280 logical read
+cap. The default five-family route, old archive reader and previous
+coverage denominator remain unchanged (19/57/190). The new profile and
+pinned factory binding accompany candidate evidence, and the classifier
+rejects it under a default or live profile. No execution registry or
+contract was expanded.
+
+The next actual comparison is frozen in
+[the six-family declaration](evidence/base-2026-12-30-six-family-declaration.json),
+SHA-256 319c18db3e737188d54e3e0a500936e0db7ace4defa907340e02c677dc418a0c.
+It repeats the first original WETH/cbBTC 100 USDC graph, same historical
+block and width, reporting genuinely new V2 routes separately from
+repeated paths. Not run yet. Until a separately authorized dedicated
+provider is available, respect the bounded public observation schedule
+and stop on a limit without retry. Existing archive analysis is scoped
+to the original profile; a separate validated analysis will be needed
+for actual six-family reports.

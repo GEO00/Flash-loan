@@ -21,12 +21,14 @@
 // The two-leg lender/settlement registry remains unchanged.
 import { CANDIDATE_GATE_CONSTANTS } from './candidate-gate.mjs';
 import { TRIANGLE_INTERMEDIATES } from './triangle-assets.mjs';
+import {SIX_FAMILY_PROFILE,SIX_FAMILY_IDS,SIX_FAMILY_SLOTS,triangleProfileLimits} from './triangle-profile.mjs';
+import {UNISWAP_V2_FACTORY,UNISWAP_V2_ROUTER} from './venues/uniswap-v2.mjs';
 const C=CANDIDATE_GATE_CONSTANTS;
 const INTERMEDIATES=new Set(Object.values(TRIANGLE_INTERMEDIATES).map(x=>x.address.toLowerCase()));
 const U256=(1n<<256n)-1n, MAX_PRINCIPAL=100_000n*1_000_000n;
 const MAX_BLOCK_NUMBER=BigInt(Number.MAX_SAFE_INTEGER);
 const MAX_FRESHNESS=120_000, FUTURE_TOLERANCE=15_000;
-const MAX_PER_EDGE=19, MAX_REGISTRY=57;
+
 const UTC=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const ZERO_ADDRESS='0x'+'0'.repeat(40);
 const ZERO_HASH='0x'+'0'.repeat(64);
@@ -135,11 +137,20 @@ function classify(candidate,options){
   if(!record(candidate)||!record(options)||!goodMode)return reject('invalid_mode_or_input');
   if(candidate.source!=='pinned_read_only_quotes'||candidate.chainId!==C.chainId||!quoted(candidate))
     return reject('invalid_quote_source_or_chain');
+  const profile=options.graphProfile;
+  if(candidate.graphProfile!==profile||(profile===undefined&&candidate.venueBindings!==undefined)||(profile!==undefined&&(profile!==SIX_FAMILY_PROFILE||mode!=='historical')))
+    return reject('invalid_graph_profile');
+  const {maxPoolsPerPair}=triangleProfileLimits(profile);
   const nowMs=options.nowMs??Date.now(), maxAge=options.freshnessMs??MAX_FRESHNESS;
   if(!Number.isSafeInteger(nowMs)||nowMs<0||nowMs>8.64e15||!Number.isSafeInteger(maxAge)||
       maxAge<1||maxAge>MAX_FRESHNESS)return reject('invalid_observation_clock');
   const expected=blockId(candidate.block,true);
   if(expected===null)return reject('invalid_block');
+  if(profile===SIX_FAMILY_PROFILE){
+    const binding=options.venueBindings?.uniswapV2, observed=candidate.venueBindings?.uniswapV2;
+    const matches=b=>record(b)&&b.status==='observed_router_factory_match'&&addr(b.router)===UNISWAP_V2_ROUTER.toLowerCase()&&addr(b.factory)===UNISWAP_V2_FACTORY.toLowerCase()&&sameBlock(b.block,expected);
+    if(!matches(binding)||!matches(observed))return reject('invalid_v2_router_binding');
+  }
   if(mode==='live'){
     if(!fresh(expected.time,nowMs,maxAge))return reject('stale_or_future_live_block');
     // A recent timestamp is not a current canonical head. Base's 200 ms
@@ -181,9 +192,9 @@ function classify(candidate,options){
   const allowedEdges=new Set(expectedEdges);
 
   const registry=options.verifiedPools;
-  if(!Array.isArray(registry)||registry.length<3||registry.length>MAX_REGISTRY)
+  if(!Array.isArray(registry)||registry.length<3||registry.length>3*maxPoolsPerPair)
     return reject('verified_pool_registry_required');
-  const pools=new Map(),edgeCounts=new Map();
+  const pools=new Map(),edgeCounts=new Map(),venueEdgeCounts=new Map();
   for(const registered of registry){
     if(!record(registered))return reject('invalid_verified_pool');
     const address=addr(registered.poolId),metadata=poolMetadata(registered);
@@ -191,8 +202,17 @@ function classify(candidate,options){
     if(!poolAddressSafe(address)||metadata===null||!sameChain(registered)||!sameBlock(registered.block,expected)||
        registered.status!=='registered_at_block'||!allowedEdges.has(registeredEdge)||pools.has(address))
       return reject('invalid_verified_pool');
+    if(profile===undefined&&metadata.venue==='uniswap-v2')return reject('v2_requires_historical_graph_profile');
     const count=(edgeCounts.get(registeredEdge)??0)+1;
-    if(count>MAX_PER_EDGE)return reject('verified_pool_edge_limit');
+    if(count>maxPoolsPerPair)return reject('verified_pool_edge_limit');
+    if(profile===SIX_FAMILY_PROFILE){
+      const venueIndex=SIX_FAMILY_IDS.indexOf(metadata.venue),venueEdge=registeredEdge+':'+metadata.venue;
+      const venueCount=(venueEdgeCounts.get(venueEdge)??0)+1;
+      if(venueIndex<0||venueCount>SIX_FAMILY_SLOTS[venueIndex]||
+         (metadata.venue==='uniswap-v2'&&metadata.factory!==UNISWAP_V2_FACTORY.toLowerCase()))
+        return reject('invalid_six_family_pool_registry');
+      venueEdgeCounts.set(venueEdge,venueCount);
+    }
     edgeCounts.set(registeredEdge,count);
     pools.set(address,{...metadata,edge:registeredEdge});
   }

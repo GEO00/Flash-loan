@@ -680,3 +680,38 @@ Public RPC cooldown preserved; no new chain queries on this pass.
   service limits again, stop further public queries until an authorized
   dedicated provider. No automatic alternative endpoint or retry.
   No positive observed trading path or independent security clearance.
+
+### 2026-12-30 13:47 UTC — actual fixed V2 quote
+After the provider cooldown, the single predeclared 10-read public
+historical probe ran once against its fixed scope; no retries or alternative
+endpoints. All 10 reads returned HTTP 200. Exact block and router binding
+verified, and 1,000 USDC returned 0.631967451769279721 WETH in the
+registered V2 pool. Observation source commit
+7b7c1c01c52c915946845b56f0f36f4f964bb350 and original declaration hash
+retained in docs/evidence/base-2026-12-30-uniswap-v2-reference-result.json
+(SHA-256 dc2e033ace7e8c0517920b57f3b10de3daf08ed5e262b16083a743f046febb71).
+Runtime 8.165 seconds for the bounded historical compatibility check,
+not a real-time scan. Same-block archived best shortlisted WETH buy leg
+(Pancake V3) returned 0.633245812242847853 WETH; new V2 quote was
+20.1874 bps lower on this direction and size. No new triangle quote,
+return leg, profitable or atomic route established. Earlier 81 triangle
+observations and original five-family denominators unchanged.
+
+Integrated the separate named historical-only `base-historical-six-family-v1`
+profile with fixed router-factory binding per pinned block, explicit
+registry and coverage, 20 slots per edge/60 total/200 quote attempt
+limit, unchanged 280 logical read cap, exact chained amounts, and
+historical-only candidate gate. Initial independent RED was missing
+entry; GREEN 50/50 focused and compatibility tests. The new local
+entry was independently exercised through a fixture transport using
+all six real adapter modules, including all 60 slots, both V2 cycles,
+malformed/wrong router binding, reorg/stale/regressed heads and default
+profile rejection. These are not actual expanded market observations.
+Original default graph and archive denominator untouched. The
+predeclared next actual graph comparison is
+docs/evidence/base-2026-12-30-six-family-declaration.json (SHA-256
+319c18db3e737188d54e3e0a500936e0db7ace4defa907340e02c677dc418a0c).
+Final integrated 243 Node +69 local EVM +16 legacy =328 distinct
+passing checks; build passed. No contract/settlement or wallet changes,
+no new public requests beyond the 10 actual V2 reference reads. No
+profitable route or production execution.

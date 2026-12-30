@@ -1,6 +1,7 @@
 // Bounded, exact-unit beam search over one three-token pool graph.
 // No network clients, asset discovery, price assumptions, execution or signing.
 // The caller supplies verified pools and an exact-block quote function.
+import {triangleProfileLimits} from './triangle-profile.mjs';
 export const MAX_TRIANGLE_POOLS_PER_PAIR=19;
 export const MAX_TRIANGLE_BEAM_WIDTH=2;
 export const MAX_TRIANGLE_PARALLELISM=3;
@@ -37,14 +38,14 @@ async function mapOrderedBounded(items,limit,fn){
   if(stopped)throw internalError;
   return results;
 }
-function validateGraph({principalToken,intermediateTokens,pools,principalUnits,quote,beamWidth,parallelism}){
+function validateGraph({principalToken,intermediateTokens,pools,principalUnits,quote,beamWidth,parallelism,maxPoolsPerPair}){
   if(!Array.isArray(intermediateTokens)||intermediateTokens.length!==2||!validUnits(principalUnits)||
       typeof quote!=='function'||!Number.isInteger(beamWidth)||beamWidth<1||beamWidth>MAX_TRIANGLE_BEAM_WIDTH||
       !Number.isInteger(parallelism)||parallelism<1||parallelism>MAX_TRIANGLE_PARALLELISM)
     throw Error('Invalid triangle search arguments');
   const tokens=[principalToken,...intermediateTokens], keys=tokens.map(addressKey);
   if(new Set(keys).size!==3)throw Error('Triangle requires three distinct tokens');
-  if(!Array.isArray(pools)||pools.length>3*MAX_TRIANGLE_POOLS_PER_PAIR)throw Error('Triangle pool limit exceeded');
+  if(!Array.isArray(pools)||pools.length>3*maxPoolsPerPair)throw Error('Triangle pool limit exceeded');
   const pairs=new Map([[pairKey(keys[0],keys[1]),[]],[pairKey(keys[0],keys[2]),[]],[pairKey(keys[1],keys[2]),[]]]);
   const aliases=new Map();
   const records=[];
@@ -55,7 +56,7 @@ function validateGraph({principalToken,intermediateTokens,pools,principalUnits,q
     const addr=addressKey(pool.address), t0=addressKey(pool.token0), t1=addressKey(pool.token1);
     if(t0===t1||!pairs.has(pairKey(t0,t1)))throw Error('Pool outside the requested triangle');
     const list=pairs.get(pairKey(t0,t1));
-    if(list.length>=MAX_TRIANGLE_POOLS_PER_PAIR)throw Error('Triangle pair pool limit exceeded');
+    if(list.length>=maxPoolsPerPair)throw Error('Triangle pair pool limit exceeded');
     // Snapshot metadata for deterministic reports. Keep the exact original pool
     // reference opaque for the root's verified venue descriptor/caller binding.
     const info={address:addr,venue:pool.venue,id:pool.id,original:pool};
@@ -74,9 +75,10 @@ function validateGraph({principalToken,intermediateTokens,pools,principalUnits,q
  *  miss a better downstream route (e.g. nonlinear or failed later quotes).
  */
 export async function searchTriangles({
-  principalToken,intermediateTokens,principalUnits,pools,quote,beamWidth=2,parallelism=1
+  principalToken,intermediateTokens,principalUnits,pools,quote,beamWidth=2,parallelism=1,graphProfile
 }={}){
-  const {keys,tokens,pairs,excluded,records}=validateGraph({principalToken,intermediateTokens,pools,principalUnits,quote,beamWidth,parallelism});
+  const {maxPoolsPerPair,maxQuoteAttempts}=triangleProfileLimits(graphProfile);
+  const {keys,tokens,pairs,excluded,records}=validateGraph({principalToken,intermediateTokens,pools,principalUnits,quote,beamWidth,parallelism,maxPoolsPerPair});
   const routes=[],permutations=[];
   let attempts=0,failedAttempts=0,quotedCycles=0,totalPossible=0,totalPruned=0,totalBlocked=0,totalAttemptedClosures=0;
   const principalUnitsString=principalUnits.toString();
@@ -95,7 +97,7 @@ export async function searchTriangles({
     async function extend(prefix,pool,hopIndex){
       // One address may never be reused even if another venue advertises it.
       if(prefix.used.has(pool.address))throw Error('Repeated pool in triangle prefix');
-      if(attempts>=MAX_TRIANGLE_QUOTE_ATTEMPTS)throw Error('Triangle quote limit exceeded');
+      if(attempts>=maxQuoteAttempts)throw Error('Triangle quote limit exceeded');
       const hop=hops[hopIndex],tokenIn=tokenOrder[hopIndex],tokenOut=tokenOrder[hopIndex+1],amountIn=prefix.output;
       attempts++;hop.attempted++;
       let amountOut=null;
@@ -179,7 +181,7 @@ export async function searchTriangles({
       strategy:'exact_amount_bounded_beam',exhaustive:false,beamWidth,
       submittedPools:records.length,eligiblePools:eligible,
       excludedAliasedPools:excluded.map(p=>({address:p.address,venue:p.venue,id:p.id})),
-      quoteAttempts:attempts,quoteAttemptLimit:MAX_TRIANGLE_QUOTE_ATTEMPTS,failedQuoteAttempts:failedAttempts,
+      quoteAttempts:attempts,quoteAttemptLimit:maxQuoteAttempts,failedQuoteAttempts:failedAttempts,
       possibleCycles:totalPossible,unsearchedCycles:totalPruned,blockedBeforeClosingCycles:totalBlocked,
       attemptedClosures:totalAttemptedClosures,quotedCycles,
       allRegisteredCyclesQuoted:totalPossible>0&&quotedCycles===totalPossible,
