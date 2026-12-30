@@ -291,3 +291,10 @@ historical 123.214-second acquisition included at least 92.5 seconds
 of configured serial pacing; the rest is not isolated network or
 search latency. The offline replay measures completed evidence
 validation only, not real-time path discovery or execution.
+
+The next predeclared expanded-asset sample, WETH / wstETH at 1,000 USDC,
+completed 21 distinct historical return paths. All were gross-negative;
+the least-negative quote returned 696.676776 USDC. The full 152-read
+receipt archive, coverage limits, and offline replay test are described
+in [the evidence notes](docs/evidence/README.md#predeclared-weth--wsteth-historical-sample).
+This is not an execution or a trading return.

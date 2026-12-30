@@ -49,3 +49,36 @@ zero positive gross spreads. Unsearched combinations are explicitly
 counted, not assumed unprofitable; a timeout is missing evidence, not a
 zero quote. Independent offline reclassification checked every completed
 actual row. No public trade was requested or sent.
+
+## Predeclared WETH / wstETH historical sample
+
+Sample index 1 of `base-2026-12-30-expanded-triangle-declaration.json` was
+observed 21:15:26–21:17:07 UTC on December 30, 2026. The original 1,000
+USDC size, historical block 77189766 and five-family width-one search
+were not changed after observing results. The exact receipt archive
+`base-2026-12-30-expanded-triangle-1-result.json` has SHA-256
+`bfa39fdcc188c7e2ae3c168b8e15468b0f5bbba572fd72c69fb8a9b2039edc46`.
+All 152 HTTP responses were 200; 11 calls returned an unavailable RPC
+result, and minimum observed post-completion pacing was 501 ms. There
+were no transport retries. The separate line-by-line request journal has
+SHA-256 `fea53f791b8203a64afd909d5a276fb4a136c84f9b37647c4007a13a075c4168`.
+
+37 registered pools yielded 2,736 possible ordered cycles; 1,699 were
+pruned, 1,012 blocked before closure, 25 closures attempted, and 21
+completed. Four closure quotes were unavailable. Every completed route
+had negative gross spread. The best returned 696.676776 USDC from 1,000
+USDC, a gross shortfall of 303.323224 USDC; including observed Aave's
+5 bps premium and the assumed 0.05 USDC gas reserve yields a shortfall of
+303.873224 USDC. Even a zero-premium counterfactual was negative.
+Those values are historical quote arithmetic, not a measured loss,
+execution, or statement about future liquidity. No transaction or fork
+was attempted; the search was partial, not exhaustive.
+
+`node --test monitor/test/triangle-wsteth-actual.test.mjs` replays all
+152 original read receipts offline through the same graph and validates
+every route, assessment and coverage counter. Replay pacing and clock
+are explicitly different from actual acquisition. The prior dashboard
+summary remains the original fixed 81-quote archive and does not
+silently aggregate this additional result. The new sample has 21
+distinct completed paths involving wstETH, separate from the older
+six-family repeat comparison.
