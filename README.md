@@ -13,7 +13,9 @@ npm ci --prefix monitor --omit=dev --ignore-scripts
 npm start
 ```
 
-Open **http://127.0.0.1:3000**. The browser asks for a USDC input amount and optionally lender fee (basis points) and total gas reserve (USDC). Select **Scan Base** for a bounded read-only market snapshot. The separate **Dynamic paths** section displays actual archived triangle quotes, exact best quoted tokens and venues, coverage and unavailable results. It does not initiate new RPC reads.
+Open **http://127.0.0.1:3000/operations** for the restored original operations console. It presents the observed quote economics, coverage, risk and analysis readiness; unsupported realized P&L, live trading, ROI or model metrics stay unavailable. See [the original dashboard mapping](docs/OPERATIONS_DASHBOARD.md).
+
+Open **http://127.0.0.1:3000/research** (or the compatibility root) for the underlying evidence monitor. The browser asks for a USDC input amount and optionally lender fee (basis points) and total gas reserve (USDC). Select **Scan Base** for a bounded read-only market snapshot. The separate **Dynamic paths** section displays actual archived triangle quotes, exact best quoted tokens and venues, coverage and unavailable results. It does not initiate new RPC reads.
 
 For an ongoing **read-only** watcher with locally recorded observations, use an explicitly configured authorized read provider whose limits permit polling. Do not keep restarting the watcher against a throttled public endpoint:
 

@@ -4,14 +4,19 @@ import { fileURLToPath } from 'node:url';
 import { scan, createRpc, parseAmount, parseFee } from './scanner.mjs';
 import { readHistory } from './history.mjs';
 import { readTriangleReview } from './triangle-review.mjs';
+import { readOperationsReview } from './operations-review.mjs';
 
 const assets = new Map([
   ['/', ['index.html','text/html; charset=utf-8']],
+  ['/research', ['index.html','text/html; charset=utf-8']],
+  ['/operations', ['operations.html','text/html; charset=utf-8']],
+  ['/operations.css', ['operations.css','text/css; charset=utf-8']],
+  ['/operations.js', ['operations.js','text/javascript; charset=utf-8']],
   ['/app.js', ['app.js','text/javascript; charset=utf-8']],
   ['/styles.css', ['styles.css','text/css; charset=utf-8']],
 ]);
 const port = Number(process.env.PORT || '3000');
-export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL, historyFn=readHistory, triangleReviewFn=readTriangleReview,rpcFactory=createRpc}={}) {
+export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL, historyFn=readHistory, triangleReviewFn=readTriangleReview,operationsReviewFn=readOperationsReview,rpcFactory=createRpc}={}) {
   let running=false, scanRpc=null;
   const server=createServer(async(req,res)=>{
     const send=(status,body,type='application/json; charset=utf-8')=>{
@@ -26,6 +31,12 @@ export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL, hist
       if(url.pathname==='/api/history'){
         if(url.search)return send(400,JSON.stringify({error:'Unexpected parameter'}));
         return send(200,JSON.stringify(await historyFn()));
+      }
+      if(url.pathname==='/api/operations-review'){
+        if(req.headers['sec-fetch-site'] && !['same-origin','none'].includes(req.headers['sec-fetch-site']))return send(403,JSON.stringify({error:'Cross-origin access refused'}));
+        if(url.search)return send(400,JSON.stringify({error:'Unexpected parameter'}));
+        try{return send(200,JSON.stringify(await operationsReviewFn()));}
+        catch{return send(503,JSON.stringify({error:'Historical operations review unavailable'}));}
       }
       if(url.pathname==='/api/triangle-review'){
         if(req.headers['sec-fetch-site'] && !['same-origin','none'].includes(req.headers['sec-fetch-site']))return send(403,JSON.stringify({error:'Cross-origin access refused'}));
@@ -59,5 +70,6 @@ export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL, hist
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   if(!Number.isInteger(port)||port<1024||port>65535)throw new Error('PORT must be 1024–65535');
-  makeServer().listen(port,'127.0.0.1',()=>console.log(`Flash-loan research monitor: http://127.0.0.1:${port} (read-only; no wallet)`));
+  makeServer().listen(port,'127.0.0.1',()=>console.log(`Flash-loan operations console: http://127.0.0.1:${port}/operations (read-only; no wallet)
+Research monitor: http://127.0.0.1:${port}/research`));
 }

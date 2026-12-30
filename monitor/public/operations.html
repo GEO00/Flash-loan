@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Flash Loan | Arbitrage Operations</title>
+    <link rel="stylesheet" href="/operations.css">
+    <script type="module" src="/operations.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to dashboard</a>
+<div class="shell">
+    <aside class="rail">
+        <a class="brand" href="#overview" aria-label="Flash Loan overview">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M18 3 6 18h10l-2 11 12-16H16l2-10Z" fill="currentColor"/></svg></span>
+            <span><strong>Flash Loan</strong><small>ARBITRAGE MONITOR</small></span>
+        </a>
+        <div class="rail-label">WORKSPACE</div>
+        <nav aria-label="Operations">
+            <a href="#overview" class="nav-link active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+            <a href="#routes" class="nav-link"><svg viewBox="0 0 24 24"><path d="m13 5 5 5-5 5M5 10h13m-7 9-5-5 5-5m8 5H6"/></svg>Trading paths</a>
+            <a href="#performance" class="nav-link"><svg viewBox="0 0 24 24"><path d="M3 20V4m0 16h18M6 15l4-5 4 3 6-8"/></svg>Performance</a>
+            <a href="#risk" class="nav-link"><svg viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-5"/></svg>Risk &amp; MEV</a>
+            <a href="#analytics" class="nav-link"><svg viewBox="0 0 24 24"><path d="M4 17h3V7H4zm6 0h3V4h-3zm6 0h3V10h-3zM3 21h18"/></svg>AI &amp; analytics</a>
+            <a href="#parameters" class="nav-link"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>Parameters</a>
+        </nav>
+        <div class="rail-bottom">
+            <a href="/research" class="nav-link research"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8m-8 5h8m-8 5h5"/></svg>Research monitor <span aria-hidden="true">↗</span></a>
+            <div class="chain-info"><span class="chain-dot"></span><span>Base Mainnet<small>Historical · read only</small></span></div>
+        </div>
+    </aside>
+    <main id="main">
+        <header class="top">
+            <div class="breadcrumb">Trading operations <span>/</span> <span class="muted">Historical review</span></div>
+            <div class="top-actions">
+                <span class="status-pill"><i></i> EXECUTION LOCKED</span>
+                <button id="reload" class="button quiet" type="button">Refresh archive</button>
+                <button id="export-json" class="button" type="button" disabled>Export data</button>
+            </div>
+        </header>
+        <section class="intro" id="overview">
+            <div><div class="eyebrow">BASE / CHAIN 8453</div><h1>Arbitrage operations</h1><p>Market discovery, financial performance and execution oversight in one console.</p></div>
+            <div class="snapshot"><div class="eyebrow">ARCHIVE SNAPSHOT</div><strong id="snapshot-block">—</strong><small id="snapshot-time">Awaiting evidence</small></div>
+        </section>
+        <div id="load-state" class="status-strip" role="status" aria-live="polite"><span class="pulse"></span><span>Reading historical evidence…</span></div>
+        <section class="metrics" aria-label="Overview measures">
+            <article class="metric"><div>Realized profit <span class="tag">UNMEASURED</span></div><strong id="profit">—</strong><small>No verified settlement</small></article>
+            <article class="metric"><div>Quote observations <span class="tag">ARCHIVE</span></div><strong id="observations">—</strong><small>Distinct path / size observations</small></article>
+            <article class="metric"><div>Gross-positive quotes</div><strong id="positive">—</strong><small>Not the same as executable profit</small></article>
+            <article class="metric"><div>Research executions</div><strong id="executed">—</strong><small>No actual trades in this study</small></article>
+            <article class="metric"><div>Success rate</div><strong id="success">—</strong><small>Requires execution receipts</small></article>
+            <article class="metric"><div>ROI / MEV savings</div><strong id="roi">—</strong><small>No verified outcome baseline</small></article>
+        </section>
+        <section class="split" aria-label="Quote economics and evidence routing">
+            <article class="panel">
+                <div class="section-head"><div><div class="eyebrow">QUOTE ECONOMICS</div><h2>Best gross spread</h2><p>One pinned block · across observed sample sizes</p></div><span class="tag tag-soft">USDC</span></div>
+                <div id="gross-chart" class="chart-empty">No validated quote data yet.</div>
+                <div class="chart-foot"><span class="legend"><i></i> Gross quote</span><span>Linear scale · zero on right · excludes gas and repayment</span></div>
+            </article>
+            <article class="panel evidence-panel">
+                <div class="section-head"><div><div class="eyebrow">MARKET DISCOVERY</div><h2>Research coverage</h2><p>Recorded quote paths, not trade volume</p></div></div>
+                <div class="evidence-number" id="coverage-main">—</div>
+                <div class="coverage-bar" id="coverage-bars" aria-label="Quote coverage"></div>
+                <dl class="evidence-counts"><div><dt><i class="dot mint"></i> Baseline quotes</dt><dd id="baseline-count">—</dd></div><div><dt><i class="dot blue"></i> Additional six-family paths</dt><dd id="six-count">—</dd></div><div><dt><i class="dot violet"></i> Expanded asset paths</dt><dd id="expanded-count">—</dd></div></dl>
+                <div id="repeat-note" class="detail-note">Repeated paths and unknown outcomes remain separate.</div>
+            </article>
+        </section>
+        <section class="panel" id="routes">
+            <div class="section-head"><div><div class="eyebrow">OPPORTUNITY SEARCH</div><h2>Trading pair &amp; path monitor</h2><p>Search observed routes and compare gross versus estimated net.</p></div><span id="filtered-count" class="tag tag-soft">—</span></div>
+            <form class="filters" id="filters" role="search">
+                <label>Asset pair / venue<input id="search" type="search" placeholder="e.g. WETH or cbBTC" autocomplete="off"></label>
+                <label>Principal size<select id="size-filter"><option value="">All sizes</option></select></label>
+                <label>Evidence lane<select id="lane-filter"><option value="">All lanes</option><option value="baseline">Baseline archive</option><option value="six">Six-family expansion</option><option value="expanded">Expanded asset</option></select></label>
+                <label>Sort by<select id="sort-filter"><option value="net">Best net</option><option value="gross">Best gross</option><option value="archive">Archive order</option></select></label>
+                <button class="button quiet" type="reset">Clear filters</button>
+            </form>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Historical trading path table">
+                <table class="data-table"><thead><tr><th>Asset / evidence source</th><th>Principal</th><th>Quote count</th><th>Best gross</th><th>Est. net</th><th>Assessment</th><th><span class="sr-only">Details</span></th></tr></thead><tbody id="route-rows"><tr><td colspan="7">Awaiting evidence.</td></tr></tbody></table>
+            </div>
+            <div id="route-detail" class="route-detail" hidden></div>
+            <p class="subnote">Unobserved or pruned combinations are not valued at zero. A quote is not an executed trade.</p>
+        </section>
+        <section id="performance" class="panel">
+            <div class="section-head"><div><div class="eyebrow">PERFORMANCE</div><h2>Profit history &amp; market data</h2><p>Original dashboard performance views; only measured values appear here.</p></div><span class="tag">NO SETTLEMENT DATA</span></div>
+            <div class="split performance-layout">
+                <div class="empty-chart"><span>Realized P&amp;L history</span><strong>Not established</strong><small>Requires verified transactions, actual fees and final balances over time. Historical quotes cannot create a P&amp;L chart.</small></div>
+                <div class="response-grid"><article><span>Trading volume</span><strong>Unavailable</strong><small>No executed notional or volume history.</small></article><article><span>Gas costs</span><strong>Unmeasured</strong><small id="gas-performance">Reserve assumptions are not actual costs.</small></article><article><span>Liquidity / market depth</span><strong>Unverified</strong><small>Pool balance and tick studies required.</small></article><article><span>Slippage analysis</span><strong>Incomplete</strong><small>Exact quotes are not a measured fill comparison.</small></article></div>
+            </div>
+        </section>
+        <section id="risk" class="panel">
+            <div class="section-head"><div><div class="eyebrow">RISK CONTROLS</div><h2>Risk analysis &amp; MEV protection</h2><p>Decision status and boundaries; no trading controls are connected.</p></div><span class="tag warning">RESEARCH ONLY</span></div>
+            <div class="gates"><div><span class="gate-icon neutral">✓</span><span><strong>Read-only quote analysis</strong><small>Historical same-block evidence; no signing or broadcast.</small></span><span class="tag tag-soft">AVAILABLE</span></div><div><span class="gate-icon blocked">!</span><span><strong>Profitable candidates</strong><small id="candidate-note">Awaiting evidence.</small></span><span class="tag warning">NOT ESTABLISHED</span></div><div><span class="gate-icon blocked">!</span><span><strong>Atomic repayment &amp; execution gas</strong><small>No verified profitable real-state fork simulation or execution.</small></span><span class="tag warning">BLOCKED</span></div><div><span class="gate-icon blocked">!</span><span><strong>MEV savings and security</strong><small>No observed protection outcome or independent security audit.</small></span><span class="tag warning">UNVERIFIED</span></div></div>
+        </section>
+        <section id="analytics" class="panel">
+            <div class="section-head"><div><div class="eyebrow">INTELLIGENCE</div><h2>AI &amp; strategy analytics</h2><p>Pattern analysis, prediction and strategy learning remain distinct from verified arithmetic.</p></div></div>
+            <div class="analytics-grid"><article><div class="eyebrow">VALIDATION</div><strong id="test-total">—</strong><span>Automated checks</span><small id="test-breakdown">Awaiting source.</small></article><article><div class="eyebrow">MODEL PERFORMANCE</div><strong>Unknown</strong><span>AI confidence / accuracy</span><small>No calibrated out-of-sample model performance.</small></article><article><div class="eyebrow">TREND PREDICTION</div><strong>Unavailable</strong><span>Pattern, correlation and volatility models</span><small>Single-block quote evidence cannot establish a time series.</small></article></div>
+        </section>
+        <section id="parameters" class="panel">
+            <div class="section-head"><div><div class="eyebrow">BOT PARAMETERS</div><h2>Research settings &amp; cost assumptions</h2><p>Inspect recorded costs and explore additional reserve sensitivity, locally.</p></div><span class="tag">NO BOT WRITES</span></div>
+            <dl class="parameters"><div><dt>Observed lender fee</dt><dd id="loan-fee">—</dd><small>Archived lender reference, not an execution guarantee.</small></div><div><dt>Assumed gas reserve</dt><dd id="gas-reserve">—</dd><small>Not measured gas or L1 data fees.</small></div><div><dt>Execution / credentials</dt><dd>Locked</dd><small>No live bot, wallet, signer or API-key inputs.</small></div></dl>
+            <form id="sensitivity" class="sensitivity">
+                <label>Sample<select id="scenario-select"><option value="">Awaiting data</option></select></label>
+                <label>Additional USDC reserve<input id="margin" inputmode="decimal" type="text" value="0.05" maxlength="20" autocomplete="off"></label>
+                <div class="sensitivity-result"><span>Best estimated net after extra reserve</span><strong id="margin-result">—</strong><small id="margin-note">Illustrative only; does not change bot settings or execute.</small></div>
+            </form>
+        </section>
+        <footer><span>Flash Loan · Historical operations console</span><span id="archive-notice">All values require validated archival evidence.</span><a href="/research">Open detailed research monitor</a></footer>
+    </main>
+</div>
+</body>
+</html>
