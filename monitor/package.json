@@ -13,7 +13,9 @@
     "test": "node --test test/*.test.mjs",
     "replay": "node replay.mjs",
     "cost": "node cost-cli.mjs",
-    "explore": "node explore.mjs"
+    "explore": "node explore.mjs",
+    "matrix": "node market-matrix.mjs",
+    "campaign": "node campaign.mjs"
   },
   "dependencies": {
     "ethers": "6.18.0"

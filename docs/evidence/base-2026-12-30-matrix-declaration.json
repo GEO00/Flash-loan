@@ -1,0 +1,6 @@
+[
+  {"pair":"WETH","amounts":["100","1000"],"blockNumber":"77189766","gasReserveUsdc":"0.05"},
+  {"pair":"cbBTC","amounts":["100","1000"],"blockNumber":"77189766","gasReserveUsdc":"0.05"},
+  {"pair":"EURC","amounts":["100","1000"],"blockNumber":"77189766","gasReserveUsdc":"0.05"},
+  {"pair":"USDbC","amounts":["100","1000"],"blockNumber":"77189766","gasReserveUsdc":"0.05"}
+]

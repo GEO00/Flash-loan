@@ -50,6 +50,28 @@ npm run cost -- estimate 77174809 350000 1000000 512
 npm run cost -- estimate 77174809
 ```
 
+A broader, bounded shortlist checks native USDC against WETH, cbBTC, EURC
+or USDbC using five fixed venue families (Uniswap V3, Aerodrome classic,
+Aerodrome Slipstream V1, PancakeSwap V3 and Sushi V3). Pool registration and
+both exact-input legs share one pinned block. Every pool has one buy quote
+per amount; each distinct sell pool takes the best observed buy from another
+pool. This is deliberately not an exhaustive route, liquidity or MEV search.
+
+```bash
+npm run matrix -- WETH 100,1000 latest 0.05
+npm run matrix -- cbBTC 100,1000 77189766 0.05
+npm run campaign -- docs/evidence/base-2026-12-30-matrix-declaration.json
+```
+
+The final optional number is an explicit USDC gas reserve assumption,
+not a gas measurement. The matrix verifies Aave USDC reserve flags,
+asset identity and a conservative liquidity cap (same-block minimum of
+reserve virtual balance, actual USDC held by aUSDC, and aUSDC total supply).
+Even a positive historical estimate is not executable. The frozen
+campaign obtained 99 real round-trip quotes from four pairs and two sizes;
+all gross spreads were negative. See the actual evidence archive in
+[docs/evidence](docs/evidence/README.md).
+
 Replay reads caller-selected historical block state, not a historical execution or performance backtest. Cost estimates include Base execution, L1 data and operator fee references; the WETH/USDC oracle ratio is observed at that exact block, not an executable conversion. The estimate input measures no candidate gas. A separate read-only receipt command accepts a known public transaction hash: `npm run cost -- receipt <public-transaction-hash>`. That transaction is never evidence that a candidate arbitrage was executed.
 
 ## Verify

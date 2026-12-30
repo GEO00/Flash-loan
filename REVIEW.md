@@ -195,3 +195,88 @@ measured execution gas/serialization, independent contract/security
 review, and only then a separately authorized limited test environment.
 Blood remains an experimental language candidate for isolated off-chain
 pure calculations, not financial execution or a rewrite.
+
+## Expanded venue and historical campaign checkpoint (December 30, 11:23 UTC)
+
+The discovery layer now supports native USDC principal against WETH, cbBTC,
+EURC and USDbC, using five documented fixed venue families. Uniswap V3
+(4 standard fees), Aerodrome classic (stable and volatile), initial Aerodrome
+Slipstream V1 (5 tick spacings), PancakeSwap V3 (4 Pancake-specific fees) and
+Sushi V3 (4 bounded fees) discover actual factory pool records at the same
+block. Venue-specific official factory/quoter ABIs and primary source links
+are in monitor/venues. Unknown pools or malformed/partial-clamp quotes
+are unavailable, not zero. Same-pool alias records are withheld.
+
+The matrix is a bounded **shortlist**, not exhaustive path optimization:
+it attempts every registered pool's buy leg, ranks actual raw output, then
+for each selling pool quotes exactly the highest observed first-leg amount
+from a distinct pool. It preserves returned-asset units, both quote-leg
+identities, source, and block, refuses drift and reserves the final block
+identity read within its 130 RPC call budget. Each pair accepts at most two
+distinct amounts; a historical campaign retains all predeclared samples,
+including failed or partially unavailable samples, and has no automatic
+retry. Explicit costs do not become measured execution costs.
+
+Actual historical campaign: four pairs, 100 and 1,000 USDC each, on exactly
+Base block 77,189,766 (hash recorded), with 0.05 USDC **assumed** gas reserve.
+The declaration was frozen before any query; canonical ordered declaration
+SHA-256 2cab567eea70754e465fb2dd147c762e800a51c3bbaf34d7d6754d974eda14cc.
+400 read-only RPC requests, 11:19:48–11:22:46 UTC. All eight pair/amount states
+had some quote coverage.
+
+| Intermediate | Complete/partial sample | Quote rows | Unavailable rows |
+|---|---|---:|---:|
+| WETH | complete | 38 | 0 |
+| cbBTC | partial | 21 | 9 |
+| EURC | partial | 18 | 12 |
+| USDbC | partial | 22 | 8 |
+| Total | one complete / three partial | 99 | 29 |
+
+All 99 quoted gross spreads were negative (not merely negative after
+fees). No estimated positive candidate was detected. Aave V3 USDC was
+observed active, unpaused and flash-enabled at the block; premium reference
+5 bps and conservative same-block liquidity cap 20,776,327.746619 USDC
+(minimum of virtual reserve, actual underlying at aUSDC, and aUSDC supply).
+This is not approval of a future loan or execution. Full actual report in
+docs/evidence/base-2026-12-30-matrix-result.json, SHA and input evidence
+in docs/evidence/README.md. Independent offline replay of the saved result
+through the final campaign validator produced the same coverage.
+
+Candidate gate: pure exact-integer classification checks native USDC
+principal, fixed intermediate, distinct registered pool IDs, exact
+two-leg amount and block continuity, premium ceiling, explicit positive
+gas reserve and known adequate active lender cap. Historical estimates
+are a separate status, never executable. For an actual archived negative
+row, the new positive candidate fork CLI was exercised without any public
+network or subprocess action and correctly refused to accept that row.
+
+New local-only fixed-pair variants support the five venue families'
+documented router ABIs, distinct expected factory pool registration,
+immutable asset/fee/tick parameters, local-chain guard, exact consumed and
+received token deltas, retained balances and approval cleanup. The original
+fixed adapters and executor remain intact. The local positive candidate
+harness requires explicit sample/route, independently checked historical
+public block identity, pinned Anvil, exact local pool registrations, real
+Aave preflight, static execution, realized USDC settlement and local receipt.
+It was NOT used for a positive real-state trade because no such candidate
+was found. It only permits disposable chain 31337 and is not production
+trading software.
+
+Verification of integrated code: 104 Node tests, 49 local EVM tests
+(including the synthetic cbBTC adapter composition), 16 honest legacy
+characterizations, total 169; all passed. Build and compile checks pass.
+Local adapter fixtures use synthetic bytecode on explicitly empty
+non-fork chain 31337; they are not real pool execution proof. Existing
+review branch remains the only supported research workflow. Main and
+public deployments untouched. Actual atomic positive profitability,
+measured candidate gas/fees, an independent security audit and any
+separate authorization for a funded deployment remain unverified.
+
+An additional experimental negative-matrix fork trace was attempted
+for four WETH loss routes on the pinned campaign block. It was interrupted
+after approximately four minutes without a diagnostic or trace result,
+so expanded real router execution/rejection was **not verified** in this
+run. The unverified trace harness is not included in the supported
+repository workflow. This does not change the earlier independently
+verified Aave/Uniswap/Aerodrome fork proof; it also does not substitute
+for real integration testing on the three newly documented venue families.
