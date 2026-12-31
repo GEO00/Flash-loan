@@ -1,0 +1,1460 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "id": "sparse_active_word_symmetric_radius8_v1",
+    "anchorWordEmpty": true,
+    "adjacentMaxInitializedTicks": 1,
+    "originalRadius": 1,
+    "extensionRadius": 8,
+    "maximumSelectedPools": 2,
+    "maximumWordPairs": 34,
+    "maximumReads": 94,
+    "paceMs": 520,
+    "minimumObservedPaceMs": 500,
+    "maxResponseBytes": 600000,
+    "timeoutMs": 12000,
+    "retries": 0
+  },
+  "head": {
+    "number": "77474371",
+    "hash": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723",
+    "parentHash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+    "timestampSeconds": 1798685249
+  },
+  "sourceStateJournalSHA256": "10af414e5b047e9f95bfd4189704193ad83ac066277abd4b1ab881c9e2848400",
+  "sourcePreflightJournalSHA256": "3a47fab459386b7867e656090c5e4ca5c4653c75f1c846f09f421ca3c5aafe69",
+  "sourceTopologySHA256": "44eb16dea6df53cb1b271ea700363141aacd7c9062c72ed4b0baa60040b22060",
+  "pools": [
+    {
+      "poolId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "venue": "uniswap-v3",
+      "feePips": 100,
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "precision": [
+        18,
+        8
+      ],
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+      "tickSpacing": 1,
+      "centerWord": -1034,
+      "originalWords": [
+        -1035,
+        -1034,
+        -1033
+      ],
+      "extensionWords": [
+        -1042,
+        -1041,
+        -1040,
+        -1039,
+        -1038,
+        -1037,
+        -1036,
+        -1032,
+        -1031,
+        -1030,
+        -1029,
+        -1028,
+        -1027,
+        -1026
+      ],
+      "allWords": [
+        -1042,
+        -1041,
+        -1040,
+        -1039,
+        -1038,
+        -1037,
+        -1036,
+        -1035,
+        -1034,
+        -1033,
+        -1032,
+        -1031,
+        -1030,
+        -1029,
+        -1028,
+        -1027,
+        -1026
+      ],
+      "observedTickCounts": [
+        1,
+        0,
+        1
+      ],
+      "priorPoolRuntimeKeccak256": "0x7158aeb84140da995c87e469f17d30e30b57bf35f345d8838924d9f8be727789",
+      "priorLensRuntimeKeccak256": "0xbf1bb07babb013f146395ed6e1127f8f48d598f1765bc660a91d7b164cf93ff8",
+      "priorSnapshotSHA256": "91374ee100998817fcbc1707093bf95b4f13e59596157cd54cf0adafc116c150"
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "venue": "uniswap-v3",
+      "feePips": 100,
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "precision": [
+        6,
+        8
+      ],
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+      "tickSpacing": 1,
+      "centerWord": -244,
+      "originalWords": [
+        -245,
+        -244,
+        -243
+      ],
+      "extensionWords": [
+        -252,
+        -251,
+        -250,
+        -249,
+        -248,
+        -247,
+        -246,
+        -242,
+        -241,
+        -240,
+        -239,
+        -238,
+        -237,
+        -236
+      ],
+      "allWords": [
+        -252,
+        -251,
+        -250,
+        -249,
+        -248,
+        -247,
+        -246,
+        -245,
+        -244,
+        -243,
+        -242,
+        -241,
+        -240,
+        -239,
+        -238,
+        -237,
+        -236
+      ],
+      "observedTickCounts": [
+        1,
+        0,
+        1
+      ],
+      "priorPoolRuntimeKeccak256": "0x42578cdd399d38f78fd9001d95dbc28d069122673b6b98bb371d25692b80b28d",
+      "priorLensRuntimeKeccak256": "0xbf1bb07babb013f146395ed6e1127f8f48d598f1765bc660a91d7b164cf93ff8",
+      "priorSnapshotSHA256": "0f5d577ee4648547b0f1742bd34973d5818d5238e72ee6fc687bce49157528ab"
+    }
+  ],
+  "schedule": [
+    {
+      "id": 1,
+      "method": "eth_chainId",
+      "params": [],
+      "role": "chain",
+      "scopeId": "global",
+      "fn": null
+    },
+    {
+      "id": 2,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49e2a43",
+        false
+      ],
+      "role": "header",
+      "scopeId": "global",
+      "fn": null
+    },
+    {
+      "id": 3,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "data": "0x313ce567"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "precision",
+      "scopeId": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fn": "decimals"
+    },
+    {
+      "id": 4,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4200000000000000000000000000000000000006",
+          "data": "0x313ce567"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "precision",
+      "scopeId": "0x4200000000000000000000000000000000000006",
+      "fn": "decimals"
+    },
+    {
+      "id": 5,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+          "data": "0x313ce567"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "precision",
+      "scopeId": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "fn": "decimals"
+    },
+    {
+      "id": 6,
+      "method": "eth_getCode",
+      "params": [
+        "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_runtime",
+      "scopeId": "uniswap-v3",
+      "fn": null
+    },
+    {
+      "id": 7,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "data": "0x22afcccb0000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "factory_spacing",
+      "scopeId": "uniswap-v3-100",
+      "fn": "feeAmountTickSpacing"
+    },
+    {
+      "id": 8,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "data": "0x1698ee820000000000000000000000004200000000000000000000000000000000000006000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf0000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "registration",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "fn": "getPool"
+    },
+    {
+      "id": 9,
+      "method": "eth_getCode",
+      "params": [
+        "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "pool_runtime",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "fn": null
+    },
+    {
+      "id": 10,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0xc45a0155"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "identity",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "fn": "factory"
+    },
+    {
+      "id": 11,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x0dfe1681"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "identity",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "fn": "token0"
+    },
+    {
+      "id": 12,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0xd21220a7"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "identity",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "fn": "token1"
+    },
+    {
+      "id": 13,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0xddca3f43"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "identity",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "fn": "fee"
+    },
+    {
+      "id": 14,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0xd0c93a7c"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "identity",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "fn": "tickSpacing"
+    },
+    {
+      "id": 15,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x1a686502"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "identity",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "fn": "liquidity"
+    },
+    {
+      "id": 16,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x3850c7bd"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "slot",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "fn": "slot0"
+    },
+    {
+      "id": 17,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbee"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1042",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 18,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbee"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1042",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 19,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbef"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1041",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 20,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbef"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1041",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 21,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf0"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1040",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 22,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf0"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1040",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 23,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf1"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1039",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 24,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf1"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1039",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 25,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf2"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1038",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 26,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf2"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1038",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 27,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf3"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1037",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 28,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf3"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1037",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 29,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf4"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1036",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 30,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf4"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1036",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 31,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf5"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1035",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 32,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf5"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1035",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 33,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf6"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1034",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 34,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf6"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1034",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 35,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf7"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1033",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 36,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf7"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1033",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 37,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf8"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1032",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 38,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf8"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1032",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 39,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf9"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1031",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 40,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf9"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1031",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 41,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfa"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1030",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 42,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfa"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1030",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 43,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfb"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1029",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 44,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfb"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1029",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 45,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfc"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1028",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 46,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfc"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1028",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 47,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfd"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1027",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 48,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfd"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1027",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 49,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfe"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1026",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 50,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfe"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1026",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 51,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "data": "0x1698ee82000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf0000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "registration",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "fn": "getPool"
+    },
+    {
+      "id": 52,
+      "method": "eth_getCode",
+      "params": [
+        "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "pool_runtime",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "fn": null
+    },
+    {
+      "id": 53,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0xc45a0155"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "identity",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "fn": "factory"
+    },
+    {
+      "id": 54,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x0dfe1681"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "identity",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "fn": "token0"
+    },
+    {
+      "id": 55,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0xd21220a7"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "identity",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "fn": "token1"
+    },
+    {
+      "id": 56,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0xddca3f43"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "identity",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "fn": "fee"
+    },
+    {
+      "id": 57,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0xd0c93a7c"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "identity",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "fn": "tickSpacing"
+    },
+    {
+      "id": 58,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x1a686502"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "identity",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "fn": "liquidity"
+    },
+    {
+      "id": 59,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x3850c7bd"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "slot",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "fn": "slot0"
+    },
+    {
+      "id": 60,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff04"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-252",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 61,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff04"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-252",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 62,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff05"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-251",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 63,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff05"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-251",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 64,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff06"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-250",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 65,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff06"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-250",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 66,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff07"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-249",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 67,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff07"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-249",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 68,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff08"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-248",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 69,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff08"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-248",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 70,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff09"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-247",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 71,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff09"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-247",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 72,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0a"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-246",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 73,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0a"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-246",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 74,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0b"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-245",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 75,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0b"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-245",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 76,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0c"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-244",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 77,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0c"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-244",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 78,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0d"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-243",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 79,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0d"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-243",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 80,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0e"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-242",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 81,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0e"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-242",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 82,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-241",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 83,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-241",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 84,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff10"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-240",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 85,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff10"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-240",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 86,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff11"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-239",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 87,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff11"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-239",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 88,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff12"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-238",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 89,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff12"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-238",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 90,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff13"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-237",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 91,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff13"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-237",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 92,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff14"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "bitmap",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-236",
+      "fn": "tickBitmap"
+    },
+    {
+      "id": 93,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff14"
+        },
+        "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+      ],
+      "role": "lens_word",
+      "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-236",
+      "fn": "getPopulatedTicksInWord"
+    },
+    {
+      "id": 94,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49e2a43",
+        false
+      ],
+      "role": "header",
+      "scopeId": "global",
+      "fn": null
+    }
+  ],
+  "wordPairs": 34,
+  "newWordPairs": 28,
+  "overlapWordPairs": 6,
+  "networkAuthorized": false,
+  "currentVerified": false,
+  "executable": false,
+  "notice": "Experimental bounded symmetric state extension; not holdout, quote model promotion, live admission or automatic widening.",
+  "planSHA256": "a42cbe3524a8f3613bdbc1cf4e9bdf9c48f21f72fc52e7ddcfc858a3b4a13aac"
+}

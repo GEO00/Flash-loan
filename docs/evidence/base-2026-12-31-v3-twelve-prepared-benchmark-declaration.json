@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "purpose": "paired loaded historical V3/V4 graph CPU comparison; full per-search preparation included, no live inference",
+  "scope": "weth-cbbtc-usdc-common-low-fees-v2",
+  "block": "77474371",
+  "plannedRows": 304,
+  "poolCount": 12,
+  "warmupsPerArm": 5,
+  "timedPairs": 40,
+  "order": "alternate V3-first/V4-first in each round",
+  "sourceSHA256": {
+    "monitor/v3-reviewed-profile-v3.mjs": "97fb059d40f3e623938e531b597081c6b715162bd80318240fca9997d309af2c",
+    "monitor/v3-reviewed-quote-v3.mjs": "6f3cbcfcb1f5dbfb467ccf376927462a1d0f4a7e7741d24149dd38779fe5b518",
+    "monitor/v3-reviewed-graph-v3.mjs": "926510990c0e97640e94a40becd9c169a50a51d34816f66c59b8b4f2996eafed",
+    "monitor/v3-reviewed-quote-v4.mjs": "fe814acae636e55ea43abb9394de05f9e9db2831c8d533c774990bf06715b2de",
+    "monitor/v3-reviewed-graph-v4.mjs": "64923d112ac16eacee8f3b691fcde361cd8dddcfc6a876cd224df374a8ec148a",
+    "monitor/v3-reviewed-pinned-parity-v3.mjs": "674409d2459f8d8c825080b4484f8c6236c398984747a4e50195c6ba2f86c12d",
+    "monitor/test/v3-reviewed-prepared-v4.test.mjs": "3d9053a80f1c8e23867191a9520e40f52f9ec378437a2f532f98ce70cb78ab72"
+  },
+  "frozenParityRawSHA256": "644400164c793132e0495c96c0a7b101d768f2cf82c9d614d15bdd9339c6a56c",
+  "initialExploratoryTimingDisclosed": true,
+  "expectedExactRows": 204,
+  "expectedWithheldRows": 100,
+  "expectedUniqueQuoteCalls": 287,
+  "expectedCacheHits": 479,
+  "network": false,
+  "executable": false
+}

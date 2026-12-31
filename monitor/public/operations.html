@@ -68,6 +68,51 @@
         </section>
         <section class="panel progress-panel" id="research-progress" aria-labelledby="progress-title" hidden>
             <div class="section-head"><div><div class="eyebrow">ENGINEERING EVIDENCE</div><h2 id="progress-title">Research progress</h2><p id="progress-as-of"></p></div><span class="tag tag-soft">ARCHIVED</span></div>
+            <div class="recent-research" id="recent-research" aria-label="Latest research findings" hidden>
+                <section id="efficiency-research" aria-labelledby="efficiency-title" hidden>
+                    <div class="eyebrow">OFFLINE SEARCH COMPARISON</div>
+                    <h3 id="efficiency-title">Faster arithmetic, unchanged results</h3>
+                    <p class="recent-date" id="efficiency-date"></p>
+                    <strong class="v3-highlight" id="efficiency-median">—</strong>
+                    <p class="progress-copy" id="efficiency-p95"></p>
+                    <dl class="progress-results compact">
+                        <div><dt>Equal complete graph results</dt><dd id="efficiency-equal">—</dd></div>
+                        <div><dt>Retained rows (same prior scope)</dt><dd id="efficiency-coverage">—</dd></div>
+                        <div><dt>Conditional gross-ceiling screening</dt><dd id="efficiency-bounds">—</dd></div>
+                        <div><dt>Bound results checked against direct routes</dt><dd id="efficiency-direct">—</dd></div>
+                        <div><dt>Bound results checked against quoted legs</dt><dd id="efficiency-legs">—</dd></div>
+                    </dl>
+                    <p class="progress-copy" id="efficiency-limits"></p>
+                    <p class="progress-copy">CPU timing only, not network or execution latency. A conditional gross ceiling is not an actual quote, confirmed result, or new opportunity.</p>
+                    <section class="screened-pipeline" id="screened-pipeline-research" aria-labelledby="screened-pipeline-title" hidden>
+                        <div class="eyebrow">LATER OFFLINE PIPELINE COMPARISON</div>
+                        <h4 id="screened-pipeline-title">Screen before local quoting</h4>
+                        <p class="recent-date" id="screened-pipeline-date"></p>
+                        <strong class="v3-highlight" id="screened-pipeline-median">—</strong>
+                        <p class="progress-copy" id="screened-pipeline-timing"></p>
+                        <p class="progress-copy" id="screened-pipeline-calls"></p>
+                        <p class="progress-copy" id="screened-pipeline-coverage"></p>
+                        <p class="progress-copy">Different workloads, independently checked; not identical graph outputs. Screened rows have null returns, not quotes. Local calls are not measured RPC savings. No network timing or execution evidence.</p>
+                    </section>
+                </section>
+                <section id="eurc-research" aria-labelledby="eurc-title" hidden>
+                    <div class="eyebrow">SEPARATE HISTORICAL SEARCH</div>
+                    <h3 id="eurc-title">EURC cross-venue routes</h3>
+                    <p class="recent-date" id="eurc-date"></p>
+                    <strong class="v3-highlight" id="eurc-coverage">—</strong>
+                    <p class="progress-copy" id="eurc-positive"></p>
+                    <dl class="progress-results compact">
+                        <div><dt>Best gross, $10 principal</dt><dd id="eurc-ten">—</dd></div>
+                        <div><dt>Best gross, $1,000 principal</dt><dd id="eurc-thousand">—</dd></div>
+                        <div><dt>Origin reads / cap</dt><dd id="eurc-reads">—</dd></div>
+                        <div><dt>Attempted views / cap</dt><dd id="eurc-views">—</dd></div>
+                        <div><dt>Contract reverts</dt><dd id="eurc-reverts">—</dd></div>
+                        <div><dt>Read pacing</dt><dd id="eurc-pacing">—</dd></div>
+                    </dl>
+                    <p class="progress-copy" id="eurc-costs"></p>
+                    <p class="progress-copy">Unavailable routes are not zero returns. No current prices or execution results; keep this sample separate from prior counts.</p>
+                </section>
+            </div>
             <div class="progress-content">
                 <div class="progress-study">
                     <div class="eyebrow">FIXED HISTORICAL HOLDOUT</div>

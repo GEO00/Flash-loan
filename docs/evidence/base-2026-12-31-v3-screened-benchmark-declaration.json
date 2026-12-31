@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "purpose": "paired loaded historical full safeguarded prepared graph vs conditional screened exact-quote pipeline; different work with independent output equality checks",
+  "scope": "weth-cbbtc-usdc-common-low-fees-v2",
+  "block": "77474371",
+  "plannedRows": 304,
+  "poolCount": 12,
+  "warmupsPerArm": 5,
+  "timedPairs": 40,
+  "order": "alternate full-first/screen-first each round",
+  "sourceSHA256": {
+    "monitor/v3-reviewed-profile-v3.mjs": "97fb059d40f3e623938e531b597081c6b715162bd80318240fca9997d309af2c",
+    "monitor/v3-reviewed-quote-v4.mjs": "fe814acae636e55ea43abb9394de05f9e9db2831c8d533c774990bf06715b2de",
+    "monitor/v3-reviewed-graph-v4.mjs": "64923d112ac16eacee8f3b691fcde361cd8dddcfc6a876cd224df374a8ec148a",
+    "monitor/v3-reviewed-prepared-safe.mjs": "fc208cc97a8ac926a552b780e28c91a2c8d5f2acbd8e5e791227b7064286e386",
+    "monitor/v3-spot-bound-prepared-v2.mjs": "86c8ae8b99b95b820fdcbbfcb7251ff7e9f3101ff7e8cf72ae7cd33271f6c8bb",
+    "monitor/v3-screened-research.mjs": "282e5c9d8a875aa2ed33429858d5b5650208fc2c2b9555fc22d7629b3f346fae",
+    "monitor/test/v3-screened-research.test.mjs": "398ab29f81b4927bf74efe3ad61ad6debe15c6f74267aac730748b3a7400cddf",
+    "monitor/v3-reviewed-pinned-parity-v3.mjs": "674409d2459f8d8c825080b4484f8c6236c398984747a4e50195c6ba2f86c12d"
+  },
+  "frozenParityRawSHA256": "644400164c793132e0495c96c0a7b101d768f2cf82c9d614d15bdd9339c6a56c",
+  "frozenMarginalRawSHA256": "f390520b8612b640d00d2ab90bddb2c25b7a338efc9a4c13641f887b458be892",
+  "fullRows": 204,
+  "fullWithheldRows": 100,
+  "fullUniqueQuoteCalls": 287,
+  "screenedRows": 266,
+  "inconclusiveRows": 38,
+  "screenedPipelineUniqueQuoteCalls": 2,
+  "screenedPipelineWithheldRows": 38,
+  "exploratoryV1SlowerDisclosed": true,
+  "network": false,
+  "executable": false
+}

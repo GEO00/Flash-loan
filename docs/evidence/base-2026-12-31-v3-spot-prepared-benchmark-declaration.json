@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Loaded historical CPU-only comparison with full per-search preparation; no RPC savings or runtime inference",
+  "head": "77474371",
+  "parityRawSHA256": "644400164c793132e0495c96c0a7b101d768f2cf82c9d614d15bdd9339c6a56c",
+  "spotRawSHA256": "f390520b8612b640d00d2ab90bddb2c25b7a338efc9a4c13641f887b458be892",
+  "sourceSHA256": {
+    "monitor/v3-spot-bound.mjs": "5cf79e382295ce3d5745254daa8acd0b1051ac621cd35a49c027689a0e898058",
+    "monitor/v3-spot-bound-prepared-v2.mjs": "86c8ae8b99b95b820fdcbbfcb7251ff7e9f3101ff7e8cf72ae7cd33271f6c8bb",
+    "monitor/v3-reviewed-graph-v3.mjs": "926510990c0e97640e94a40becd9c169a50a51d34816f66c59b8b4f2996eafed",
+    "monitor/v3-reviewed-graph-v4.mjs": "64923d112ac16eacee8f3b691fcde361cd8dddcfc6a876cd224df374a8ec148a",
+    "monitor/v3-reviewed-quote-v4.mjs": "fe814acae636e55ea43abb9394de05f9e9db2831c8d533c774990bf06715b2de",
+    "monitor/v3-reviewed-pinned-parity-v3.mjs": "674409d2459f8d8c825080b4484f8c6236c398984747a4e50195c6ba2f86c12d",
+    "monitor/test/v3-spot-bound-prepared-v2.test.mjs": "3dc9f0ca6f40075a587517ada1aa8198ab5af3bcc30b7a4cfdae218f9038b70d"
+  },
+  "warmupRounds": 8,
+  "timedRounds": 32,
+  "orders": [
+    [
+      "spotV1",
+      "spotPrepared",
+      "graphV3",
+      "graphV4"
+    ],
+    [
+      "spotPrepared",
+      "graphV3",
+      "graphV4",
+      "spotV1"
+    ],
+    [
+      "graphV3",
+      "graphV4",
+      "spotV1",
+      "spotPrepared"
+    ],
+    [
+      "graphV4",
+      "spotV1",
+      "spotPrepared",
+      "graphV3"
+    ],
+    [
+      "graphV4",
+      "graphV3",
+      "spotPrepared",
+      "spotV1"
+    ],
+    [
+      "graphV3",
+      "spotPrepared",
+      "spotV1",
+      "graphV4"
+    ],
+    [
+      "spotPrepared",
+      "spotV1",
+      "graphV4",
+      "graphV3"
+    ],
+    [
+      "spotV1",
+      "graphV4",
+      "graphV3",
+      "spotPrepared"
+    ]
+  ],
+  "expectedRows": 304,
+  "expectedNonpositiveCeilings": 266,
+  "expectedInconclusive": 38,
+  "timing": "monotonic hrtime, nearest microseconds; each arm starts from same loaded entries; no archive decode/network/serialization inside timing; no forced GC; no exclusion of outliers; CPU and process contention environment specific",
+  "currentVerified": false,
+  "executable": false
+}

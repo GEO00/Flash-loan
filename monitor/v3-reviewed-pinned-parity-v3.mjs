@@ -17,7 +17,7 @@ const frozen={
  'test/v3-reviewed-profile-v3.test.mjs':'f82bf25866cdba78e397ff4431ca2b1e28852d3ce0b9b74e496772920f646e2d'
 };
 for(const [f,h]of Object.entries(frozen))ensure(sha(readFileSync(new URL(f,import.meta.url)))===h,'candidate_source_changed_after_freeze');
-export async function comparePinnedTwelve(){
+export async function loadPinnedTwelveInputs(){
  const direct=await readDirect(),dual=await reconcileDualState(),fee500=await readVerifiedFee500State(),extra=await readVerifiedMultipoolState();
  ensure(direct.status==='observed'&&direct.canonicalRecheckMatched===true&&direct.currentVerified===false&&direct.executable===false&&exactReviewedHead(direct.head)&&direct.rows.length===304,'direct_source_scope');
  ensure(dual.coveredFieldsVerified===true&&fee500.strictPacingPassed===true&&extra.strictPacingPassed===true&&extra.quoteSourceSHA256===DIRECT_SHA&&exactReviewedHead(extra.head)&&extra.currentVerified===false&&extra.executable===false&&extra.state.observed.length===8,'independent_state_scope');
@@ -40,6 +40,10 @@ export async function comparePinnedTwelve(){
  }
  for(const r of extra.state.observed.filter(r=>r.snapshot===null||r.status!=='state_observed'))withheld.push({poolId:r.poolId,reason:r.reason??'additional_state_unavailable'});
  ensure(entries.length+withheld.length===12&&new Set([...entries.map(e=>e.observation.poolId),...withheld.map(r=>r.poolId)]).size===12,'combined_state_denominator');
+ return {direct,entries,withheld,raw100,raw500,extra};
+}
+export async function comparePinnedTwelve(){
+ const {direct,entries,withheld,raw100,raw500,extra}=await loadPinnedTwelveInputs();
  const parity=compareReviewedTwelve({archive:direct,entries});
  ensure(parity.coverage.directUniqueQuotedLegs+parity.coverage.directUniqueUnavailableLegs===direct.coverage.priorUniqueSeedsUsed+direct.coverage.newQuoteReads&&parity.coverage.retainedRows===304,'direct_uniqueness_coverage_mismatch');
  return {schemaVersion:1,source:'fixed_historical_twelve_pool_direct_quotes_and_independent_state',directArchiveSHA256:DIRECT_SHA,state100RawSHA256:sha(raw100),state500RawSHA256:sha(raw500),additionalStateJournalSHA256:extra.state.journalSHA256,additionalPreflightJournalSHA256:extra.preflight.journalSHA256,statePoolCoverage:entries.length,withheldPools:withheld,modelFrozenSources:frozen,directCoverage:direct.coverage,parity,

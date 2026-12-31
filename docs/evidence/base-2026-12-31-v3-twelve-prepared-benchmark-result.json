@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "declarationSHA256": "ac0b3304b21500a5adb165f1a7115321f8a318e9cd94251eaa73b33e45cca16b",
+  "source": "paired loaded historical V3/V4 graph CPU comparison; full per-search preparation included, no live inference",
+  "block": "77474371",
+  "nodeVersion": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "warmupsPerArm": 5,
+  "timedPairs": 40,
+  "graphSHA256": "f84abb078a9484c007c5462734aa65eb8023264cb0d8198ef35d962c6e7a06f5",
+  "coverage": {
+    "plannedRows": 304,
+    "retainedRows": 304,
+    "distinctPoolPaths": 152,
+    "twoHopPaths": 24,
+    "threeHopPaths": 128,
+    "declaredAmounts": 2,
+    "quotedRows": 204,
+    "withheldRows": 100,
+    "withheldBudgetRows": 0,
+    "unsearchedRows": 0,
+    "uniqueQuoteCalls": 287,
+    "cacheHits": 479,
+    "maximumQuoteCalls": 864,
+    "maximumPlannedLegOccurrences": 864,
+    "snapshotEntries": 12,
+    "reviewedMetadataEntries": 12
+  },
+  "pairs": [
+    {
+      "index": 0,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 61891,
+      "v4us": 16252
+    },
+    {
+      "index": 1,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 71344,
+      "v4us": 14405
+    },
+    {
+      "index": 2,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 65991,
+      "v4us": 18416
+    },
+    {
+      "index": 3,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 72054,
+      "v4us": 19548
+    },
+    {
+      "index": 4,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 79480,
+      "v4us": 17861
+    },
+    {
+      "index": 5,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 66168,
+      "v4us": 18129
+    },
+    {
+      "index": 6,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 64005,
+      "v4us": 17191
+    },
+    {
+      "index": 7,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 72522,
+      "v4us": 18071
+    },
+    {
+      "index": 8,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 170925,
+      "v4us": 19545
+    },
+    {
+      "index": 9,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 183740,
+      "v4us": 21508
+    },
+    {
+      "index": 10,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 68882,
+      "v4us": 29390
+    },
+    {
+      "index": 11,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 76229,
+      "v4us": 18157
+    },
+    {
+      "index": 12,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 69926,
+      "v4us": 26450
+    },
+    {
+      "index": 13,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 72902,
+      "v4us": 21875
+    },
+    {
+      "index": 14,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 83328,
+      "v4us": 26476
+    },
+    {
+      "index": 15,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 64020,
+      "v4us": 16589
+    },
+    {
+      "index": 16,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 59176,
+      "v4us": 19529
+    },
+    {
+      "index": 17,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 73802,
+      "v4us": 17313
+    },
+    {
+      "index": 18,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 81422,
+      "v4us": 19195
+    },
+    {
+      "index": 19,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 69329,
+      "v4us": 28203
+    },
+    {
+      "index": 20,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 64595,
+      "v4us": 14686
+    },
+    {
+      "index": 21,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 72382,
+      "v4us": 20935
+    },
+    {
+      "index": 22,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 77936,
+      "v4us": 29228
+    },
+    {
+      "index": 23,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 76749,
+      "v4us": 25285
+    },
+    {
+      "index": 24,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 83737,
+      "v4us": 24321
+    },
+    {
+      "index": 25,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 81969,
+      "v4us": 30106
+    },
+    {
+      "index": 26,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 77605,
+      "v4us": 14944
+    },
+    {
+      "index": 27,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 96551,
+      "v4us": 26303
+    },
+    {
+      "index": 28,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 140217,
+      "v4us": 23826
+    },
+    {
+      "index": 29,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 100712,
+      "v4us": 24796
+    },
+    {
+      "index": 30,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 98292,
+      "v4us": 22877
+    },
+    {
+      "index": 31,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 108779,
+      "v4us": 23651
+    },
+    {
+      "index": 32,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 103226,
+      "v4us": 19408
+    },
+    {
+      "index": 33,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 72026,
+      "v4us": 24734
+    },
+    {
+      "index": 34,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 103837,
+      "v4us": 21691
+    },
+    {
+      "index": 35,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 90177,
+      "v4us": 22015
+    },
+    {
+      "index": 36,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 104981,
+      "v4us": 22062
+    },
+    {
+      "index": 37,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 94839,
+      "v4us": 24462
+    },
+    {
+      "index": 38,
+      "order": [
+        "v3",
+        "v4"
+      ],
+      "v3us": 96023,
+      "v4us": 20452
+    },
+    {
+      "index": 39,
+      "order": [
+        "v4",
+        "v3"
+      ],
+      "v3us": 87265,
+      "v4us": 20530
+    }
+  ],
+  "v3Microseconds": {
+    "min": 59176,
+    "median": 77605,
+    "p95": 140217,
+    "max": 183740
+  },
+  "v4Microseconds": {
+    "min": 14405,
+    "median": 20935,
+    "p95": 29228,
+    "max": 30106
+  },
+  "equalEntireGraphs": 80,
+  "actualHistoricalQuoteParityRows": 204,
+  "executionEligible": false,
+  "currentVerified": false,
+  "network": false,
+  "executable": false,
+  "notice": "Loaded CPU timings only, include snapshot preparation, exclude archive decode and network, no current head, borrow, profit, transaction or latency guarantee."
+}

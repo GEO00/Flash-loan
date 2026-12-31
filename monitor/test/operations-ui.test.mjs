@@ -565,3 +565,101 @@ test('cross-family lane shows historical direct quotes, scoped new Aero formula 
  renderResearchProgress(p,root);renderResearchProgress(undefined,root);
  assert.equal($('crossfamily-research').hidden,true);assert.equal($('research-progress').hidden,true);assert.equal($('crossfamily-coverage').textContent,'');
 });
+
+const searchEfficiencyFixture=()=>({
+ asOfUtc:'2026-12-31T03:51:00Z',plannedRows:304,exactRows:204,withheldRows:100,timedPairs:40,v3MedianUs:77605,v4MedianUs:20935,v3P95Us:140217,v4P95Us:29228,equalEntireGraphs:80,boundNonpositiveRows:266,boundInconclusiveRows:38,directQuotedRows:288,directBoundViolations:0,distinctQuotedLegs:341,legBoundViolations:0,spotWithheldRows:0,networkTimingIncluded:false,currentVerified:false,executable:false
+});
+const eurcResearchFixture=()=>({
+ asOfUtc:'2026-12-31T03:51:00Z',plannedRows:60,quotedRows:24,unavailableRows:36,registeredPools:6,originReads:102,readCap:122,attemptedViews:52,viewCap:72,contractReverts:20,bestTenGrossUsdcUnits:'-3100',bestThousandGrossUsdcUnits:'-496257',grossPositive:0,feePositive:0,assumedReservePositive:0,loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',requiredPaceMs:500,minObservedPaceMs:520,currentVerified:false,executable:false
+});
+test('latest search efficiency and EURC samples validate independently and retain earlier research denominators',async()=>{
+ const older={...await priorCrossFamilyFixture(),crossFamilyResearch:crossFamilyResearchFixture()},p={...older,searchEfficiencyResearch:searchEfficiencyFixture(),eurcResearch:eurcResearchFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ assert.equal(validateResearchProgress({...older,searchEfficiencyResearch:p.searchEfficiencyResearch}).searchEfficiencyResearch.equalEntireGraphs,80);
+ assert.equal(validateResearchProgress({...older,eurcResearch:p.eurcResearch}).eurcResearch.quotedRows,24);
+ const original=await readOperationsReview();assert.equal(validateOperationsReview({...original,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(buildRows({...original,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.holdout.quotedRows,144);assert.equal(p.twelvePoolLocalResearch.exactRows,204);assert.equal(p.crossFamilyResearch.quotedRoutes,20);
+ const efficiencyMutations=[
+  x=>x.asOfUtc='2026-12-31T03:27:00Z',x=>x.plannedRows++,x=>x.exactRows++,x=>x.withheldRows=0,x=>x.timedPairs++,x=>x.equalEntireGraphs=40,x=>x.v4MedianUs=0,x=>x.v4MedianUs=x.v3MedianUs,x=>x.v4P95Us=x.v3P95Us,x=>x.v3P95Us=1,x=>x.boundNonpositiveRows++,x=>x.boundInconclusiveRows--,x=>x.spotWithheldRows=100,x=>x.directQuotedRows--,x=>x.directBoundViolations=1,x=>x.distinctQuotedLegs--,x=>x.legBoundViolations=1,x=>x.networkTimingIncluded=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ for(const mutate of efficiencyMutations){const x=structuredClone(p);mutate(x.searchEfficiencyResearch);assert.throws(()=>validateResearchProgress(x));}
+ const eurcMutations=[
+  x=>x.asOfUtc='invalid',x=>x.plannedRows++,x=>x.quotedRows++,x=>x.unavailableRows--,x=>x.registeredPools=7,x=>x.originReads=123,x=>x.readCap=101,x=>x.attemptedViews=73,x=>x.viewCap=51,x=>x.contractReverts=53,x=>x.bestTenGrossUsdcUnits='0',x=>x.bestThousandGrossUsdcUnits='1',x=>x.grossPositive=1,x=>x.feePositive=1,x=>x.assumedReservePositive=1,x=>x.loanFeeBps=10001,x=>x.assumedGasReserveUsdcUnits='-1',x=>x.minObservedPaceMs=499,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ for(const mutate of eurcMutations){const x=structuredClone(p);mutate(x.eurcResearch);assert.throws(()=>validateResearchProgress(x));}
+ assert.throws(()=>validateResearchProgress({...p,searchEfficiencyResearch:null}));
+ assert.throws(()=>validateResearchProgress({...p,eurcResearch:null}));
+});
+test('latest evidence summary separates CPU-only graph runs, conditional screening, and the negative EURC historical sample',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older={...await priorCrossFamilyFixture(),crossFamilyResearch:crossFamilyResearchFixture()},p={...older,searchEfficiencyResearch:searchEfficiencyFixture(),eurcResearch:eurcResearchFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('recent-research').hidden,false);assert.equal($('efficiency-research').hidden,false);assert.equal($('eurc-research').hidden,false);
+ assert.match($('efficiency-date').textContent,/03:51:00 UTC/);assert.match($('eurc-date').textContent,/03:51:00 UTC/);
+ assert.match($('crossfamily-date').textContent,/03:28:00 UTC/);assert.equal($('holdout-coverage').textContent,'144 / 144');
+ assert.equal($('efficiency-median').textContent,'77.605 ms → 20.935 ms median');
+ assert.equal($('efficiency-p95').textContent,'95th percentile: 140.217 ms → 29.228 ms');
+ assert.equal($('efficiency-equal').textContent,'80 matched runs · 40 timed pairs');
+ assert.equal($('efficiency-coverage').textContent,'304 retained · 204 exact · 100 withheld');
+ assert.equal($('efficiency-bounds').textContent,'266 nonpositive · 38 inconclusive');
+ assert.equal($('efficiency-direct').textContent,'288 direct quoted routes · 0 violations');
+ assert.equal($('efficiency-legs').textContent,'341 actual quoted legs · 0 violations');
+ assert.match($('efficiency-limits').textContent,/0 spot-screen withheld rows \(separate metric from 100 local quote abstentions\)/);
+ assert.match($('efficiency-limits').textContent,/adds no new quote count/);
+ assert.match(html,/CPU timing only, not network or execution latency/);
+ assert.equal($('eurc-coverage').textContent,'24 / 60 quoted · 36 unavailable');
+ assert.match($('eurc-positive').textContent,/6 registered pools · 0 gross-positive, 0 after estimated fee, 0 after assumed reserve. All quoted gross results negative/);
+ assert.equal($('eurc-ten').textContent,'−0.0031 USDC');assert.equal($('eurc-thousand').textContent,'−0.496257 USDC');
+ assert.equal($('eurc-reads').textContent,'102 / 122');assert.equal($('eurc-views').textContent,'52 / 72');
+ assert.equal($('eurc-reverts').textContent,'20');assert.equal($('eurc-pacing').textContent,'Passed · 520 ms ≥ 500 ms required');
+ assert.match($('eurc-costs').textContent,/5 bps · assumed 0.05 USDC gas reserve/);
+ renderResearchProgress({...older,eurcResearch:p.eurcResearch},root);assert.equal($('recent-research').hidden,false);assert.equal($('efficiency-research').hidden,true);assert.equal($('eurc-research').hidden,false);
+ renderResearchProgress({...older,searchEfficiencyResearch:p.searchEfficiencyResearch},root);assert.equal($('recent-research').hidden,false);assert.equal($('efficiency-research').hidden,false);assert.equal($('eurc-research').hidden,true);
+ renderResearchProgress(older,root);assert.equal($('recent-research').hidden,true);assert.equal($('crossfamily-research').hidden,false);
+ for(const [id,node] of ids)if((id.startsWith('efficiency-')||id.startsWith('eurc-'))&&!id.endsWith('-research')&&!id.endsWith('-title'))assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);assert.throws(()=>renderResearchProgress({...p,eurcResearch:{...p.eurcResearch,currentVerified:true}},root));
+ assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);assert.equal($('efficiency-median').textContent,'');assert.equal($('eurc-coverage').textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);
+});
+
+const screenedPipelineFixture=()=>({
+ asOfUtc:'2026-12-31T03:54:00Z',plannedRows:304,screenedRows:266,inconclusiveRows:38,localQuotedRows:0,localWithheldRows:38,fullUniqueQuoteCalls:287,screenUniqueQuoteCalls:2,fullMedianUs:24436,screenMedianUs:4133,fullP95Us:70962,screenP95Us:19048,timedPairs:40,matchedOutputs:80,networkTimingIncluded:false,currentVerified:false,executable:false
+});
+test('conditional screened pipeline is optional and cannot convert screened or inconclusive rows to quote results',async()=>{
+ const older={...await priorCrossFamilyFixture(),crossFamilyResearch:crossFamilyResearchFixture(),searchEfficiencyResearch:searchEfficiencyFixture(),eurcResearch:eurcResearchFixture()},p={...older,screenedPipelineResearch:screenedPipelineFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ const original=await readOperationsReview();assert.equal(validateOperationsReview({...original,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(buildRows({...original,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.holdout.quotedRows,144);assert.equal(p.searchEfficiencyResearch.exactRows,204);assert.equal(p.eurcResearch.quotedRows,24);
+ const mutations=[
+  x=>x.asOfUtc='2026-12-31T03:51:00Z',x=>x.plannedRows--,x=>x.screenedRows++,x=>x.inconclusiveRows--,x=>x.localQuotedRows=1,x=>x.localWithheldRows--,x=>x.fullUniqueQuoteCalls--,x=>x.screenUniqueQuoteCalls=0,x=>x.screenUniqueQuoteCalls=287,x=>x.fullMedianUs=0,x=>x.screenMedianUs=x.fullMedianUs,x=>x.fullP95Us=1,x=>x.screenP95Us=x.fullP95Us,x=>x.timedPairs++,x=>x.matchedOutputs--,x=>x.networkTimingIncluded=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.screenedPipelineResearch);assert.throws(()=>validateResearchProgress(x));}
+ const missing=structuredClone(p);delete missing.searchEfficiencyResearch;assert.throws(()=>validateResearchProgress(missing));
+ assert.throws(()=>validateResearchProgress({...p,screenedPipelineResearch:null}));
+});
+test('screened pipeline summary retains earlier benchmark and labels distinct workloads, null returns and local-only calls',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older={...await priorCrossFamilyFixture(),crossFamilyResearch:crossFamilyResearchFixture(),searchEfficiencyResearch:searchEfficiencyFixture(),eurcResearch:eurcResearchFixture()},p={...older,screenedPipelineResearch:screenedPipelineFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('recent-research').hidden,false);assert.equal($('efficiency-research').hidden,false);assert.equal($('eurc-research').hidden,false);assert.equal($('screened-pipeline-research').hidden,false);
+ assert.match($('screened-pipeline-date').textContent,/03:54:00 UTC/);assert.match($('efficiency-date').textContent,/03:51:00 UTC/);
+ assert.equal($('efficiency-median').textContent,'77.605 ms → 20.935 ms median');
+ assert.equal($('screened-pipeline-median').textContent,'24.436 ms → 4.133 ms median CPU');
+ assert.equal($('screened-pipeline-timing').textContent,'95th percentile 70.962 ms → 19.048 ms · 40 pairs · 80 independently validated outputs');
+ assert.equal($('screened-pipeline-calls').textContent,'287 → 2 unique local exact-amount calls');
+ assert.equal($('screened-pipeline-coverage').textContent,'304 retained · 266 conditionally screened · 38 inconclusive, 38 locally withheld · 0 local quotes returned');
+ assert.match(html,/Different workloads, independently checked; not identical graph outputs/);
+ assert.match(html,/Screened rows have null returns, not quotes/);
+ assert.match(html,/Local calls are not measured RPC savings/);
+ renderResearchProgress(older,root);assert.equal($('screened-pipeline-research').hidden,true);assert.equal($('efficiency-research').hidden,false);assert.equal($('eurc-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('screened-pipeline-')&&!id.endsWith('-research')&&!id.endsWith('-title'))assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);assert.throws(()=>renderResearchProgress({...p,screenedPipelineResearch:{...p.screenedPipelineResearch,localQuotedRows:1}},root));
+ assert.equal($('screened-pipeline-research').hidden,true);assert.equal($('recent-research').hidden,true);assert.equal($('screened-pipeline-median').textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('screened-pipeline-research').hidden,true);assert.equal($('research-progress').hidden,true);
+});

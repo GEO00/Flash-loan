@@ -1395,3 +1395,68 @@ source/test syntax files and five runtime boundaries checked;
 628 automated checks passed (543 monitor including the 19 cross-family,
 69 local EVM, 16 legacy, zero failures/skips). These counts replace no
 earlier evidence denominator. Main and real-execution gates unchanged.
+
+### Prepared route screening and diverse EURC observations
+
+The next historical CPU experiment prevalidates each pool once per
+search instead of once per distinct amount quote. Frozen arithmetic
+and input validator bodies remain unchanged; all 304 local graph rows,
+204 exact estimates, 100 withheld, and coverage fields match V3.
+40 paired loaded CPU runs (5 warmups per arm), 80 matched graphs:
+median 77.605→20.935 ms; p95 140.217→29.228 ms. Independent review
+reproduced stale extra-context acceptance and reason-array aliasing in
+the frozen V4 experimental API. The subsequent scoped wrapper rejects
+unexpected context and requires exact source identity, detaches
+reason arrays, and preserves numeric graph equality; no runtime
+promotion. See V3_SCREENING_PIPELINE.md.
+
+A conditional gross marginal-price upper bound over the 304 planned
+historical routes retained 266 nonpositive ceilings and 38 positive
+but inconclusive. 0 of 341 unique direct leg or 288 direct complete
+route bounds violated (distinct unavailable legs remain unavailable).
+No requirement to invent absent bitmap liquidity; no claim of
+attainable output. Prepared marginal bound V2 exactly matched all
+V1 results, median 51.178→2.887 ms in a separate 32-round balanced
+loaded CPU-only timing. The combined, separately predeclared screened
+research experiment retains all 304 rows: 266 conditional declines
+with null returns and 38 inconclusive, all locally withheld. The
+full safe prepared graph ran 287 unique local exact amount calculations,
+the screened pipeline two. At this one fixed loaded state median
+24.436→4.133 ms, p95 70.962→19.048 ms across 40 paired comparisons,
+80 individually checked outputs of different work. Not a measured
+origin RPC saving or live latency, not 266 observed quotes, no current
+or execution eligibility. A separate frozen optional ±8 bitmap scope
+would have cost up to 94 reads while reaching at most 4/38 withheld keys
+and 12/84 affected route endpoints; not acquired. Another separate
+three-Swap spot-only replay matched both independently observed
+terminal slot0 values; the next empty block withheld both prices.
+The candidate spot-only pre/post inventory of 41/77 previous read
+rows is a subset, not newly measured network savings or a working
+event-driven strategy. No fabricated active bitmap for bound intake.
+
+A new predeclared USD/EUR stablecoin cross-venue study used EURC/native
+USDC (six prior-registered pools) at exact historical Base block
+77,474,371. 60 planned ordered path-size rows, 24 successfully
+quoted and 36 unavailable because of 20 direct contract reverts
+(4 first-leg, 16 second-leg; 20 dependent views never emitted).
+102/122 capped origin requests, 52/72 attempted direct views,
+six identities and both canonical header checks succeeded,
+min pacing 520 ms, 69.898 sec. No replacements, retry or inferred
+return. All 24 observed routes were gross-negative; best −0.003100
+USDC at $10 and −0.496257 at $1,000 before the observed historical
+5 bps Aave fee reference and assumed $0.05 gas reserve; neither
+current borrowing nor execution cost established. See
+EURC_STABLE_CROSS_VENUE_RESEARCH.md for exact declaration, journal,
+fees and independent actual replay. No conclusion about 36 unknown
+routes or present portfolio opportunities.
+
+Owner-only historical operations dashboard version 8 updated, actual
+desktop render inspected at 03:55 UTC; separate 03:51 and 03:54
+checkpoints with conditional and unavailable states, no live controls.
+Projection SHA256 eb4e8e6ba1a8b7e481407ac707ea0a46750494ff9e0dd9e8f868511a5581dcd2.
+Earlier 408-test historical dashboard count explicitly scoped, not this
+engineering verification. Integrated build 256 source/test JS syntax
+files, five runtime boundaries, existing Hardhat compile. **671
+automated checks passed** (586 monitor, 69 local EVM, 16 legacy; zero
+failures/skips). No runtime promotion, profitable candidate, funds,
+wallet, signing, broadcast, trade or actual realized return.

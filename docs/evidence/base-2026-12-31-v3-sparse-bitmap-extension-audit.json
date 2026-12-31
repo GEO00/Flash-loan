@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "source": "post_freeze_direct_endpoint_diagnostic_not_holdout",
+  "planSHA256": "a42cbe3524a8f3613bdbc1cf4e9bdf9c48f21f72fc52e7ddcfc858a3b4a13aac",
+  "priorDirectUniqueLegs": 341,
+  "priorRetainedRoutes": 304,
+  "withheldUniqueLegs": 38,
+  "endpointPossiblyCoveredLegs": 4,
+  "endpointOutsideLegs": 34,
+  "withheldRoutes": 84,
+  "endpointPossiblyCoveredRoutes": 12,
+  "endpointOutsideRoutes": 72,
+  "poolCounts": {
+    "0xe9e25e35aa99a2a60155010802b81a25c45ba185": {
+      "localWithheld": 34,
+      "endpointPossiblyInside": 0,
+      "endpointOutside": 34
+    },
+    "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa": {
+      "localWithheld": 4,
+      "endpointPossiblyInside": 4,
+      "endpointOutside": 0
+    }
+  },
+  "maximumOriginReads": 94,
+  "minimumPacingTimeMs": 48360,
+  "rows": [
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19626",
+      "possibleEndpointWords": [
+        52
+      ],
+      "offsets": [
+        296
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19538",
+      "possibleEndpointWords": [
+        50
+      ],
+      "offsets": [
+        294
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19618",
+      "possibleEndpointWords": [
+        51
+      ],
+      "offsets": [
+        295
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19635",
+      "possibleEndpointWords": [
+        52
+      ],
+      "offsets": [
+        296
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19617",
+      "possibleEndpointWords": [
+        51
+      ],
+      "offsets": [
+        295
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19530",
+      "possibleEndpointWords": [
+        50
+      ],
+      "offsets": [
+        294
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19610",
+      "possibleEndpointWords": [
+        51
+      ],
+      "offsets": [
+        295
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19608",
+      "possibleEndpointWords": [
+        51
+      ],
+      "offsets": [
+        295
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19638",
+      "possibleEndpointWords": [
+        52
+      ],
+      "offsets": [
+        296
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19529",
+      "possibleEndpointWords": [
+        50
+      ],
+      "offsets": [
+        294
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19625",
+      "possibleEndpointWords": [
+        52
+      ],
+      "offsets": [
+        296
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19607",
+      "possibleEndpointWords": [
+        51
+      ],
+      "offsets": [
+        295
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "amountInUnits": "10000000",
+      "possibleEndpointWords": [
+        -256
+      ],
+      "offsets": [
+        -12
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "19624",
+      "possibleEndpointWords": [
+        52
+      ],
+      "offsets": [
+        296
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1939394",
+      "possibleEndpointWords": [
+        532
+      ],
+      "offsets": [
+        776
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "tokenIn": "0x4200000000000000000000000000000000000006",
+      "amountInUnits": "606924369352857293",
+      "possibleEndpointWords": [
+        -1037
+      ],
+      "offsets": [
+        -3
+      ],
+      "endpointPossiblyInsideFrozenRange": true
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1864261",
+      "possibleEndpointWords": [
+        529
+      ],
+      "offsets": [
+        773
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1961605",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1963233",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1960241",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "tokenIn": "0x4200000000000000000000000000000000000006",
+      "amountInUnits": "606428021482480556",
+      "possibleEndpointWords": [
+        -1037
+      ],
+      "offsets": [
+        -3
+      ],
+      "endpointPossiblyInsideFrozenRange": true
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1862786",
+      "possibleEndpointWords": [
+        529
+      ],
+      "offsets": [
+        773
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1960001",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1961627",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1958639",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "tokenIn": "0x4200000000000000000000000000000000000006",
+      "amountInUnits": "606011327967404892",
+      "possibleEndpointWords": [
+        -1037
+      ],
+      "offsets": [
+        -3
+      ],
+      "endpointPossiblyInsideFrozenRange": true
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1861547",
+      "possibleEndpointWords": [
+        529
+      ],
+      "offsets": [
+        773
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1958654",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1960279",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1957294",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1961177",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+      "tokenIn": "0x4200000000000000000000000000000000000006",
+      "amountInUnits": "606686257669279431",
+      "possibleEndpointWords": [
+        -1037
+      ],
+      "offsets": [
+        -3
+      ],
+      "endpointPossiblyInsideFrozenRange": true
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1863553",
+      "possibleEndpointWords": [
+        529
+      ],
+      "offsets": [
+        773
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1960836",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1962463",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1959472",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "amountInUnits": "1000000000",
+      "possibleEndpointWords": [
+        -984
+      ],
+      "offsets": [
+        -740
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "tokenIn": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "amountInUnits": "1962331",
+      "possibleEndpointWords": [
+        533
+      ],
+      "offsets": [
+        777
+      ],
+      "endpointPossiblyInsideFrozenRange": false
+    }
+  ],
+  "currentVerified": false,
+  "executable": false,
+  "notice": "Only optimistic necessary endpoint coverage of existing known direct corpus. No predicted quote parity or new independent holdout. Outside-range cases must remain withheld; no automatic expansion."
+}

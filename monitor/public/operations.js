@@ -94,10 +94,37 @@ function validateCrossFamilyResearch(x,l){
  x.loanFeeBps>10000||!integral(x.assumedGasReserveUsdcUnits)||BigInt(x.assumedGasReserveUsdcUnits)<0n||!positiveInteger(x.newAeroFeeObservations)||x.newAeroFeeBps>10000||x.newAeroExactDirectLegs!==x.newAeroFeeObservations||x.newAeroExactDirectLegs>x.independentDirectViews||x.newAeroUsageRefs!==2*(x.pools-1)||x.newAeroUsageRefs<x.newAeroExactDirectLegs||
  x.sourceBytecodeEquivalence!==false||x.mixedVenueLocalParityVerified!==false||x.currentVerified!==false||x.executable!==false)throw Error('Invalid historical cross-family quote comparison');
 }
+// Same retained graph, faster offline compute; conditional spot ceilings are not quote parity.
+function validateSearchEfficiencyResearch(x,l,t){
+ const counts=['plannedRows','exactRows','withheldRows','timedPairs','v3MedianUs','v4MedianUs','v3P95Us','v4P95Us','equalEntireGraphs','boundNonpositiveRows','boundInconclusiveRows','directQuotedRows','directBoundViolations','distinctQuotedLegs','legBoundViolations','spotWithheldRows'];
+ if(!exactKeys(x,['asOfUtc',...counts,'networkTimingIncluded','currentVerified','executable'])||!utc(x.asOfUtc)||!l||!t||Date.parse(x.asOfUtc)<=Date.parse(l.asOfUtc)||!countFields(x,counts)||
+ x.plannedRows!==l.retainedRows||x.exactRows!==l.exactRows||x.withheldRows!==l.localWithheldTotalRows||x.exactRows+x.withheldRows!==x.plannedRows||
+ !positiveInteger(x.timedPairs)||x.equalEntireGraphs!==2*x.timedPairs||!positiveInteger(x.v3MedianUs)||!positiveInteger(x.v4MedianUs)||x.v3P95Us<x.v3MedianUs||x.v4P95Us<x.v4MedianUs||x.v4MedianUs>=x.v3MedianUs||x.v4P95Us>=x.v3P95Us||
+ x.boundNonpositiveRows+x.boundInconclusiveRows+x.spotWithheldRows!==x.plannedRows||x.spotWithheldRows!==0||x.directQuotedRows!==t.quotedRows||x.directBoundViolations!==0||x.distinctQuotedLegs!==l.actualUniqueQuotedLegs||x.legBoundViolations!==0||
+ x.networkTimingIncluded!==false||x.currentVerified!==false||x.executable!==false)throw Error('Invalid offline search efficiency evidence');
+}
+// Independent EURC cohort with capped reads and explicit direct-view failures.
+function validateEurcResearch(x){
+ const counts=['plannedRows','quotedRows','unavailableRows','registeredPools','originReads','readCap','attemptedViews','viewCap','contractReverts','grossPositive','feePositive','assumedReservePositive','loanFeeBps','requiredPaceMs','minObservedPaceMs'];
+ if(!exactKeys(x,['asOfUtc',...counts,'bestTenGrossUsdcUnits','bestThousandGrossUsdcUnits','assumedGasReserveUsdcUnits','currentVerified','executable'])||!utc(x.asOfUtc)||!countFields(x,counts)||
+ x.registeredPools!==6||x.plannedRows!==2*x.registeredPools*(x.registeredPools-1)||!positiveInteger(x.quotedRows)||!positiveInteger(x.unavailableRows)||x.plannedRows!==x.quotedRows+x.unavailableRows||
+ !positiveInteger(x.originReads)||x.originReads>x.readCap||!positiveInteger(x.attemptedViews)||x.attemptedViews>x.viewCap||x.attemptedViews>x.originReads||!positiveInteger(x.contractReverts)||x.contractReverts>x.attemptedViews||
+ x.grossPositive!==0||x.feePositive!==0||x.assumedReservePositive!==0||!integral(x.bestTenGrossUsdcUnits)||BigInt(x.bestTenGrossUsdcUnits)>=0n||!integral(x.bestThousandGrossUsdcUnits)||BigInt(x.bestThousandGrossUsdcUnits)>=0n||
+ x.loanFeeBps>10000||!integral(x.assumedGasReserveUsdcUnits)||BigInt(x.assumedGasReserveUsdcUnits)<0n||!positiveInteger(x.requiredPaceMs)||x.minObservedPaceMs<x.requiredPaceMs||x.currentVerified!==false||x.executable!==false)throw Error('Invalid historical EURC research evidence');
+}
+// A bounded conditional screen and exact local quote pipeline performs different work.
+function validateScreenedPipelineResearch(x,e,l){
+ const counts=['plannedRows','screenedRows','inconclusiveRows','localQuotedRows','localWithheldRows','fullUniqueQuoteCalls','screenUniqueQuoteCalls','fullMedianUs','screenMedianUs','fullP95Us','screenP95Us','timedPairs','matchedOutputs'];
+ if(!exactKeys(x,['asOfUtc',...counts,'networkTimingIncluded','currentVerified','executable'])||!utc(x.asOfUtc)||!e||!l||Date.parse(x.asOfUtc)<=Date.parse(e.asOfUtc)||!countFields(x,counts)||
+ x.plannedRows!==e.plannedRows||x.screenedRows!==e.boundNonpositiveRows||x.inconclusiveRows!==e.boundInconclusiveRows||x.screenedRows+x.inconclusiveRows!==x.plannedRows||x.localQuotedRows!==0||x.localWithheldRows!==x.inconclusiveRows||
+ x.fullUniqueQuoteCalls!==l.uniqueLocalQuotes||!positiveInteger(x.screenUniqueQuoteCalls)||x.screenUniqueQuoteCalls>=x.fullUniqueQuoteCalls||
+ !positiveInteger(x.fullMedianUs)||!positiveInteger(x.screenMedianUs)||x.fullP95Us<x.fullMedianUs||x.screenP95Us<x.screenMedianUs||x.screenMedianUs>=x.fullMedianUs||x.screenP95Us>=x.fullP95Us||
+ !positiveInteger(x.timedPairs)||x.matchedOutputs!==2*x.timedPairs||x.networkTimingIncluded!==false||x.currentVerified!==false||x.executable!==false)throw Error('Invalid conditional screened pipeline evidence');
+}
 // An independently pinned, completed read-only study, never an execution result.
 // The optional lane is validated separately so older archives remain usable.
 export function validateResearchProgress(p){
- if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[]),...(p&&Object.hasOwn(p,'wethEventResearch')?['wethEventResearch']:[]),...(p&&Object.hasOwn(p,'dualStreamResearch')?['dualStreamResearch']:[]),...(p&&Object.hasOwn(p,'fourPoolV2Research')?['fourPoolV2Research']:[]),...(p&&Object.hasOwn(p,'twelvePoolResearch')?['twelvePoolResearch']:[]),...(p&&Object.hasOwn(p,'twelvePoolLocalResearch')?['twelvePoolLocalResearch']:[]),...(p&&Object.hasOwn(p,'crossFamilyResearch')?['crossFamilyResearch']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
+ if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[]),...(p&&Object.hasOwn(p,'wethEventResearch')?['wethEventResearch']:[]),...(p&&Object.hasOwn(p,'dualStreamResearch')?['dualStreamResearch']:[]),...(p&&Object.hasOwn(p,'fourPoolV2Research')?['fourPoolV2Research']:[]),...(p&&Object.hasOwn(p,'twelvePoolResearch')?['twelvePoolResearch']:[]),...(p&&Object.hasOwn(p,'twelvePoolLocalResearch')?['twelvePoolLocalResearch']:[]),...(p&&Object.hasOwn(p,'crossFamilyResearch')?['crossFamilyResearch']:[]),...(p&&Object.hasOwn(p,'searchEfficiencyResearch')?['searchEfficiencyResearch']:[]),...(p&&Object.hasOwn(p,'eurcResearch')?['eurcResearch']:[]),...(p&&Object.hasOwn(p,'screenedPipelineResearch')?['screenedPipelineResearch']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
  const t=p.testCounts;
  if(!exactKeys(t,['total','monitor','localEvm','legacy','sourceTree'])||!['total','monitor','localEvm','legacy'].every(k=>number(t[k]))||!positiveInteger(t.total)||t.monitor+t.localEvm+t.legacy!==t.total||typeof t.sourceTree!=='string'||!/^[0-9a-f]{40}$/.test(t.sourceTree))throw Error('Invalid research progress test checkpoint');
  const h=p.holdout;
@@ -119,6 +146,9 @@ export function validateResearchProgress(p){
  if(Object.hasOwn(p,'twelvePoolResearch'))validateTwelvePoolResearch(p.twelvePoolResearch,p.fourPoolV2Research);
  if(Object.hasOwn(p,'twelvePoolLocalResearch'))validateTwelvePoolLocalResearch(p.twelvePoolLocalResearch,p.twelvePoolResearch);
  if(Object.hasOwn(p,'crossFamilyResearch'))validateCrossFamilyResearch(p.crossFamilyResearch,p.twelvePoolLocalResearch);
+ if(Object.hasOwn(p,'searchEfficiencyResearch'))validateSearchEfficiencyResearch(p.searchEfficiencyResearch,p.twelvePoolLocalResearch,p.twelvePoolResearch);
+ if(Object.hasOwn(p,'eurcResearch'))validateEurcResearch(p.eurcResearch);
+ if(Object.hasOwn(p,'screenedPipelineResearch'))validateScreenedPipelineResearch(p.screenedPipelineResearch,p.searchEfficiencyResearch,p.twelvePoolLocalResearch);
  return p;
 }
 export function validateOperationsReview(d){
@@ -221,13 +251,19 @@ export function renderResearchProgress(progress,root=document){
  const clearTwelveLocal=()=>{$('twelvepool-local-research').hidden=true;for(const id of twelveLocalIds)put(id,'');};
  const crossFamilyIds=['crossfamily-date','crossfamily-coverage','crossfamily-scope','crossfamily-best','crossfamily-nonv3-best','crossfamily-positive','crossfamily-reads','crossfamily-aero-fee','crossfamily-aero-parity','crossfamily-limits'];
  const clearCrossFamily=()=>{$('crossfamily-research').hidden=true;for(const id of crossFamilyIds)put(id,'');};
+ const efficiencyIds=['efficiency-date','efficiency-median','efficiency-p95','efficiency-equal','efficiency-coverage','efficiency-bounds','efficiency-direct','efficiency-legs','efficiency-limits'];
+ const eurcIds=['eurc-date','eurc-coverage','eurc-positive','eurc-ten','eurc-thousand','eurc-reads','eurc-views','eurc-reverts','eurc-pacing','eurc-costs'];
+ const pipelineIds=['screened-pipeline-date','screened-pipeline-median','screened-pipeline-timing','screened-pipeline-calls','screened-pipeline-coverage'];
+ const clearRecent=()=>{$('recent-research').hidden=true;$('efficiency-research').hidden=true;$('eurc-research').hidden=true;$('screened-pipeline-research').hidden=true;for(const id of [...efficiencyIds,...eurcIds,...pipelineIds])put(id,'');};
  if(progress===undefined){
-  clearEventQuote();clearV3();clearWeth();clearDual();clearFourPool();clearTwelve();clearTwelveLocal();clearCrossFamily();
+  clearEventQuote();clearV3();clearWeth();clearDual();clearFourPool();clearTwelve();clearTwelveLocal();clearCrossFamily();clearRecent();
   section.hidden=true;$('holdout-samples').replaceChildren();
   for(const id of ['progress-as-of','holdout-coverage','holdout-note','holdout-gross','holdout-net-positive','holdout-zero-fee','holdout-best-net','holdout-cost-basis','head-cadence','head-p95','head-received','head-contiguous','head-gaps','head-note','head-window','event-note','event-old-quote','progress-tests','progress-test-detail','progress-notice'])put(id,'');
   $('holdout-best-net').className='';return;
  }
- const p=validateResearchProgress(progress),h=p.holdout,w=p.headStream,e=p.eventRead,t=p.testCounts;
+ let p;
+ try{p=validateResearchProgress(progress);}catch(err){renderResearchProgress(undefined,root);throw err;}
+ const h=p.holdout,w=p.headStream,e=p.eventRead,t=p.testCounts;
  put('progress-as-of','Evidence checkpoint · '+applyDate(p.asOfUtc)+' · not connected to a live bot');
  put('holdout-coverage',h.quotedRows+' / '+h.declaredRows);
  put('holdout-note',h.sampleCount+' predeclared sampled blocks. Separate from the original fixed-block triangle observations above.');
@@ -378,6 +414,44 @@ export function renderResearchProgress(progress,root=document){
   put('crossfamily-limits','Historical Aave fee reference '+x.loanFeeBps+' bps · assumed '+money(x.assumedGasReserveUsdcUnits)+' gas reserve. Local new Aero formula only; source-bytecode equivalence and mixed-venue local parity are not established. Actual borrowing availability and execution costs remain unknown.');
   $('crossfamily-research').hidden=false;
  }
+ clearRecent();
+ if(p.searchEfficiencyResearch){
+  const x=p.searchEfficiencyResearch,ms=v=>(v/1000).toFixed(3)+' ms';
+  put('efficiency-date','Separate evidence checkpoint · '+applyDate(x.asOfUtc));
+  put('efficiency-median',ms(x.v3MedianUs)+' → '+ms(x.v4MedianUs)+' median');
+  put('efficiency-p95','95th percentile: '+ms(x.v3P95Us)+' → '+ms(x.v4P95Us));
+  put('efficiency-equal',x.equalEntireGraphs+' matched runs · '+x.timedPairs+' timed pairs');
+  put('efficiency-coverage',x.plannedRows+' retained · '+x.exactRows+' exact · '+x.withheldRows+' withheld');
+  put('efficiency-bounds',x.boundNonpositiveRows+' nonpositive · '+x.boundInconclusiveRows+' inconclusive');
+  put('efficiency-direct',x.directQuotedRows+' direct quoted routes · '+x.directBoundViolations+' violations');
+  put('efficiency-legs',x.distinctQuotedLegs+' actual quoted legs · '+x.legBoundViolations+' violations');
+  put('efficiency-limits',x.spotWithheldRows+' spot-screen withheld rows (separate metric from '+x.withheldRows+' local quote abstentions). This benchmark reuses historical observations, so adds no new quote count.');
+  $('efficiency-research').hidden=false;
+ }
+ if(p.eurcResearch){
+  const x=p.eurcResearch;
+  put('eurc-date','Separate evidence checkpoint · '+applyDate(x.asOfUtc));
+  put('eurc-coverage',x.quotedRows+' / '+x.plannedRows+' quoted · '+x.unavailableRows+' unavailable');
+  put('eurc-positive',x.registeredPools+' registered pools · '+x.grossPositive+' gross-positive, '+x.feePositive+' after estimated fee, '+x.assumedReservePositive+' after assumed reserve. All quoted gross results negative.');
+  put('eurc-ten',money(x.bestTenGrossUsdcUnits));
+  put('eurc-thousand',money(x.bestThousandGrossUsdcUnits));
+  put('eurc-reads',x.originReads+' / '+x.readCap);
+  put('eurc-views',x.attemptedViews+' / '+x.viewCap);
+  put('eurc-reverts',String(x.contractReverts));
+  put('eurc-pacing','Passed · '+x.minObservedPaceMs+' ms ≥ '+x.requiredPaceMs+' ms required');
+  put('eurc-costs','Historical Aave fee reference '+x.loanFeeBps+' bps · assumed '+money(x.assumedGasReserveUsdcUnits)+' gas reserve. No borrowing availability or actual execution costs are established.');
+  $('eurc-research').hidden=false;
+ }
+ if(p.screenedPipelineResearch){
+  const x=p.screenedPipelineResearch,ms=v=>(v/1000).toFixed(3)+' ms';
+  put('screened-pipeline-date','Separate evidence checkpoint · '+applyDate(x.asOfUtc));
+  put('screened-pipeline-median',ms(x.fullMedianUs)+' → '+ms(x.screenMedianUs)+' median CPU');
+  put('screened-pipeline-timing','95th percentile '+ms(x.fullP95Us)+' → '+ms(x.screenP95Us)+' · '+x.timedPairs+' pairs · '+x.matchedOutputs+' independently validated outputs');
+  put('screened-pipeline-calls',x.fullUniqueQuoteCalls+' → '+x.screenUniqueQuoteCalls+' unique local exact-amount calls');
+  put('screened-pipeline-coverage',x.plannedRows+' retained · '+x.screenedRows+' conditionally screened · '+x.inconclusiveRows+' inconclusive, '+x.localWithheldRows+' locally withheld · '+x.localQuotedRows+' local quotes returned');
+  $('screened-pipeline-research').hidden=false;
+ }
+ $('recent-research').hidden=!p.searchEfficiencyResearch&&!p.eurcResearch;
  put('progress-tests',String(t.total));put('progress-test-detail',t.monitor+' monitor · '+t.localEvm+' local EVM · '+t.legacy+' legacy. Tree '+t.sourceTree.slice(0,8)+'. Tests are not a security audit.');
  put('progress-notice',p.notice);section.hidden=false;
 }

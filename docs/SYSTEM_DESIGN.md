@@ -336,3 +336,25 @@ coverage. Unknown words remain unknown. The five-pool cross-family
 cohort also obtained 20/20 historical direct quotes, all gross
 negative. Its new-Aero formula observations are a narrow local
 comparison, not authorization to integrate mixed live routes.
+
+### Separate conditional-screening research pipeline
+
+The fixed historical prepared V4 amount engine removes repeated parsing
+without touching the frozen V3 price math or changing 304-row graph
+outputs. Independent review found stale-context argument acceptance
+and shared mutable reason arrays; the subsequent scoped wrapper
+requires exact pool/block context and detaches cached presentation
+reasons. Prepared closures are per-search, not global. The conditional
+marginal bound is a different research operation, not an amount
+quote: 266/304 gross ceilings nonpositive, 38 inconclusive; V2
+prepares the starting price/fee ratio once and binds exact receipt
+identities. The combined screen retains null returns and all path IDs,
+and runs amount math on non-screened paths only. Under the measured
+single historical cohort this reduces distinct exact local amount
+computations from 287 to two, loaded CPU from 24.436 to 4.133 ms
+median; different workload, no network savings or live eligibility.
+Do not move research modules into live runtime without verified
+current source and guard semantics. The spot-only event terminal
+research and active-bitmap-bound intake are intentionally distinct;
+joining them requires a reviewed exact-source observation contract
+without fabricated state. See V3_SCREENING_PIPELINE.md.

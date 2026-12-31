@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "declarationSHA256": "078946586ef0ffc136839f7f5fac27cab44f6c15d98e768e2ee8ffe364d494ef",
+  "nodeVersion": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "spotResultSHA256": "4ae770228c711e3b9a6bf5e69ccf72ca27fbb9a509cacb97e2a88fe6af4174a2",
+  "graphResultSHA256": "f84abb078a9484c007c5462734aa65eb8023264cb0d8198ef35d962c6e7a06f5",
+  "spotCoverage": {
+    "plannedRows": 304,
+    "retainedRows": 304,
+    "nonpositiveCeilings": 266,
+    "positiveInconclusiveCeilings": 38,
+    "withheld": 0
+  },
+  "graphCoverage": {
+    "plannedRows": 304,
+    "retainedRows": 304,
+    "distinctPoolPaths": 152,
+    "twoHopPaths": 24,
+    "threeHopPaths": 128,
+    "declaredAmounts": 2,
+    "quotedRows": 204,
+    "withheldRows": 100,
+    "withheldBudgetRows": 0,
+    "unsearchedRows": 0,
+    "uniqueQuoteCalls": 287,
+    "cacheHits": 479,
+    "maximumQuoteCalls": 864,
+    "maximumPlannedLegOccurrences": 864,
+    "snapshotEntries": 12,
+    "reviewedMetadataEntries": 12
+  },
+  "rounds": [
+    {
+      "i": 0,
+      "order": [
+        "spotV1",
+        "spotPrepared",
+        "graphV3",
+        "graphV4"
+      ],
+      "us": {
+        "spotV1": 48335,
+        "spotPrepared": 3511,
+        "graphV3": 95071,
+        "graphV4": 20641
+      }
+    },
+    {
+      "i": 1,
+      "order": [
+        "spotPrepared",
+        "graphV3",
+        "graphV4",
+        "spotV1"
+      ],
+      "us": {
+        "spotPrepared": 2130,
+        "graphV3": 90934,
+        "graphV4": 27727,
+        "spotV1": 61480
+      }
+    },
+    {
+      "i": 2,
+      "order": [
+        "graphV3",
+        "graphV4",
+        "spotV1",
+        "spotPrepared"
+      ],
+      "us": {
+        "graphV3": 212627,
+        "graphV4": 20767,
+        "spotV1": 41993,
+        "spotPrepared": 2347
+      }
+    },
+    {
+      "i": 3,
+      "order": [
+        "graphV4",
+        "spotV1",
+        "spotPrepared",
+        "graphV3"
+      ],
+      "us": {
+        "graphV4": 21049,
+        "spotV1": 59406,
+        "spotPrepared": 4190,
+        "graphV3": 114480
+      }
+    },
+    {
+      "i": 4,
+      "order": [
+        "graphV4",
+        "graphV3",
+        "spotPrepared",
+        "spotV1"
+      ],
+      "us": {
+        "graphV4": 21924,
+        "graphV3": 109904,
+        "spotPrepared": 2843,
+        "spotV1": 50907
+      }
+    },
+    {
+      "i": 5,
+      "order": [
+        "graphV3",
+        "spotPrepared",
+        "spotV1",
+        "graphV4"
+      ],
+      "us": {
+        "graphV3": 104851,
+        "spotPrepared": 2950,
+        "spotV1": 56161,
+        "graphV4": 20348
+      }
+    },
+    {
+      "i": 6,
+      "order": [
+        "spotPrepared",
+        "spotV1",
+        "graphV4",
+        "graphV3"
+      ],
+      "us": {
+        "spotPrepared": 2029,
+        "spotV1": 39564,
+        "graphV4": 26533,
+        "graphV3": 86863
+      }
+    },
+    {
+      "i": 7,
+      "order": [
+        "spotV1",
+        "graphV4",
+        "graphV3",
+        "spotPrepared"
+      ],
+      "us": {
+        "spotV1": 60346,
+        "graphV4": 20914,
+        "graphV3": 91406,
+        "spotPrepared": 2283
+      }
+    },
+    {
+      "i": 8,
+      "order": [
+        "spotV1",
+        "spotPrepared",
+        "graphV3",
+        "graphV4"
+      ],
+      "us": {
+        "spotV1": 47864,
+        "spotPrepared": 3138,
+        "graphV3": 89571,
+        "graphV4": 22069
+      }
+    },
+    {
+      "i": 9,
+      "order": [
+        "spotPrepared",
+        "graphV3",
+        "graphV4",
+        "spotV1"
+      ],
+      "us": {
+        "spotPrepared": 2430,
+        "graphV3": 98264,
+        "graphV4": 27843,
+        "spotV1": 50460
+      }
+    },
+    {
+      "i": 10,
+      "order": [
+        "graphV3",
+        "graphV4",
+        "spotV1",
+        "spotPrepared"
+      ],
+      "us": {
+        "graphV3": 145097,
+        "graphV4": 25771,
+        "spotV1": 51178,
+        "spotPrepared": 1866
+      }
+    },
+    {
+      "i": 11,
+      "order": [
+        "graphV4",
+        "spotV1",
+        "spotPrepared",
+        "graphV3"
+      ],
+      "us": {
+        "graphV4": 23522,
+        "spotV1": 52606,
+        "spotPrepared": 6760,
+        "graphV3": 134058
+      }
+    },
+    {
+      "i": 12,
+      "order": [
+        "graphV4",
+        "graphV3",
+        "spotPrepared",
+        "spotV1"
+      ],
+      "us": {
+        "graphV4": 27149,
+        "graphV3": 248993,
+        "spotPrepared": 4465,
+        "spotV1": 69056
+      }
+    },
+    {
+      "i": 13,
+      "order": [
+        "graphV3",
+        "spotPrepared",
+        "spotV1",
+        "graphV4"
+      ],
+      "us": {
+        "graphV3": 219334,
+        "spotPrepared": 2398,
+        "spotV1": 58357,
+        "graphV4": 46080
+      }
+    },
+    {
+      "i": 14,
+      "order": [
+        "spotPrepared",
+        "spotV1",
+        "graphV4",
+        "graphV3"
+      ],
+      "us": {
+        "spotPrepared": 4420,
+        "spotV1": 116263,
+        "graphV4": 28074,
+        "graphV3": 87050
+      }
+    },
+    {
+      "i": 15,
+      "order": [
+        "spotV1",
+        "graphV4",
+        "graphV3",
+        "spotPrepared"
+      ],
+      "us": {
+        "spotV1": 49048,
+        "graphV4": 20968,
+        "graphV3": 96905,
+        "spotPrepared": 2395
+      }
+    },
+    {
+      "i": 16,
+      "order": [
+        "spotV1",
+        "spotPrepared",
+        "graphV3",
+        "graphV4"
+      ],
+      "us": {
+        "spotV1": 61959,
+        "spotPrepared": 1803,
+        "graphV3": 573087,
+        "graphV4": 25194
+      }
+    },
+    {
+      "i": 17,
+      "order": [
+        "spotPrepared",
+        "graphV3",
+        "graphV4",
+        "spotV1"
+      ],
+      "us": {
+        "spotPrepared": 2032,
+        "graphV3": 184009,
+        "graphV4": 25244,
+        "spotV1": 60343
+      }
+    },
+    {
+      "i": 18,
+      "order": [
+        "graphV3",
+        "graphV4",
+        "spotV1",
+        "spotPrepared"
+      ],
+      "us": {
+        "graphV3": 103393,
+        "graphV4": 27654,
+        "spotV1": 58544,
+        "spotPrepared": 3667
+      }
+    },
+    {
+      "i": 19,
+      "order": [
+        "graphV4",
+        "spotV1",
+        "spotPrepared",
+        "graphV3"
+      ],
+      "us": {
+        "graphV4": 24132,
+        "spotV1": 52870,
+        "spotPrepared": 3327,
+        "graphV3": 123014
+      }
+    },
+    {
+      "i": 20,
+      "order": [
+        "graphV4",
+        "graphV3",
+        "spotPrepared",
+        "spotV1"
+      ],
+      "us": {
+        "graphV4": 30027,
+        "graphV3": 161042,
+        "spotPrepared": 4116,
+        "spotV1": 54915
+      }
+    },
+    {
+      "i": 21,
+      "order": [
+        "graphV3",
+        "spotPrepared",
+        "spotV1",
+        "graphV4"
+      ],
+      "us": {
+        "graphV3": 227211,
+        "spotPrepared": 8555,
+        "spotV1": 71750,
+        "graphV4": 26869
+      }
+    },
+    {
+      "i": 22,
+      "order": [
+        "spotPrepared",
+        "spotV1",
+        "graphV4",
+        "graphV3"
+      ],
+      "us": {
+        "spotPrepared": 4139,
+        "spotV1": 55472,
+        "graphV4": 23303,
+        "graphV3": 80820
+      }
+    },
+    {
+      "i": 23,
+      "order": [
+        "spotV1",
+        "graphV4",
+        "graphV3",
+        "spotPrepared"
+      ],
+      "us": {
+        "spotV1": 40343,
+        "graphV4": 19831,
+        "graphV3": 81918,
+        "spotPrepared": 2183
+      }
+    },
+    {
+      "i": 24,
+      "order": [
+        "spotV1",
+        "spotPrepared",
+        "graphV3",
+        "graphV4"
+      ],
+      "us": {
+        "spotV1": 56864,
+        "spotPrepared": 2422,
+        "graphV3": 73185,
+        "graphV4": 21858
+      }
+    },
+    {
+      "i": 25,
+      "order": [
+        "spotPrepared",
+        "graphV3",
+        "graphV4",
+        "spotV1"
+      ],
+      "us": {
+        "spotPrepared": 3994,
+        "graphV3": 151861,
+        "graphV4": 23439,
+        "spotV1": 48878
+      }
+    },
+    {
+      "i": 26,
+      "order": [
+        "graphV3",
+        "graphV4",
+        "spotV1",
+        "spotPrepared"
+      ],
+      "us": {
+        "graphV3": 69226,
+        "graphV4": 17570,
+        "spotV1": 38172,
+        "spotPrepared": 5086
+      }
+    },
+    {
+      "i": 27,
+      "order": [
+        "graphV4",
+        "spotV1",
+        "spotPrepared",
+        "graphV3"
+      ],
+      "us": {
+        "graphV4": 16083,
+        "spotV1": 40863,
+        "spotPrepared": 2247,
+        "graphV3": 77774
+      }
+    },
+    {
+      "i": 28,
+      "order": [
+        "graphV4",
+        "graphV3",
+        "spotPrepared",
+        "spotV1"
+      ],
+      "us": {
+        "graphV4": 20976,
+        "graphV3": 115815,
+        "spotPrepared": 2769,
+        "spotV1": 48125
+      }
+    },
+    {
+      "i": 29,
+      "order": [
+        "graphV3",
+        "spotPrepared",
+        "spotV1",
+        "graphV4"
+      ],
+      "us": {
+        "graphV3": 71709,
+        "spotPrepared": 5475,
+        "spotV1": 46890,
+        "graphV4": 16675
+      }
+    },
+    {
+      "i": 30,
+      "order": [
+        "spotPrepared",
+        "spotV1",
+        "graphV4",
+        "graphV3"
+      ],
+      "us": {
+        "spotPrepared": 2887,
+        "spotV1": 43741,
+        "graphV4": 16239,
+        "graphV3": 80028
+      }
+    },
+    {
+      "i": 31,
+      "order": [
+        "spotV1",
+        "graphV4",
+        "graphV3",
+        "spotPrepared"
+      ],
+      "us": {
+        "spotV1": 49105,
+        "graphV4": 16335,
+        "graphV3": 70089,
+        "spotPrepared": 8577
+      }
+    }
+  ],
+  "arms": {
+    "spotV1": {
+      "min": 38172,
+      "median": 51178,
+      "p95": 71750,
+      "max": 116263
+    },
+    "spotPrepared": {
+      "min": 1803,
+      "median": 2887,
+      "p95": 8555,
+      "max": 8577
+    },
+    "graphV3": {
+      "min": 69226,
+      "median": 98264,
+      "p95": 248993,
+      "max": 573087
+    },
+    "graphV4": {
+      "min": 16083,
+      "median": 22069,
+      "p95": 30027,
+      "max": 46080
+    }
+  },
+  "warmupRounds": 8,
+  "timedRounds": 32,
+  "exactOutputsVerified": 128,
+  "network": false,
+  "currentVerified": false,
+  "executable": false,
+  "notice": "monotonic hrtime, nearest microseconds; each arm starts from same loaded entries; no archive decode/network/serialization inside timing; no forced GC; no exclusion of outliers; CPU and process contention environment specific"
+}

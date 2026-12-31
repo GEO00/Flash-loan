@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "declarationSHA256": "ec61a1b645a76d759e1af15c2016805514c6e7c1965f24a049082293aa3b7e5b",
+  "source": "paired loaded historical full safeguarded prepared graph vs conditional screened exact-quote pipeline; different work with independent output equality checks",
+  "block": "77474371",
+  "nodeVersion": "v24.24.0",
+  "warmupsPerArm": 5,
+  "timedPairs": 40,
+  "digests": {
+    "full": "f84abb078a9484c007c5462734aa65eb8023264cb0d8198ef35d962c6e7a06f5",
+    "screen": "036820e561653f5d29684acf768bf266765faed3b743d48d234b94a27d030f0a"
+  },
+  "coverages": {
+    "full": {
+      "plannedRows": 304,
+      "retainedRows": 304,
+      "distinctPoolPaths": 152,
+      "twoHopPaths": 24,
+      "threeHopPaths": 128,
+      "declaredAmounts": 2,
+      "quotedRows": 204,
+      "withheldRows": 100,
+      "withheldBudgetRows": 0,
+      "unsearchedRows": 0,
+      "uniqueQuoteCalls": 287,
+      "cacheHits": 479,
+      "maximumQuoteCalls": 864,
+      "maximumPlannedLegOccurrences": 864,
+      "snapshotEntries": 12,
+      "reviewedMetadataEntries": 12
+    },
+    "screen": {
+      "plannedRows": 304,
+      "retainedRows": 304,
+      "conditionallyScreenedRows": 266,
+      "boundPositiveInconclusiveRows": 38,
+      "boundWithheldRows": 0,
+      "nonscreenedRows": 38,
+      "localQuotedRows": 0,
+      "localWithheldRows": 38,
+      "withheldBudgetRows": 0,
+      "unsearchedBudgetRows": 0,
+      "preparedPoolCount": 1,
+      "uniqueQuoteCalls": 2,
+      "maximumQuoteCalls": 864,
+      "cacheHits": 36
+    }
+  },
+  "pairs": [
+    {
+      "index": 0,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 23939,
+      "screenUs": 5055
+    },
+    {
+      "index": 1,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 25217,
+      "screenUs": 3573
+    },
+    {
+      "index": 2,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 23251,
+      "screenUs": 4963
+    },
+    {
+      "index": 3,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 24436,
+      "screenUs": 8125
+    },
+    {
+      "index": 4,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 21181,
+      "screenUs": 3284
+    },
+    {
+      "index": 5,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 32273,
+      "screenUs": 3908
+    },
+    {
+      "index": 6,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 23021,
+      "screenUs": 2766
+    },
+    {
+      "index": 7,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 23708,
+      "screenUs": 4167
+    },
+    {
+      "index": 8,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 37561,
+      "screenUs": 4653
+    },
+    {
+      "index": 9,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 20973,
+      "screenUs": 2480
+    },
+    {
+      "index": 10,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 26021,
+      "screenUs": 13250
+    },
+    {
+      "index": 11,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 30239,
+      "screenUs": 4133
+    },
+    {
+      "index": 12,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 23109,
+      "screenUs": 4274
+    },
+    {
+      "index": 13,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 33543,
+      "screenUs": 3450
+    },
+    {
+      "index": 14,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 23152,
+      "screenUs": 2979
+    },
+    {
+      "index": 15,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 28997,
+      "screenUs": 3950
+    },
+    {
+      "index": 16,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 62364,
+      "screenUs": 4228
+    },
+    {
+      "index": 17,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 29120,
+      "screenUs": 3053
+    },
+    {
+      "index": 18,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 70962,
+      "screenUs": 6319
+    },
+    {
+      "index": 19,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 23885,
+      "screenUs": 6017
+    },
+    {
+      "index": 20,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 29561,
+      "screenUs": 3853
+    },
+    {
+      "index": 21,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 57541,
+      "screenUs": 6658
+    },
+    {
+      "index": 22,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 58226,
+      "screenUs": 14251
+    },
+    {
+      "index": 23,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 79581,
+      "screenUs": 12510
+    },
+    {
+      "index": 24,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 47388,
+      "screenUs": 4149
+    },
+    {
+      "index": 25,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 22058,
+      "screenUs": 3659
+    },
+    {
+      "index": 26,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 22351,
+      "screenUs": 19048
+    },
+    {
+      "index": 27,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 54454,
+      "screenUs": 30549
+    },
+    {
+      "index": 28,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 78477,
+      "screenUs": 27103
+    },
+    {
+      "index": 29,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 42786,
+      "screenUs": 14371
+    },
+    {
+      "index": 30,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 18322,
+      "screenUs": 3235
+    },
+    {
+      "index": 31,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 18205,
+      "screenUs": 2907
+    },
+    {
+      "index": 32,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 25011,
+      "screenUs": 4268
+    },
+    {
+      "index": 33,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 20253,
+      "screenUs": 3335
+    },
+    {
+      "index": 34,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 22409,
+      "screenUs": 12165
+    },
+    {
+      "index": 35,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 18900,
+      "screenUs": 2877
+    },
+    {
+      "index": 36,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 16876,
+      "screenUs": 3686
+    },
+    {
+      "index": 37,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 17605,
+      "screenUs": 2955
+    },
+    {
+      "index": 38,
+      "order": [
+        "full",
+        "screen"
+      ],
+      "fullUs": 25158,
+      "screenUs": 3794
+    },
+    {
+      "index": 39,
+      "order": [
+        "screen",
+        "full"
+      ],
+      "fullUs": 19637,
+      "screenUs": 4089
+    }
+  ],
+  "fullMicroseconds": {
+    "min": 16876,
+    "median": 24436,
+    "p95": 70962,
+    "max": 79581
+  },
+  "screenMicroseconds": {
+    "min": 2480,
+    "median": 4133,
+    "p95": 19048,
+    "max": 30549
+  },
+  "timedOutputsIndividuallyMatched": 80,
+  "currentVerified": false,
+  "network": false,
+  "executable": false,
+  "notice": "Loaded historical CPU only, includes all per-search preparation, distinct work, not measured RPC/network savings, quote coverage, live opportunity or realized profit. Screen conditionally declines exact calculation; unknown and screened returns remain null."
+}

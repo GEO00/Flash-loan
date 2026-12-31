@@ -61,3 +61,17 @@ main{padding:0 30px 24px;max-width:1600px;margin:auto;width:100%;min-width:0}.to
 .twelvepool .twelvepool-results{margin:5px 0 8px}
 .twelvepool .twelvepool-results dd{max-width:64%}
 @media(max-width:375px){.twelvepool .twelvepool-results div{flex-wrap:wrap;gap:3px 8px}.twelvepool .twelvepool-results dd{max-width:100%;text-align:left}}
+
+.recent-research[hidden],.recent-research>section[hidden]{display:none}
+.recent-research{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 16px}
+.recent-research>section{min-width:0}
+.recent-research h3{font-size:16px;line-height:1.35;margin:4px 0}
+.recent-research .recent-date{color:var(--muted);font-size:11px;margin:4px 0 8px}
+.recent-research .progress-results dd{max-width:58%;line-height:1.45}
+.recent-research .progress-copy{margin:4px 0 7px}
+@media(max-width:700px){.recent-research{grid-template-columns:minmax(0,1fr);gap:12px}.recent-research>section+section:not([hidden]){border-top:1px solid var(--line);padding-top:12px}.recent-research .progress-results dt,.recent-research .progress-copy{font-size:12px}}
+@media(max-width:375px){.recent-research .progress-results div{flex-wrap:wrap;gap:3px 8px}.recent-research .progress-results dd{max-width:100%;text-align:left}}
+
+.screened-pipeline[hidden]{display:none}
+.screened-pipeline{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;min-width:0}
+.screened-pipeline h4{font-size:14px;line-height:1.35;margin:4px 0}

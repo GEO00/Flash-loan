@@ -192,3 +192,56 @@ test('cross-family direct research keeps new Aero fee contexts deduplicated and 
  assert.equal(review.executable,false);
  assert.equal(review.metrics.realizedProfit,null);
 });
+test('prepared graph CPU timing and marginal ceilings remain separate from direct observations and local withholding',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.searchEfficiencyResearch,{asOfUtc:'2026-12-31T03:51:00Z',plannedRows:304,exactRows:204,withheldRows:100,timedPairs:40,
+  v3MedianUs:77605,v4MedianUs:20935,v3P95Us:140217,v4P95Us:29228,equalEntireGraphs:80,boundNonpositiveRows:266,boundInconclusiveRows:38,directQuotedRows:288,
+  directBoundViolations:0,distinctQuotedLegs:341,legBoundViolations:0,spotWithheldRows:0,networkTimingIncluded:false,currentVerified:false,executable:false});
+ assert.equal(r.twelvePoolLocalResearch.exactRows,204);
+ assert.equal(r.twelvePoolLocalResearch.localWithheldTotalRows,100);
+ assert.equal(r.twelvePoolResearch.quotedRows,288);
+ assert.equal(r.twelvePoolResearch.unavailableRows,16);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.equal(r.testCounts.total,408);
+ assert.match(r.notice,/marginal gross ceilings are conditional and positive ceilings are inconclusive/);
+ assert.match(r.notice,/not attainable returns or measured RPC savings/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
+test('EURC partial direct cohort preserves actual capped view attempts and unavailable contract reverts',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.eurcResearch,{asOfUtc:'2026-12-31T03:51:00Z',plannedRows:60,quotedRows:24,unavailableRows:36,registeredPools:6,originReads:102,readCap:122,attemptedViews:52,viewCap:72,
+  contractReverts:20,bestTenGrossUsdcUnits:'-3100',bestThousandGrossUsdcUnits:'-496257',grossPositive:0,feePositive:0,assumedReservePositive:0,
+  loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',requiredPaceMs:500,minObservedPaceMs:520,currentVerified:false,executable:false});
+ assert.equal(r.crossFamilyResearch.asOfUtc,'2026-12-31T03:28:00Z');
+ assert.equal(r.crossFamilyResearch.quotedRoutes,20);
+ assert.equal(r.twelvePoolLocalResearch.asOfUtc,'2026-12-31T03:27:00Z');
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/retains contract reverts as unavailable, not numeric zero/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
+test('screened pipeline is a separately timed arm, not equal full graph outputs or measured RPC savings',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.screenedPipelineResearch,{asOfUtc:'2026-12-31T03:54:00Z',plannedRows:304,screenedRows:266,inconclusiveRows:38,localQuotedRows:0,localWithheldRows:38,
+  fullUniqueQuoteCalls:287,screenUniqueQuoteCalls:2,fullMedianUs:24436,screenMedianUs:4133,fullP95Us:70962,screenP95Us:19048,timedPairs:40,matchedOutputs:80,
+  networkTimingIncluded:false,currentVerified:false,executable:false});
+ assert.equal(r.searchEfficiencyResearch.asOfUtc,'2026-12-31T03:51:00Z');
+ assert.equal(r.searchEfficiencyResearch.exactRows,204);
+ assert.equal(r.searchEfficiencyResearch.withheldRows,100);
+ assert.equal(r.searchEfficiencyResearch.boundNonpositiveRows,266);
+ assert.equal(r.searchEfficiencyResearch.boundInconclusiveRows,38);
+ assert.equal(r.twelvePoolLocalResearch.retainedRows,304);
+ assert.equal(r.twelvePoolResearch.quotedRows,288);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/266 conditional declines and 38 inconclusive rows remain null/);
+ assert.match(r.notice,/per arm, not equality of full and screened numeric outputs/);
+ assert.match(r.notice,/unique local amount calculations are not origin RPC savings/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
