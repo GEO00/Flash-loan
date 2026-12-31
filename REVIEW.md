@@ -1161,3 +1161,24 @@ physical phone or mobile visual check claimed.
 
 Build and 495 tests passed (410 monitor, 69 local EVM, 16 legacy); zero
 failures or skips. All execution/admission controls remain closed.
+
+### Header-log bloom and V3 transition robustness checkpoint
+
+Sixteen additional fixed historical stablecoin blocks audited with
+49 exact read-only requests, all empty scoped logs, no eligible
+nonempty transition. Across that cohort and the previous five blocks,
+all 42 retained pre/post headers rehashed to the expected observed
+block hash; all 42 address checks were exclusionary. Counterfactual
+21 scoped log reads could be omitted; no actual reads were skipped
+or live time savings measured. The header digest does not prove
+consensus, contract event completeness, or unchanged pool state.
+See `docs/QUOTE_LATENCY_DESIGN.md` for exact evidence and limits.
+
+An independent delta audit found four synthetic invalid transitions;
+fixed ordered crossing bounds and tick endpoint validation. The
+pinned historical empty delta replay still matches exactly.
+Generic normalizeArchive is a transform, not an evidence admission
+function; the hash-pinned reader remains mandatory.
+
+Build and 514 checks passed (429 monitor, 69 local EVM, 16 legacy)
+with zero failures/skips; no current or executable candidate.

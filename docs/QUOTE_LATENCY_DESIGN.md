@@ -291,3 +291,65 @@ Next: predeclare a bounded actual nonempty event cohort with independent
 before/after pinned state, preserving reorg, source and freshness gates.
 Neither a faster predicted quote nor this empty-event cohort admits a
 candidate.
+
+### Hash-bound negative log filtering and extended fixed cohort
+
+The next predeclared stablecoin sample used the same two pools for
+16 consecutive canonical historical blocks 77,457,376–391, with
+49 origin requests, 500 ms minimum pace, 31.724 seconds, and no
+retries. Every scoped provider receipt was empty with matching
+before/after headers. No nonempty event was eligible for independent
+state acquisition. Do not treat this as a passed changed-state trial.
+Declaration SHA98e0380b689a000fe9cd5017adb44f7dbb8fadb3ee67e3733e07f1fc7712ff93,
+result SHA7d3a0b1e319bccfabc23bebb9a0486ed983844c7ff122b8eb874ed99e3062f85,
+journal SHA1ef7f058c8da6501a386de81ea87628992f4efee84019a860d680dbac956def9.
+
+A promising independent latency reduction is the execution header's
+log bloom. For the observed 21-field version of the Base header, hash
+the exact RLP field sequence and require its Keccak-256 digest to
+match the expected observed block identity before inspecting the bloom.
+A pool address uses three 11-bit positions from its Keccak-256 hash;
+any missing bit excludes logs from that address **conditional on a
+valid header**. All bits present mean possible membership, not a
+positive event or proof of completeness. Sources: [execution-specs
+bloom algorithm](https://ethereum.github.io/execution-specs/src/ethereum/forks/bpo2/bloom.py.html),
+[header field layout](https://ethereum.github.io/execution-specs/src/ethereum/forks/bpo2/blocks.py.html),
+[EIP-7685](https://eips.ethereum.org/EIPS/eip-7685).
+
+Offline replay reconstructed 10/10 retained header responses from the
+first five blocks and 32/32 from the additional 16 blocks. In each
+cohort both addresses were excluded by reconstructed header blooms:
+10/10 and 32/32 respective address checks. All 21 actual exact-scope
+log receipts independently returned empty (same provider, not an
+independent consensus source). A counterfactual bloom-first scheduler
+could have avoided 21 scoped log lookups over these fixed cohorts;
+actual avoided calls = 0, no live speed measurement. This is evidence
+that the filter works on the observed header layout, not evidence
+that all market blocks are inactive. The result never authorizes a
+quote, projection, trading, or skipping a canonical identity check;
+does not demonstrate chain consensus validity, absence of state
+changes without logs, or event completeness of contract semantics.
+Unknown header format and possible bloom matches withhold exclusion.
+Use `npm run --silent v3:bloom-review` and
+`npm run --silent v3:bloom-extended-review` for retained cohorts.
+Derived summary SHAs 22fdcbd0bebd223e45322e136b6b1eb89d7818f9d680e96a1adb12a6b597e430
+and ce1bed33b01f1863f2a7a9de7200161fdb3dbc5d69bf3f2ded683f3ea954ebd1.
+
+A detached review also reproduced four synthetic impossible swap state
+transitions accepted by the initial delta model: intermediate active
+liquidity underflow hidden by a later crossing, downwards exact boundary
+without required crossing, invalid one-below tick on an arbitrary
+uninitialized boundary, and upward movement with the one-below
+convention. Corrected traversal-ordered bounds and exact tick endpoint
+checks; old empty actual replay remains identical. No actual nonempty
+transition was verified. The generic historical normalizer's replay
+function accepts forged sourceArchiveSHA256, requests, and input
+executable metadata; its public pinned reader still verifies retained
+gzip/raw and normalized archive hashes. Do not use the generic
+transform to authorize evidence.
+
+Independent AI code review found no high-severity issues in the bounded
+header filter and passed 100 additional randomized byte-index/bit
+membership checks, plus its five targeted tests. The counterfactual
+count is skipped log RPCs, not net RPC or latency savings: header
+reads might still be necessary. No external security audit.

@@ -213,3 +213,20 @@ event reconciliation. Actual nonempty transition parity remains required;
 synthetic event tests do not satisfy that gate. Retain independent
 snapshot anchors and withhold on uncovered or unsupported transitions.
 Do not feed predicted amounts into the candidate gate.
+
+### Header-bloom hint, not a state authority
+
+Reconstruct the fixed known header encoding and bind the bloom to
+the expected observed block hash. Negative address membership can
+identify blocks needing no additional address-log query in a
+counterfactual read-only scheduler. Positive membership may be a
+false positive; never treat it as a complete event receipt. Keep the
+current admission gate independent: canonical observation identity,
+provider gaps, unknown event/contract semantics and independently
+verified state anchors remain decisive. Hash binding is not consensus
+validation and missing logs do not prove unchanged pool state.
+Across two actual stablecoin cohorts, 42/42 header responses matched
+their recorded hashes and 21/21 blocks excluded both watched addresses
+and returned empty scoped receipts. No live log reads were avoided.
+The next measured lane uses a separately declared WETH/native USDC
+pair and retains all historical observations separately.

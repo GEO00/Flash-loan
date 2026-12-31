@@ -1,0 +1,56 @@
+{
+  "purpose": "First nonempty exact-hash V3 pool log transition validation in a predeclared consecutive historical cohort; all logs retained, first nonempty only independently compared.",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "anchor": {
+    "number": "77457375",
+    "hash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+    "parentHash": "0x551bbb044f5bf5efcabc5d6aa699c465e7656d3b5d2877e5ff41b421b0743bc1",
+    "timestampSeconds": 1798681850
+  },
+  "firstExpectedHead": {
+    "number": "77457376",
+    "hash": "0x45cb076a4b87d6942808d7ce30027184875095366ac14863cc2b811bbbb4548d",
+    "parentHash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+    "timestampSeconds": 1798681850
+  },
+  "cohortNumbers": [
+    "77457376",
+    "77457377",
+    "77457378",
+    "77457379",
+    "77457380",
+    "77457381",
+    "77457382",
+    "77457383",
+    "77457384",
+    "77457385",
+    "77457386",
+    "77457387",
+    "77457388",
+    "77457389",
+    "77457390",
+    "77457391"
+  ],
+  "addresses": [
+    "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+    "0x06959273e9a65433de71f5a452d529544e07ddd0"
+  ],
+  "expectedCodeHashes": {
+    "0x29Ed55B18Af0Add137952CB3E29FB77B32fCE426": "0xeedaccfb2e600d54faf338e87f57b210ec6e5274ff3684b68a092f31be66802b",
+    "0x9a489505a00cE272eAa5e07Dba6491314CaE3796": "0xbf1bb07babb013f146395ed6e1127f8f48d598f1765bc660a91d7b164cf93ff8",
+    "0x06959273E9A65433De71F5A452D529544E07dDD0": "0x59b0d9a7008300846bbb24dde0b1ae4ddceceb4be3f31b2dbbaa5e60378cad40",
+    "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d": "0xbf1bb07babb013f146395ed6e1127f8f48d598f1765bc660a91d7b164cf93ff8",
+    "0x091e99cb1C49331a94dD62755D168E941AbD0693": "0xaa2f42ac8eed7b6fce9828f68d29f3734387c3508e9a71fa83068cdff475cee8"
+  },
+  "sourcePriorDeclarationSHA256": "650ab2cc92a4bb9f2330ae1244464a89742979f3500b407e650a3ee441f249f1",
+  "sourcePriorResultSHA256": "8150854b3a0e1a3097a1df031d974d87adf6b71b7441350a1a81661f13404aaf",
+  "sourceStateGzipSHA256": "81c6c2cda5d7e8f309ded73d00cbd0d77d026bee0b673b27cd875bd0f4e182c1",
+  "sourceAggregateResultSHA256": "6362084717c789b57b009dc5d0b427ef1bf3370eb9d14c41dc06978ea523cca2",
+  "readPlan": "Chain once; for each of sixteen fixed consecutive block numbers, read header and confirm archived anchor link/first expected hash, then exact-hash eth_getLogs for two known addresses ONLY, then canonical number header recheck. No selection by event type. After full cohort, independently read first nonempty block and its direct predecessor (anchor if first): before header, five exact-hash code identities against earlier verified hashes (two pools, two lenses, multicall), one exact-hash 28-getter aggregate, after header. Stop first error, no retries/fallback/replacements. No RPC if earlier fixed historical proof invalid. Max 65 origin reads, 500ms minimum post completion. Apply pure delta model only for selected transition, preserve resync failures honestly. Empty receipts are observed provider responses, not log completeness proof.",
+  "maxRequests": 65,
+  "paceMs": 500,
+  "maxResponseBytes": 600000,
+  "timeoutMs": 12000,
+  "limitations": "Only selected finite cohort and covered amount-state fields; raw logs from provider not independently complete. No deployment, transaction, signer, state override or execution."
+}

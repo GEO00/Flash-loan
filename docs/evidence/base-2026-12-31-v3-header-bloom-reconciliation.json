@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "sourceResultSHA256": "8150854b3a0e1a3097a1df031d974d87adf6b71b7441350a1a81661f13404aaf",
+  "scope": "same five historical two-pool blocks, not new market observations",
+  "verifiedHeaderResponses": 10,
+  "scopedBlocks": 5,
+  "excludedBlocks": 5,
+  "addressChecks": 10,
+  "excludedAddresses": 10,
+  "skippedLogReadsCounterfactualOnly": 5,
+  "actualLogReadsSkipped": 0,
+  "blocks": [
+    {
+      "block": {
+        "number": "77457371",
+        "hash": "0x83b488236055edfcbe3a9ae97c6349bcb78d5a10265f81a41e94e054fbf9b66c",
+        "parentHash": "0x7fc9274e98628d46eaa56966de6d0088a416c2b16337501e1c41ca44669e24b6",
+        "timestampSeconds": 1798681849
+      },
+      "prePostHeaderReconstructed": true,
+      "returnedLogCount": 0,
+      "status": "all_scoped_addresses_excluded_by_header_bloom",
+      "headerHashReconstructed": true,
+      "blockHash": "0x83b488236055edfcbe3a9ae97c6349bcb78d5a10265f81a41e94e054fbf9b66c",
+      "rows": [
+        {
+          "address": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+          "indices": [
+            1296,
+            722,
+            368
+          ],
+          "missingBits": [
+            1296,
+            722,
+            368
+          ],
+          "disposition": "excluded_by_header_bloom"
+        },
+        {
+          "address": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+          "indices": [
+            589,
+            2003,
+            1086
+          ],
+          "missingBits": [
+            589,
+            2003,
+            1086
+          ],
+          "disposition": "excluded_by_header_bloom"
+        }
+      ],
+      "allScopedAddressesExcluded": true,
+      "headerConsensusIndependentlyVerified": false,
+      "providerLogCompletenessProven": false,
+      "poolStateUnchangedProven": false,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "block": {
+        "number": "77457372",
+        "hash": "0xa57392430c12928144a25959f1203396e29298f8fd91eb0407b4ea2b1525b760",
+        "parentHash": "0x83b488236055edfcbe3a9ae97c6349bcb78d5a10265f81a41e94e054fbf9b66c",
+        "timestampSeconds": 1798681850
+      },
+      "prePostHeaderReconstructed": true,
+      "returnedLogCount": 0,
+      "status": "all_scoped_addresses_excluded_by_header_bloom",
+      "headerHashReconstructed": true,
+      "blockHash": "0xa57392430c12928144a25959f1203396e29298f8fd91eb0407b4ea2b1525b760",
+      "rows": [
+        {
+          "address": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+          "indices": [
+            1296,
+            722,
+            368
+          ],
+          "missingBits": [
+            1296
+          ],
+          "disposition": "excluded_by_header_bloom"
+        },
+        {
+          "address": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+          "indices": [
+            589,
+            2003,
+            1086
+          ],
+          "missingBits": [
+            589,
+            1086
+          ],
+          "disposition": "excluded_by_header_bloom"
+        }
+      ],
+      "allScopedAddressesExcluded": true,
+      "headerConsensusIndependentlyVerified": false,
+      "providerLogCompletenessProven": false,
+      "poolStateUnchangedProven": false,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "block": {
+        "number": "77457373",
+        "hash": "0x99391b435d3be9ac450bb09ebb9a5444de1235beee1730e8d1ba6b2e1d7a0e49",
+        "parentHash": "0xa57392430c12928144a25959f1203396e29298f8fd91eb0407b4ea2b1525b760",
+        "timestampSeconds": 1798681850
+      },
+      "prePostHeaderReconstructed": true,
+      "returnedLogCount": 0,
+      "status": "all_scoped_addresses_excluded_by_header_bloom",
+      "headerHashReconstructed": true,
+      "blockHash": "0x99391b435d3be9ac450bb09ebb9a5444de1235beee1730e8d1ba6b2e1d7a0e49",
+      "rows": [
+        {
+          "address": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+          "indices": [
+            1296,
+            722,
+            368
+          ],
+          "missingBits": [
+            368
+          ],
+          "disposition": "excluded_by_header_bloom"
+        },
+        {
+          "address": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+          "indices": [
+            589,
+            2003,
+            1086
+          ],
+          "missingBits": [
+            589,
+            2003,
+            1086
+          ],
+          "disposition": "excluded_by_header_bloom"
+        }
+      ],
+      "allScopedAddressesExcluded": true,
+      "headerConsensusIndependentlyVerified": false,
+      "providerLogCompletenessProven": false,
+      "poolStateUnchangedProven": false,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "block": {
+        "number": "77457374",
+        "hash": "0x551bbb044f5bf5efcabc5d6aa699c465e7656d3b5d2877e5ff41b421b0743bc1",
+        "parentHash": "0x99391b435d3be9ac450bb09ebb9a5444de1235beee1730e8d1ba6b2e1d7a0e49",
+        "timestampSeconds": 1798681850
+      },
+      "prePostHeaderReconstructed": true,
+      "returnedLogCount": 0,
+      "status": "all_scoped_addresses_excluded_by_header_bloom",
+      "headerHashReconstructed": true,
+      "blockHash": "0x551bbb044f5bf5efcabc5d6aa699c465e7656d3b5d2877e5ff41b421b0743bc1",
+      "rows": [
+        {
+          "address": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+          "indices": [
+            1296,
+            722,
+            368
+          ],
+          "missingBits": [
+            1296,
+            722,
+            368
+          ],
+          "disposition": "excluded_by_header_bloom"
+        },
+        {
+          "address": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+          "indices": [
+            589,
+            2003,
+            1086
+          ],
+          "missingBits": [
+            589,
+            2003,
+            1086
+          ],
+          "disposition": "excluded_by_header_bloom"
+        }
+      ],
+      "allScopedAddressesExcluded": true,
+      "headerConsensusIndependentlyVerified": false,
+      "providerLogCompletenessProven": false,
+      "poolStateUnchangedProven": false,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "block": {
+        "number": "77457375",
+        "hash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+        "parentHash": "0x551bbb044f5bf5efcabc5d6aa699c465e7656d3b5d2877e5ff41b421b0743bc1",
+        "timestampSeconds": 1798681850
+      },
+      "prePostHeaderReconstructed": true,
+      "returnedLogCount": 0,
+      "status": "all_scoped_addresses_excluded_by_header_bloom",
+      "headerHashReconstructed": true,
+      "blockHash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+      "rows": [
+        {
+          "address": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+          "indices": [
+            1296,
+            722,
+            368
+          ],
+          "missingBits": [
+            722
+          ],
+          "disposition": "excluded_by_header_bloom"
+        },
+        {
+          "address": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+          "indices": [
+            589,
+            2003,
+            1086
+          ],
+          "missingBits": [
+            589,
+            1086
+          ],
+          "disposition": "excluded_by_header_bloom"
+        }
+      ],
+      "allScopedAddressesExcluded": true,
+      "headerConsensusIndependentlyVerified": false,
+      "providerLogCompletenessProven": false,
+      "poolStateUnchangedProven": false,
+      "currentVerified": false,
+      "executable": false
+    }
+  ],
+  "currentVerified": false,
+  "executable": false,
+  "notice": "Hash-bound header bloom excluded addresses on this provider-observed cohort. No independently verified chain consensus, log completeness, no-log state mutation exclusion, or candidate admission. Potential RPC savings are counterfactual only."
+}

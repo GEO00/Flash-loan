@@ -27,6 +27,7 @@ const tickPrice=(t,p,s)=>{
  integer(t,MIN_TICK,MAX_TICK-1,'invalid_slot0_tick');let n;
  try{n=tickAtSqrtPrice(p)}catch{throw Error('invalid_slot0_price')}
  assert(n===t||(n===t+1&&n%s===0&&sqrtPriceAtTick(n)===p),'inconsistent_slot0_tick');
+ return n;
 };
 const minmax=s=>MAX128/BigInt(Math.floor(MAX_TICK/s)-Math.ceil(MIN_TICK/s)+1);
 function tickAmounts(g,n,s){assert(g>=0n&&g<=minmax(s)&&n>=-MAX127-1n&&n<=MAX127&&n>=-g&&n<=g&&(g-n)%2n===0n,'invalid_tick_liquidity');}
@@ -107,7 +108,7 @@ function changePosition(s,e){
 }
 function changeSwap(s,e){
  const price=e.args.sqrtPriceX96,tick=Number(e.args.tick),L=e.args.liquidity;
- tickPrice(tick,price,s.spacing);
+ const inverse=tickPrice(tick,price,s.spacing);
  assert(L>0n&&L<=MAX128,'active_liquidity_out_of_range');
  const a0=e.args.amount0,a1=e.args.amount1;
  // Positive input with nonpositive output may occur at very small amounts.
@@ -119,8 +120,25 @@ function changeSwap(s,e){
  const first=knownWord(s,lo),last=knownWord(s,hi);
  assert(last-first<MAX_WORDS,'unknown_bitmap_word');
  for(let w=first;w<=last;w++)assert(s.words.has(w),'unknown_bitmap_word');
+ // A changed price that lands on an exact swap step target takes
+ // the tick transition even if the remaining input is then zero.
+ // In the downward direction targets are initialized ticks or word starts;
+ // other aligned ratios are ordinary inverse-TickMath results. A static
+ // (price,tick) pair may persist after fee-only swaps or earlier burns.
+ if(price!==s.price||tick!==s.tick){
+  const boundary=price===sqrtPriceAtTick(inverse);
+  const downwardTarget=boundary&&inverse%s.spacing===0&&
+    (s.ticks.has(inverse)||bitOf(inverse,s.spacing)===0);
+  assert(tick===(down&&downwardTarget?inverse-1:inverse),'swap_boundary_tick_mismatch');
+ }
+ // Apply liquidity changes in the actual traversal order. A final sum
+ // cannot conceal impossible intermediate uint128 under/overflow.
  let expected=s.L;
- for(const [i,v] of s.ticks)if(lo<i&&i<=hi)expected+=down?-v.net:v.net;
+ const crossed=[...s.ticks].filter(([i])=>lo<i&&i<=hi).sort((a,b)=>down?b[0]-a[0]:a[0]-b[0]);
+ for(const [,v] of crossed){
+  expected+=down?-v.net:v.net;
+  assert(expected>=0n&&expected<=MAX128,'intermediate_liquidity_out_of_range');
+ }
  assert(expected===L,'swap_liquidity_mismatch');
  s.price=price;s.tick=tick;s.L=L;
 }
