@@ -1,0 +1,16 @@
+{
+ "purpose":"Read-only aggregated state getter byte parity against prior actual serial state archive; only fixed historical blocks.",
+ "provider":"alchemy_base_mainnet_api_key",
+ "chainId":8453,
+ "sourceRawSHA256":"a7517f2e2277513bb5c51da663a6864dcd0072d6edf497e3805c9218e27fa886",
+ "sourceGzipSHA256":"81c6c2cda5d7e8f309ded73d00cbd0d77d026bee0b673b27cd875bd0f4e182c1",
+ "sourceStateDeclarationSHA256":"29db6a0dc050f1e204fed220638353cc3fac6eb8a61c51bd56ea82f5c54c06fe",
+ "blocks":["77438098","77438101","77438104"],
+ "multicall":"0x091e99cb1C49331a94dD62755D168E941AbD0693",
+ "multicallABI":"multicall((address,uint256,bytes)[]) returns (uint256,(bool,uint256,bytes)[])",
+ "sourceURLs":["https://developers.uniswap.org/docs/protocols/v3/deployments/v3-base-deployments","https://github.com/Uniswap/v3-periphery/blob/main/contracts/lens/UniswapInterfaceMulticall.sol","https://developer.pancakeswap.finance/contracts/v3/addresses"],
+ "gasLimitOrdinary":500000,"gasLimitTickLens":2000000,"outerGasLimit":"0xe4e1c0",
+ "scope":"Exactly 28 ordered state eth_call receipts per block in existing immutable serial archive, same targets/selectors/args; no other subcall. Strict ABI decoding, per-subcall success, block number match, exact returned bytes equality including all TickLens tuples, nonempty multicall runtime hash consistent at all exact blocks. Code presence and ABI parity are not verified source equivalence. No state override, execution, or inferred performance benefit.",
+ "readPlan":"Chain once, then each fixed block: number header check, multicall code at exact hash, one 28-subcall eth_call at exact hash, number header recheck. Serial, >=500ms post-completion, 13 planned origin requests, hard cap 20. Stop first error; no retry or fallback.",
+ "maxReads":20,"paceMs":500,"maxResponseBytes":600000,"timeoutMs":12000
+}

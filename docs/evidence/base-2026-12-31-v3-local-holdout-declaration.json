@@ -1,0 +1,110 @@
+{
+  "scope": "Same exact historical state; size/direction holdout, not new time coverage. Fixed route enumeration, control marked; all rows retained; no execution, no costs, no retries.",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": "0x2105",
+  "head": {
+    "number": "77438098",
+    "hash": "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce",
+    "parentHash": "0x3e5dd25d06f074485af6e9f8355bcf3d0e7be16b1b641396d55eea4b557e7683",
+    "timestampSeconds": 1798677995,
+    "elapsedMs": 2493,
+    "receivedWallMs": 1798677995132
+  },
+  "stateSHA256": "68b3f8e059a6bc4029d553a1511b146d6190b447fb89259075c5f124c0f238a4",
+  "modelSHA256": "8c4136f8d4f3071f138c0e4dfb2d0af82b1b9b7ec5c4c28593e00b6bc6e7c15b",
+  "maxReads": 19,
+  "paceMs": 750,
+  "timeoutMs": 20000,
+  "maxResponseBytes": 200000,
+  "feePips": "100",
+  "decimals": 6,
+  "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "token1": "0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA",
+  "venues": [
+    {
+      "venue": "pancakeswap-v3",
+      "poolAddress": "0x29Ed55B18Af0Add137952CB3E29FB77B32fCE426",
+      "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997"
+    },
+    {
+      "venue": "uniswap-v3",
+      "poolAddress": "0x06959273E9A65433De71F5A452D529544E07dDD0",
+      "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a"
+    }
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "amount": "10000000",
+      "order": [
+        0,
+        1
+      ],
+      "priorControl": true
+    },
+    {
+      "id": 2,
+      "amount": "10000000",
+      "order": [
+        1,
+        0
+      ],
+      "priorControl": false
+    },
+    {
+      "id": 3,
+      "amount": "100000000",
+      "order": [
+        0,
+        1
+      ],
+      "priorControl": false
+    },
+    {
+      "id": 4,
+      "amount": "100000000",
+      "order": [
+        1,
+        0
+      ],
+      "priorControl": false
+    },
+    {
+      "id": 5,
+      "amount": "1000000000",
+      "order": [
+        0,
+        1
+      ],
+      "priorControl": false
+    },
+    {
+      "id": 6,
+      "amount": "1000000000",
+      "order": [
+        1,
+        0
+      ],
+      "priorControl": false
+    },
+    {
+      "id": 7,
+      "amount": "10000000000",
+      "order": [
+        0,
+        1
+      ],
+      "priorControl": false
+    },
+    {
+      "id": 8,
+      "amount": "10000000000",
+      "order": [
+        1,
+        0
+      ],
+      "priorControl": false
+    }
+  ],
+  "executable": false
+}

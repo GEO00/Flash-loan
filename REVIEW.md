@@ -1108,3 +1108,38 @@ parity first, not a custom override, transaction or deployment.
 Details and SHA-bound artifacts in `docs/QUOTE_LATENCY_DESIGN.md`.
 Build and 459 checks passed (374 monitor, 69 local EVM, 16 legacy),
 no failures/skips. No profitability, trading or security guarantee.
+
+## Actual V3 state aggregation, size/direction holdout and live timing (2026-12-31 01:47–01:51 UTC)
+
+Fixed 3 historical blocks: 13/13 dedicated read-only origin requests,
+84/84 aggregate getter return bytes exactly matched the earlier 103
+individual reads, including complete watched tick words and all canonical
+rechecks. Consistent observed multicall runtime hash, no source bytecode
+equivalence assertion. Aggregate response duration 227.1/165.3/228.0 ms.
+
+Separate predeclared size/direction holdout at the already captured
+block 77,438,098: 19/19 read-only calls, 8/8 actual routes including
+one repeated $10 control, 16/16 actual legs. Model matched 13/16 legs,
+three explicit unknown-bitmap abstentions, zero mismatch. 5/7 new
+paths exact, two larger size paths abstained. Actual tick crossing
+parity observed. Both $10,000 paths outside covered bitmap;
+all eight actual gross spreads negative. Model unchanged against
+holdout. Common local graph search produces two distinct ordered
+paths from two exact pools, six local amounts and two unavailable
+of eight size/route rows, never current candidate net.
+
+Actual new bounded live trial: 12 total read-only requests, seven
+contiguous notifications, three completed state batches, six local
+two-order route estimates (all superseded). Durations 296/414/297 ms;
+acquisition ~286–293 ms; amount search ~1.2–1.9 ms. No same latest
+observed-head result. All local estimates gross-negative and current
+quoter/loan availability/gas/execution unknown. No candidate, real
+transaction or simulated execution. Exact offline replay of nine
+raw data receipts, state decoder and route arithmetic/assessment
+passed, tampered source/state/decision rejected.
+
+Build and 480 tests passed (395 monitor, 69 local EVM, 16 legacy),
+zero failures/skips. System-next action: incremental verified
+event delta and independent full-state reconciliation rather than
+weakening head checks. See `docs/QUOTE_LATENCY_DESIGN.md` for precise
+scope, measured stage timing and SHA-pinned evidence.

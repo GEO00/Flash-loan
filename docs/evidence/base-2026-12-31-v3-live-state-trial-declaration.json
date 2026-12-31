@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Compare bounded live aggregate-state acquisition and amount arithmetic against head arrival; no opportunity/trading eligibility.",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "transport": "dedicated_websocket_newHeads_and_fixed_read_only_requests",
+  "bounds": {
+    "maxAttempts": 3,
+    "maxHeadNotifications": 96,
+    "maxRpcRequestsIncludingSubscription": 12,
+    "maxDurationMs": 30000,
+    "attemptTimeoutMs": 5000,
+    "unsubscribeDeadlineMs": 3000,
+    "maxPayloadBytes": 600000
+  },
+  "selection": "First three eligible contiguous newHeads while idle; retain but never queue later heads; no retries, no fallback, stop on provider or invalid-state response.",
+  "scope": {
+    "multicall": "0x091e99cb1C49331a94dD62755D168E941AbD0693",
+    "principalUsdcUnits": "10000000",
+    "tokenAddresses": [
+      "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+    ],
+    "poolAddresses": [
+      "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+      "0x06959273e9a65433de71f5a452d529544e07ddd0"
+    ],
+    "maxHops": 2,
+    "maximumPaths": 16,
+    "maximumQuoteCalls": 32,
+    "bitmapWords": [
+      -1,
+      0
+    ],
+    "subcallCount": 28,
+    "outerGasLimit": "0xe4e1c0"
+  },
+  "historicalParity": {
+    "stateGettersMatched": 84,
+    "stateGettersTotal": 84,
+    "codeHash": "0xaa2f42ac8eed7b6fce9828f68d29f3734387c3508e9a71fa83068cdff475cee8",
+    "declarationSHA256": "e2dd66ce72d22df54a95950837635c042c93fc94c26f8a41fa57d270a3763c6c",
+    "resultSHA256": "6362084717c789b57b009dc5d0b427ef1bf3370eb9d14c41dc06978ea523cca2",
+    "journalSHA256": "60c80848f15da190827c359dfc3118a0d176f69aba2e78c761c26731e2f18518",
+    "sourceBytecodeEquivalence": false,
+    "amountLegsMatched": 6,
+    "amountLegsTotal": 6,
+    "amountDeclarationSHA256": "b31a9909ec76c8c9c72c32141515759777335227a43d657dce27e981aaf1ebac",
+    "stateRawSHA256": "a7517f2e2277513bb5c51da663a6864dcd0072d6edf497e3805c9218e27fa886",
+    "eventArchiveSHA256": "3769b5622edbe02592c3cbfae4e44ac5ff3227b6be7bed2cc10481b59d02936d"
+  },
+  "sourceSHA256": {
+    "aggregate": "900f54c7dc332a258971fcde0043a149509b905613c15b1aaff19dcdf4c25622",
+    "arithmetic": "8c4136f8d4f3071f138c0e4dfb2d0af82b1b9b7ec5c4c28593e00b6bc6e7c15b",
+    "search": "8d42554b9f07384a795f8feca492aa41c46fc491081588d5790a8f1df4d0e403",
+    "parity": "ceb314ef6106b27402a2b1ccf85b3fa862afccf8a5e1cedd1fe3ee7d1e73aede",
+    "state": "e569665e1107c0739cb4d08dbfd1b408ce2e03c961c68215267f2e8a06cb0047",
+    "stateNormalize": "9d0135d86b950e7faec7e6903683a74a55c47fb96263650d5a0ec553b7a914b5",
+    "eventEnvelope": "de3d0d4537c2e1187c1349387caf1b322742e066f303606c5f4cbe78ad734fce",
+    "liveTrial": "d9654b16bd5c02893d0dc60333399482b7cedca41b6c90532002ed574cf9fabc"
+  },
+  "readPlan": "At each selected hash, one fixed multicall code check and one exact-hash aggregate call issued together. Strict code and ABI verification before decoding, then one pinned-by-number header recheck. No state overrides or transactions. Both exact orderings are locally estimated using fixed state snapshots; no quote eligibility.",
+  "executable": false
+}

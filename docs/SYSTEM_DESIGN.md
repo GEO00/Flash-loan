@@ -183,3 +183,22 @@ not evidence that the bot can trade within a 200 ms head window. Next
 measure safe state acquisition aggregation and canonical invalidation.
 Details, hashes, limitations and explicit gates are in
 [QUOTE_LATENCY_DESIGN.md](QUOTE_LATENCY_DESIGN.md).
+
+### New measured state acquisition boundary
+
+A fixed 28-getter deployed interface multicall reduced the three
+historical cohort's 103 raw state requests to 13 origin requests;
+84/84 actual getter result bytes match. A separate size/direction
+holdout established 5/7 new complete paths, two explicit abstentions
+(unknown bitmap) and no arithmetic mismatch; actual initialized
+crossing parity was observed. New bounded local route graph discovers
+both ordered pool paths from exact snapshots; complete local amount
+rows have unknown current quoter/loan/gas and no candidate eligibility.
+
+The subsequent actual live aggregate trial collected 3/3 exact state
+batches in 12 total origin requests including controls; all six local
+two-order route rows were superseded (296–414 ms completion).
+Current live admission remains closed. The next design stage is
+incremental canonical state delta and independent state reconciliation,
+not less rigorous freshness or a broader expensive scan. See
+`QUOTE_LATENCY_DESIGN.md` for all sample limitations and exact archives.

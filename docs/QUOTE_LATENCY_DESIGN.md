@@ -142,3 +142,123 @@ collector refuses repeat when the compressed archive is present; source
 receipts can be replayed and the saved normalization verified offline.
 `npm run --silent v3:parity` rechecks deterministic parity; adding
 `-- --benchmark` runs a new local CPU-only timing, not a new RPC capture.
+
+## Aggregated state and independent size/direction checks — 01:47 UTC
+
+The documented Base Uniswap Interface Multicall at
+0x091e99cb1C49331a94dD62755D168E941AbD0693 exposes the fixed
+[official interface](https://github.com/Uniswap/v3-periphery/blob/main/contracts/lens/UniswapInterfaceMulticall.sol).
+It uses CALL, not STATICCALL, so the collector is deliberately limited
+to an already-deployed contract, fixed read-only getters and exact
+historical hash-pinned `eth_call`, with no value, signer, arbitrary
+target/selector or state override.
+
+A predeclared bounded historical aggregate sample of the same three
+prior state blocks completed 13/13 origin reads (1 chain + 3 × 4:
+pinned header, multicall code, aggregate, recheck). All 84/84 raw
+subcall result bytes, including populated tick words, agreed with
+the earlier 103 individual state reads. Normalized state equality,
+all canonical rechecks, runtime hash stability and strict call scope
+were verified. Multicall runtime Keccak
+`0xaa2f42ac8eed7b6fce9828f68d29f3734387c3508e9a71fa83068cdff475cee8`.
+No claim of exact deployed-source bytecode equivalence. Aggregate
+request JSON sizes 12,245/12,245/12,246 bytes, each result JSON 37,316
+bytes, measured per-call duration 227.1/165.3/228.0 ms. Total
+11.171s includes 500 ms pacing, header and code reads. Two aggregate
+calls already exceeded the median 200 ms observed block interval
+before canonical recheck. This is real state acquisition reduction,
+not proof of live freshness.
+
+In a separately predeclared same-block size/direction holdout,
+all 19/19 dedicated read-only requests completed, with 8/8 actual
+two-leg paths (16/16 actual quoter legs). This covers both distinct
+pool orders at 10/100/1000/10000 USDC. The first $10 forward path
+is a repeated control; **5/7 new paths matched completely**, two
+abstained because the known bitmap window did not cover the
+$10,000 inputs, with zero arithmetic mismatches. Including the
+control, 6/8 chained paths and 13/16 individual legs matched exact
+amount, price and counter. Independent second-leg input was the
+actual first-leg output, so an individually matched second leg after
+a first-leg abstention is not a complete local path. Actual initialized
+tick crossing was observed and matched, including the $1000 reverse
+first leg (counter 4, final tick -5 from -1). No model changes after
+declaration; same historical time only, not a new time holdout.
+All eight actual round trips were gross-negative. No measured cost
+or execution proof; do not increase size on the basis of this cohort.
+
+The common bounded local graph search discovers both orders from
+actual same-block pool snapshots, then chains each exact model output
+through each distinct path. It retains 6 complete amount estimates,
+2 unavailable paths, zero unsearched of 8 at this scope. Mixed blocks,
+duplicate pools, arbitrary assets, unknown bitmap and budget failures
+are withheld; unsearched rows distinct from missing. Three-leg graph
+enumeration is covered by synthetic tests only. Actual quoter, current
+lender, freshness and execution costs remain unverified in the model
+output, with no candidate or executable decision.
+
+Evidence:
+- Aggregate declaration SHA e2dd66ce72d22df54a95950837635c042c93fc94c26f8a41fa57d270a3763c6c.
+- Raw aggregate result SHA 6362084717c789b57b009dc5d0b427ef1bf3370eb9d14c41dc06978ea523cca2;
+  gzip a5a453f0334d740a5101bb308910785126293850b731e4f0969ec4238b45a73d.
+- Raw aggregate journal SHA 60c80848f15da190827c359dfc3118a0d176f69aba2e78c761c26731e2f18518;
+  gzip 6e2f0ef760ac3ba873c6d1cfb5a250e9bfe34225718cc0e03e36c622009503e8.
+- Holdout declaration f6ec2d476a0cf7e62f743a518565a153ae2c81219a96fec4daed9cafef479baa;
+  raw result 72fcaf7df74f73bdae37c70b34a6e537b926e370322f79c1b844a525be0aacaa;
+  raw journal f9a612ffbc43bdf9746bb768fb9baceb94e6eb778899d0d21e4f45a3d25247e4.
+
+Exact archived sources and offline replays retained in
+`docs/evidence/base-2026-12-31-v3-state-aggregate-*` and
+`docs/evidence/base-2026-12-31-v3-local-holdout-*`. Fixed collectors
+refuse re-acquisition once results are retained. No retry, fallback,
+external trading or expenditure.
+
+### Actual live aggregate state timing — 01:50 UTC
+
+After exact historical byte parity was verified, the separate immutable
+live trial predeclared the first three eligible new heads while idle,
+one in-flight attempt, no queue or retries, 12 origin-request cap
+including chain/subscription controls. Each selected head uses two
+parallel exact-hash reads (multicall code hash and aggregate state),
+then a pinned-by-number canonical identity recheck, then local exact
+two-order graph search for $10. The multicall runtime matched its
+historical observed hash; individual pool/lens current runtime hashes
+were not rechecked. Pool registrations, precision, fee, state and both
+complete monitored bitmap words were validated. No live direct-quoter
+comparison or current loan availability, actual gas, source bytecode
+equivalence, or candidate admission.
+
+Actual sample 01:50:47.039–01:50:50.972 UTC; 12 requests, seven
+contiguous head notifications, three completed attempts, unsubscribe
+true. First pinned/last observed heads 77,457,370/371,
+77,457,372/374, 77,457,375/376. Durations from notification to
+completion **296, 414, 297 ms**, respectively. Acquisition portions
+286.237/292.831/290.234 ms; local two-path arithmetic/search portions
+1.923/1.437/1.210 ms; dispatch and other overhead account for remaining
+time. This was not a controlled latency comparison and two actual
+paths are computed rather than one remote-quoted path. All six local
+amount estimates were superseded by newer observed heads, no
+same-head candidate. Each $10 forward order returned 9.998713 USDC
+and reverse 9.997275 USDC, both raw gross negative (-0.001287 and
+-0.002725 USDC) at each sampled head; local estimated net deliberately
+not computed and no direct live quoter comparison. No claim of
+execution or profitability.
+
+State acquisition remains larger than the 200 ms median head interval;
+reducing local math time further is not the priority. Evaluate exact
+scoped canonical log deltas and periodic independent full-state
+reconciliation: provider event receipts can produce a **predicted**
+amount-state projection, but missing/unverified events, malformed or
+unsupported updates, incomplete bitmap scope and reorgs invalidate it.
+Logs alone are not independent proof of a current valid state. A
+projected state must be tested against an independently captured
+same-hash snapshot before describing parity. Empty logs are not
+a live unchanged-state assertion. Use fixed scopes and bounded
+actual samples; no relaxed final-head guard.
+
+Frozen declaration SHA43e749c01bc14723ae922c2d85474fe76388a98fb3c90e427830fe122aee177a;
+raw live result SHA9584db3ab2da19a609576d12efc469e84d9e8c4bae3618c2372ae1d6292077ea,
+gzip SHAfb19b30f36f2998c425dbf38b54e5ff992603fde7d2872f636fee9c25e8dcf97.
+Nine actual data receipts replay through the fixed state decoder and
+local graph, preserving each exact decision; tamper cases rejected.
+The fixed live acquisition CLI refuses re-acquisition once the archive
+is retained. `npm run --silent v3:live-review` is offline.
