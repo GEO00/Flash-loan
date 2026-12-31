@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "static_verified_source_identity_witness_and_unexecuted_historical_plan",
+  "chainId": 8453,
+  "transactionIndex": 47,
+  "receiptCensusArchive": {
+    "path": "docs/evidence/base-2026-12-31-fixed-receipt-census-result.json.gz",
+    "gzipSHA256": "dbe735125a2b446f38fad77dfdd23fc4d39e873c6ff8c33bfc83427d3e06960d"
+  },
+  "head": {
+    "blockNumber": "77428676",
+    "numberHex": "0x49d77c4",
+    "hash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+    "parentHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+    "timestamp": "0x6b359e8e",
+    "scope": "block-end, not transaction prestate"
+  },
+  "staticRecords": {
+    "pool": {
+      "address": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+      "sourceRecordUrl": "https://sourcify.dev/server/v2/contract/8453/0xe1bfc5ada1125718b53b2affc638ba9981f6070f?fields=all",
+      "responseSHA256": "532445a1d0f48d69c0cc58a9864622b734879b5f8ecc602ccb1d78e6200b3652",
+      "responseBytes": 840971,
+      "matchId": "57775866",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": null,
+      "sourceName": "src/v3-core/UniswapV3Pool.sol",
+      "contractName": "UniswapV3Pool",
+      "compilerVersion": "0.7.6+commit.7338295f",
+      "sourceSha256": "d515775b7f3ffe921dd70aca86b8bad16280fa4c122425d82b4dbea4dc564a7a",
+      "sourceKeccak256": "0x9c9de173b1401976e47a62b4049a51ee97d4928b5d2fb571c7f40fc464276bcf",
+      "metadataSourceKeccakMatched": true,
+      "runtimeBytes": 22142,
+      "runtimeSHA256": "d70fd23a52d43bd754594d42d457f277cf414a72315554e9aa5c49107cd996bb",
+      "runtimeKeccak256": "0x1cca04cba79a15974632e839f11acd3d91cd46c0ff6d17d00fb25040a5dcf655",
+      "recompiledBytes": 22183,
+      "transformations": 28,
+      "immutableTransformations": 27,
+      "cborTransformations": 1,
+      "recompiledTransformedRuntimeExact": true,
+      "staticProxyResolution": {
+        "isProxy": false,
+        "proxyType": null,
+        "implementations": []
+      },
+      "deployment": {
+        "transactionHash": "0x1b44108882972d026c82d3257a9c7f63b01da73f36fe931cf17f156c68f5a906",
+        "blockNumber": "52966376",
+        "transactionIndex": "350",
+        "deployer": "0xe28239FD8d6D71e3B289eDBFd9DD19b62B25B658"
+      },
+      "sourceLicense": "BUSL-1.1"
+    },
+    "token": {
+      "address": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+      "sourceRecordUrl": "https://sourcify.dev/server/v2/contract/8453/0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea?fields=all",
+      "responseSHA256": "16f1957ebe0dba238b7ece97bd5c779a41ee2d308b0b2ab8212d8f9d3a82e231",
+      "responseBytes": 117216,
+      "matchId": "43463711",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": "exact_match",
+      "sourceName": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+      "contractName": "ERC1967Proxy",
+      "compilerVersion": "0.8.29+commit.ab55807c",
+      "sourceSha256": "a06fe97082355529c1da9076ea6c4518875ca9fdb1a4fa1e194c35cff21b29a1",
+      "sourceKeccak256": "0xa3066ff86b94128a9d3956a63a0511fa1aae41bd455772ab587b32ff322acb2e",
+      "metadataSourceKeccakMatched": true,
+      "runtimeBytes": 170,
+      "runtimeSHA256": "c85d18dc1e49769e01f9f88981176e213b2bc24d2f14d33a81d54bc06579f6db",
+      "runtimeKeccak256": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+      "recompiledBytes": 170,
+      "transformations": 0,
+      "immutableTransformations": 0,
+      "cborTransformations": 0,
+      "recompiledTransformedRuntimeExact": true,
+      "staticProxyResolution": {
+        "isProxy": true,
+        "proxyType": "EIP1967Proxy",
+        "implementations": [
+          {
+            "address": "0x24eb5084F83BEa9f0eda8d53130bad9b62E08788",
+            "name": "AxisToken"
+          }
+        ]
+      },
+      "deployment": {
+        "transactionHash": "0xb87addeeb02e7e10641d7639713d986a40dec49974e603a09d6667311c86e1a7",
+        "blockNumber": "49772806",
+        "transactionIndex": "86",
+        "deployer": "0x0B3b207f34c3c4ae1D7b08258c4fD8e8e5ea6b24"
+      },
+      "sourceLicense": "MIT"
+    },
+    "hook": {
+      "address": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+      "sourceRecordUrl": "https://sourcify.dev/server/v2/contract/8453/0xb0b24b89db0dafbe43c5b40226b63a179f592880?fields=all",
+      "responseSHA256": "aa676caf18cd49d04bb653aaeb3f6157d29019e48fdb60a502a6f8607b4a4e6f",
+      "responseBytes": 616047,
+      "matchId": "29494005",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": "exact_match",
+      "sourceName": "src/pool-v4/V4AlphaHook.sol",
+      "contractName": "V4AlphaHook",
+      "compilerVersion": "0.8.26+commit.8a97fa7a",
+      "sourceSha256": "ab92188049f2f02a24007a16aae00972812acc0459337fe51e82575d264f16eb",
+      "sourceKeccak256": "0x556b59ca52a1db9d34df2c2c288061bee8adee9016ca71cf8f01e8178a794de8",
+      "metadataSourceKeccakMatched": true,
+      "runtimeBytes": 10966,
+      "runtimeSHA256": "2de6d117a1b3053e72d98db5f85f1436a117d01988a7353c3cb0f6c156ef5cb5",
+      "runtimeKeccak256": "0xdb992c225ee2523445c10a64cf01daa3bd6800d97abd94752be7ab2328aff659",
+      "recompiledBytes": 10966,
+      "transformations": 10,
+      "immutableTransformations": 10,
+      "cborTransformations": 0,
+      "recompiledTransformedRuntimeExact": true,
+      "staticProxyResolution": {
+        "isProxy": false,
+        "proxyType": null,
+        "implementations": []
+      },
+      "deployment": {
+        "transactionHash": "0x276b9cfddac68b70bee2f29271e8a31baeae28840ad0a8227bdb5ef4ffa8d899",
+        "blockNumber": "45105181",
+        "transactionIndex": "96",
+        "deployer": "0xEe7b429Ea01F76102f053213463D4e95D5D24AE8"
+      },
+      "sourceLicense": "MIT"
+    },
+    "implementation": {
+      "address": "0x24eb5084f83bea9f0eda8d53130bad9b62e08788",
+      "sourceRecordUrl": "https://sourcify.dev/server/v2/contract/8453/0x24eb5084F83BEa9f0eda8d53130bad9b62E08788?fields=all",
+      "responseSHA256": "7a0328612de0c7c8b372a36ac79eb3f7e8d4e19d3312d9af25fcba9e39e60192",
+      "responseBytes": 689354,
+      "matchId": "43467794",
+      "match": "exact_match",
+      "runtimeMatch": "exact_match",
+      "creationMatch": "exact_match",
+      "sourceName": "contracts/AxisToken.sol",
+      "contractName": "AxisToken",
+      "compilerVersion": "0.8.28+commit.7893614a",
+      "sourceSha256": "7c8dc4f729778a3936023b4a07e194d8662ef72562076bffabad0becef91cb53",
+      "sourceKeccak256": "0x0f6d1f831823ae2c51d2f9323c6ba247743ab700f4d456b4e657d97888770518",
+      "metadataSourceKeccakMatched": true,
+      "runtimeBytes": 7064,
+      "runtimeSHA256": "4bc4120de5b98f1586f2fbedd913410b3acd880f268c1e64b1380fdb3238d6a5",
+      "runtimeKeccak256": "0xae2941a6879841d988097e625f1e7787e5b1229f0af214928cf307470d12a19d",
+      "recompiledBytes": 7064,
+      "transformations": 3,
+      "immutableTransformations": 3,
+      "cborTransformations": 0,
+      "recompiledTransformedRuntimeExact": true,
+      "staticProxyResolution": {
+        "isProxy": false,
+        "proxyType": null,
+        "implementations": []
+      },
+      "deployment": {
+        "transactionHash": "0x6ebf5a265941f16ef9a3e58cbc59352269b6150866504e6715d14e140d612156",
+        "blockNumber": "49772803",
+        "transactionIndex": "73",
+        "deployer": "0x0B3b207f34c3c4ae1D7b08258c4fD8e8e5ea6b24"
+      },
+      "sourceLicense": "MIT"
+    },
+    "manager": {
+      "address": "0x498581ff718922c3f8e6a244956af099b2652b2b",
+      "sourceRecordUrl": "https://sourcify.dev/server/v2/contract/8453/0x498581ff718922c3f8e6a244956af099b2652b2b?fields=all",
+      "responseSHA256": "e0e4e1a008c7d50c1a23a5534fcdea9207a359d41bef5f0ca16d40db493b5d55",
+      "responseBytes": 2232302,
+      "matchId": "5989434",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": "match",
+      "sourceName": "lib/v4-core/src/PoolManager.sol",
+      "contractName": "PoolManager",
+      "compilerVersion": "0.8.26+commit.8a97fa7a",
+      "sourceSha256": "aee34a095506dd312ea1fdff3e60f188c4e99906527f49d07d3bdd25ceb3377a",
+      "sourceKeccak256": "0xaa234912d8bc3a54c80f3973b34823cfac88d01fe9481765b7a5925dccbc9b79",
+      "metadataSourceKeccakMatched": true,
+      "runtimeBytes": 24009,
+      "runtimeSHA256": "b08ceda0478797f4a64fa9a089a97290411d71ce00131ccf599412210c191868",
+      "runtimeKeccak256": "0x83b2af6e9f3158defc2811cbcb0db71ecf8b2ba2abea39c39e370ac5c6f43eb6",
+      "recompiledBytes": 24009,
+      "transformations": 1,
+      "immutableTransformations": 1,
+      "cborTransformations": 0,
+      "recompiledTransformedRuntimeExact": true,
+      "staticProxyResolution": {
+        "isProxy": false,
+        "proxyType": null,
+        "implementations": []
+      },
+      "deployment": {
+        "transactionHash": "0x25f482fbd94cdea11b018732e455b8e9a940b933cabde3c0c5dd63ea65e85349",
+        "blockNumber": "25350988",
+        "transactionIndex": "352",
+        "deployer": "0x2179a60856E37dfeAacA0ab043B931fE224b27B6"
+      },
+      "sourceLicense": "BUSL-1.1"
+    }
+  },
+  "staticFactoryWitness": {
+    "sourcePath": "docs/evidence/base-2026-12-31-v3-weth-two-pool-aggregate-declaration.json",
+    "sourceSHA256": "7bfd2b22768fba2e24de79a78ba464c7d018dcb37af08ae7a4bb3b3a5754bc07",
+    "address": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+    "hash": "0x95707a4ac71f20181a63ef7d180e3c625be5d20fc8f6f980befa966bad568132",
+    "archive": "temporal",
+    "journalId": 38,
+    "scope": "different historical block; recheck exact target"
+  },
+  "staticV3Immutables": {
+    "factory": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+    "token0": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+    "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "fee": "500",
+    "spacing": "10",
+    "proof": "Sourcify static runtime transformations, not yet observed target block"
+  },
+  "staticV4PoolKey": {
+    "token0": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+    "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "fee": "100",
+    "tickSpacing": "1",
+    "hook": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+    "abiEncoded": "0x0000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000001000000000000000000000000b0b24b89db0dafbe43c5b40226b63a179f592880",
+    "poolId": "0xc19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa",
+    "calculatedKeccak256": "0xc19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa",
+    "hookFlagsLow14": "0x2880",
+    "hintSource": "https://unihooks.com/pool/base/0xc19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa",
+    "protocolDefinition": "https://developers.uniswap.org/docs/protocols/v4/concepts/hooks"
+  },
+  "historicalPlan": {
+    "source": "unexecuted fixed plan, requires separate root-approved reviewed transport and acquisition window",
+    "requests": [
+      {
+        "id": 1,
+        "method": "eth_chainId",
+        "params": [],
+        "expected": "0x2105",
+        "role": "chain"
+      },
+      {
+        "id": 2,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x49d77c4",
+          false
+        ],
+        "expected": {
+          "number": "0x49d77c4",
+          "hash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+          "parentHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "timestamp": "0x6b359e8e",
+          "independentHeaderReconstruction": true
+        },
+        "role": "pre_header"
+      },
+      {
+        "id": 3,
+        "method": "eth_getCode",
+        "params": [
+          "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "runtimeKeccak256": "0x1cca04cba79a15974632e839f11acd3d91cd46c0ff6d17d00fb25040a5dcf655"
+        },
+        "role": "v3_pool_code"
+      },
+      {
+        "id": 4,
+        "method": "eth_getCode",
+        "params": [
+          "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "runtimeKeccak256": "0x95707a4ac71f20181a63ef7d180e3c625be5d20fc8f6f980befa966bad568132"
+        },
+        "role": "v3_factory_code"
+      },
+      {
+        "id": 5,
+        "method": "eth_getCode",
+        "params": [
+          "0x498581ff718922c3f8e6a244956af099b2652b2b",
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "runtimeKeccak256": "0x83b2af6e9f3158defc2811cbcb0db71ecf8b2ba2abea39c39e370ac5c6f43eb6"
+        },
+        "role": "v4_manager_code"
+      },
+      {
+        "id": 6,
+        "method": "eth_getCode",
+        "params": [
+          "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "runtimeKeccak256": "0xdb992c225ee2523445c10a64cf01daa3bd6800d97abd94752be7ab2328aff659"
+        },
+        "role": "v4_hook_code"
+      },
+      {
+        "id": 7,
+        "method": "eth_getCode",
+        "params": [
+          "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "runtimeKeccak256": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6"
+        },
+        "role": "axis_proxy_code"
+      },
+      {
+        "id": 8,
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+          "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "exactWord": "0x00000000000000000000000024eb5084f83bea9f0eda8d53130bad9b62e08788"
+        },
+        "role": "axis_historical_implementation_slot"
+      },
+      {
+        "id": 9,
+        "method": "eth_getCode",
+        "params": [
+          "0x24eb5084f83bea9f0eda8d53130bad9b62e08788",
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "runtimeKeccak256": "0xae2941a6879841d988097e625f1e7787e5b1229f0af214928cf307470d12a19d"
+        },
+        "role": "axis_bound_implementation_code"
+      },
+      {
+        "id": 10,
+        "method": "eth_getCode",
+        "params": [
+          "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "nonempty": true,
+          "retainRuntime": true,
+          "identityOrBehaviorNotProven": true
+        },
+        "role": "usdc_code"
+      },
+      {
+        "id": 11,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+            "data": "0xc45a0155"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "address"
+          ],
+          "decodedExpected": "0x33128a8fc17869897dce68ed026d694621f6fdfd"
+        },
+        "role": "pool_factory"
+      },
+      {
+        "id": 12,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+            "data": "0x0dfe1681"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "address"
+          ],
+          "decodedExpected": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea"
+        },
+        "role": "pool_token0"
+      },
+      {
+        "id": 13,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+            "data": "0xd21220a7"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "address"
+          ],
+          "decodedExpected": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "role": "pool_token1"
+      },
+      {
+        "id": 14,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+            "data": "0xddca3f43"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "uint24"
+          ],
+          "decodedExpected": "500"
+        },
+        "role": "pool_fee"
+      },
+      {
+        "id": 15,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+            "data": "0xd0c93a7c"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "int24"
+          ],
+          "decodedExpected": "10"
+        },
+        "role": "pool_tickSpacing"
+      },
+      {
+        "id": 16,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+            "data": "0x1698ee820000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000001f4"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "address"
+          ],
+          "decodedExpected": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f"
+        },
+        "role": "factory_registration"
+      },
+      {
+        "id": 17,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+            "data": "0x22afcccb00000000000000000000000000000000000000000000000000000000000001f4"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "int24"
+          ],
+          "decodedExpected": "10"
+        },
+        "role": "factory_fee_spacing"
+      },
+      {
+        "id": 18,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+            "data": "0xdc4c90d3"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "address"
+          ],
+          "decodedExpected": "0x498581ff718922c3f8e6a244956af099b2652b2b"
+        },
+        "role": "hook_manager"
+      },
+      {
+        "id": 19,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+            "data": "0x8a451723c19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "uint256"
+          ],
+          "decodedExpected": {
+            "strictPositiveAndAtMostBlockTimestamp": "1798676110"
+          }
+        },
+        "role": "hook_start"
+      },
+      {
+        "id": 20,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+            "data": "0x64a361c0c19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "bool"
+          ],
+          "decodedExpected": true
+        },
+        "role": "hook_enabled"
+      },
+      {
+        "id": 21,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+            "data": "0xd79af5b4c19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "bool"
+          ],
+          "decodedExpected": true
+        },
+        "role": "hook_started"
+      },
+      {
+        "id": 22,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+            "data": "0xb126d1d00000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000001000000000000000000000000b0b24b89db0dafbe43c5b40226b63a179f592880"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "bytes32"
+          ],
+          "decodedExpected": "0xc19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa"
+        },
+        "role": "hook_key_hash"
+      },
+      {
+        "id": 23,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+            "data": "0x313ce567"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "uint8"
+          ],
+          "decodedExpected": "18"
+        },
+        "role": "axis_decimals"
+      },
+      {
+        "id": 24,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "data": "0x313ce567"
+          },
+          "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+        ],
+        "expected": {
+          "outputTypes": [
+            "uint8"
+          ],
+          "decodedExpected": "6"
+        },
+        "role": "usdc_decimals"
+      },
+      {
+        "id": 25,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x49d77c4",
+          false
+        ],
+        "expected": {
+          "number": "0x49d77c4",
+          "hash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+          "parentHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "timestamp": "0x6b359e8e",
+          "independentHeaderReconstruction": true
+        },
+        "role": "post_header"
+      }
+    ],
+    "maxOrigins": 25,
+    "noSubstitution": true,
+    "policy": "Any malformed result, wrong code/binding/slot/key/getter, false hook start state, invalid header, transport error or unknown state stops. No raw transaction replay, no signed quote reuse. Historical target header only; no receipt completeness or prestate. No actual RPC by source reviewer.",
+    "note": "Address labels from static verified source and observed emitted events only. No raw signed transaction retrieved or submitted. Plan is block-end identity/config and does not establish same-block tx prestate; initialize-event or state-view/receipt proof separate. No ABI assumptions beyond verified source; USDC nonempty code and decimals do not establish proxy behavior."
+  },
+  "historicalIdentityVerified": false,
+  "transactionPrestateVerified": false,
+  "axisHistoricalImplementationVerified": false,
+  "usdcHistoricalProxyBehaviorVerified": false,
+  "sourceRuntimeAtTargetVerified": false,
+  "hooklessEligible": false,
+  "settlementVerified": false,
+  "actualAllInProfitVerified": false,
+  "executable": false,
+  "candidateTransactionHash": "0x7e4ecb1d12a18d85e61112207e07d7a03c2ad08851ea9397180875f434c19891"
+}
