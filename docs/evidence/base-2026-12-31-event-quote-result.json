@@ -1,0 +1,725 @@
+{
+  "provider": "alchemy_base_mainnet_api_key",
+  "host": "base-mainnet.g.alchemy.com",
+  "declarationSHA256": "ce682eb4e87b81a05bce3f448be7efeb95f35c7283a66a95363959a311b9894d",
+  "chainId": 8453,
+  "status": "observed",
+  "reason": null,
+  "startedAt": "2026-12-31T00:46:32.639Z",
+  "finishedAt": "2026-12-31T00:46:36.955Z",
+  "unsubscribed": true,
+  "requests": 27,
+  "heads": [
+    {
+      "number": "77438098",
+      "hash": "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce",
+      "parentHash": "0x3e5dd25d06f074485af6e9f8355bcf3d0e7be16b1b641396d55eea4b557e7683",
+      "timestampSeconds": 1798677995,
+      "elapsedMs": 2493,
+      "receivedWallMs": 1798677995132
+    },
+    {
+      "number": "77438099",
+      "hash": "0x6567ff824ff3a3b0b4f28d55a52bce5bd17a25ae32f9dd2c754d15b17f3cfa23",
+      "parentHash": "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce",
+      "timestampSeconds": 1798677995,
+      "elapsedMs": 2677,
+      "receivedWallMs": 1798677995316
+    },
+    {
+      "number": "77438100",
+      "hash": "0xf1358a320f3ba46be235d09a771d62a23207c74996a9a992b856a9fc7bd505eb",
+      "parentHash": "0x6567ff824ff3a3b0b4f28d55a52bce5bd17a25ae32f9dd2c754d15b17f3cfa23",
+      "timestampSeconds": 1798677995,
+      "elapsedMs": 2875,
+      "receivedWallMs": 1798677995514
+    },
+    {
+      "number": "77438101",
+      "hash": "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0",
+      "parentHash": "0xf1358a320f3ba46be235d09a771d62a23207c74996a9a992b856a9fc7bd505eb",
+      "timestampSeconds": 1798677995,
+      "elapsedMs": 3074,
+      "receivedWallMs": 1798677995713
+    },
+    {
+      "number": "77438102",
+      "hash": "0xb613dd41a409e9980b87ec587991eeab15c98dc9d28c3ac5088e4668171a0520",
+      "parentHash": "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0",
+      "timestampSeconds": 1798677996,
+      "elapsedMs": 3265,
+      "receivedWallMs": 1798677995904
+    },
+    {
+      "number": "77438103",
+      "hash": "0xc32c3b0c3562633c3d770f0d8e2f2ce931a64ae14618c9b27f7879512a0bd679",
+      "parentHash": "0xb613dd41a409e9980b87ec587991eeab15c98dc9d28c3ac5088e4668171a0520",
+      "timestampSeconds": 1798677996,
+      "elapsedMs": 3511,
+      "receivedWallMs": 1798677996150
+    },
+    {
+      "number": "77438104",
+      "hash": "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516",
+      "parentHash": "0xc32c3b0c3562633c3d770f0d8e2f2ce931a64ae14618c9b27f7879512a0bd679",
+      "timestampSeconds": 1798677996,
+      "elapsedMs": 3688,
+      "receivedWallMs": 1798677996327
+    },
+    {
+      "number": "77438105",
+      "hash": "0x807bec07986b4e7de6ef8c2dbed9cc0130f40c437bf7c51659ccad8481d77e29",
+      "parentHash": "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516",
+      "timestampSeconds": 1798677996,
+      "elapsedMs": 3886,
+      "receivedWallMs": 1798677996525
+    },
+    {
+      "number": "77438106",
+      "hash": "0x5b6ba26f874dbbcc21243f70a6a320245638b30887e2c900965d8142d2dc78ad",
+      "parentHash": "0x807bec07986b4e7de6ef8c2dbed9cc0130f40c437bf7c51659ccad8481d77e29",
+      "timestampSeconds": 1798677996,
+      "elapsedMs": 4088,
+      "receivedWallMs": 1798677996728
+    }
+  ],
+  "attempts": [
+    {
+      "index": 0,
+      "head": {
+        "number": "77438098",
+        "hash": "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce",
+        "parentHash": "0x3e5dd25d06f074485af6e9f8355bcf3d0e7be16b1b641396d55eea4b557e7683",
+        "timestampSeconds": 1798677995,
+        "elapsedMs": 2493,
+        "receivedWallMs": 1798677995132
+      },
+      "triggerElapsedMs": 2493,
+      "freshness": "superseded_by_observed_head",
+      "quote": {
+        "principalUnits": "10000000",
+        "intermediateUnits": "9998951",
+        "returnedUnits": "9998874",
+        "grossUsdcUnits": "-1126",
+        "observedLoanFeeBps": "5",
+        "estimatedLoanFeeUsdcUnits": "5000",
+        "assumedGasReserveUsdcUnits": "50000",
+        "estimatedNetUsdcUnits": "-56126",
+        "actualGasUsdcUnits": null,
+        "loanAvailability": null,
+        "exactHashPin": true,
+        "canonicalRecheckMatched": true,
+        "executable": false
+      },
+      "reason": null,
+      "completedElapsedMs": 3028,
+      "durationMs": 535,
+      "latestHeadAtCompletion": "77438100"
+    },
+    {
+      "index": 1,
+      "head": {
+        "number": "77438101",
+        "hash": "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0",
+        "parentHash": "0xf1358a320f3ba46be235d09a771d62a23207c74996a9a992b856a9fc7bd505eb",
+        "timestampSeconds": 1798677995,
+        "elapsedMs": 3074,
+        "receivedWallMs": 1798677995713
+      },
+      "triggerElapsedMs": 3074,
+      "freshness": "superseded_by_observed_head",
+      "quote": {
+        "principalUnits": "10000000",
+        "intermediateUnits": "9998951",
+        "returnedUnits": "9998874",
+        "grossUsdcUnits": "-1126",
+        "observedLoanFeeBps": "5",
+        "estimatedLoanFeeUsdcUnits": "5000",
+        "assumedGasReserveUsdcUnits": "50000",
+        "estimatedNetUsdcUnits": "-56126",
+        "actualGasUsdcUnits": null,
+        "loanAvailability": null,
+        "exactHashPin": true,
+        "canonicalRecheckMatched": true,
+        "executable": false
+      },
+      "reason": null,
+      "completedElapsedMs": 3558,
+      "durationMs": 484,
+      "latestHeadAtCompletion": "77438103"
+    },
+    {
+      "index": 2,
+      "head": {
+        "number": "77438104",
+        "hash": "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516",
+        "parentHash": "0xc32c3b0c3562633c3d770f0d8e2f2ce931a64ae14618c9b27f7879512a0bd679",
+        "timestampSeconds": 1798677996,
+        "elapsedMs": 3688,
+        "receivedWallMs": 1798677996327
+      },
+      "triggerElapsedMs": 3688,
+      "freshness": "superseded_by_observed_head",
+      "quote": {
+        "principalUnits": "10000000",
+        "intermediateUnits": "9998951",
+        "returnedUnits": "9998874",
+        "grossUsdcUnits": "-1126",
+        "observedLoanFeeBps": "5",
+        "estimatedLoanFeeUsdcUnits": "5000",
+        "assumedGasReserveUsdcUnits": "50000",
+        "estimatedNetUsdcUnits": "-56126",
+        "actualGasUsdcUnits": null,
+        "loanAvailability": null,
+        "exactHashPin": true,
+        "canonicalRecheckMatched": true,
+        "executable": false
+      },
+      "reason": null,
+      "completedElapsedMs": 4172,
+      "durationMs": 484,
+      "latestHeadAtCompletion": "77438106"
+    }
+  ],
+  "journal": [
+    {
+      "attempt": 0,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+          "data": "0x1698ee82000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca0000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce"
+      ],
+      "startedElapsedMs": 2497,
+      "finishedElapsedMs": 2605,
+      "result": "0x00000000000000000000000029ed55b18af0add137952cb3e29fb77b32fce426"
+    },
+    {
+      "attempt": 0,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "data": "0x1698ee82000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca0000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce"
+      ],
+      "startedElapsedMs": 2497,
+      "finishedElapsedMs": 2660,
+      "result": "0x00000000000000000000000006959273e9a65433de71f5a452d529544e07ddd0"
+    },
+    {
+      "attempt": 0,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "data": "0x313ce567"
+        },
+        "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce"
+      ],
+      "startedElapsedMs": 2498,
+      "finishedElapsedMs": 2656,
+      "result": "0x0000000000000000000000000000000000000000000000000000000000000006"
+    },
+    {
+      "attempt": 0,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA",
+          "data": "0x313ce567"
+        },
+        "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce"
+      ],
+      "startedElapsedMs": 2499,
+      "finishedElapsedMs": 2656,
+      "result": "0x0000000000000000000000000000000000000000000000000000000000000006"
+    },
+    {
+      "attempt": 0,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+          "data": "0x074b2e43"
+        },
+        "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce"
+      ],
+      "startedElapsedMs": 2499,
+      "finishedElapsedMs": 2653,
+      "result": "0x0000000000000000000000000000000000000000000000000000000000000005"
+    },
+    {
+      "attempt": 0,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+          "data": "0xc6a5026a000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca000000000000000000000000000000000000000000000000000000000098968000000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce"
+      ],
+      "startedElapsedMs": 2675,
+      "finishedElapsedMs": 2780,
+      "result": "0x00000000000000000000000000000000000000000000000000000000009892670000000000000000000000000000000000000000ffffd543c7e9c9682ca576f10000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000001c36c"
+    },
+    {
+      "attempt": 0,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+          "data": "0xc6a5026a000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000000000000000098926700000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce"
+      ],
+      "startedElapsedMs": 2782,
+      "finishedElapsedMs": 2915,
+      "result": "0x000000000000000000000000000000000000000000000000000000000098921a0000000000000000000000000000000000000000fffcfb84204a1ae96977866a00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000012f35"
+    },
+    {
+      "attempt": 0,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d9c92",
+        false
+      ],
+      "startedElapsedMs": 2915,
+      "finishedElapsedMs": 3028,
+      "result": {
+        "hash": "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce",
+        "parentHash": "0x3e5dd25d06f074485af6e9f8355bcf3d0e7be16b1b641396d55eea4b557e7683",
+        "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+        "miner": "0x4200000000000000000000000000000000000011",
+        "stateRoot": "0xcd41001ab3ba9bab291cfaa97da2621b9341ec009274e569d1a92f24379d89fe",
+        "transactionsRoot": "0x3965ecd958f289332d300490a9e78e3b3aa3b793f5ead2c9cb71bc382d08597c",
+        "receiptsRoot": "0x8d16c2b8cf061a0d3fdf71d3a216391e9a13720d3d11d531c3fa7604d99ec692",
+        "logsBloom": "0x84008488000014011433b000020090c014400821503101a0694600202000002028384022024801220802421106021010007800000c006000a220020078a47184251206841c500508110004e99000ae0000422004900810aa001089089804984200cc08041a1815ec400106011c400941872012020004020814002814e08c8580900020a839005088c4840020602149091808824808280800005c00240400142042482800e200000c42c041060510a382a23403090089100b8542d208c8014482a883c00a34a11c4188cd5830000a20a105c9480b0324270e420a80169000288c00103a410504004a6040042812472ae290800400028080500a74901604000000",
+        "difficulty": "0x0",
+        "number": "0x49d9c92",
+        "gasLimit": "0x2625a00",
+        "gasUsed": "0x6f9691",
+        "timestamp": "0x6b35a5eb",
+        "extraData": "0x01000003e80000000500000000004c4b40",
+        "mixHash": "0xe22612ef92da005cd17b8b6d7b29a902dafcd2c1a868078c0ea948404a28f76d",
+        "nonce": "0x0000000000000000",
+        "baseFeePerGas": "0x4c4b40",
+        "withdrawalsRoot": "0xbfe611c9657cd8130c1758412f4524d7ab21f26d31965b46499b76e94183f8ad",
+        "blobGasUsed": "0x131e68",
+        "excessBlobGas": "0x0",
+        "parentBeaconBlockRoot": "0x20ea9f3ae13a4a0021143e6f635ab6bb97321a0dada8ba571a89f1c4ed229692",
+        "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": "0x7e6f",
+        "timestampMs": "0x1a2c9901ec0",
+        "uncles": [],
+        "transactions": [
+          "0x48a906ed478908e0ab98cc7fff017f320921a3e882f2fab836020c8e6e07b45f",
+          "0x8a3295c45867bb8e2a4e040139a9700aa87f40180f2a14f50a9b67641be6a8b2",
+          "0xd7da6432170ae11771f0e4ac083300e67eddf516f4093153420454b9da633987",
+          "0xab5cb2155b994f874297db31c9678ccadf935d2a93dd145d2c7f44aaf2ffd8c7",
+          "0xd499c90d4f0c3ad1861917c2f643c8bf7250c4404bfe7a9c03373c31e8bb408c",
+          "0xf80e7cea8660ba2dfb3ef049105ab39aa022446eaf40c7d86f25b64cfbf35071",
+          "0xaba1c7b61d55f0eaa6a5dad94936b34f6329ccc9691d35f9f6db58f61833e90d",
+          "0x93cd3549819b43b0bab58536be0394ca575a526a3f6f5a8c51f0e7128dc2f310",
+          "0xe66f2cccf721e7bd5fcc1d028adf9f51a84935745aaca199934bd247430a6b98",
+          "0x7c992d94d69f86bffcc60ea34bb9e6a93042e5dda655bbf8b983415675ebc5ad",
+          "0x4b0d6264ad195e4e10039dca06ed69cf8c2116ba2b53c51a6dca6fce394f7a91",
+          "0x0449de2b3fd127e169037dd75721f356e3270f2e57a7fd6190b1459426892f8d",
+          "0x4f4f45b5a0a5b83ee282d327382faaf6d3fcfef9524ba4cc6610f47a4e04ae43",
+          "0xec05f9d8dec35d93094db20c5798e3aff1cf10ae312b7757386eed640c16812c",
+          "0x46beb3a7b10879abf499cb89597ef767bf0cae5f3f65bb1b8d3ed8589f54c0c0",
+          "0xea5b1de0bc71a4da15ab49d9cb2298bfd7a04194cbff422695dc2e7354454fb7",
+          "0x43c34ee48a098ee4d85091eaaa0dee5095f704ff111c39c8c569bfd7695059b7",
+          "0x7eda5142a6c3e3bf534af8d0f355d6929b73ec3b79fa81a5b10922f47f7acae9",
+          "0x7345cd1c6719f01a6d8429463d9aed9d6ae6c23a9cf2a98a6a08a1fd849060cd",
+          "0x843c39b2e485e5b06d130b7818ceea7d68b5c6297410d02bdbc54dd0f0404f59",
+          "0x35e47800de215074528e854fa3136de0d0c64dd5e58baf2e1a3eba7a2db67f0a",
+          "0xb2b1165fcd70a0b5473abd4f3b5834c77805adbee3be5b13fcf088943d7e9cb2",
+          "0x4ebccb62906e81b5e3075de99afec82ab38b552847754d98598643a4503842fd",
+          "0xb5eaaa25f5846475af72274308479d0a2e8c86de99251a4858c24fbb3e08145e"
+        ],
+        "withdrawals": []
+      }
+    },
+    {
+      "attempt": 1,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+          "data": "0x1698ee82000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca0000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0"
+      ],
+      "startedElapsedMs": 3074,
+      "finishedElapsedMs": 3183,
+      "result": "0x00000000000000000000000029ed55b18af0add137952cb3e29fb77b32fce426"
+    },
+    {
+      "attempt": 1,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "data": "0x1698ee82000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca0000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0"
+      ],
+      "startedElapsedMs": 3075,
+      "finishedElapsedMs": 3223,
+      "result": "0x00000000000000000000000006959273e9a65433de71f5a452d529544e07ddd0"
+    },
+    {
+      "attempt": 1,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "data": "0x313ce567"
+        },
+        "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0"
+      ],
+      "startedElapsedMs": 3075,
+      "finishedElapsedMs": 3184,
+      "result": "0x0000000000000000000000000000000000000000000000000000000000000006"
+    },
+    {
+      "attempt": 1,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA",
+          "data": "0x313ce567"
+        },
+        "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0"
+      ],
+      "startedElapsedMs": 3075,
+      "finishedElapsedMs": 3183,
+      "result": "0x0000000000000000000000000000000000000000000000000000000000000006"
+    },
+    {
+      "attempt": 1,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+          "data": "0x074b2e43"
+        },
+        "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0"
+      ],
+      "startedElapsedMs": 3076,
+      "finishedElapsedMs": 3224,
+      "result": "0x0000000000000000000000000000000000000000000000000000000000000005"
+    },
+    {
+      "attempt": 1,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+          "data": "0xc6a5026a000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca000000000000000000000000000000000000000000000000000000000098968000000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0"
+      ],
+      "startedElapsedMs": 3225,
+      "finishedElapsedMs": 3331,
+      "result": "0x00000000000000000000000000000000000000000000000000000000009892670000000000000000000000000000000000000000ffffd543c7e9c9682ca576f10000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000001c36c"
+    },
+    {
+      "attempt": 1,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+          "data": "0xc6a5026a000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000000000000000098926700000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0"
+      ],
+      "startedElapsedMs": 3332,
+      "finishedElapsedMs": 3441,
+      "result": "0x000000000000000000000000000000000000000000000000000000000098921a0000000000000000000000000000000000000000fffcfb84204a1ae96977866a00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000012f35"
+    },
+    {
+      "attempt": 1,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d9c95",
+        false
+      ],
+      "startedElapsedMs": 3442,
+      "finishedElapsedMs": 3558,
+      "result": {
+        "hash": "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0",
+        "parentHash": "0xf1358a320f3ba46be235d09a771d62a23207c74996a9a992b856a9fc7bd505eb",
+        "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+        "miner": "0x4200000000000000000000000000000000000011",
+        "stateRoot": "0x9e6b33178238cb11de69c160a05b294b008c94c7d15b6590a3b6f7d3e6c95c44",
+        "transactionsRoot": "0x031f8d7e59639b2f413ed8a8db24c1b2305ec24eebd19de60b7ca72f4661afe1",
+        "receiptsRoot": "0x6506f6fb91de90a179e86069724069c8753d63c3b53fcd7aac9933d2430b4d8c",
+        "logsBloom": "0x84c02ca40800084010013010020805e0000804204014200041268140010200001208011a104a8c2a0c0ae611820010000050000508042100460526029834100410088000001001091501040a0000000201020000104d100260000100a000005010810001aa90002006004000406008012220440a180d01000000821202880400100410c1090001088008000621002d03000082000e2a30024014000020000000020a00004200000502400b8a00008000641600028000002a02135200820202822800200220a190714441480084200200048000801004001440060000920060a40210080105060003200000285028a1802800010002a2001022b8008202020800",
+        "difficulty": "0x0",
+        "number": "0x49d9c95",
+        "gasLimit": "0x2625a00",
+        "gasUsed": "0x3d0c26",
+        "timestamp": "0x6b35a5eb",
+        "extraData": "0x01000003e80000000500000000004c4b40",
+        "mixHash": "0xe22612ef92da005cd17b8b6d7b29a902dafcd2c1a868078c0ea948404a28f76d",
+        "nonce": "0x0000000000000000",
+        "baseFeePerGas": "0x4c4b40",
+        "withdrawalsRoot": "0xbfe611c9657cd8130c1758412f4524d7ab21f26d31965b46499b76e94183f8ad",
+        "blobGasUsed": "0xa7d64",
+        "excessBlobGas": "0x0",
+        "parentBeaconBlockRoot": "0x20ea9f3ae13a4a0021143e6f635ab6bb97321a0dada8ba571a89f1c4ed229692",
+        "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": "0x2cf0",
+        "timestampMs": "0x1a2c9902118",
+        "uncles": [],
+        "transactions": [
+          "0x987321bed7c50d42e90690d1ce0338fa385aed9ff6c8f88207df73ab388e78d5",
+          "0x6468780d0af7289f507b1bce09fc057b88aa4d23633049c1fb48117ece50335b",
+          "0x95537cde88d8039798d9520cd8ffd81c6b63bd9e029365b74e12096a2b5f23be",
+          "0xcd0ceafce1231d210b54bef38837cb85ba7f797297ce64ddc2df1c52397d3131",
+          "0xa928042bdb6ab43d1f67a1f13e97acc663bab85e018801e78b541f431a637f12",
+          "0x7da106e2e8d499574f07bdbfd71348d49b32b40f290537d9181a806c2348ce49",
+          "0x1b4042ced7f691ed7980967515b576b16ad9e3b2409255d0e087e56c0366f0f8",
+          "0xcb192f52ac72eb2494b89cfbb9c4781b6a47be7404c63fa29383839ac1b5e254",
+          "0x18d88e45b8b914794d0b850589a5df8e214fb181353fe3301a758936fe1f8ffb",
+          "0x4059ac2ba590c049a0d8ce4f188cbaddbbec74cec16d4cdd8c9f6eb98016e5ec",
+          "0xeba5251ee9a102f8f918fdb8675f7299679663c463d9e30bfa9c4235640f0a1c",
+          "0xda1d61862688e814b4a847ae1f572e5ebceff1d7d8f9280bfe90450460f3b092",
+          "0x6280a3144ef1e117b904c0c3710922558d86d72623c1fc48cc425800df78ce90",
+          "0xf751b913a02ecdc20909f873c31820e5c8ccbed920f87aef4f2a3a0eec70ea85",
+          "0x760a3b9c095f6cf759ecaa548e98f1b59b17a3fc7fb953e0efd1df3d995fc8f6",
+          "0x83c29738d916d84a6b960eda745a58d455895121c3e4e6976c40e44b2e71990e",
+          "0x9304253d0c9c5a10b66e7c5b2541b1423f76274db67286d83c1a078eaa380229",
+          "0x4d64379233ea2c448f678d9c527efc6110e9b6d36963e96e8861ed9a45a7ebf6",
+          "0xb088dcb53e23dd739a8056fae7b93ca489874eab33236202e91bf27fc8d30d8d",
+          "0x4ee43abadf84ded8c016093b5bd62c94d5bf889e63eca5c21a69c85355ceef24",
+          "0x104dba82178d8737dab4cc58a615f4864b799925edacedc5bb626d07d577236b",
+          "0x63a7a2b56987aeae916e80c20a3ffe67b23dd34cbac38327c8e07a8adbc102e2",
+          "0x359e4a5e682afbd711869b988b3d8d5f178e50e5c2d0a3e96096986443a0e3d2",
+          "0x04fdd73185a6692051ba84204d861ffb924e342a65fbd04e63671c1332191b3c",
+          "0xe253dac54fa19eb1fa9952e7c726431aee0a817c0110feb62f43f023ae25557e",
+          "0x0f7696a75d8b09ea412b193e1179440f14fc51d4865b93efcee67a969756574b",
+          "0x7daf7df9db55fc1199e217cc5624ca713ae6bff7f9f4e9f628b2bb309762cf59",
+          "0xfa5cd4410cc896d2897025609c3cbeccadb9b79f376c020be853aa0f9c0f2433",
+          "0xda87d15a7e3bd93820ee229d27c04a6bab09007f014c6696201c6fe945b938b8",
+          "0x392fe5b5cb30efe4910db6a51219e5ee7831cd9d02e56739cbb9eb9b4cd6dfb2",
+          "0xcb8bd9a883339e9661f129f6bad62db4eac96fe68c05ba0a4a54c54c63c35078",
+          "0x82de46e28d01565afdadd26780e8941a7642095865fef373c24c994271d7edc9"
+        ],
+        "withdrawals": []
+      }
+    },
+    {
+      "attempt": 2,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+          "data": "0x1698ee82000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca0000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516"
+      ],
+      "startedElapsedMs": 3688,
+      "finishedElapsedMs": 3802,
+      "result": "0x00000000000000000000000029ed55b18af0add137952cb3e29fb77b32fce426"
+    },
+    {
+      "attempt": 2,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "data": "0x1698ee82000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca0000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516"
+      ],
+      "startedElapsedMs": 3690,
+      "finishedElapsedMs": 3801,
+      "result": "0x00000000000000000000000006959273e9a65433de71f5a452d529544e07ddd0"
+    },
+    {
+      "attempt": 2,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "data": "0x313ce567"
+        },
+        "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516"
+      ],
+      "startedElapsedMs": 3690,
+      "finishedElapsedMs": 3802,
+      "result": "0x0000000000000000000000000000000000000000000000000000000000000006"
+    },
+    {
+      "attempt": 2,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA",
+          "data": "0x313ce567"
+        },
+        "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516"
+      ],
+      "startedElapsedMs": 3690,
+      "finishedElapsedMs": 3845,
+      "result": "0x0000000000000000000000000000000000000000000000000000000000000006"
+    },
+    {
+      "attempt": 2,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+          "data": "0x074b2e43"
+        },
+        "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516"
+      ],
+      "startedElapsedMs": 3691,
+      "finishedElapsedMs": 3846,
+      "result": "0x0000000000000000000000000000000000000000000000000000000000000005"
+    },
+    {
+      "attempt": 2,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+          "data": "0xc6a5026a000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca000000000000000000000000000000000000000000000000000000000098968000000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516"
+      ],
+      "startedElapsedMs": 3847,
+      "finishedElapsedMs": 3957,
+      "result": "0x00000000000000000000000000000000000000000000000000000000009892670000000000000000000000000000000000000000ffffd543c7e9c9682ca576f10000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000001c36c"
+    },
+    {
+      "attempt": 2,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+          "data": "0xc6a5026a000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000000000000000098926700000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516"
+      ],
+      "startedElapsedMs": 3958,
+      "finishedElapsedMs": 4065,
+      "result": "0x000000000000000000000000000000000000000000000000000000000098921a0000000000000000000000000000000000000000fffcfb84204a1ae96977866a00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000012f35"
+    },
+    {
+      "attempt": 2,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d9c98",
+        false
+      ],
+      "startedElapsedMs": 4066,
+      "finishedElapsedMs": 4171,
+      "result": {
+        "hash": "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516",
+        "parentHash": "0xc32c3b0c3562633c3d770f0d8e2f2ce931a64ae14618c9b27f7879512a0bd679",
+        "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+        "miner": "0x4200000000000000000000000000000000000011",
+        "stateRoot": "0xe27b87a2a7c86f0e07e02cd3fc146baa312649cea93332a9fb2e36d00fafb15a",
+        "transactionsRoot": "0xb738792edc74b36a65429b8d2d7070151e5384af4a01c4c959228c4715c800b3",
+        "receiptsRoot": "0x7be17c9a1102dd5dec7419391ffee4b0ae50432221ac6a381a5678c1030aaf08",
+        "logsBloom": "0x0050260410800c4000b040104a080e20004804024004602000260241210221c024240212104a81430002d2154002100124481a0c6c04240002292494802010544441238000400008100034082a00a8050080400004cd106000004040a00b28402089420122163122020040004408f90020005008308f000001a0c2d20018850050005cc102004400801a0603a00800250880d00804289802a1161004220002004a4080364208c0142200000880008000609204420d4500488013c080200002800816000620a10671034943041238400214c801c1940402204142890030d030240130280104060810204182225408811120002500021a00010080800100020210",
+        "difficulty": "0x0",
+        "number": "0x49d9c98",
+        "gasLimit": "0x2625a00",
+        "gasUsed": "0x703268",
+        "timestamp": "0x6b35a5ec",
+        "extraData": "0x01000003e80000000500000000004c4b40",
+        "mixHash": "0xe22612ef92da005cd17b8b6d7b29a902dafcd2c1a868078c0ea948404a28f76d",
+        "nonce": "0x0000000000000000",
+        "baseFeePerGas": "0x4c4bb3",
+        "withdrawalsRoot": "0xbfe611c9657cd8130c1758412f4524d7ab21f26d31965b46499b76e94183f8ad",
+        "blobGasUsed": "0x145b38",
+        "excessBlobGas": "0x0",
+        "parentBeaconBlockRoot": "0x20ea9f3ae13a4a0021143e6f635ab6bb97321a0dada8ba571a89f1c4ed229692",
+        "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": "0x4547",
+        "timestampMs": "0x1a2c9902370",
+        "uncles": [],
+        "transactions": [
+          "0x4ab29e581a4c9e56c356af8221a6e2a4279253575cb348a72008b82062ddbad0",
+          "0x86721254366394bf29824a4bb94559389ed2e87e15ca7954122a3d10195c3c20",
+          "0x347c1cfac85c2fb51079fec1c25204e3b41cd81cd7210b8efca9576128001f00",
+          "0x999e51fa9b9afc43fa93e43b8095ad70a61e56584b98dbc2263da58f029e7182",
+          "0xf8c8769d629d8665a17acc185588ff39454fc9d379e47abe6b3b7e877ed8bbb5",
+          "0xf29f4a404fbe7bafab6372311ae3c11af642de3965245787c58cb95b490aeae6",
+          "0x48db0b2b7db934055f20ec56b60ce3b488ad256ae1a52bfdefdf55eb97be20bc",
+          "0x40cacd69555c0fd85239d1c428f5b8493e3cdb714e2f69a47694a3f00747975e",
+          "0x11663163da38b18d0dce9e3f7862df4d62c155d815db2ce2c964cee466d87bd9",
+          "0xe80331e4d1fb083a59a09735c8f54955778c0ad5925e184b66210ae7f6e30a03",
+          "0xd6b81b856122cb45ae04fb9494126299c2def6e219a7b209a97e8b553b27d6b1",
+          "0x85135c5413843364676671c4d05619378c7120aa8d7b2a0b9bddf524ca73574e",
+          "0x659304e758ec6935b3cd59ca3bc292a9b532636efe853de1d1237f96fbf2d56c",
+          "0x2d1a8f5e93ea866c1b0aaa9f0c8fb61775a15e796b5e38e9005d299867c82b43",
+          "0x24609f19797dff6b22868c48f12b2403d180237ab55ba6950c4b38ea600b8b1d",
+          "0x79e05187f9d0ee3ac85bb721e9b2de7deec51b72c023e134e97c7ee62916ae3f",
+          "0x4c7d85f1b11626721265be2a2e123c73ac2a81be601fabba04b8f009b16db5e6",
+          "0x7abf5c32d5624087e7f821faea54a3afe9d29fb91bd204962fcc4c81a3188c58",
+          "0xfbd24d466b4da59584c9620baab36cc3a04c1cdec7a8d43c0da26bbb55221e7c",
+          "0x0b1e918483a77574afeaac4740d2ddd9eb12f40571cc9f9d6a739d6c4ef017e5",
+          "0x372c450234747d0d5841c6c65d7aee305ec5678af7645505ccbac84c1d36966a",
+          "0x9b63d1de2155f10700717c1ebe08a005bccf8956406e551fa14aa9e86f7d9e14",
+          "0x1ba6b40039fa9acb61a74c194f35e38d64ce3395432c17d34338c3bfde5e39d7",
+          "0x926ed34438f4afbb26ac3fe69b15d8d7dc152612ff1c605a38200c961a18c8cf",
+          "0xec46d72a4a4b76411ef481ae73d5d27d1d7a1b76298c3e0e2ceac5c07555040e",
+          "0xdc5c1f0d36d7642ae2820cad288d458454b966409b24e25cd0091799915d33d8",
+          "0xc803de82af6a875a53f1e78b5468cb01b9c48896a2c06874980b2e0898312933",
+          "0xb8cd4eec2426e5f196e51c9cc006cbfca0de37ac794c6bd233bea5912b500731",
+          "0xb6104ffffea05c63f35a9f5d36589f386ecac70811e4cd04f06a43d0416126e0",
+          "0x0e1f65a4083e8b5e0215601a50174dcac236b8ffdec572b3f8a595dd89a29764",
+          "0x4c8b687e2ca75721a1e8f2dbbc435917d9415c1507c38374fe8fdd314f521355",
+          "0x1a19e40ad15396da8d144f95e2b2c04218b8168b7bd52c590e75d31fc451242d",
+          "0xe285c33a869be8c2a750ab57ac37d2f5ed4f098f262ff4aebbe14805212fb348",
+          "0x2d2ccadc3e5bd1dbbaed1179619dd422de5cc61961798a7cd2ce8b8add91e09b",
+          "0xe31c5559863583cc8564bf0c01c0bc286dd8e5660b8dca565eea159acd58e916",
+          "0x681461e5cee03711f5ce097775cb79e0df73bb359f0b72db272f4d79fe5fad25",
+          "0x307e86157b13ed8ac37a221bc7ac9a16ef9d03bea867ac8618cfc90a94e9b2cb",
+          "0x4ae6322975713de78d61d5ac32b26c669e95d3d2265f4dc1887afdba009be460",
+          "0x9eb2c80e8fc3467683b616461efd0d0e38ac8f1c2c210f9a92534c9dd082f1c6",
+          "0xa742b839685c88d798f12c72b04d7f104c1fa11f0b1eebf5c16da262b287cff2",
+          "0xe242b4c44e3e0b048e3ef3bd0ac2e9a75d0181246bd8b7846bf73c12d0de48e6",
+          "0xa05b4fe2983a0abc930090ac40dcc86d9c29a6d898bf1c0b4db154556f877dd1",
+          "0x52fa3c462cfc24bd1df93ebbd59fa4d50188db12552b7dc6c648dfd743ec5cfe",
+          "0xc14735b960d6a51f2bbde4c95cd81a5a89814439e8f82cf2e7f08e2ed16a2259",
+          "0xa0159e927350daaa57b6350c891556a7479d7b15a3f26d070b086981e474dc51",
+          "0x90528c8d0c388871840d2b4a6a7dcb0f484e194e5811025dd66aad642e345a46",
+          "0x8ea0734089b0a1d15428558165ff864f6a07ac8868af9343a4a067539541d6e1",
+          "0xc443a439f049068a6954a9d980b10b8f5d73c93292acb4618d013cd3d7af4427",
+          "0x4508e9a375894ecf25ebfc2bd341b00b06cf209a1191cecf29d3c079a34604fd",
+          "0x5a2e29d69bd67e5a530f7cad43a8f386b37b115b5d08614c5a511b7e6366ad8a",
+          "0x9e183195e476730536623f74aefee7a53795c98bef3f7cb2dbbc8d629e753a62",
+          "0xfb80dbd9429e086cf49166535e201f49a2df6657a524f29dd55d4e737b7ffe0b",
+          "0x01ee3a5efa123fd0b1ac50a393787457c38b6869a26553c48ee88866a2ee543a",
+          "0xa1777f3cfad9672426c17105b23e553a94ddb232d270f3c4c8d0f2ca535a4087",
+          "0xa25ef852c348b92116e2e3f58b4dfcea208d3a3c8260f35980af1a8e23cc8d38",
+          "0x39adb38fe60365bc99f7ab0652477b35981dce7817b906f5b6088e9d1f974d2b",
+          "0x51053a41325726a56b14292b7b7f216b9be09988f99e8bd0987fab149d4ed66c",
+          "0x7240d22602e73393248fb77e6003634912951f0157d2a3bfff948f98b7639a55",
+          "0x32bed4755d500b824f774fe170b17c44d7552c2d430451708438bbc585a9c92e",
+          "0x3a3a32bdb31fac1106cfc64ddab3daaf0539e0f35224c68f9fc5886e09ff64d3",
+          "0x0a48360d02fdd33b0327a56d2561400ce490dbd9306306bfb3f285d6e450657a",
+          "0xd51588f1a8d95d72dc9a86f175f92e1d96bd19577798791396e0e0efdfaff524",
+          "0x70d569a457546116a90fb0fbacb59ccbaa39e01960a3d09104932addb7ed1f66",
+          "0x2ca4499b148b621276a0b332a90ae368aa2cf4ece042488ac6f58a9ac0160146",
+          "0xb7e8c38edb29841345ad7fa0402953313baeeb314c0baafccf6706186a003a03",
+          "0xd56918d514b9ad9803b1259fe645e3e61da77dc4bf99462b9b1cd4560c0bc815",
+          "0xef9126e350eb249a56cf6e3fbc9e4d6ac947702e31e1e5f061d45a5d0b4b4024"
+        ],
+        "withdrawals": []
+      }
+    }
+  ],
+  "executable": false,
+  "notice": "Same latest observed head is only relative to the bounded incoming stream. This sample cannot establish executable quotes, actual costs, finality, or profitability."
+}

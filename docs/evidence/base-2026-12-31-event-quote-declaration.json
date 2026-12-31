@@ -1,0 +1,28 @@
+{
+  "purpose": "Measure actual event-triggered exact quote completion against arriving canonical heads, not discover or trade opportunities.",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "transport": "one dedicated WebSocket with newHeads and read-only requests",
+  "selection": "First three eligible newHeads while idle; all notifications during an in-flight path retained, not queued. No replacement for an unavailable attempt, no retries. Stop on any provider or transport error, noncontiguous header, stale/invalid header or identity mismatch.",
+  "scope": {
+    "principal": "USDC",
+    "intermediate": "USDbC",
+    "principalUnits": "10000000",
+    "decimals": 6,
+    "route": [
+      {"venue":"pancakeswap-v3","fee":100,"pool":"0x29ed55b18af0add137952cb3e29fb77b32fce426"},
+      {"venue":"uniswap-v3","fee":100,"pool":"0x06959273e9a65433de71f5a452d529544e07ddd0"}
+    ],
+    "rationale": "Use two already declared historical pools for a deliberately fixed latency experiment. Not selected for live profitability and no alternative routes allowed."
+  },
+  "readPlan": "Five parallel fixed prerequisites at exact notified block hash: both token precisions, both factory registrations, Aave premium. Then sequential first quote and exact-output-chained second quote, then block-by-number hash/parent/timestamp recheck. Each read reply journaled. No gas measurement or loan availability verification; estimated fee/gas arithmetic only.",
+  "maxAttempts": 3,
+  "maxHeadNotifications": 96,
+  "maxRpcRequestsIncludingSubscription": 27,
+  "attemptTimeoutMs": 5000,
+  "sampleDeadlineMs": 30000,
+  "unsubscribeDeadlineMs": 3000,
+  "assumedGasReserveUsdcUnits": "50000",
+  "freshness": "A result is at most same latest observed head when the recheck matches the exact notification and no newer notification arrived by completion; not proof that the chain or provider has not advanced. All other results are superseded or unavailable. Nothing executable.",
+  "privacy": "No endpoint secret or subscription ID in archive; sanitized error codes only. No wallet, sends, signing, spending, fallback or actual execution."
+}

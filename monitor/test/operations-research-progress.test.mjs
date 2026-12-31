@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {gunzipSync} from 'node:zlib';
+import {readOperationsReview} from '../operations-review.mjs';
+import {readResearchProgress,projectResearchProgress,RESEARCH_ARCHIVES} from '../operations-research-progress.mjs';
+
+const evidence=()=>Promise.all(RESEARCH_ARCHIVES.map(s=>readFile(new URL('../../docs/evidence/'+s.name,import.meta.url))));
+test('separate holdout projection derives sample counts and exact all-cost economics from the three frozen archives',async()=>{
+ const bytes=await evidence(),r=await readResearchProgress(),h=r.holdout;
+ assert.deepEqual(r,projectResearchProgress(bytes));
+ assert.equal(r.asOfUtc,'2026-12-31T00:47:00Z');
+ assert.deepEqual(r.testCounts,{total:408,monitor:323,localEvm:69,legacy:16,sourceTree:'2568a15aa1610ee358624bed538d8547a3ef2b97'});
+ assert.equal(r.testCounts.total,r.testCounts.monitor+r.testCounts.localEvm+r.testCounts.legacy);
+ const samples=bytes.slice(1,4).map((b,i)=>JSON.parse(i?gunzipSync(b):b));
+ let quotes=0,declared=0,best=null;
+ for(const [i,a] of samples.entries()){
+  const s=h.samples[i],rows=a.report.routes;
+  assert.equal(s.blockNumber,a.targetBlock);
+  assert.equal(s.blockTimestamp,a.report.block.timestamp);
+  assert.equal(s.declaredRows,rows.length);
+  assert.equal(s.quotedRows,rows.filter(q=>q.status==='quoted').length);
+  assert.equal(s.quotedRows,48);
+  const net=rows.map(q=>BigInt(q.returnedUnits)-BigInt(q.principalUnits)-BigInt(q.estimatedLoanFeeUsdcUnits)-BigInt(q.gasReserveUsdcUnits));
+  assert.ok(net.every(x=>x<0n));
+  const max=net.reduce((a,b)=>a>b?a:b);
+  assert.equal(s.bestEstimatedNetUsdcUnits,String(max));
+  if(best===null||max>best)best=max;
+  quotes+=s.quotedRows;declared+=s.declaredRows;
+ }
+ assert.equal(h.sampleCount,3);
+ assert.equal(h.quotedRows,quotes);assert.equal(h.declaredRows,declared);assert.equal(quotes,144);
+ assert.equal(h.bestEstimatedNetUsdcUnits,String(best));assert.equal(String(best),'-55665');
+ assert.equal(h.positiveGross,0);assert.equal(h.positiveAfterAssumedCosts,0);assert.equal(h.positiveZeroFeeCounterfactual,0);
+ assert.equal(h.gasAssumptionUsdcUnits,'50000');assert.equal(h.loanFeeBps,'5');
+ assert.deepEqual(h.samples.map(s=>s.provider),['public_base_https','alchemy_base_mainnet_api_key','alchemy_base_mainnet_api_key']);
+ const review=await readOperationsReview();
+ assert.deepEqual(review.researchProgress,r); assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(review.sourceArchives.length,4);assert.equal(review.testCounts.total,387);
+ assert.equal(review.executable,false);assert.equal(review.metrics.realizedProfit,null);
+ assert.match(r.notice,/separate from the original 104/); assert.match(r.notice,/gas reserve is assumed/);
+});
+test('head receipt cadence and filtered event reads are historical observations, not quote eligibility',async()=>{
+ const r=await readResearchProgress();
+ assert.deepEqual(r.headStream,{received:40,contiguousTransitions:39,gaps:0,medianInterArrivalMs:200,p95InterArrivalMs:234,unsubscribed:true,
+  startedAt:'2026-12-31T00:15:08.047Z',finishedAt:'2026-12-31T00:15:18.665Z'});
+ assert.deepEqual(r.eventRead,{watchedPools:39,reads:9,observedLogCount:0,priorQuoteKeyAccepted:false});
+ assert.deepEqual(r.eventQuote,{attempts:3,completed:3,superseded:3,sameLatestObservedHead:0,durationMs:[535,484,484],grossUsdcUnits:'-1126',estimatedNetUsdcUnits:'-56126',assumedGasReserveUsdcUnits:'50000',loanFeeBps:'5',startedAt:'2026-12-31T00:46:32.639Z',finishedAt:'2026-12-31T00:46:36.955Z'});
+ assert.match(r.notice,/not network latency, finality, quote freshness or a live feed/);
+ assert.match(r.notice,/not proof of completeness/);
+ const output=JSON.stringify(r);
+ assert.doesNotMatch(output,/https?:\/\/|wss?:\/\/|base-mainnet\.g\.alchemy\.com|"endpoint"|"requests"|"journal"|"receipts"/);
+});
+test('each pinned archive is mandatory; tampered, reordered, or omitted bytes fail closed',async()=>{
+ const bytes=await evidence();
+ for(let i=0;i<bytes.length;i++){
+  const mutated=[...bytes]; mutated[i]=Buffer.from(bytes[i]);mutated[i][0]^=1;
+  assert.throws(()=>projectResearchProgress(mutated),/Research progress evidence invalid or unavailable/);
+ }
+ assert.throws(()=>projectResearchProgress(bytes.slice(1)),/Research progress evidence invalid or unavailable/);
+ assert.throws(()=>projectResearchProgress([...bytes].reverse()),/Research progress evidence invalid or unavailable/);
+});

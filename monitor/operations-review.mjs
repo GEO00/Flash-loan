@@ -4,6 +4,7 @@
 import {open} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {readTriangleReview} from './triangle-review.mjs';
+import {readResearchProgress} from './operations-research-progress.mjs';
 
 const AS_OF_COMMIT='869ffe4ea35aea6e228a4baa70d7ba5c030e3d95';
 const SOURCE_TREE='616fd03d514c69de128d9081033269405a58858b';
@@ -77,7 +78,7 @@ function auditReports(reports,review){
 }
 
 export async function readOperationsReview(){
- const [review,archives]=await Promise.all([readTriangleReview(),Promise.all(SOURCES.map(readFixed))]);
+ const [review,archives,researchProgress]=await Promise.all([readTriangleReview(),Promise.all(SOURCES.map(readFixed)),readResearchProgress()]);
  requireEvidence(review.mode==='historical_triangle_review'&&review.executable===false&&review.chainId===8453&&
    review.total.completedSamples===3&&review.total.unavailableSamples===1&&review.total.quotedCycles===81&&
    Array.isArray(review.samples)&&review.samples.length===4&&review.sixFamily?.counts.repeated===30&&
@@ -117,7 +118,7 @@ export async function readOperationsReview(){
    unavailableSamples:review.total.unavailableSamples,
    rawQuotedPathSizeReceipts:audit.rawQuotedPathSizeReceipts,repeatedPathSizeReceipts:audit.repeatedPathSizeReceipts
   },
-  samples,sixFamily:review.sixFamily,expandedAsset:review.expandedAsset,
+  samples,sixFamily:review.sixFamily,expandedAsset:review.expandedAsset,researchProgress,
   observedLenderFeeBps:audit.observedLenderFeeBps,
   assumedGasReserveUsdcUnits:audit.assumedGasReserveUsdcUnits,
   actualGasMeasured:false,actualExecutionVerified:false,

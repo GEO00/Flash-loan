@@ -975,3 +975,56 @@ sample, restore the files and decompressed archive/journal to the frozen
 checkout's sibling directory `flash-holdout2-alchemy-evidence` and execute
 the recorded auditor from the frozen checkout with `--audit-recorded`.
 Current-tree tests replay all three raw request/response sets offline.
+
+### Event-triggered exact path freshness (2026-12-31 00:46 UTC)
+
+A fresh SHA-pinned declaration preselected the already declared $10 USDC → USDbC
+PancakeSwap V3 100 → Uniswap V3 100 → USDC route for latency measurement,
+not profitability selection. On one dedicated Alchemy Base WebSocket, sample
+the first three heads while idle, no queued/replacement samples. Confirm chain,
+both token decimals, both factory registrations and observed Aave premium at
+the exact notified block hash, then quote two sequential legs using exact chained
+units and recheck the canonical header by number. Read-only; no loan availability
+or execution gas measured. Maximum 27 requests including subscription control,
+30s deadline, no retries. Alchemy documents block-hash eth_call support:
+https://www.alchemy.com/docs/chains/base/base-api-endpoints/eth-call.
+
+Actual sample 00:46:32.639–00:46:36.955 UTC: 27 requests, 9 contiguous heads,
+3/3 exact quotes completed, canonical rechecks matched, unsubscribe true.
+Quote completion delays 535, 484, 484 ms; each completion had received two
+newer heads, so **zero same-latest-observed-head results**. All three quotes
+returned 9.998874 USDC on $10, gross -0.001126 USDC, observed fee 5bps and
+assumed gas $0.05 yielded estimated -0.056126 USDC. This is a cost estimate
+on superseded observations, not an opportunity, an execution quote, or
+measured trade cost. Per-request response durations 105–163 ms on that socket;
+the serial dependency of exact-output chaining plus recheck is the limiting
+factor in this sample, even after parallelizing five prerequisites. A header
+stream alone is not sufficient for actionable quote freshness. A bounded
+same-block single-call aggregation or locally maintained exact pool state,
+with independent parity verification and unchanged stale-result rejection,
+is the next optimization to evaluate.
+
+Declaration `docs/evidence/base-2026-12-31-event-quote-declaration.json`
+SHA256 `ce682eb4e87b81a05bce3f448be7efeb95f35c7283a66a95363959a311b9894d`;
+raw actual result `docs/evidence/base-2026-12-31-event-quote-result.json`
+SHA256 `3769b5622edbe02592c3cbfae4e44ac5ff3227b6be7bed2cc10481b59d02936d`.
+All 24 data-request receipts replayed exactly; transport fixture exercises
+same-head observation and fail-closed provider errors. No paid plan, fallback,
+credential disclosure, wallet, transaction, execution or profitability claim.
+
+### Operations dashboard research lane
+
+The operations read model now independently SHA-pins the fixed holdout,
+head timing, filtered-event and event-triggered quote archives; it projects
+exact counts and BigInt cost assumptions without exposing raw requests or
+credentials. The original 104 distinct triangle observations, frozen
+387-test checkpoint, other historical tabs and unsupported metrics remain
+unchanged. New progress lane displays the three-block 144/144 sample,
+200 ms median head cadence, two empty historical event filters, three stale
+exact quote completions and the separate 408-test verified source checkpoint.
+The progress snapshot is dated 00:47 UTC. This integrated tree passed
+418 checks (333 monitor, 69 local EVM, 16 legacy), no failures/skips;
+build passed. Actual private-site local preview rendered and the
+"Inspect sampled blocks" disclosure expanded to all three verified rows.
+No live RPC, execution or account credentials on the hosted static copy;
+mobile responsive visual verification not completed in this pass.

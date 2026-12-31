@@ -66,6 +66,56 @@
                 <div id="repeat-note" class="detail-note">Repeated paths and unknown outcomes remain separate.</div>
             </article>
         </section>
+        <section class="panel progress-panel" id="research-progress" aria-labelledby="progress-title" hidden>
+            <div class="section-head"><div><div class="eyebrow">ENGINEERING EVIDENCE</div><h2 id="progress-title">Research progress</h2><p id="progress-as-of"></p></div><span class="tag tag-soft">ARCHIVED</span></div>
+            <div class="progress-content">
+                <div class="progress-study">
+                    <div class="eyebrow">FIXED HISTORICAL HOLDOUT</div>
+                    <div class="progress-primary"><strong id="holdout-coverage">—</strong><span>quoted path / size observations</span></div>
+                    <p id="holdout-note" class="progress-copy"></p>
+                    <dl class="progress-results">
+                        <div><dt>Gross positive</dt><dd id="holdout-gross">—</dd></div>
+                        <div><dt>Positive after assumed costs</dt><dd id="holdout-net-positive">—</dd></div>
+                        <div><dt>Positive with zero loan fee</dt><dd id="holdout-zero-fee">—</dd></div>
+                    </dl>
+                    <div class="progress-net"><span>Best estimated net</span><strong id="holdout-best-net">—</strong><small id="holdout-cost-basis"></small></div>
+                    <details class="progress-details"><summary>Inspect sampled blocks</summary><ul id="holdout-samples" class="progress-samples"></ul></details>
+                </div>
+                <div class="progress-side">
+                    <div>
+                        <div class="eyebrow">DEDICATED RPC CONNECTION</div>
+                        <div class="progress-primary"><strong id="head-cadence">—</strong><span>median head inter-arrival</span></div>
+                        <p id="head-note" class="progress-copy"></p>
+                        <dl class="progress-results compact"><div><dt>95th percentile</dt><dd id="head-p95">—</dd></div><div><dt>Head notifications</dt><dd id="head-received">—</dd></div><div><dt>Contiguous transitions</dt><dd id="head-contiguous">—</dd></div><div><dt>Gaps</dt><dd id="head-gaps">—</dd></div></dl>
+                        <p id="head-window" class="progress-copy"></p>
+                    </div>
+                    <div>
+                        <div class="eyebrow">EXACT HISTORICAL EVENT READ</div>
+                        <p id="event-note" class="progress-copy"></p>
+                        <dl class="progress-results compact"><div><dt>Previous quote key</dt><dd id="event-old-quote">—</dd></div></dl>
+                    </div>
+                    <div id="event-quote" hidden>
+                        <div class="eyebrow">EVENT-TRIGGERED EXACT QUOTES</div>
+                        <div class="progress-primary"><strong id="event-quote-superseded">—</strong><span>completed quotes superseded</span></div>
+                        <p id="event-quote-note" class="progress-copy"></p>
+                        <dl class="progress-results compact">
+                            <div><dt>Same latest observed head</dt><dd id="event-quote-same-head">—</dd></div>
+                            <div><dt>Read + verification duration</dt><dd id="event-quote-duration">—</dd></div>
+                            <div><dt>Recorded gross</dt><dd id="event-quote-gross">—</dd></div>
+                            <div><dt>Estimated net</dt><dd id="event-quote-net">—</dd></div>
+                        </dl>
+                        <p id="event-quote-costs" class="progress-copy"></p>
+                        <p id="event-quote-window" class="progress-copy"></p>
+                    </div>
+                    <div>
+                        <div class="eyebrow">RESEARCH TEST CHECKPOINT</div>
+                        <div class="progress-primary"><strong id="progress-tests">—</strong><span>passing automated checks</span></div>
+                        <p id="progress-test-detail" class="progress-copy"></p>
+                    </div>
+                </div>
+            </div>
+            <p id="progress-notice" class="subnote progress-notice"></p>
+        </section>
         <section class="panel" id="routes">
             <div class="section-head"><div><div class="eyebrow">OPPORTUNITY SEARCH</div><h2>Trading pair &amp; path monitor</h2><p>Search observed routes and compare gross versus estimated net.</p></div><span id="filtered-count" class="tag tag-soft">—</span></div>
             <form class="filters" id="filters" role="search">

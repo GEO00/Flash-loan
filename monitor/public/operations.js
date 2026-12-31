@@ -12,6 +12,34 @@ const validSample=s=>s&&nonempty(s.label)&&nonempty(s.amountUsdc)&&DECIMAL.test(
 const validPath=p=>p&&Array.isArray(p.tokenOrder)&&p.tokenOrder.length===4&&p.tokenOrder.every(nonempty)&&Array.isArray(p.venueOrder)&&p.venueOrder.length===3&&p.venueOrder.every(nonempty)&&Array.isArray(p.poolIds)&&p.poolIds.length===3&&p.poolIds.every(nonempty);
 const validPathRows=rows=>Array.isArray(rows)&&rows.length<=200&&rows.every(p=>p&&validPath(p.bestPath)&&integral(p.grossUsdcUnits)&&integral(p.netUsdcUnits)&&quantity(p.zeroFeeWithGasUsdcUnits));
 function maxValue(rows,key){return rows.length?rows.reduce((a,r)=>a===null||BigInt(r[key])>BigInt(a)?r[key]:a,null):null;}
+const positiveInteger=v=>number(v)&&v>0;
+const blockNumber=v=>typeof v==='string'&&/^[1-9][0-9]{0,15}$/.test(v);
+const milliseconds=v=>number(v)&&v<=600000;
+const exactKeys=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k));
+const utc=v=>{
+ if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(v)||!Number.isFinite(Date.parse(v)))return false;
+ return new Date(v).toISOString()===(v.includes('.')?v:v.slice(0,-1)+'.000Z');
+};
+// An independently pinned, completed read-only study, never an execution result.
+// The optional lane is validated separately so older archives remain usable.
+export function validateResearchProgress(p){
+ if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
+ const t=p.testCounts;
+ if(!exactKeys(t,['total','monitor','localEvm','legacy','sourceTree'])||!['total','monitor','localEvm','legacy'].every(k=>number(t[k]))||!positiveInteger(t.total)||t.monitor+t.localEvm+t.legacy!==t.total||typeof t.sourceTree!=='string'||!/^[0-9a-f]{40}$/.test(t.sourceTree))throw Error('Invalid research progress test checkpoint');
+ const h=p.holdout;
+ if(!exactKeys(h,['sampleCount','quotedRows','declaredRows','positiveGross','positiveAfterAssumedCosts','positiveZeroFeeCounterfactual','bestEstimatedNetUsdcUnits','gasAssumptionUsdcUnits','loanFeeBps','samples'])||!positiveInteger(h.sampleCount)||h.sampleCount>100||!positiveInteger(h.quotedRows)||!positiveInteger(h.declaredRows)||h.quotedRows>h.declaredRows||h.positiveGross!==0||h.positiveAfterAssumedCosts!==0||h.positiveZeroFeeCounterfactual!==0||!integral(h.bestEstimatedNetUsdcUnits)||BigInt(h.bestEstimatedNetUsdcUnits)>0n||!integral(h.gasAssumptionUsdcUnits)||BigInt(h.gasAssumptionUsdcUnits)<0n||!integral(h.loanFeeBps)||BigInt(h.loanFeeBps)<0n||BigInt(h.loanFeeBps)>10000n||!Array.isArray(h.samples)||h.samples.length!==h.sampleCount)throw Error('Invalid fixed holdout summary');
+ if(!h.samples.every(s=>exactKeys(s,['blockNumber','blockTimestamp','quotedRows','declaredRows','provider','bestEstimatedNetUsdcUnits'])&&blockNumber(s.blockNumber)&&utc(s.blockTimestamp)&&Date.parse(s.blockTimestamp)<=Date.parse(p.asOfUtc)&&positiveInteger(s.quotedRows)&&number(s.declaredRows)&&s.quotedRows<=s.declaredRows&&['public_base_https','alchemy_base_mainnet_api_key'].includes(s.provider)&&integral(s.bestEstimatedNetUsdcUnits)&&BigInt(s.bestEstimatedNetUsdcUnits)<=0n))throw Error('Invalid fixed holdout samples');
+ if(h.samples.some((s,i)=>i>0&&(BigInt(s.blockNumber)<=BigInt(h.samples[i-1].blockNumber)||Date.parse(s.blockTimestamp)<Date.parse(h.samples[i-1].blockTimestamp)))||sum(h.samples.map(s=>s.quotedRows))!==h.quotedRows||sum(h.samples.map(s=>s.declaredRows))!==h.declaredRows||h.bestEstimatedNetUsdcUnits!==maxValue(h.samples,'bestEstimatedNetUsdcUnits'))throw Error('Inconsistent fixed holdout denominators');
+ const w=p.headStream;
+ if(!exactKeys(w,['received','contiguousTransitions','gaps','medianInterArrivalMs','p95InterArrivalMs','unsubscribed','startedAt','finishedAt'])||!positiveInteger(w.received)||w.received<2||!number(w.contiguousTransitions)||!number(w.gaps)||w.gaps!==0||w.contiguousTransitions!==w.received-1||!milliseconds(w.medianInterArrivalMs)||!milliseconds(w.p95InterArrivalMs)||w.p95InterArrivalMs<w.medianInterArrivalMs||w.unsubscribed!==true||!utc(w.startedAt)||!utc(w.finishedAt)||Date.parse(w.startedAt)>=Date.parse(w.finishedAt)||Date.parse(w.finishedAt)>Date.parse(p.asOfUtc))throw Error('Invalid bounded head stream observation');
+ const e=p.eventRead;
+ if(!exactKeys(e,['watchedPools','reads','observedLogCount','priorQuoteKeyAccepted'])||!positiveInteger(e.watchedPools)||!positiveInteger(e.reads)||!number(e.observedLogCount)||e.priorQuoteKeyAccepted!==false)throw Error('Invalid historical event read');
+ if(Object.hasOwn(p,'eventQuote')){
+  const q=p.eventQuote;
+  if(!exactKeys(q,['attempts','completed','superseded','sameLatestObservedHead','durationMs','grossUsdcUnits','estimatedNetUsdcUnits','assumedGasReserveUsdcUnits','loanFeeBps','startedAt','finishedAt'])||!positiveInteger(q.attempts)||q.attempts>100||!positiveInteger(q.completed)||q.completed>q.attempts||q.superseded!==q.completed||q.sameLatestObservedHead!==0||!Array.isArray(q.durationMs)||q.durationMs.length!==q.completed||!q.durationMs.every(v=>milliseconds(v)&&v>0)||!integral(q.grossUsdcUnits)||BigInt(q.grossUsdcUnits)>0n||!integral(q.estimatedNetUsdcUnits)||!integral(q.assumedGasReserveUsdcUnits)||BigInt(q.assumedGasReserveUsdcUnits)<0n||!integral(q.loanFeeBps)||BigInt(q.loanFeeBps)<0n||BigInt(q.loanFeeBps)>10000n||BigInt(q.estimatedNetUsdcUnits)>BigInt(q.grossUsdcUnits)-BigInt(q.assumedGasReserveUsdcUnits)||!utc(q.startedAt)||!utc(q.finishedAt)||Date.parse(q.startedAt)>=Date.parse(q.finishedAt)||Date.parse(q.finishedAt)>Date.parse(p.asOfUtc))throw Error('Invalid bounded event-triggered quote evidence');
+ }
+ return p;
+}
 export function validateOperationsReview(d){
  if(!d||d.mode!=='historical_operations_review'||d.executable!==false||d.chainId!==8453||d.actualGasMeasured!==false||d.actualExecutionVerified!==false||!nonempty(d.blockNumber)||!/^\d+$/.test(d.blockNumber)||!nonempty(d.blockTimestamp)||!Number.isFinite(Date.parse(d.blockTimestamp))||!nonempty(d.notice))throw Error('Invalid historical operations review');
  if(!d.counts||!['quotedPathSizeObservations','positiveGross','executedTradesInResearch','completedSamples','unavailableSamples'].every(k=>number(d.counts[k]))||d.counts.executedTradesInResearch!==0||d.counts.positiveGross!==0)throw Error('Invalid historical evidence counts');
@@ -26,6 +54,7 @@ export function validateOperationsReview(d){
  const unique=baseline+(six?.counts.additional??0)+(expanded?.counts.quotedCycles??0);
  if(d.counts.quotedPathSizeObservations!==unique||d.counts.completedSamples!==d.samples.filter(s=>s.status!=='unavailable').length+(six?1:0)+(expanded?1:0)||d.counts.unavailableSamples!==d.samples.filter(s=>s.status==='unavailable').length)throw Error('Inconsistent research denominators');
  if(d.counts.rawQuotedPathSizeReceipts!==undefined&&d.counts.rawQuotedPathSizeReceipts!==unique+(six?.counts.repeated??0))throw Error('Inconsistent raw receipts');
+ if(Object.hasOwn(d,'researchProgress'))validateResearchProgress(d.researchProgress);
  return d;
 }
 export function money(v,{unit=true,plus=false}={}){
@@ -93,11 +122,56 @@ function createDetail(container,row,d){
  }
  container.append(el('p',row.notice??'Historical same-block quote evidence only. No trade, P&L, actual execution cost, or validated outcome.'));
 }
+export function renderResearchProgress(progress,root=document){
+ const $=id=>root.getElementById(id),put=(id,v)=>{$(id).textContent=v;},section=$('research-progress');
+ const make=(tag,text='')=>{const node=root.createElement(tag);node.textContent=text;return node;};
+ const clearEventQuote=()=>{$('event-quote').hidden=true;for(const id of ['event-quote-superseded','event-quote-note','event-quote-same-head','event-quote-duration','event-quote-gross','event-quote-net','event-quote-costs','event-quote-window'])put(id,'');$('event-quote-net').className='';$('event-quote-gross').className='';};
+ if(progress===undefined){
+  clearEventQuote();
+  section.hidden=true;$('holdout-samples').replaceChildren();
+  for(const id of ['progress-as-of','holdout-coverage','holdout-note','holdout-gross','holdout-net-positive','holdout-zero-fee','holdout-best-net','holdout-cost-basis','head-cadence','head-p95','head-received','head-contiguous','head-gaps','head-note','head-window','event-note','event-old-quote','progress-tests','progress-test-detail','progress-notice'])put(id,'');
+  $('holdout-best-net').className='';return;
+ }
+ const p=validateResearchProgress(progress),h=p.holdout,w=p.headStream,e=p.eventRead,t=p.testCounts;
+ put('progress-as-of','Evidence checkpoint · '+applyDate(p.asOfUtc)+' · not connected to a live bot');
+ put('holdout-coverage',h.quotedRows+' / '+h.declaredRows);
+ put('holdout-note',h.sampleCount+' predeclared sampled blocks. Separate from the original fixed-block triangle observations above.');
+ put('holdout-gross',String(h.positiveGross));put('holdout-net-positive',String(h.positiveAfterAssumedCosts));put('holdout-zero-fee',String(h.positiveZeroFeeCounterfactual));
+ put('holdout-best-net',money(h.bestEstimatedNetUsdcUnits));$('holdout-best-net').className=costClass(h.bestEstimatedNetUsdcUnits);
+ put('holdout-cost-basis','Observed '+h.loanFeeBps+' bps loan fee · assumed '+money(h.gasAssumptionUsdcUnits)+' gas reserve. No measured execution cost or realized return.');
+ const list=$('holdout-samples');list.replaceChildren();
+ for(const sample of h.samples){
+  const item=make('li');
+  item.append(make('strong','Block '+sample.blockNumber+' · '+sample.quotedRows+' / '+sample.declaredRows+' quotes'),make('small',applyDate(sample.blockTimestamp)+' · '+(sample.provider==='public_base_https'?'Public Base HTTPS':'Dedicated Alchemy HTTPS')),make('small','Best estimated net '+money(sample.bestEstimatedNetUsdcUnits)));
+  list.append(item);
+ }
+ put('head-cadence',w.medianInterArrivalMs+' ms');put('head-p95',w.p95InterArrivalMs+' ms');put('head-received',String(w.received));put('head-contiguous',String(w.contiguousTransitions));put('head-gaps',String(w.gaps));
+ put('head-note','Dedicated Alchemy WebSocket verified in a bounded read-only test; unsubscribed. Cadence is not quote or execution latency.');
+ put('head-window',applyDate(w.startedAt)+' – '+applyDate(w.finishedAt));
+ put('event-note',e.reads+' exact reads, '+e.watchedPools+' watched historical pools, '+e.observedLogCount+' returned logs. Empty logs do not establish unchanged prices.');
+ put('event-old-quote','Rejected');
+ clearEventQuote();
+ if(p.eventQuote){
+  const q=p.eventQuote;
+  put('event-quote-superseded',q.superseded+' / '+q.completed);
+  put('event-quote-note',q.attempts+' attempts; all completed quotes returned after a newer observed head. No current trading signal.');
+  put('event-quote-same-head',String(q.sameLatestObservedHead));
+  put('event-quote-duration',q.durationMs.join(' / ')+' ms');
+  put('event-quote-gross',money(q.grossUsdcUnits));$('event-quote-gross').className=costClass(q.grossUsdcUnits);
+  put('event-quote-net',money(q.estimatedNetUsdcUnits));$('event-quote-net').className=costClass(q.estimatedNetUsdcUnits);
+  put('event-quote-costs','Identical gross and net estimates in this completed sample. Recorded '+q.loanFeeBps+' bps loan fee · assumed '+money(q.assumedGasReserveUsdcUnits)+' gas reserve. No measured execution cost.');
+  put('event-quote-window',applyDate(q.startedAt)+' – '+applyDate(q.finishedAt));
+  $('event-quote').hidden=false;
+ }
+ put('progress-tests',String(t.total));put('progress-test-detail',t.monitor+' monitor · '+t.localEvm+' local EVM · '+t.legacy+' legacy. Tree '+t.sourceTree.slice(0,8)+'. Tests are not a security audit.');
+ put('progress-notice',p.notice);section.hidden=false;
+}
 function boot(){
  const $=id=>document.getElementById(id),put=(id,v)=>{$(id).textContent=v;};
  const ids=['observations','positive','executed','coverage-main','baseline-count','six-count','expanded-count','test-total','test-breakdown','loan-fee','gas-reserve','snapshot-block','snapshot-time'];
  let data=null,rows=[],selected='',loadVersion=0;
  const clearView=()=>{
+  renderResearchProgress(undefined);
   for(const id of ids)put(id,'—');put('snapshot-time','No validated archive');
   put('filtered-count','—');put('candidate-note','Awaiting validated quote evidence.');
   put('repeat-note','Repeated paths and unknown outcomes remain separate.');put('gas-performance','Reserve assumptions are not actual costs.');
@@ -130,7 +204,7 @@ function boot(){
   if(!visible.some(r=>r.id===selected)){$('route-detail').hidden=true;selected='';}
  };
  const render=(d)=>{
-  rows=buildRows(d);data=d;selected='';$('route-detail').hidden=true;const grossRows=rows.filter(r=>r.bestGrossUsdcUnits!==null);
+  rows=buildRows(d);data=d;renderResearchProgress(d.researchProgress);selected='';$('route-detail').hidden=true;const grossRows=rows.filter(r=>r.bestGrossUsdcUnits!==null);
   put('snapshot-block','Block '+d.blockNumber);put('snapshot-time',applyDate(d.blockTimestamp));
   put('observations',String(d.counts.quotedPathSizeObservations));put('positive',String(d.counts.positiveGross));put('executed',String(d.counts.executedTradesInResearch));
   put('coverage-main',String(d.counts.quotedPathSizeObservations));const baseline=sum(d.samples.map(s=>s.quotedCycles)),six=d.sixFamily?.counts.additional??0,expanded=d.expandedAsset?.counts.quotedCycles??0;
@@ -149,7 +223,7 @@ function boot(){
  const setState=(message,kind)=>{const n=$('load-state');n.className='status-strip '+kind;n.replaceChildren(el('span','','pulse'),el('span',message));};
  async function fetchArchive(){
   const version=++loadVersion;$('reload').disabled=true;$('export-json').disabled=true;setState('Reading archived evidence…','');
-  try{const res=await fetch('/api/operations-review',{method:'GET',cache:'no-store',credentials:'same-origin'});if(!res.ok)throw Error('Archive unavailable');const candidate=validateOperationsReview(await res.json());if(version!==loadVersion)return;render(candidate);setState('Historical evidence loaded · single pinned block · no live trading or RPC control','ready');}
+  try{const res=await fetch('/api/operations-review',{method:'GET',cache:'no-store',credentials:'same-origin'});if(!res.ok)throw Error('Archive unavailable');const candidate=validateOperationsReview(await res.json());if(version!==loadVersion)return;render(candidate);setState(candidate.researchProgress?'Historical evidence loaded · separate archived research checks · no live trading or RPC control':'Historical evidence loaded · single pinned block · no live trading or RPC control','ready');}
   catch{if(version!==loadVersion)return;data=null;rows=[];selected='';clearView();setState('Archive unavailable or invalid. Financial and execution measures are withheld.','error');}
   finally{if(version===loadVersion)$('reload').disabled=false;}
  }
