@@ -356,3 +356,8 @@ round trips, all gross-negative. See [Quoter identity](docs/V4_QUOTER_IDENTITY_A
 and [frozen plan](docs/V4_FINITE_SIZE_SIMULATION_PLAN.md).
 These are separate reverted model calls, not atomic settlement or live
 profit opportunities.
+
+A later [fixed historical V4 event census](docs/V4_EVENT_CENSUS_ACTUAL.md)
+reconciled 100 ten-block ranges and returned one classified Swap across
+four fixed keys. The event is caller accounting, not a verified fill
+or profit signal; no quote or follow-up receipt was acquired.

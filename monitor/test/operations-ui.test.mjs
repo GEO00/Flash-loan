@@ -1542,3 +1542,71 @@ test('V4 finite-size UI rejects out-of-order rows, invalid output/cost arithmeti
   const bad=structuredClone(x);Object.assign(bad.rows[index],m);assert.throws(()=>validateResearchProgress({...old,v4FiniteSizeResearch:bad}));
  }
 });
+
+// Synthetic event census fixture, not a provider observation.
+function v4EventFixture(){
+ const keys=[
+ ['WETH/USDC 100/1','0xf97566d3f65c048c9fa568ac3346c7970fd8030e62eeb5c0bdf409fe17c7c511'],
+ ['WETH/USDC 500/10','0x90333bb05c258fe0dddb2840ef66f1a05165aa7dac6815d24e807cc6ebd943a0'],
+ ['USDC/cbBTC 100/1','0x4ca7dd5d68319a4b73b14d821d8ebd621c1c5cf6b2d40016d3e37240aa954fd2'],
+ ['USDC/cbBTC 500/10','0x12d76c5c8ec8edffd3c143995b0aa43fe44a6d71eb9113796272909e54b8e078']
+ ];
+ const rows=keys.map(([name,poolId],i)=>({poolId,name,eventCounts:{Initialize:0,Swap:i===0?3:i===1?1:0,ModifyLiquidity:i===0?1:0,Donate:i===1?1:0,ProtocolFeeUpdated:0},classifiedSwapCount:i===0?2:0,unclassifiedSwapCount:i<2?1:0,selectedAnchor:i===0?{blockNumber:'77556034',blockHash:'0x'+'ab'.repeat(32),transactionHash:'0x'+'cd'.repeat(32),transactionIndex:'0',logIndex:'1',usdcDeltaUnits:'-170141183460469231731687303715884105728'}:null}));
+ return {asOfUtc:'2026-12-31T08:50:00.000Z',status:'historical_v4_event_census_observed',firstBlock:'77556034',lastBlock:'77557033',originReads:109,originReadCap:109,plannedRanges:100,completedRanges:100,canonicalRecheckMatched:true,totalEvents:6,classifiedSwaps:2,unclassifiedSwaps:2,rows,failureReason:null,sourceBytecodeEquivalence:false,independentCompletenessVerified:false,initializationEventRegistrationIndependentlyVerified:false,settlementVerified:false,currentVerified:false,candidateEligible:false,executable:false};
+}
+test('V4 event census synthetic complete fixture renders exact counts and raw signed anchor; absent lane clears card',async()=>{
+ const old=await progressFixture(),x=v4EventFixture(),p={...old,v4EventCensusResearch:x},{$,root}=v4RenderHarness();
+ validateResearchProgress(p);renderResearchProgress(p,root);
+ assert.equal($('v4-event-research').hidden,false);assert.equal($('recent-research').hidden,false);
+ assert.match($('v4-event-summary').textContent,/6 returned events · 2 classified swaps/);
+ assert.match($('v4-event-reads').textContent,/109 \/ 109 origin reads · 100 \/ 100 ranges completed.*before\/after headers matched/);
+ assert.match($('v4-event-results').textContent,/2 returned swaps not classified/);
+ const list=$('v4-event-rows').children;assert.equal(list.length,4);
+ assert.equal(list[0].children[0].textContent,'WETH/USDC 100/1');
+ assert.match(list[0].children[2].textContent,/Swap 3 · ModifyLiquidity 1/);
+ assert.match(list[0].children[4].textContent,/-170141183460469231731687303715884105728 raw units \(signed; not a fill or profit\)/);
+ assert.match(list[0].children[5].textContent,/77556034 · transaction index 0 · log index 1/);
+ assert.match(list[1].children[4].textContent,/No classified swap anchor in returned logs/);
+ assert.match($('v4-event-limits').textContent,/negative is caller input, positive caller output/);
+ assert.match($('v4-event-limits').textContent,/No independent event completeness, initialization registration, source\/bytecode equivalence, settlement/);
+ assert.match($('v4-event-limits').textContent,/No quote calls/);
+ const positive=structuredClone(x);positive.rows[0].selectedAnchor.usdcDeltaUnits='170141183460469231731687303715884105727';
+ renderResearchProgress({...old,v4EventCensusResearch:positive},root);assert.match($('v4-event-rows').children[0].children[4].textContent,/\+170141183460469231731687303715884105727 raw units/);
+ $('v4-event-details').open=true;const without={...old};delete without.v4EventCensusResearch;
+ renderResearchProgress(without,root);assert.equal($('v4-event-research').hidden,true);assert.equal($('v4-event-details').open,false);assert.equal($('v4-event-rows').children.length,0);assert.equal($('v4-event-results').textContent,'');
+});
+test('V4 event census synthetic partial fixture withholds every numeric result and anchor even after all ranges',async()=>{
+ const old=await progressFixture(),x=v4EventFixture(),{$,root}=v4RenderHarness();
+ Object.assign(x,{status:'partial_or_unavailable',originReads:108,canonicalRecheckMatched:false,totalEvents:null,classifiedSwaps:null,unclassifiedSwaps:null,failureReason:'recheck_failed'});
+ x.rows=x.rows.map(r=>({...r,eventCounts:null,classifiedSwapCount:null,unclassifiedSwapCount:null,selectedAnchor:null}));
+ const p={...old,v4EventCensusResearch:x};validateResearchProgress(p);renderResearchProgress(p,root);
+ assert.match($('v4-event-summary').textContent,/event counts withheld/);
+ assert.match($('v4-event-results').textContent,/unknown \(not zero\)/);
+ assert.match($('v4-event-reads').textContent,/100 \/ 100 raw range responses retained.*final headers not reconciled/);
+ assert.match($('v4-event-rows').children[0].children[2].textContent,/counts and anchor withheld/);
+ assert.match($('v4-event-limits').textContent,/Stopped: recheck_failed/);
+ for(const m of [{totalEvents:0},{classifiedSwaps:0},{unclassifiedSwaps:0},{canonicalRecheckMatched:true},{failureReason:null},{originReads:2}]){
+  assert.throws(()=>validateResearchProgress({...old,v4EventCensusResearch:{...x,...m}}));
+ }
+ for(const m of [{eventCounts:v4EventFixture().rows[0].eventCounts},{classifiedSwapCount:0},{selectedAnchor:v4EventFixture().rows[0].selectedAnchor}]){
+  const bad=structuredClone(x);Object.assign(bad.rows[0],m);assert.throws(()=>validateResearchProgress({...old,v4EventCensusResearch:bad}));
+ }
+ const early={...x,originReads:0,completedRanges:0,failureReason:'not_started'};validateResearchProgress({...old,v4EventCensusResearch:early});
+});
+test('V4 event census rejects scope, counts, raw anchor numeric tampering and promotional claims',async()=>{
+ const old=await progressFixture(),x=v4EventFixture();
+ // Distinct rows cannot claim a common block-global log position or contradictory tx identities.
+ for(const anchorChange of [{},{logIndex:'2',transactionHash:'0x'+'ef'.repeat(32)},{logIndex:'2',blockNumber:'77556035'}]){
+  const bad=structuredClone(x);bad.rows[1].classifiedSwapCount=1;bad.rows[1].unclassifiedSwapCount=0;bad.classifiedSwaps=3;bad.unclassifiedSwaps=1;
+  bad.rows[1].selectedAnchor={...x.rows[0].selectedAnchor,...anchorChange};assert.throws(()=>validateResearchProgress({...old,v4EventCensusResearch:bad}));
+ }
+ for(const m of [{plannedRanges:99},{completedRanges:99},{originReadCap:110},{originReads:108},{totalEvents:5},{classifiedSwaps:1},{unclassifiedSwaps:0},{firstBlock:'77556033'},{lastBlock:'77557034'},{canonicalRecheckMatched:false},{sourceBytecodeEquivalence:true},{independentCompletenessVerified:true},{initializationEventRegistrationIndependentlyVerified:true},{settlementVerified:true},{currentVerified:true},{candidateEligible:true},{executable:true}]){
+  assert.throws(()=>validateResearchProgress({...old,v4EventCensusResearch:{...x,...m}}));
+ }
+ for(const m of [{poolId:x.rows[1].poolId},{name:'unapproved'},{classifiedSwapCount:0},{eventCounts:{...x.rows[0].eventCounts,Swap:2}},{eventCounts:{...x.rows[0].eventCounts,Initialize:2}},{selectedAnchor:null}]){
+  const bad=structuredClone(x);Object.assign(bad.rows[0],m);assert.throws(()=>validateResearchProgress({...old,v4EventCensusResearch:bad}));
+ }
+ for(const m of [{blockNumber:'77556033'},{blockNumber:'77557034'},{blockHash:'0x'+'00'.repeat(32)},{transactionHash:'0xabc'},{transactionIndex:0},{logIndex:'01'},{logIndex:'18446744073709551616'},{usdcDeltaUnits:'0'},{usdcDeltaUnits:'-0'},{usdcDeltaUnits:'1.2'},{usdcDeltaUnits:1},{usdcDeltaUnits:'170141183460469231731687303715884105728'}]){
+  const bad=structuredClone(x);Object.assign(bad.rows[0].selectedAnchor,m);assert.throws(()=>validateResearchProgress({...old,v4EventCensusResearch:bad}));
+ }
+});

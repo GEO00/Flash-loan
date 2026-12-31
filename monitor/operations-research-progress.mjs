@@ -8,6 +8,8 @@ import {projectAdditionalArchiveBudget} from './additional-archive-budget.mjs';
 import {replay as replayV4Identity,bytes as v4Bytes,journalBytes as v4JournalBytes} from './v4-identity-observation.mjs';
 import {PREFIX as V4_FINITE_PREFIX,replay as replayV4Finite,bytes as finiteBytes,journalBytes as finiteJournalBytes} from './v4-quote-study-observation.mjs';
 import {V4_QUOTE_ROWS,V4_ASSUMPTIONS} from './v4-quote-study.mjs';
+import {PREFIX as V4_EVENT_PREFIX,replay as replayV4Events,bytes as eventBytes,journalBytes as eventJournalBytes} from './v4-event-census.mjs';
+import {V4_KEYS} from './v4-identity-state.mjs';
 import {analyzeMixedDepth,analyzeContextualAeroFirstFee} from './weth-depth-size-ceiling.mjs';
 import {BUDGET_RESEARCH_SOURCES,BILLING_ASSUMPTIONS,projectPaperBudget,compareRetrospectiveRanges,compareArchivedShockRangeCosts,DEFAULT_PAPER_POLICY} from './paper-monitor-budget.mjs';
 
@@ -18,6 +20,12 @@ const V4_FINITE_ARCHIVES=Object.freeze([
  {name:'base-2026-12-31-v4-fixed-quote-study-manifest.json',sha:'5b36e4735c57ebe415949203228502e000089f715c53fe140b52960dfb0826b2'},
  {name:'base-2026-12-31-v4-fixed-quote-study-result.json.gz',sha:'714576533eafeca839be4e83c4ae60e95fb3d122572ff6ee98ba276d86ab3592',rawSha:'1031ed1329c5e3bad83cade16cfbfe9ba7964332e77d60727f95e361ac777885'},
  {name:'base-2026-12-31-v4-fixed-quote-study-journal.jsonl.gz',sha:'64e4d0003795eb8c26b0752e77a191bd0a2b864a8c737d127f2765bd96443096',rawSha:'d74413cd0c72e247fccf9f490d3bd24d691913b0948b30365fd39712a48ca665',jsonl:true}
+]);
+// Only root-reviewed actual archives are admitted here. No synthetic fallback.
+const V4_EVENT_ARCHIVES=Object.freeze([
+ {name:'base-2026-12-31-v4-event-census-manifest.json',sha:'966ee6c13a785ea827d0bbbed1fddbdf18a105ef8981f32503518caa25f1e2c8'},
+ {name:'base-2026-12-31-v4-event-census-result.json.gz',sha:'ac9937aace4a465d1d03eb61a616bb542aea6b935565328145f1bc191575e073',rawSha:'e8b854f6a3204d2a7ebbee1f3f21df7cf2e6ba543cd832d205c10d436aaeca83'},
+ {name:'base-2026-12-31-v4-event-census-journal.jsonl.gz',sha:'87f7f7f2c1524121ab19d75949a9f6ec0281bd9d69df4245d1a7cf2181cafec8',rawSha:'6151ad2108e467254d0c536396015286bd46bef64e87c81a3073dd46e0f521ba',jsonl:true}
 ]);
 export const RESEARCH_ARCHIVES=Object.freeze([
  {name:'base-2026-12-30-size-holdout-declaration.json',sha:DECLARATION_SHA},
@@ -190,7 +198,8 @@ export const RESEARCH_ARCHIVES=Object.freeze([
  {name:'base-2026-12-31-v4-hookless-identity-manifest.json',sha:'67b11365bcd318d7241941fcad2ca499e21912ad10c04a90039224ddf3b72bf6'},
  {name:'base-2026-12-31-v4-hookless-identity-result.json.gz',sha:'ba952a3977931d2cdc773c96c1831c2402d05da79f59153f0fa87d0778e7bc9f',rawSha:'df6e647121b38f9237b3aa8d6ec837fb889a686684f2000b3a394b47ed16789a'},
  {name:'base-2026-12-31-v4-hookless-identity-journal.jsonl.gz',sha:'3d0e716d07be3fe65e4b326572ed41cc300d95fd6147a82b5f9e309651ea2819',rawSha:'0fb0b44718b066e1acb3c6fd7cebd93f2cdf70142f359f807bb0453d6f3722c5',jsonl:true},
- ...V4_FINITE_ARCHIVES
+ ...V4_FINITE_ARCHIVES,
+ ...V4_EVENT_ARCHIVES
 ].map(Object.freeze));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const requireEvidence=(ok)=>{if(!ok)throw Error('Research progress evidence invalid or unavailable');};
@@ -220,7 +229,11 @@ function parseArchive(bytes,source){
  const raw=source.rawSha?gunzipSync(bytes,{maxOutputLength:rawLimit}):bytes;
  requireEvidence(raw.length<=rawLimit&&(!source.rawLength||raw.length===source.rawLength)&&(!source.rawSha||sha(raw)===source.rawSha));
  const decoded=raw.toString('utf8');
- if(source.jsonl){requireEvidence(decoded.endsWith('\n'));return decoded.slice(0,-1).split('\n').map(line=>JSON.parse(line));}
+ if(source.jsonl){
+  // An explicitly hash-pinned empty event journal is an acquisition failure, not a zero-event census.
+  if(source.name===V4_EVENT_PREFIX+'journal.jsonl.gz'&&decoded===''&&source.rawSha===sha(Buffer.alloc(0)))return [];
+  requireEvidence(decoded.endsWith('\n'));return decoded.slice(0,-1).split('\n').map(line=>JSON.parse(line));
+ }
  return JSON.parse(decoded);
 }
 const rowKey=(asset,amount,buy,sell)=>JSON.stringify([asset,amount,buy,sell]);
@@ -1991,6 +2004,7 @@ export function projectResearchProgress(bytes){
   stableClEventResearch:projectStableClEvents(bytes),
   v4IdentityResearch:projectV4IdentityArchive(bytes),
   ...(V4_FINITE_ARCHIVES.length?{v4FiniteSizeResearch:projectV4FiniteSizeArchive(bytes)}:{}),
+  ...(V4_EVENT_ARCHIVES.length?{v4EventCensusResearch:projectV4EventCensusArchive(bytes)}:{}),
   latestVerifiedCheckpointResearch:{sourceCommit:"a74d63fb27fbc23d0acf655eb562089a8a827314",sourceTree:"8b8227ed5e627db94879b6be3ed4d4c878128b25",monitorTests:946,localEvmTests:69,legacyTests:16,javascriptAndEvmTests:1031,pythonTests:8,totalVerifiedChecks:1039,syntaxFiles:425,boundaries:5,optionalPublicReferenceTestsNotRegistered:7,registeredFailures:0,registeredSkips:0,currentCandidateVerified:false,sourceStatus:"latest_previous_verified_engineering_checkpoint"},
   // Independent engineering run on the frozen previous tree, not a test run
   // of this candidate. 854 full monitor checks plus one distinct final archive.
@@ -3012,4 +3026,58 @@ function projectV4FiniteSizeArchive(bytes){
   m.limits.maxOriginReads===38&&m.limits.maxQuoteReads===32);
  let verified;try{verified=replayV4Finite(a,m,j);}catch{requireEvidence(false);}
  return projectV4FiniteSizeVerified(verified);
+}
+
+// Fixed historical census only. Raw retained range coverage is separate from
+// final-header-reconciled evidence. No partial aggregate or anchor is surfaced.
+const v4EventKinds=Object.freeze(['Initialize','Swap','ModifyLiquidity','Donate','ProtocolFeeUpdated']);
+const v4EventFlags=Object.freeze(['sourceBytecodeEquivalence','independentCompletenessVerified','initializationEventRegistrationIndependentlyVerified','settlementVerified','currentVerified','candidateEligible','executable']);
+const v4EventIndex=x=>uint(x)&&BigInt(x)<2n**64n;
+const v4EventCount=x=>nonnegative(x)&&x<=8192;
+const v4EventHash=x=>hash(x)&&x!=='0x'+'0'.repeat(64);
+const v4EventMovement=x=>v4Signed(x)&&BigInt(x)>=-(2n**127n)&&BigInt(x)<2n**127n&&x!=='0';
+const v4EventFirstBlock='77556034',v4EventLastBlock='77557033';
+function projectV4EventCensusVerified(v){
+ const p=v.projection,full=v.status==='observed_historical_v4_event_census',canonical=p.rangeEndpointsMatched;
+ const completedRanges=p.rawRetainedRangeBlocks/10;
+ requireEvidence(v.sourceType==='historical_v4_fixed_event_census'&&iso(v.finishedAt)&&typeof canonical==='boolean'&&full===canonical&&
+  nonnegative(v.requests)&&v.requests<=109&&p.plannedBlocks===1000&&p.plannedPoolBlockCells===4000&&v.projectionWithheldWithoutPostHeader===!full&&canonical===v.gates.rangeEndpointsMatched&&nonnegative(completedRanges)&&completedRanges<=100&&
+  completedRanges<=Math.max(0,v.requests-6)&&v.requests-completedRanges<=9&&
+  ['currentRuntimeIdentityVerified','currentVerified','providerCompletenessProven','headerConsensusIndependentlyVerified','transactionBoundaryStateVerified','exactQuoteAttempted','candidateEligible','executable'].every(k=>v[k]===false)&&
+  (full?(v.failure===null&&Object.values(v.gates).every(k=>k===true)&&v.requests===109&&completedRanges===100&&p.completedRangeBlocks===1000&&v4EventCount(p.returnedLogCount)&&Array.isArray(p.perPool)&&p.perPool.length===V4_KEYS.length):
+   v.status==='partial_or_unavailable'&&typeof v.failure?.reason==='string'&&/^[a-z0-9_]{1,80}$/.test(v.failure.reason)&&p.completedRangeBlocks===0&&p.returnedLogCount===null&&p.perPool===null));
+ const rows=V4_KEYS.map((key,i)=>{
+  const base={poolId:key.poolId,name:key.name};
+  if(!full)return {...base,eventCounts:null,classifiedSwapCount:null,unclassifiedSwapCount:null,selectedAnchor:null};
+  const r=p.perPool[i],c=r.eventCounts,a=r.selectedAnchor;
+  requireEvidence(r.poolId===key.poolId&&r.keyName===key.name&&Object.keys(c).length===v4EventKinds.length&&v4EventKinds.every(k=>v4EventCount(c[k]))&&c.Initialize<=1&&
+   v4EventCount(r.classifiedSwapCount)&&v4EventCount(r.unclassifiedSwapCount)&&r.classifiedSwapCount+r.unclassifiedSwapCount===c.Swap&&
+   (r.classifiedSwapCount>0)===(a!==null));
+  let selectedAnchor=null;
+  if(a!==null){
+   requireEvidence(a.poolId===key.poolId&&uint(a.blockNumber)&&BigInt(a.blockNumber)>=BigInt(v4EventFirstBlock)&&BigInt(a.blockNumber)<=BigInt(v4EventLastBlock)&&
+    v4EventHash(a.blockHash)&&v4EventHash(a.transactionHash)&&v4EventIndex(a.transactionIndex)&&v4EventIndex(a.logIndex)&&
+    v4EventMovement(a.usdcDeltaUnits));
+   selectedAnchor={blockNumber:a.blockNumber,blockHash:a.blockHash,transactionHash:a.transactionHash,transactionIndex:a.transactionIndex,logIndex:a.logIndex,usdcDeltaUnits:a.usdcDeltaUnits};
+  }
+  return {...base,eventCounts:Object.fromEntries(v4EventKinds.map(k=>[k,c[k]])),classifiedSwapCount:r.classifiedSwapCount,unclassifiedSwapCount:r.unclassifiedSwapCount,selectedAnchor};
+ });
+ const sum=fn=>rows.reduce((n,r)=>n+fn(r),0);
+ if(full)requireEvidence(sum(r=>v4EventKinds.reduce((n,k)=>n+r.eventCounts[k],0))===p.returnedLogCount);
+ return {asOfUtc:v.finishedAt,status:full?'historical_v4_event_census_observed':'partial_or_unavailable',firstBlock:v4EventFirstBlock,lastBlock:v4EventLastBlock,
+  originReads:v.requests,originReadCap:109,plannedRanges:100,completedRanges,canonicalRecheckMatched:canonical,
+  totalEvents:full?p.returnedLogCount:null,classifiedSwaps:full?sum(r=>r.classifiedSwapCount):null,unclassifiedSwaps:full?sum(r=>r.unclassifiedSwapCount):null,
+  rows,failureReason:v.failure?.reason??null,...Object.fromEntries(v4EventFlags.map(k=>[k,false]))};
+}
+function projectV4EventCensusArchive(bytes){
+ const get=n=>{
+  const i=RESEARCH_ARCHIVES.findIndex(p=>p.name===V4_EVENT_PREFIX+n);
+  requireEvidence(i>=0);return [RESEARCH_ARCHIVES[i],parseArchive(bytes[i],RESEARCH_ARCHIVES[i]),bytes[i]];
+ };
+ const [mp,m,mb]=get('manifest.json'),[ap,a,ab]=get('result.json.gz'),[jp,j,jb]=get('journal.jsonl.gz');
+ requireEvidence(eventBytes(m).equals(mb)&&eventBytes(a).equals(gunzipSync(ab,{maxOutputLength:ap.rawLength??LIMIT}))&&
+  eventJournalBytes(j).equals(gunzipSync(jb,{maxOutputLength:jp.rawLength??LIMIT}))&&a.manifestSHA256===mp.sha&&a.journalSHA256===jp.rawSha&&ap.rawSha&&
+  m.limits.maxOriginReads===109&&m.requests.length===109);
+ let verified;try{verified=replayV4Events(a,m,j);}catch{requireEvidence(false);}
+ return projectV4EventCensusVerified(verified);
 }

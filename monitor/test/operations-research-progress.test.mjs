@@ -719,3 +719,69 @@ test('V4 finite historical study replays only pinned actual archives with separa
   assert.throws(()=>projectResearchProgress(mutant),/Research progress evidence invalid or unavailable/);
  }
 });
+
+test('V4 event census exposes all four fixed keys only after exact pinned replay, with raw partial range coverage separate',async()=>{
+ const r=await readResearchProgress(),prefix='base-2026-12-31-v4-event-census-';
+ const source=RESEARCH_ARCHIVES.filter(p=>p.name.startsWith(prefix));
+ if(source.length===0){
+  assert.equal(Object.hasOwn(r,'v4EventCensusResearch'),false);return;
+ }
+ assert.equal(source.length,3);
+ const v=r.v4EventCensusResearch;
+ const a=JSON.parse(gunzipSync(await readFile(new URL('../../docs/evidence/'+prefix+'result.json.gz',import.meta.url))));
+ const p=a.projection,full=a.status==='observed_historical_v4_event_census';
+ assert.equal(v.originReads,a.requests);assert.equal(v.originReadCap,109);
+ assert.equal(v.plannedRanges,100);assert.equal(v.completedRanges,p.rawRetainedRangeBlocks/10);
+ assert.equal(v.canonicalRecheckMatched,p.rangeEndpointsMatched);assert.equal(v.canonicalRecheckMatched,full);
+ assert.equal(v.firstBlock,'77556034');assert.equal(v.lastBlock,'77557033');
+ assert.deepEqual(v.rows.map(q=>q.poolId),[
+  '0xf97566d3f65c048c9fa568ac3346c7970fd8030e62eeb5c0bdf409fe17c7c511',
+  '0x90333bb05c258fe0dddb2840ef66f1a05165aa7dac6815d24e807cc6ebd943a0',
+  '0x4ca7dd5d68319a4b73b14d821d8ebd621c1c5cf6b2d40016d3e37240aa954fd2',
+  '0x12d76c5c8ec8edffd3c143995b0aa43fe44a6d71eb9113796272909e54b8e078'
+ ]);
+ assert.deepEqual(v.rows.map(q=>q.name),['WETH/USDC 100/1','WETH/USDC 500/10','USDC/cbBTC 100/1','USDC/cbBTC 500/10']);
+ const flags=['sourceBytecodeEquivalence','independentCompletenessVerified','initializationEventRegistrationIndependentlyVerified','settlementVerified','currentVerified','candidateEligible','executable'];
+ assert.ok(flags.every(k=>v[k]===false));
+ if(!full){
+  assert.equal(v.status,'partial_or_unavailable');
+  assert.equal(v.totalEvents,null);assert.equal(v.classifiedSwaps,null);assert.equal(v.unclassifiedSwaps,null);
+  assert.ok(v.rows.every(q=>q.eventCounts===null&&q.classifiedSwapCount===null&&q.unclassifiedSwapCount===null&&q.selectedAnchor===null));
+ }else{
+  assert.equal(v.status,'historical_v4_event_census_observed');
+  assert.equal(v.completedRanges,100);assert.equal(v.originReads,109);
+  assert.equal(v.totalEvents,p.returnedLogCount);
+  // Exact retained observation, not a synthetic event or execution result.
+  assert.equal(v.totalEvents,1);assert.equal(v.classifiedSwaps,1);assert.equal(v.unclassifiedSwaps,0);
+  assert.ok(v.rows.slice(0,3).every(q=>Object.values(q.eventCounts).every(n=>n===0)&&q.selectedAnchor===null));
+  assert.deepEqual(v.rows[3].eventCounts,{Initialize:0,Swap:1,ModifyLiquidity:0,Donate:0,ProtocolFeeUpdated:0});
+  assert.deepEqual(v.rows[3].selectedAnchor,{
+   blockNumber:'77556461',blockHash:'0x79772703f3adabdbccfa6251c195d5822f80eb3b689c71edc445029b7934a365',
+   transactionHash:'0xcc4a27bd259528f2903c26b786986b71779ce58a298341ae2c12c9d3bca2e190',
+   transactionIndex:'20',logIndex:'109',usdcDeltaUnits:'38364024'
+  });
+  assert.equal(v.classifiedSwaps,v.rows.reduce((n,q)=>n+q.classifiedSwapCount,0));
+  assert.equal(v.unclassifiedSwaps,v.rows.reduce((n,q)=>n+q.unclassifiedSwapCount,0));
+  assert.equal(v.totalEvents,v.rows.reduce((n,q)=>n+Object.values(q.eventCounts).reduce((a,b)=>a+b,0),0));
+  for(const [i,q] of v.rows.entries()){
+   const raw=p.perPool[i],anchor=raw.selectedAnchor;
+   assert.deepEqual(q.eventCounts,raw.eventCounts);
+   assert.equal(q.classifiedSwapCount,raw.classifiedSwapCount);assert.equal(q.unclassifiedSwapCount,raw.unclassifiedSwapCount);
+   assert.equal(q.classifiedSwapCount+q.unclassifiedSwapCount,q.eventCounts.Swap);
+   if(anchor){
+    const {poolId,...rest}=anchor;assert.deepEqual(q.selectedAnchor,rest);
+    assert.match(q.selectedAnchor.usdcDeltaUnits,/^-?[1-9][0-9]*$/);
+    assert.equal(typeof q.selectedAnchor.transactionIndex,'string');
+   }else assert.equal(q.selectedAnchor,null);
+  }
+ }
+ assert.equal(r.v4IdentityResearch.originReads,28);assert.equal(r.v4FiniteSizeResearch.plannedRows,16);
+ assert.equal(r.stableClEventResearch.originReads,107);assert.equal(r.holdout.quotedRows,144);
+ assert.equal(r.latestVerifiedCheckpointResearch.totalVerifiedChecks,1039);assert.equal(r.testCounts.total,408);
+ assert.doesNotMatch(JSON.stringify(v),/https?:|wss?:|journal|rawResult|endpoint|providerURL|profit|ranking/);
+ const b=await evidence();
+ for(const pin of source){
+  const k=RESEARCH_ARCHIVES.indexOf(pin),mutant=b.slice();mutant[k]=Buffer.from(b[k]);mutant[k][mutant[k].length-1]^=1;
+  assert.throws(()=>projectResearchProgress(mutant),/Research progress evidence invalid or unavailable/);
+ }
+});

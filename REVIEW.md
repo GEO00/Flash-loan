@@ -2213,3 +2213,31 @@ overflow at observed 325px content width; no app-console error observed
 (browser extension logged unrelated metadata warning). Independent mock
 adversarial reviews are not extra counts or security audit. No successful
 trade or profit, and no production release.
+
+## Actual four-key V4 event census
+The [base-only fixed historical census](docs/V4_EVENT_CENSUS_ACTUAL.md)
+completed 109/109 read-only origins over 1,000 time-aligned earlier blocks,
+100 ten-block ranges, four fixed keys/4,000 scope cells. All before/after
+endpoints and endpoint Manager runtime rechecks matched. The provider
+returned one classified Swap on the USDC/cbBTC 500/10 key and no other
+scoped events (99 ranges empty); selected raw signed native USDC caller
+movement +38.364024 USDC, not a verified fill, shock, or profit. Exact event
+block/receipt not reconfirmed; no independent completeness, depth,
+transaction state, registration or settlement. Quiet returned activity
+motivates broader source-qualified depth and volume discovery rather than
+repeating the prior negative sizes. [Source review](docs/DEPTH_SOURCE_REVIEW.md)
+documents potential Aero/Hydrex leads, explicit migration/runtime/API
+limits and a bounded non-economic selection rule; no market read or
+new venue admission. No quote, local fork, or funds risked.
+
+Integrated verification at this checkpoint: build/compile passed, with 454
+monitor source/test syntax files and five dependency boundaries checked.
+Monitor suite: 1,050 passed, zero failed, four optional source-preimage
+checks skipped (269.495 s); isolated local EVM: 69 passed; legacy
+characterization: 16 passed; three offline Python research suites: 9
+passed (4 + 4 + 1). Total: 1,144 distinct passing checks, not counting
+targeted subsets twice. Archived actual event-replay tests are included
+in the monitor total; mocks and local EVM do not prove live execution.
+The private dashboard preview was inspected with all four scope rows
+expanded at 325 px content width: no horizontal overflow or application
+console error observed. No positive net candidate and no live trading.
