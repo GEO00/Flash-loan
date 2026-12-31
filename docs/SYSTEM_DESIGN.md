@@ -170,3 +170,16 @@ boundary and bounded dynamic search using the same evidence projection.
 See [quote latency design](QUOTE_LATENCY_DESIGN.md) for the measured
 bottleneck and reason to prefer exact local state research over an
 undocumented provider state override.
+
+### First actual exact-state arithmetic feasibility
+
+The fixed V3 state acquisition and local quote model now reproduce 6/6
+actual historical legs (the same three event-attempt blocks) exactly in
+raw amount, final sqrt price and initialized tick endpoint count. The
+verified 103-read historical snapshot acquisition took 67.874 s at
+conservative pacing. The 90-run local two-leg CPU-only benchmark had
+234 μs median and 655 μs p95. These are different denominators and stages,
+not evidence that the bot can trade within a 200 ms head window. Next
+measure safe state acquisition aggregation and canonical invalidation.
+Details, hashes, limitations and explicit gates are in
+[QUOTE_LATENCY_DESIGN.md](QUOTE_LATENCY_DESIGN.md).

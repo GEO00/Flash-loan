@@ -1,0 +1,11 @@
+{
+  "purpose":"Exact amount-only local V3 quote arithmetic parity for the previously fixed three event attempts; not live opportunity or execution parity.",
+  "stateNormalizedSHA256":"68b3f8e059a6bc4029d553a1511b146d6190b447fb89259075c5f124c0f238a4",
+  "stateRawSHA256":"a7517f2e2277513bb5c51da663a6864dcd0072d6edf497e3805c9218e27fa886",
+  "eventArchiveSHA256":"3769b5622edbe02592c3cbfae4e44ac5ff3227b6be7bed2cc10481b59d02936d",
+  "targetBlocks":["77438098","77438101","77438104"],
+  "principalUnits":"10000000",
+  "acceptance":"For every first and chained second leg match exact quote receipt amountOut, sqrtPriceX96 and initializedTicksCrossed; consume all input, no unknown bitmap step or extreme clamp. Match pool, route and block identity. If final price is strictly interior to a tick, compare inferred final tick; if boundary cannot be inferred do not invent an observed tick. Quoter gasEstimate not compared. Any mismatch or unavailable leg blocks full parity; retain all results, no replacement.",
+  "benchmark":"After deterministic parity, measure 30 repetitions of each of the three exact two-leg local arithmetic paths (90 path measurements, 180 arithmetic legs) on already loaded state; no network, state read, deserialization, source verification or trade. Record individual local monotonic elapsed microseconds, median/p95/min/max; not end-to-end latency.",
+  "limitations":"Three archived same-price historical states, not a held-out size/direction study or real-time quote test. Pancake LM hooks not executed; exact amount arithmetic only. No current loan availability, actual execution gas, active route eligibility, or trade."
+}

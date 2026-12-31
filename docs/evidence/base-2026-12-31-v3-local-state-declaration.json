@@ -1,0 +1,19 @@
+{
+ "purpose":"Fixed historical state acquisition for local V3 quote arithmetic feasibility, not quote parity or execution.",
+ "sourceArchive":"base-2026-12-31-event-quote-result.json",
+ "sourceArchiveSha256":"3769b5622edbe02592c3cbfae4e44ac5ff3227b6be7bed2cc10481b59d02936d",
+ "provider":"alchemy_base_mainnet_api_key",
+ "chainId":8453,
+ "blocks":[
+ {"number":"77438098","hash":"0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce","parentHash":"0x3e5dd25d06f074485af6e9f8355bcf3d0e7be16b1b641396d55eea4b557e7683","timestampSeconds":1798677995},
+ {"number":"77438101","hash":"0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0","parentHash":"0xf1358a320f3ba46be235d09a771d62a23207c74996a9a992b856a9fc7bd505eb","timestampSeconds":1798677995},
+ {"number":"77438104","hash":"0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516","parentHash":"0xc32c3b0c3562633c3d770f0d8e2f2ce931a64ae14618c9b27f7879512a0bd679","timestampSeconds":1798677996}],
+ "token0":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+ "token1":"0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA",
+ "aave":"0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+ "fee":100,"bitmapWords":[-1,0],
+ "pools":[{"venue":"pancakeswap-v3","pool":"0x29ed55b18af0add137952cb3e29fb77b32fce426","factory":"0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865","lens":"0x9a489505a00cE272eAa5e07Dba6491314CaE3796"},{"venue":"uniswap-v3","pool":"0x06959273e9a65433de71f5a452d529544e07ddd0","factory":"0x33128a8fC17869897dcE68Ed026d694621f6FDfD","lens":"0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d"}],
+ "sources":["https://developer.pancakeswap.finance/contracts/v3/addresses","https://developers.uniswap.org/docs/protocols/v3/deployments/v3-base-deployments","https://github.com/Uniswap/v3-periphery/blob/main/contracts/lens/TickLens.sol","https://raw.githubusercontent.com/pancakeswap/pancake-v3-contracts/main/projects/v3-core/contracts/PancakeV3Pool.sol"],
+ "readPlan":"One chain check. At each fixed block, number header match, exact-hash first registration, exact-hash 4 code presence/hash (pool + own lens), 27 remaining fixed contract getters including other registration, decimals, Aave premium, per-pool identity, slot0, liquidity, fee, spacing, Pancake lmPool, both bitmap words and both TickLens word calls. End number header match. Total 103 reads. Serial only, >=500ms after completed response, maximum 110 requests, no retries, no fallback, stop first error. Fixed bitmap scope only, no extension; not full liquidity curve or quote parity.",
+ "maxReads":110,"paceMs":500,"maxResponseBytes":600000,"timeoutMs":12000
+}

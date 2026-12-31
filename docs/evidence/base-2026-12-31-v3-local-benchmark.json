@@ -1,0 +1,691 @@
+{
+  "schemaVersion": 1,
+  "parity": {
+    "schemaVersion": 1,
+    "declarationSHA256": "b31a9909ec76c8c9c72c32141515759777335227a43d657dce27e981aaf1ebac",
+    "eventArchiveSHA256": "3769b5622edbe02592c3cbfae4e44ac5ff3227b6be7bed2cc10481b59d02936d",
+    "stateRawSHA256": "a7517f2e2277513bb5c51da663a6864dcd0072d6edf497e3805c9218e27fa886",
+    "status": "exact_amount_parity",
+    "totalLegs": 6,
+    "matchedLegs": 6,
+    "samples": [
+      {
+        "block": {
+          "number": "77438098",
+          "hash": "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce",
+          "timestamp": "2026-12-31T00:46:35.000Z"
+        },
+        "originalMode": "live",
+        "originalDecision": "withheld",
+        "originalReasonCodes": [
+          "live_head_advanced"
+        ],
+        "legs": [
+          {
+            "poolId": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+            "venue": "pancakeswap-v3",
+            "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "tokenOut": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+            "inputUnits": "10000000",
+            "reference": {
+              "amountOutUnits": "9998951",
+              "finalSqrtPriceX96": "79227960702842693469723784945",
+              "initializedTicksCrossed": 1,
+              "inferredInteriorTick": -1,
+              "requiredConsumedInputUnits": "10000000"
+            },
+            "local": {
+              "status": "quoted",
+              "amountOutUnits": "9998951",
+              "finalSqrtPriceX96": "79227960702842693469723784945",
+              "finalTick": -1,
+              "initializedTicksCrossed": 1,
+              "consumedInputUnits": "10000000",
+              "reasonCodes": [
+                "amount_arithmetic_only",
+                "lm_pool_hooks_not_validated"
+              ],
+              "executable": false
+            },
+            "matched": true
+          },
+          {
+            "poolId": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+            "venue": "uniswap-v3",
+            "tokenIn": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+            "tokenOut": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "inputUnits": "9998951",
+            "reference": {
+              "amountOutUnits": "9998874",
+              "finalSqrtPriceX96": "79224514562269998834744002154",
+              "initializedTicksCrossed": 1,
+              "inferredInteriorTick": -1,
+              "requiredConsumedInputUnits": "9998951"
+            },
+            "local": {
+              "status": "quoted",
+              "amountOutUnits": "9998874",
+              "finalSqrtPriceX96": "79224514562269998834744002154",
+              "finalTick": -1,
+              "initializedTicksCrossed": 1,
+              "consumedInputUnits": "9998951",
+              "reasonCodes": [
+                "amount_arithmetic_only"
+              ],
+              "executable": false
+            },
+            "matched": true
+          }
+        ],
+        "executable": false
+      },
+      {
+        "block": {
+          "number": "77438101",
+          "hash": "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0",
+          "timestamp": "2026-12-31T00:46:35.000Z"
+        },
+        "originalMode": "live",
+        "originalDecision": "withheld",
+        "originalReasonCodes": [
+          "live_head_advanced"
+        ],
+        "legs": [
+          {
+            "poolId": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+            "venue": "pancakeswap-v3",
+            "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "tokenOut": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+            "inputUnits": "10000000",
+            "reference": {
+              "amountOutUnits": "9998951",
+              "finalSqrtPriceX96": "79227960702842693469723784945",
+              "initializedTicksCrossed": 1,
+              "inferredInteriorTick": -1,
+              "requiredConsumedInputUnits": "10000000"
+            },
+            "local": {
+              "status": "quoted",
+              "amountOutUnits": "9998951",
+              "finalSqrtPriceX96": "79227960702842693469723784945",
+              "finalTick": -1,
+              "initializedTicksCrossed": 1,
+              "consumedInputUnits": "10000000",
+              "reasonCodes": [
+                "amount_arithmetic_only",
+                "lm_pool_hooks_not_validated"
+              ],
+              "executable": false
+            },
+            "matched": true
+          },
+          {
+            "poolId": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+            "venue": "uniswap-v3",
+            "tokenIn": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+            "tokenOut": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "inputUnits": "9998951",
+            "reference": {
+              "amountOutUnits": "9998874",
+              "finalSqrtPriceX96": "79224514562269998834744002154",
+              "initializedTicksCrossed": 1,
+              "inferredInteriorTick": -1,
+              "requiredConsumedInputUnits": "9998951"
+            },
+            "local": {
+              "status": "quoted",
+              "amountOutUnits": "9998874",
+              "finalSqrtPriceX96": "79224514562269998834744002154",
+              "finalTick": -1,
+              "initializedTicksCrossed": 1,
+              "consumedInputUnits": "9998951",
+              "reasonCodes": [
+                "amount_arithmetic_only"
+              ],
+              "executable": false
+            },
+            "matched": true
+          }
+        ],
+        "executable": false
+      },
+      {
+        "block": {
+          "number": "77438104",
+          "hash": "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516",
+          "timestamp": "2026-12-31T00:46:36.000Z"
+        },
+        "originalMode": "live",
+        "originalDecision": "withheld",
+        "originalReasonCodes": [
+          "live_head_advanced"
+        ],
+        "legs": [
+          {
+            "poolId": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+            "venue": "pancakeswap-v3",
+            "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "tokenOut": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+            "inputUnits": "10000000",
+            "reference": {
+              "amountOutUnits": "9998951",
+              "finalSqrtPriceX96": "79227960702842693469723784945",
+              "initializedTicksCrossed": 1,
+              "inferredInteriorTick": -1,
+              "requiredConsumedInputUnits": "10000000"
+            },
+            "local": {
+              "status": "quoted",
+              "amountOutUnits": "9998951",
+              "finalSqrtPriceX96": "79227960702842693469723784945",
+              "finalTick": -1,
+              "initializedTicksCrossed": 1,
+              "consumedInputUnits": "10000000",
+              "reasonCodes": [
+                "amount_arithmetic_only",
+                "lm_pool_hooks_not_validated"
+              ],
+              "executable": false
+            },
+            "matched": true
+          },
+          {
+            "poolId": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+            "venue": "uniswap-v3",
+            "tokenIn": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+            "tokenOut": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "inputUnits": "9998951",
+            "reference": {
+              "amountOutUnits": "9998874",
+              "finalSqrtPriceX96": "79224514562269998834744002154",
+              "initializedTicksCrossed": 1,
+              "inferredInteriorTick": -1,
+              "requiredConsumedInputUnits": "9998951"
+            },
+            "local": {
+              "status": "quoted",
+              "amountOutUnits": "9998874",
+              "finalSqrtPriceX96": "79224514562269998834744002154",
+              "finalTick": -1,
+              "initializedTicksCrossed": 1,
+              "consumedInputUnits": "9998951",
+              "reasonCodes": [
+                "amount_arithmetic_only"
+              ],
+              "executable": false
+            },
+            "matched": true
+          }
+        ],
+        "executable": false
+      }
+    ],
+    "actualExecutionVerified": false,
+    "gasParityVerified": false,
+    "currentFreshnessVerified": false,
+    "executable": false,
+    "notice": "Historical amount-only local arithmetic using verified fixed archived state snapshots. Final ticks inferred from interior sqrt prices; Pancake LM runtime hooks not validated. No new market observation, current route eligibility, gas or execution proof."
+  },
+  "status": "local_arithmetic_benchmark",
+  "measuredAt": "2026-12-31T01:24:33.716Z",
+  "measurementsUs": [
+    {
+      "repeat": 0,
+      "blockNumber": "77438098",
+      "elapsedUs": 494
+    },
+    {
+      "repeat": 0,
+      "blockNumber": "77438101",
+      "elapsedUs": 745
+    },
+    {
+      "repeat": 0,
+      "blockNumber": "77438104",
+      "elapsedUs": 655
+    },
+    {
+      "repeat": 1,
+      "blockNumber": "77438098",
+      "elapsedUs": 336
+    },
+    {
+      "repeat": 1,
+      "blockNumber": "77438101",
+      "elapsedUs": 245
+    },
+    {
+      "repeat": 1,
+      "blockNumber": "77438104",
+      "elapsedUs": 350
+    },
+    {
+      "repeat": 2,
+      "blockNumber": "77438098",
+      "elapsedUs": 1141
+    },
+    {
+      "repeat": 2,
+      "blockNumber": "77438101",
+      "elapsedUs": 250
+    },
+    {
+      "repeat": 2,
+      "blockNumber": "77438104",
+      "elapsedUs": 219
+    },
+    {
+      "repeat": 3,
+      "blockNumber": "77438098",
+      "elapsedUs": 252
+    },
+    {
+      "repeat": 3,
+      "blockNumber": "77438101",
+      "elapsedUs": 214
+    },
+    {
+      "repeat": 3,
+      "blockNumber": "77438104",
+      "elapsedUs": 1898
+    },
+    {
+      "repeat": 4,
+      "blockNumber": "77438098",
+      "elapsedUs": 2447
+    },
+    {
+      "repeat": 4,
+      "blockNumber": "77438101",
+      "elapsedUs": 202
+    },
+    {
+      "repeat": 4,
+      "blockNumber": "77438104",
+      "elapsedUs": 270
+    },
+    {
+      "repeat": 5,
+      "blockNumber": "77438098",
+      "elapsedUs": 322
+    },
+    {
+      "repeat": 5,
+      "blockNumber": "77438101",
+      "elapsedUs": 431
+    },
+    {
+      "repeat": 5,
+      "blockNumber": "77438104",
+      "elapsedUs": 466
+    },
+    {
+      "repeat": 6,
+      "blockNumber": "77438098",
+      "elapsedUs": 192
+    },
+    {
+      "repeat": 6,
+      "blockNumber": "77438101",
+      "elapsedUs": 257
+    },
+    {
+      "repeat": 6,
+      "blockNumber": "77438104",
+      "elapsedUs": 353
+    },
+    {
+      "repeat": 7,
+      "blockNumber": "77438098",
+      "elapsedUs": 516
+    },
+    {
+      "repeat": 7,
+      "blockNumber": "77438101",
+      "elapsedUs": 190
+    },
+    {
+      "repeat": 7,
+      "blockNumber": "77438104",
+      "elapsedUs": 210
+    },
+    {
+      "repeat": 8,
+      "blockNumber": "77438098",
+      "elapsedUs": 300
+    },
+    {
+      "repeat": 8,
+      "blockNumber": "77438101",
+      "elapsedUs": 349
+    },
+    {
+      "repeat": 8,
+      "blockNumber": "77438104",
+      "elapsedUs": 371
+    },
+    {
+      "repeat": 9,
+      "blockNumber": "77438098",
+      "elapsedUs": 322
+    },
+    {
+      "repeat": 9,
+      "blockNumber": "77438101",
+      "elapsedUs": 391
+    },
+    {
+      "repeat": 9,
+      "blockNumber": "77438104",
+      "elapsedUs": 334
+    },
+    {
+      "repeat": 10,
+      "blockNumber": "77438098",
+      "elapsedUs": 271
+    },
+    {
+      "repeat": 10,
+      "blockNumber": "77438101",
+      "elapsedUs": 258
+    },
+    {
+      "repeat": 10,
+      "blockNumber": "77438104",
+      "elapsedUs": 144
+    },
+    {
+      "repeat": 11,
+      "blockNumber": "77438098",
+      "elapsedUs": 293
+    },
+    {
+      "repeat": 11,
+      "blockNumber": "77438101",
+      "elapsedUs": 184
+    },
+    {
+      "repeat": 11,
+      "blockNumber": "77438104",
+      "elapsedUs": 233
+    },
+    {
+      "repeat": 12,
+      "blockNumber": "77438098",
+      "elapsedUs": 318
+    },
+    {
+      "repeat": 12,
+      "blockNumber": "77438101",
+      "elapsedUs": 237
+    },
+    {
+      "repeat": 12,
+      "blockNumber": "77438104",
+      "elapsedUs": 234
+    },
+    {
+      "repeat": 13,
+      "blockNumber": "77438098",
+      "elapsedUs": 142
+    },
+    {
+      "repeat": 13,
+      "blockNumber": "77438101",
+      "elapsedUs": 285
+    },
+    {
+      "repeat": 13,
+      "blockNumber": "77438104",
+      "elapsedUs": 578
+    },
+    {
+      "repeat": 14,
+      "blockNumber": "77438098",
+      "elapsedUs": 152
+    },
+    {
+      "repeat": 14,
+      "blockNumber": "77438101",
+      "elapsedUs": 141
+    },
+    {
+      "repeat": 14,
+      "blockNumber": "77438104",
+      "elapsedUs": 269
+    },
+    {
+      "repeat": 15,
+      "blockNumber": "77438098",
+      "elapsedUs": 400
+    },
+    {
+      "repeat": 15,
+      "blockNumber": "77438101",
+      "elapsedUs": 149
+    },
+    {
+      "repeat": 15,
+      "blockNumber": "77438104",
+      "elapsedUs": 138
+    },
+    {
+      "repeat": 16,
+      "blockNumber": "77438098",
+      "elapsedUs": 149
+    },
+    {
+      "repeat": 16,
+      "blockNumber": "77438101",
+      "elapsedUs": 166
+    },
+    {
+      "repeat": 16,
+      "blockNumber": "77438104",
+      "elapsedUs": 165
+    },
+    {
+      "repeat": 17,
+      "blockNumber": "77438098",
+      "elapsedUs": 142
+    },
+    {
+      "repeat": 17,
+      "blockNumber": "77438101",
+      "elapsedUs": 292
+    },
+    {
+      "repeat": 17,
+      "blockNumber": "77438104",
+      "elapsedUs": 141
+    },
+    {
+      "repeat": 18,
+      "blockNumber": "77438098",
+      "elapsedUs": 211
+    },
+    {
+      "repeat": 18,
+      "blockNumber": "77438101",
+      "elapsedUs": 223
+    },
+    {
+      "repeat": 18,
+      "blockNumber": "77438104",
+      "elapsedUs": 238
+    },
+    {
+      "repeat": 19,
+      "blockNumber": "77438098",
+      "elapsedUs": 138
+    },
+    {
+      "repeat": 19,
+      "blockNumber": "77438101",
+      "elapsedUs": 144
+    },
+    {
+      "repeat": 19,
+      "blockNumber": "77438104",
+      "elapsedUs": 194
+    },
+    {
+      "repeat": 20,
+      "blockNumber": "77438098",
+      "elapsedUs": 188
+    },
+    {
+      "repeat": 20,
+      "blockNumber": "77438101",
+      "elapsedUs": 287
+    },
+    {
+      "repeat": 20,
+      "blockNumber": "77438104",
+      "elapsedUs": 342
+    },
+    {
+      "repeat": 21,
+      "blockNumber": "77438098",
+      "elapsedUs": 149
+    },
+    {
+      "repeat": 21,
+      "blockNumber": "77438101",
+      "elapsedUs": 264
+    },
+    {
+      "repeat": 21,
+      "blockNumber": "77438104",
+      "elapsedUs": 231
+    },
+    {
+      "repeat": 22,
+      "blockNumber": "77438098",
+      "elapsedUs": 140
+    },
+    {
+      "repeat": 22,
+      "blockNumber": "77438101",
+      "elapsedUs": 136
+    },
+    {
+      "repeat": 22,
+      "blockNumber": "77438104",
+      "elapsedUs": 137
+    },
+    {
+      "repeat": 23,
+      "blockNumber": "77438098",
+      "elapsedUs": 135
+    },
+    {
+      "repeat": 23,
+      "blockNumber": "77438101",
+      "elapsedUs": 279
+    },
+    {
+      "repeat": 23,
+      "blockNumber": "77438104",
+      "elapsedUs": 141
+    },
+    {
+      "repeat": 24,
+      "blockNumber": "77438098",
+      "elapsedUs": 199
+    },
+    {
+      "repeat": 24,
+      "blockNumber": "77438101",
+      "elapsedUs": 140
+    },
+    {
+      "repeat": 24,
+      "blockNumber": "77438104",
+      "elapsedUs": 501
+    },
+    {
+      "repeat": 25,
+      "blockNumber": "77438098",
+      "elapsedUs": 309
+    },
+    {
+      "repeat": 25,
+      "blockNumber": "77438101",
+      "elapsedUs": 259
+    },
+    {
+      "repeat": 25,
+      "blockNumber": "77438104",
+      "elapsedUs": 229
+    },
+    {
+      "repeat": 26,
+      "blockNumber": "77438098",
+      "elapsedUs": 140
+    },
+    {
+      "repeat": 26,
+      "blockNumber": "77438101",
+      "elapsedUs": 166
+    },
+    {
+      "repeat": 26,
+      "blockNumber": "77438104",
+      "elapsedUs": 138
+    },
+    {
+      "repeat": 27,
+      "blockNumber": "77438098",
+      "elapsedUs": 141
+    },
+    {
+      "repeat": 27,
+      "blockNumber": "77438101",
+      "elapsedUs": 280
+    },
+    {
+      "repeat": 27,
+      "blockNumber": "77438104",
+      "elapsedUs": 257
+    },
+    {
+      "repeat": 28,
+      "blockNumber": "77438098",
+      "elapsedUs": 137
+    },
+    {
+      "repeat": 28,
+      "blockNumber": "77438101",
+      "elapsedUs": 140
+    },
+    {
+      "repeat": 28,
+      "blockNumber": "77438104",
+      "elapsedUs": 211
+    },
+    {
+      "repeat": 29,
+      "blockNumber": "77438098",
+      "elapsedUs": 171
+    },
+    {
+      "repeat": 29,
+      "blockNumber": "77438101",
+      "elapsedUs": 135
+    },
+    {
+      "repeat": 29,
+      "blockNumber": "77438104",
+      "elapsedUs": 349
+    }
+  ],
+  "statsUs": {
+    "min": 135,
+    "p50": 234,
+    "p95": 655,
+    "max": 2447
+  },
+  "executable": false,
+  "notice": "90 two-leg path runs on already loaded historical snapshots. Local arithmetic and comparisons only, not state acquisition, decoding, source replay, network latency, live freshness or execution."
+}

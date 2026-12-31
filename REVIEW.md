@@ -1082,3 +1082,29 @@ Live event-to-dynamic-search integration remains incomplete. See
 `docs/SYSTEM_DESIGN.md` and `docs/QUOTE_LATENCY_DESIGN.md` for decisions.
 Build and 443 checks passed: 358 monitor, 69 local EVM, 16 legacy, no
 failures/skips. No new market opportunity from this integration step.
+
+## Fixed historical V3 state and local arithmetic experiment (2026-12-31 01:20–01:25 UTC)
+
+103/103 dedicated Base read-only requests completed on three predeclared
+already observed event block hashes, six pool snapshots and twelve bitmap
+words validated, all canonical rechecks matched. No fallback or retries.
+Acquisition 67.874s. The three snapshots share identical pricing state.
+Exact local integer arithmetic reproduced six of six historical Quoter
+leg amounts, final sqrt prices and initialized tick endpoint counts, both
+pools start and end at tick -1. Correctly distinguish returned counter 1
+from a real tick crossing. Nonzero Pancake LM hooks not validated;
+amount-only model, no runtime success, actual gas, current liquidity, or
+eligibility claim. Original quotes remain negative and superseded.
+
+90 fixed local two-leg repetitions on already loaded historical state:
+median 234 μs, p95 655 μs, min135 μs, max2447 μs. No network,
+state acquisition, source decoding, or live freshness measured in this
+CPU benchmark. Exact raw receipt replay, bounded word and state checks,
+signed rounding/crossing fixtures and source tamper rejection tested.
+No source bytecode equivalence or held-out real size/direction parity.
+Next reduce the actual snapshot acquisition round trips using a verified
+fixed read-only deployed interface multicall; prove historical same-block
+parity first, not a custom override, transaction or deployment.
+Details and SHA-bound artifacts in `docs/QUOTE_LATENCY_DESIGN.md`.
+Build and 459 checks passed (374 monitor, 69 local EVM, 16 legacy),
+no failures/skips. No profitability, trading or security guarantee.
