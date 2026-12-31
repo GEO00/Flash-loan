@@ -138,10 +138,27 @@ function validateCostCeilingResearch(x,t){
  x.historicalBlocks!==1||x.plannedRows!==t.heads[1].conditionalRows||x.feeOnlyNonpositiveRows!==t.heads[1].nonpositiveCeilings||x.feeOnlyInconclusiveRows!==t.heads[1].inconclusiveCeilings||
  x.feeAndAssumedBudgetNonpositiveRows+x.feeAndAssumedBudgetInconclusiveRows!==x.plannedRows||x.feeAndAssumedBudgetNonpositiveRows<x.feeOnlyNonpositiveRows||x.directUnavailableRows>x.plannedRows||x.loanFeeBps>10000||!integral(x.assumedGasReserveUsdcUnits)||BigInt(x.assumedGasReserveUsdcUnits)<=0n||x.currentVerified!==false||x.executable!==false)throw Error('Invalid conditional cost-ceiling evidence');
 }
+// Historical direct quote follow-up retains only predeclared outer-head inconclusive rows.
+function validateTemporalDirectResearch(x,t){
+ const counts=['historicalHeads','plannedFollowupRows','quotedRows','unavailableRows','conditionalExcludedRows','existingMiddleRows','originReads','quoteViews','cacheHits','elapsedMs','requiredPaceMs','minObservedPaceMs','grossPositive','feePositive','assumedReservePositive','boundViolations','loanFeeBps'];
+ if(!exactKeys(x,['asOfUtc',...counts,'assumedGasReserveUsdcUnits','heads','sourceStatus','currentVerified','executable'])||!utc(x.asOfUtc)||x.sourceStatus!=='observed'||!t||Date.parse(x.asOfUtc)<=Date.parse(t.asOfUtc)||!countFields(x,counts)||
+ x.historicalHeads!==2||x.existingMiddleRows!==t.heads[1].conditionalRows||x.plannedFollowupRows!==x.quotedRows+x.unavailableRows||x.plannedFollowupRows+x.conditionalExcludedRows!==t.heads[0].conditionalRows+t.heads[2].conditionalRows||
+ !positiveInteger(x.originReads)||!positiveInteger(x.quoteViews)||x.quoteViews>x.originReads||!positiveInteger(x.cacheHits)||!positiveDuration(x.elapsedMs)||x.requiredPaceMs!==t.requiredPaceMs||x.minObservedPaceMs<x.requiredPaceMs||
+ x.grossPositive!==0||x.feePositive!==0||x.assumedReservePositive!==0||x.boundViolations!==0||x.loanFeeBps>10000||!integral(x.assumedGasReserveUsdcUnits)||BigInt(x.assumedGasReserveUsdcUnits)<=0n||x.currentVerified!==false||x.executable!==false||
+ !Array.isArray(x.heads)||x.heads.length!==2)throw Error('Invalid historical temporal direct follow-up evidence');
+ const keys=['bestTenGrossUsdcUnits','bestTenAfterFeeUsdcUnits','bestTenAfterReserveUsdcUnits','bestThousandGrossUsdcUnits','bestThousandAfterFeeUsdcUnits','bestThousandAfterReserveUsdcUnits'];
+ const hcounts=['plannedRows','quotedRows','unavailableRows','conditionalExcludedRows'];
+ const reserve=BigInt(x.assumedGasReserveUsdcUnits),fee=BigInt(x.loanFeeBps);
+ if(!x.heads.every((h,i)=>{
+  const earlier=t.heads[i===0?0:2];
+  return exactKeys(h,['blockNumber',...hcounts,...keys])&&countFields(h,hcounts)&&h.blockNumber===earlier.blockNumber&&h.plannedRows===earlier.inconclusiveCeilings&&h.conditionalExcludedRows===earlier.nonpositiveCeilings&&h.plannedRows===h.quotedRows+h.unavailableRows&&positiveInteger(h.quotedRows)&&keys.every(k=>integral(h[k])&&BigInt(h[k])<0n)&&
+    BigInt(h.bestTenAfterFeeUsdcUnits)===BigInt(h.bestTenGrossUsdcUnits)-10000000n*fee/10000n&&BigInt(h.bestTenAfterReserveUsdcUnits)===BigInt(h.bestTenAfterFeeUsdcUnits)-reserve&&BigInt(h.bestThousandAfterFeeUsdcUnits)===BigInt(h.bestThousandGrossUsdcUnits)-1000000000n*fee/10000n&&BigInt(h.bestThousandAfterReserveUsdcUnits)===BigInt(h.bestThousandAfterFeeUsdcUnits)-reserve;
+ })||sum(x.heads.map(h=>h.plannedRows))!==x.plannedFollowupRows||sum(x.heads.map(h=>h.quotedRows))!==x.quotedRows||sum(x.heads.map(h=>h.unavailableRows))!==x.unavailableRows||sum(x.heads.map(h=>h.conditionalExcludedRows))!==x.conditionalExcludedRows)throw Error('Invalid temporal direct rows or assumed cost arithmetic');
+}
 // An independently pinned, completed read-only study, never an execution result.
 // The optional lane is validated separately so older archives remain usable.
 export function validateResearchProgress(p){
- if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[]),...(p&&Object.hasOwn(p,'wethEventResearch')?['wethEventResearch']:[]),...(p&&Object.hasOwn(p,'dualStreamResearch')?['dualStreamResearch']:[]),...(p&&Object.hasOwn(p,'fourPoolV2Research')?['fourPoolV2Research']:[]),...(p&&Object.hasOwn(p,'twelvePoolResearch')?['twelvePoolResearch']:[]),...(p&&Object.hasOwn(p,'twelvePoolLocalResearch')?['twelvePoolLocalResearch']:[]),...(p&&Object.hasOwn(p,'crossFamilyResearch')?['crossFamilyResearch']:[]),...(p&&Object.hasOwn(p,'searchEfficiencyResearch')?['searchEfficiencyResearch']:[]),...(p&&Object.hasOwn(p,'eurcResearch')?['eurcResearch']:[]),...(p&&Object.hasOwn(p,'screenedPipelineResearch')?['screenedPipelineResearch']:[]),...(p&&Object.hasOwn(p,'temporalSpotResearch')?['temporalSpotResearch']:[]),...(p&&Object.hasOwn(p,'costCeilingResearch')?['costCeilingResearch']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
+ if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[]),...(p&&Object.hasOwn(p,'wethEventResearch')?['wethEventResearch']:[]),...(p&&Object.hasOwn(p,'dualStreamResearch')?['dualStreamResearch']:[]),...(p&&Object.hasOwn(p,'fourPoolV2Research')?['fourPoolV2Research']:[]),...(p&&Object.hasOwn(p,'twelvePoolResearch')?['twelvePoolResearch']:[]),...(p&&Object.hasOwn(p,'twelvePoolLocalResearch')?['twelvePoolLocalResearch']:[]),...(p&&Object.hasOwn(p,'crossFamilyResearch')?['crossFamilyResearch']:[]),...(p&&Object.hasOwn(p,'searchEfficiencyResearch')?['searchEfficiencyResearch']:[]),...(p&&Object.hasOwn(p,'eurcResearch')?['eurcResearch']:[]),...(p&&Object.hasOwn(p,'screenedPipelineResearch')?['screenedPipelineResearch']:[]),...(p&&Object.hasOwn(p,'temporalSpotResearch')?['temporalSpotResearch']:[]),...(p&&Object.hasOwn(p,'costCeilingResearch')?['costCeilingResearch']:[]),...(p&&Object.hasOwn(p,'temporalDirectResearch')?['temporalDirectResearch']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
  const t=p.testCounts;
  if(!exactKeys(t,['total','monitor','localEvm','legacy','sourceTree'])||!['total','monitor','localEvm','legacy'].every(k=>number(t[k]))||!positiveInteger(t.total)||t.monitor+t.localEvm+t.legacy!==t.total||typeof t.sourceTree!=='string'||!/^[0-9a-f]{40}$/.test(t.sourceTree))throw Error('Invalid research progress test checkpoint');
  const h=p.holdout;
@@ -168,6 +185,7 @@ export function validateResearchProgress(p){
  if(Object.hasOwn(p,'screenedPipelineResearch'))validateScreenedPipelineResearch(p.screenedPipelineResearch,p.searchEfficiencyResearch,p.twelvePoolLocalResearch);
  if(Object.hasOwn(p,'temporalSpotResearch'))validateTemporalSpotResearch(p.temporalSpotResearch);
  if(Object.hasOwn(p,'costCeilingResearch'))validateCostCeilingResearch(p.costCeilingResearch,p.temporalSpotResearch);
+ if(Object.hasOwn(p,'temporalDirectResearch'))validateTemporalDirectResearch(p.temporalDirectResearch,p.temporalSpotResearch);
  return p;
 }
 export function validateOperationsReview(d){
@@ -275,7 +293,8 @@ export function renderResearchProgress(progress,root=document){
  const pipelineIds=['screened-pipeline-date','screened-pipeline-median','screened-pipeline-timing','screened-pipeline-calls','screened-pipeline-coverage'];
  const temporalSpotIds=['temporal-spot-date','temporal-spot-summary','temporal-spot-getters','temporal-spot-origin','temporal-spot-direct','temporal-spot-earlier','temporal-spot-middle','temporal-spot-later'];
  const temporalCostIds=['temporal-cost-date','temporal-cost-gross','temporal-cost-estimate','temporal-cost-assumptions'];
- const clearRecent=()=>{$('recent-research').hidden=true;$('efficiency-research').hidden=true;$('eurc-research').hidden=true;$('screened-pipeline-research').hidden=true;$('temporal-spot-research').hidden=true;$('temporal-cost-research').hidden=true;for(const id of [...efficiencyIds,...eurcIds,...pipelineIds,...temporalSpotIds,...temporalCostIds])put(id,'');};
+ const temporalDirectIds=['temporal-direct-date','temporal-direct-summary','temporal-direct-exclusions','temporal-direct-origin','temporal-direct-positive','temporal-direct-earlier','temporal-direct-earlier-gross','temporal-direct-later','temporal-direct-later-gross','temporal-direct-net-ten','temporal-direct-net-thousand','temporal-direct-costs'];
+ const clearRecent=()=>{$('recent-research').hidden=true;$('efficiency-research').hidden=true;$('eurc-research').hidden=true;$('screened-pipeline-research').hidden=true;$('temporal-spot-research').hidden=true;$('temporal-cost-research').hidden=true;$('temporal-direct-research').hidden=true;for(const id of [...efficiencyIds,...eurcIds,...pipelineIds,...temporalSpotIds,...temporalCostIds,...temporalDirectIds])put(id,'');};
  if(progress===undefined){
   clearEventQuote();clearV3();clearWeth();clearDual();clearFourPool();clearTwelve();clearTwelveLocal();clearCrossFamily();clearRecent();
   section.hidden=true;$('holdout-samples').replaceChildren();
@@ -491,6 +510,23 @@ export function renderResearchProgress(progress,root=document){
   put('temporal-cost-estimate',x.feeAndAssumedBudgetNonpositiveRows+' nonpositive / '+x.feeAndAssumedBudgetInconclusiveRows+' inconclusive only under fee + assumed budget');
   put('temporal-cost-assumptions',x.plannedRows+' retained rows, including '+x.directUnavailableRows+' unavailable direct rows. Historical fee reference '+x.loanFeeBps+' bps · assumed '+money(x.assumedGasReserveUsdcUnits)+' gas budget; not measured execution cost.');
   $('temporal-cost-research').hidden=false;
+ }
+ if(p.temporalDirectResearch){
+  const x=p.temporalDirectResearch,a=x.heads[0],b=x.heads[1];
+  put('temporal-direct-date','Observed archive finish · '+applyDate(x.asOfUtc));
+  put('temporal-direct-summary',x.quotedRows+' / '+x.plannedFollowupRows+' actual quotes · '+x.unavailableRows+' unavailable');
+  put('temporal-direct-exclusions',x.conditionalExcludedRows+' conditionally excluded, not quoted · '+x.existingMiddleRows+' prior middle-head rows unchanged');
+  put('temporal-direct-origin',x.originReads+' origin reads · '+x.quoteViews+' unique direct views · '+x.cacheHits+' cache hits · '+(x.elapsedMs/1000).toFixed(3)+' s · min pace '+x.minObservedPaceMs+' ms ≥ '+x.requiredPaceMs+' ms');
+  put('temporal-direct-positive',x.grossPositive+' gross-positive · '+x.feePositive+' after historical fee · '+x.assumedReservePositive+' after assumed reserve · '+x.boundViolations+' bound violations among tested outcomes');
+  const showHead=(h,name)=>{
+   put('temporal-direct-'+name,'Block '+h.blockNumber+' · '+h.quotedRows+' / '+h.plannedRows+' quoted · '+h.unavailableRows+' unavailable');
+   put('temporal-direct-'+name+'-gross',money(h.bestTenGrossUsdcUnits)+' / '+money(h.bestThousandGrossUsdcUnits));
+  };
+  showHead(a,'earlier');showHead(b,'later');
+  put('temporal-direct-net-ten',money(a.bestTenAfterReserveUsdcUnits)+' / '+money(b.bestTenAfterReserveUsdcUnits));
+  put('temporal-direct-net-thousand',money(a.bestThousandAfterReserveUsdcUnits)+' / '+money(b.bestThousandAfterReserveUsdcUnits));
+  put('temporal-direct-costs','Historical Aave fee reference '+x.loanFeeBps+' bps · assumed '+money(x.assumedGasReserveUsdcUnits)+' gas reserve. Actual borrowing and execution cost not verified.');
+  $('temporal-direct-research').hidden=false;
  }
  $('recent-research').hidden=!p.searchEfficiencyResearch&&!p.eurcResearch&&!p.temporalSpotResearch;
  put('progress-tests',String(t.total));put('progress-test-detail',t.monitor+' monitor · '+t.localEvm+' local EVM · '+t.legacy+' legacy. Tree '+t.sourceTree.slice(0,8)+'. Tests are not a security audit.');

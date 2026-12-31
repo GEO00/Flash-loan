@@ -719,3 +719,51 @@ test('temporal section renders real observations separately, middle-only parity,
  assert.equal($('temporal-spot-research').hidden,true);assert.equal($('temporal-cost-research').hidden,true);assert.equal($('temporal-spot-summary').textContent,'');
  renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);
 });
+
+const temporalDirectFixture=()=>({
+ asOfUtc:'2026-12-31T04:32:03.583Z',historicalHeads:2,plannedFollowupRows:53,quotedRows:47,unavailableRows:6,conditionalExcludedRows:555,existingMiddleRows:304,originReads:87,quoteViews:78,cacheHits:67,elapsedMs:60154,requiredPaceMs:520,minObservedPaceMs:526,grossPositive:0,feePositive:0,assumedReservePositive:0,boundViolations:0,loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',
+ heads:[{blockNumber:'77457375',plannedRows:33,quotedRows:27,unavailableRows:6,conditionalExcludedRows:271,bestTenGrossUsdcUnits:'-109',bestTenAfterFeeUsdcUnits:'-5109',bestTenAfterReserveUsdcUnits:'-55109',bestThousandGrossUsdcUnits:'-8897370',bestThousandAfterFeeUsdcUnits:'-9397370',bestThousandAfterReserveUsdcUnits:'-9447370'},{blockNumber:'77486951',plannedRows:20,quotedRows:20,unavailableRows:0,conditionalExcludedRows:284,bestTenGrossUsdcUnits:'-2389554',bestTenAfterFeeUsdcUnits:'-2394554',bestTenAfterReserveUsdcUnits:'-2444554',bestThousandGrossUsdcUnits:'-905981027',bestThousandAfterFeeUsdcUnits:'-906481027',bestThousandAfterReserveUsdcUnits:'-906531027'}],
+ sourceStatus:'observed',currentVerified:false,executable:false
+});
+test('temporal outer-head direct follow-up validates actual selected rows, separate exclusions, fixed-size costs and no current claims',async()=>{
+ const older={...await priorTemporalFixture(),temporalSpotResearch:temporalSpotFixture(),costCeilingResearch:costCeilingFixture()},p={...older,temporalDirectResearch:temporalDirectFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ const original=await readOperationsReview();assert.equal(validateOperationsReview({...original,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(buildRows({...original,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.holdout.quotedRows,144);assert.equal(p.twelvePoolResearch.quotedRows,288);assert.equal(p.temporalSpotResearch.newDirectQuoteCallsInSpotCohort,0);
+ const mutations=[
+  x=>x.asOfUtc='2026-12-31T04:23:00Z',x=>x.sourceStatus='synthetic',x=>x.historicalHeads=3,x=>x.plannedFollowupRows++,x=>x.quotedRows++,x=>x.unavailableRows--,x=>x.conditionalExcludedRows++,x=>x.existingMiddleRows++,x=>x.originReads=77,x=>x.quoteViews=0,x=>x.cacheHits=0,x=>x.elapsedMs=0,x=>x.requiredPaceMs=500,x=>x.minObservedPaceMs=519,
+  x=>x.grossPositive=1,x=>x.feePositive=1,x=>x.assumedReservePositive=1,x=>x.boundViolations=1,x=>x.loanFeeBps=10001,x=>x.assumedGasReserveUsdcUnits='0',x=>x.heads.pop(),x=>x.heads[0].blockNumber='77474371',x=>x.heads[0].plannedRows++,x=>x.heads[1].conditionalExcludedRows--,x=>x.heads[0].unavailableRows--,x=>x.heads[0].bestTenGrossUsdcUnits='0',x=>x.heads[1].bestTenAfterFeeUsdcUnits='-2394553',x=>x.heads[0].bestThousandAfterReserveUsdcUnits='-9447369',x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.temporalDirectResearch);assert.throws(()=>validateResearchProgress(x));}
+ const missing=structuredClone(p);delete missing.temporalSpotResearch;assert.throws(()=>validateResearchProgress(missing));
+ assert.throws(()=>validateResearchProgress({...p,temporalDirectResearch:null}));
+});
+test('outer-head direct follow-up is independently dated and shows negative quote outcomes without rewriting spot bounds',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older={...await priorTemporalFixture(),temporalSpotResearch:temporalSpotFixture(),costCeilingResearch:costCeilingFixture()},p={...older,temporalDirectResearch:temporalDirectFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('temporal-direct-research').hidden,false);assert.equal($('temporal-spot-research').hidden,false);assert.equal($('temporal-cost-research').hidden,false);
+ assert.match($('temporal-direct-date').textContent,/04:32:03 UTC/);assert.match($('temporal-spot-date').textContent,/04:23:06 UTC/);
+ assert.equal($('temporal-spot-summary').textContent,'912 conditional rows · 821 nonpositive gross ceilings · 91 inconclusive');
+ assert.match($('temporal-spot-direct').textContent,/0 new direct quote calls in spot cohort/);
+ assert.equal($('temporal-direct-summary').textContent,'47 / 53 actual quotes · 6 unavailable');
+ assert.equal($('temporal-direct-exclusions').textContent,'555 conditionally excluded, not quoted · 304 prior middle-head rows unchanged');
+ assert.match($('temporal-direct-origin').textContent,/87 origin reads · 78 unique direct views · 67 cache hits · 60.154 s · min pace 526 ms ≥ 520 ms/);
+ assert.match($('temporal-direct-positive').textContent,/0 gross-positive · 0 after historical fee · 0 after assumed reserve · 0 bound violations among tested outcomes/);
+ assert.equal($('temporal-direct-earlier').textContent,'Block 77457375 · 27 / 33 quoted · 6 unavailable');
+ assert.equal($('temporal-direct-earlier-gross').textContent,'−0.000109 USDC / −8.89737 USDC');
+ assert.equal($('temporal-direct-later').textContent,'Block 77486951 · 20 / 20 quoted · 0 unavailable');
+ assert.equal($('temporal-direct-later-gross').textContent,'−2.389554 USDC / −905.981027 USDC');
+ assert.equal($('temporal-direct-net-ten').textContent,'−0.055109 USDC / −2.444554 USDC');
+ assert.equal($('temporal-direct-net-thousand').textContent,'−9.44737 USDC / −906.531027 USDC');
+ assert.match($('temporal-direct-costs').textContent,/Historical Aave fee reference 5 bps · assumed 0.05 USDC gas reserve/);
+ assert.match(html,/Direct quotes cover only selected inconclusive routes; conditional exclusions were not quoted/);
+ renderResearchProgress(older,root);assert.equal($('temporal-direct-research').hidden,true);assert.equal($('temporal-cost-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('temporal-direct-')&&!id.endsWith('-research')&&!id.endsWith('-title'))assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);assert.throws(()=>renderResearchProgress({...p,temporalDirectResearch:{...p.temporalDirectResearch,grossPositive:1}},root));
+ assert.equal($('temporal-direct-research').hidden,true);assert.equal($('temporal-direct-summary').textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);
+});

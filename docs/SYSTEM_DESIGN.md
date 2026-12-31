@@ -398,3 +398,12 @@ nor production admission. A predeclared candidate-selection policy preserves
 the full denominator and requires independent direct historical quote
 evidence before any hypothetical net result. The observed 51.786-second
 capture is not competitive on live 200 ms block cadence.
+
+The follow-up direct research cohort applies the frozen candidate policy
+to all 53 gross-positive inconclusive bound rows at the two new heads;
+87 actual origin reads with exact chained input/cache, canonical recheck
+and quoter fingerprints. Of these rows, 47 were directly quoted and six
+unavailable, none gross positive, and zero conditional bound violations.
+The 555 conditional exclusions and prior middle-head results remain
+separate. Do not promote an optimistic positive ceiling to a quote or
+economically actionable result. See V3_TEMPORAL_DIRECT_FOLLOWUP.md.

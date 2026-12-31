@@ -1519,3 +1519,40 @@ closures, existing Hardhat compile; **697 checks passed** (612 monitor,
 projection verifies the sealed archive scope and per-head source distinctions
 and independently recalculates all 912 ceilings. The 49 focused data/API/UI
 checks passed. No change to the archival 408-test label.
+
+### Exact direct follow-up of all new inconclusive ceilings
+
+The policy was frozen before observing new temporal spot values. A separate
+approved manifest enumerated every positive-inconclusive gross bound at
+the two new historical heads in chronological/principal/path order, 33 +20
+rows; no economics-selected subset, no re-quotation of the middle head.
+Actual 87/160 origin requests (9 fixed identity/header, 78 exact distinct
+quote keys; 67 cache hits), strict minimum observed 526 ms, 60.154 seconds.
+Both heads passed reconstructed canonical before/after and exact quoter
+runtime hash checks. 53 planned rows retained: 47 actual direct quotes,
+six unavailable from three unique clipped-price-limit leg keys; zero
+unattempted/incomplete/canonical-withheld. All 47 were gross negative
+and negative under the historical 5 bps fee and assumed $0.05 reserve
+scenario; zero conditional bound violations. The other 555 new-head
+rows are conditional exclusions, not actual quoted losses.
+
+The closest $10 direct return was a gross shortfall of $0.000109 at
+77,457,375, or $0.055109 estimated loss after the historical fee
+reference and assumed budget. The best $1,000 observed route at that
+head lost $8.897370 gross. At 77,486,951 the best $10 and $1,000 actual
+follow-ups lost $2.389554 and $905.981027 gross respectively. No fresh
+loan availability, measured gas, current quote or actual trade.
+The middle prior archive remains 288 quoted /16 unavailable, not new
+observations. See V3_TEMPORAL_DIRECT_FOLLOWUP.md and pinned offline
+replay (eight focused tests passed).
+
+Final integrated verification: 273 JS source/test syntax checks and five
+reviewed runtime boundaries, existing Hardhat compilation. **708 checks
+passed** (623 monitor, 69 local EVM, 16 legacy, zero fails/skips). The
+actual direct-follow-up data projection validates 59 pinned archives,
+independent raw journal, exact calldata and raw quote fields, same-route
+net assumptions and the full denominator. Owner-only research dashboard
+version 9, source 79bb0d066411c99ec40a1454c631b0b4af8fad26, actual desktop
+render checked; projection SHA
+3cb94736b21264667d726b5c7bed29e4b49b9acf10d9b8e321020922480e2b59.
+No live trading, funds or security release approval.

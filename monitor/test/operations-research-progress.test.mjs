@@ -279,3 +279,25 @@ test('historical cost scenarios preserve assumed reserve and fee-only denominato
  assert.equal(review.executable,false);
  assert.equal(review.metrics.realizedProfit,null);
 });
+test('temporal direct follow-up preserves two new-head quote outcomes and archived middle rows without double counting',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.temporalDirectResearch,{asOfUtc:'2026-12-31T04:32:03.583Z',historicalHeads:2,plannedFollowupRows:53,quotedRows:47,unavailableRows:6,conditionalExcludedRows:555,existingMiddleRows:304,originReads:87,quoteViews:78,cacheHits:67,
+  elapsedMs:60154,requiredPaceMs:520,minObservedPaceMs:526,grossPositive:0,feePositive:0,assumedReservePositive:0,boundViolations:0,loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',
+  heads:[{blockNumber:'77457375',plannedRows:33,quotedRows:27,unavailableRows:6,conditionalExcludedRows:271,bestTenGrossUsdcUnits:'-109',bestTenAfterFeeUsdcUnits:'-5109',bestTenAfterReserveUsdcUnits:'-55109',
+   bestThousandGrossUsdcUnits:'-8897370',bestThousandAfterFeeUsdcUnits:'-9397370',bestThousandAfterReserveUsdcUnits:'-9447370'},
+  {blockNumber:'77486951',plannedRows:20,quotedRows:20,unavailableRows:0,conditionalExcludedRows:284,bestTenGrossUsdcUnits:'-2389554',bestTenAfterFeeUsdcUnits:'-2394554',bestTenAfterReserveUsdcUnits:'-2444554',
+   bestThousandGrossUsdcUnits:'-905981027',bestThousandAfterFeeUsdcUnits:'-906481027',bestThousandAfterReserveUsdcUnits:'-906531027'}],
+  sourceStatus:'observed',currentVerified:false,executable:false});
+ assert.equal(r.temporalSpotResearch.asOfUtc,'2026-12-31T04:23:06.958Z');
+ assert.equal(r.temporalSpotResearch.newDirectQuoteCallsInSpotCohort,0);
+ assert.equal(r.temporalSpotResearch.conditionalRows,912);
+ assert.equal(r.costCeilingResearch.asOfUtc,'2026-12-31T04:24:00Z');
+ assert.equal(r.twelvePoolResearch.quotedRows,288);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/Conditional exclusions were not quoted and are not proven losses/);
+ assert.match(r.notice,/New-head loan availability and actual execution gas remain unknown/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
