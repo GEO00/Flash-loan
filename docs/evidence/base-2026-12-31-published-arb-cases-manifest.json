@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "profile": "base_published_arb_cases_v1",
+  "source": {
+    "witnessPath": "../docs/evidence/BASE_ARBITRAGE_CASE_SOURCE_REFERENCE.json",
+    "witnessSHA256": "a30fd1e37737558f45b47ee0ecf3ca6eebf31b830b6a4f5ca265254276383282",
+    "abiLayoutReferenceSHA256": {
+      "./v3-shock-receipt-transfer-parity.mjs": "6243f6edbd3084ac489c7d4d5572fae0298f6b5ea5f5865dbf588b4827c64c4e",
+      "./aero-token-pool-activity.mjs": "d07cf6aa3cadf3626a4ff0134176b53beb1302b343efad454ffd3e98e52e33e8",
+      "./hydrex-pool-activity.mjs": "f77a88e8ecba2b63e7528acdcde25723de9de0dc41b1d61c885f777fd4fffd63",
+      "./v4-event-decoder.mjs": "025a4f2ba22a2ff6da5538159fbf35084967b7d03d629dfc977b6fa6474175e0",
+      "../docs/V3_SHOCK_SOURCE_PROVENANCE.md": "8f7f080b9fa0d39ccf6dd303ea1deb5e04ed80bb0533e398187e179869ff864c"
+    },
+    "observerSHA256": "dfdaaef47df99f05ff20db0195fbbedb8013b74c56f39ab6584179c506e1171a",
+    "runnerSHA256": "c9f8891f80fe1fcaee0f66c6f9246c1c27c674e92b12915dbcd93c94435d3b2b"
+  },
+  "chainId": 8453,
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T10:40:00.000Z",
+  "endUtc": "2026-12-31T11:15:00.000Z",
+  "limits": {
+    "maxOriginReads": 45,
+    "paceMs": 545,
+    "minPaceMs": 535,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 180000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 50331648,
+    "maxJournalBytes": 25165824
+  },
+  "cases": [
+    {
+      "caseId": "aft2026-01",
+      "chainId": 8453,
+      "transactionHash": "0x1d93f62a009974da3ae575e7c623d88f09693b3e4e64ff0eabbac821f3fa091e",
+      "sourceSection": "2",
+      "sourceCitation": 1,
+      "sourceLabel": "Off-chain discovery example",
+      "sourceNote": "Route-committed direct execution example; not an independent receipt or all-in gain.",
+      "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+      "sourceExplorerLink": "https://basescan.org/tx/0x1d93f62a009974da3ae575e7c623d88f09693b3e4e64ff0eabbac821f3fa091e",
+      "individualReceiptVerified": false,
+      "netProfitVerified": false,
+      "groupId": "aft2026",
+      "publication": {
+        "title": "To Wait or To Probe: Arbitrage Competition on High-Throughput Blockchains",
+        "authors": [
+          "Fei Wu",
+          "Burak Öz"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2026.24",
+        "openFullText": "https://arxiv.org/html/2606.00720v2",
+        "fullTextVersion": "arXiv:2606.00720v2, 4 Aug 2026",
+        "referenceRepo": "https://github.com/M1kuW1ll/base_arb_competition/tree/ea76128dc4ca9147941aee9da352ac608ecc6a79",
+        "querySource": "https://github.com/M1kuW1ll/base_arb_competition/blob/ea76128dc4ca9147941aee9da352ac608ecc6a79/base_atomic_arbitrage.sql",
+        "querySourceSHA256": "6b78fd92567521b9ac4557558e0da63d694f174cb4daa056283804f0e78c83bb"
+      }
+    },
+    {
+      "caseId": "aft2026-02",
+      "chainId": 8453,
+      "transactionHash": "0x47a91fe3b9c31818f6c7f6699f6675297a8b926af48084e0c17cf8504a44df14",
+      "sourceSection": "2",
+      "sourceCitation": 2,
+      "sourceLabel": "Confined evaluation example",
+      "sourceNote": "Route-local evaluation example; authors note interpretation ambiguity.",
+      "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+      "sourceExplorerLink": "https://basescan.org/tx/0x47a91fe3b9c31818f6c7f6699f6675297a8b926af48084e0c17cf8504a44df14",
+      "individualReceiptVerified": false,
+      "netProfitVerified": false,
+      "groupId": "aft2026",
+      "publication": {
+        "title": "To Wait or To Probe: Arbitrage Competition on High-Throughput Blockchains",
+        "authors": [
+          "Fei Wu",
+          "Burak Öz"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2026.24",
+        "openFullText": "https://arxiv.org/html/2606.00720v2",
+        "fullTextVersion": "arXiv:2606.00720v2, 4 Aug 2026",
+        "referenceRepo": "https://github.com/M1kuW1ll/base_arb_competition/tree/ea76128dc4ca9147941aee9da352ac608ecc6a79",
+        "querySource": "https://github.com/M1kuW1ll/base_arb_competition/blob/ea76128dc4ca9147941aee9da352ac608ecc6a79/base_atomic_arbitrage.sql",
+        "querySourceSHA256": "6b78fd92567521b9ac4557558e0da63d694f174cb4daa056283804f0e78c83bb"
+      }
+    },
+    {
+      "caseId": "aft2026-03",
+      "chainId": 8453,
+      "transactionHash": "0xc020e534c39e203e9f3a42ea5f89ca023e486c38e15ca55e2a183ead1f4c885d",
+      "sourceSection": "2",
+      "sourceCitation": 3,
+      "sourceLabel": "Broad discovery example",
+      "sourceNote": "Architecture classification illustration; no receipt or gain inference.",
+      "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+      "sourceExplorerLink": "https://basescan.org/tx/0xc020e534c39e203e9f3a42ea5f89ca023e486c38e15ca55e2a183ead1f4c885d",
+      "individualReceiptVerified": false,
+      "netProfitVerified": false,
+      "groupId": "aft2026",
+      "publication": {
+        "title": "To Wait or To Probe: Arbitrage Competition on High-Throughput Blockchains",
+        "authors": [
+          "Fei Wu",
+          "Burak Öz"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2026.24",
+        "openFullText": "https://arxiv.org/html/2606.00720v2",
+        "fullTextVersion": "arXiv:2606.00720v2, 4 Aug 2026",
+        "referenceRepo": "https://github.com/M1kuW1ll/base_arb_competition/tree/ea76128dc4ca9147941aee9da352ac608ecc6a79",
+        "querySource": "https://github.com/M1kuW1ll/base_arb_competition/blob/ea76128dc4ca9147941aee9da352ac608ecc6a79/base_atomic_arbitrage.sql",
+        "querySourceSHA256": "6b78fd92567521b9ac4557558e0da63d694f174cb4daa056283804f0e78c83bb"
+      }
+    },
+    {
+      "caseId": "aft2026-04",
+      "chainId": 8453,
+      "transactionHash": "0x2edd5bba978fbc4ded358f6f54f20643389c2dd02fd389ba55d06ab98e5ce358",
+      "sourceSection": "2",
+      "sourceCitation": 4,
+      "sourceLabel": "Balance-read example",
+      "sourceNote": "Example of observed pool-state access category; no outcome asserted.",
+      "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+      "sourceExplorerLink": "https://basescan.org/tx/0x2edd5bba978fbc4ded358f6f54f20643389c2dd02fd389ba55d06ab98e5ce358",
+      "individualReceiptVerified": false,
+      "netProfitVerified": false,
+      "groupId": "aft2026",
+      "publication": {
+        "title": "To Wait or To Probe: Arbitrage Competition on High-Throughput Blockchains",
+        "authors": [
+          "Fei Wu",
+          "Burak Öz"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2026.24",
+        "openFullText": "https://arxiv.org/html/2606.00720v2",
+        "fullTextVersion": "arXiv:2606.00720v2, 4 Aug 2026",
+        "referenceRepo": "https://github.com/M1kuW1ll/base_arb_competition/tree/ea76128dc4ca9147941aee9da352ac608ecc6a79",
+        "querySource": "https://github.com/M1kuW1ll/base_arb_competition/blob/ea76128dc4ca9147941aee9da352ac608ecc6a79/base_atomic_arbitrage.sql",
+        "querySourceSHA256": "6b78fd92567521b9ac4557558e0da63d694f174cb4daa056283804f0e78c83bb"
+      }
+    },
+    {
+      "caseId": "aft2026-05",
+      "chainId": 8453,
+      "transactionHash": "0x2ec4dbff9f3dd9f62ae648e32c49300283f742ef993b984fe2a92ec84ea24a22",
+      "sourceSection": "2",
+      "sourceCitation": 5,
+      "sourceLabel": "Quote helper example",
+      "sourceNote": "Example of an observed quote-helper category; no outcome asserted.",
+      "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+      "sourceExplorerLink": "https://basescan.org/tx/0x2ec4dbff9f3dd9f62ae648e32c49300283f742ef993b984fe2a92ec84ea24a22",
+      "individualReceiptVerified": false,
+      "netProfitVerified": false,
+      "groupId": "aft2026",
+      "publication": {
+        "title": "To Wait or To Probe: Arbitrage Competition on High-Throughput Blockchains",
+        "authors": [
+          "Fei Wu",
+          "Burak Öz"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2026.24",
+        "openFullText": "https://arxiv.org/html/2606.00720v2",
+        "fullTextVersion": "arXiv:2606.00720v2, 4 Aug 2026",
+        "referenceRepo": "https://github.com/M1kuW1ll/base_arb_competition/tree/ea76128dc4ca9147941aee9da352ac608ecc6a79",
+        "querySource": "https://github.com/M1kuW1ll/base_arb_competition/blob/ea76128dc4ca9147941aee9da352ac608ecc6a79/base_atomic_arbitrage.sql",
+        "querySourceSHA256": "6b78fd92567521b9ac4557558e0da63d694f174cb4daa056283804f0e78c83bb"
+      }
+    },
+    {
+      "caseId": "aft2026-06",
+      "chainId": 8453,
+      "transactionHash": "0x11d2d594b738959a7be3ddb8bbc00f302e8d1414448c9821ed0e6e212e71e1dd",
+      "sourceSection": "2",
+      "sourceCitation": 6,
+      "sourceLabel": "State-view helper example",
+      "sourceNote": "Example of a state-view helper category; no outcome asserted.",
+      "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+      "sourceExplorerLink": "https://basescan.org/tx/0x11d2d594b738959a7be3ddb8bbc00f302e8d1414448c9821ed0e6e212e71e1dd",
+      "individualReceiptVerified": false,
+      "netProfitVerified": false,
+      "groupId": "aft2026",
+      "publication": {
+        "title": "To Wait or To Probe: Arbitrage Competition on High-Throughput Blockchains",
+        "authors": [
+          "Fei Wu",
+          "Burak Öz"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2026.24",
+        "openFullText": "https://arxiv.org/html/2606.00720v2",
+        "fullTextVersion": "arXiv:2606.00720v2, 4 Aug 2026",
+        "referenceRepo": "https://github.com/M1kuW1ll/base_arb_competition/tree/ea76128dc4ca9147941aee9da352ac608ecc6a79",
+        "querySource": "https://github.com/M1kuW1ll/base_arb_competition/blob/ea76128dc4ca9147941aee9da352ac608ecc6a79/base_atomic_arbitrage.sql",
+        "querySourceSHA256": "6b78fd92567521b9ac4557558e0da63d694f174cb4daa056283804f0e78c83bb"
+      }
+    },
+    {
+      "caseId": "aft2026-07",
+      "chainId": 8453,
+      "transactionHash": "0xe97cd4871c8c0707ef38fe092db088daf035ce464865a5637b65bb63b3ebd7f2",
+      "sourceSection": "4.2",
+      "sourceCitation": 11,
+      "sourceLabel": "Excluded aggregator false-positive control",
+      "sourceNote": "Authors excluded this aggregator-mediated closed token loop from their architecture sample as a misleading cyclic pattern.",
+      "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+      "sourceExplorerLink": "https://basescan.org/tx/0xe97cd4871c8c0707ef38fe092db088daf035ce464865a5637b65bb63b3ebd7f2",
+      "individualReceiptVerified": false,
+      "netProfitVerified": false,
+      "groupId": "aft2026",
+      "publication": {
+        "title": "To Wait or To Probe: Arbitrage Competition on High-Throughput Blockchains",
+        "authors": [
+          "Fei Wu",
+          "Burak Öz"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2026.24",
+        "openFullText": "https://arxiv.org/html/2606.00720v2",
+        "fullTextVersion": "arXiv:2606.00720v2, 4 Aug 2026",
+        "referenceRepo": "https://github.com/M1kuW1ll/base_arb_competition/tree/ea76128dc4ca9147941aee9da352ac608ecc6a79",
+        "querySource": "https://github.com/M1kuW1ll/base_arb_competition/blob/ea76128dc4ca9147941aee9da352ac608ecc6a79/base_atomic_arbitrage.sql",
+        "querySourceSHA256": "6b78fd92567521b9ac4557558e0da63d694f174cb4daa056283804f0e78c83bb"
+      }
+    },
+    {
+      "caseId": "aft2026-08",
+      "chainId": 8453,
+      "transactionHash": "0x05d5aeccc0ecc11013b62481ea92f47213c200e9ec6bad0c72598d306be40526",
+      "sourceSection": "5.1",
+      "sourceCitation": 12,
+      "sourceLabel": "Flash-loan example",
+      "sourceNote": "Cited as an example of more complex route-committed transactions using flash loans; no independent proof of net.",
+      "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+      "sourceExplorerLink": "https://basescan.org/tx/0x05d5aeccc0ecc11013b62481ea92f47213c200e9ec6bad0c72598d306be40526",
+      "individualReceiptVerified": false,
+      "netProfitVerified": false,
+      "groupId": "aft2026",
+      "publication": {
+        "title": "To Wait or To Probe: Arbitrage Competition on High-Throughput Blockchains",
+        "authors": [
+          "Fei Wu",
+          "Burak Öz"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2026.24",
+        "openFullText": "https://arxiv.org/html/2606.00720v2",
+        "fullTextVersion": "arXiv:2606.00720v2, 4 Aug 2026",
+        "referenceRepo": "https://github.com/M1kuW1ll/base_arb_competition/tree/ea76128dc4ca9147941aee9da352ac608ecc6a79",
+        "querySource": "https://github.com/M1kuW1ll/base_arb_competition/blob/ea76128dc4ca9147941aee9da352ac608ecc6a79/base_atomic_arbitrage.sql",
+        "querySourceSHA256": "6b78fd92567521b9ac4557558e0da63d694f174cb4daa056283804f0e78c83bb"
+      }
+    },
+    {
+      "caseId": "aft2026-09",
+      "chainId": 8453,
+      "transactionHash": "0x009f0869c035769e1eee4ff1651e1949ec6f2054cae7866c916a417a0d407d17",
+      "sourceSection": "5.1",
+      "sourceCitation": 13,
+      "sourceLabel": "V4 cyclic route example",
+      "sourceNote": "Authors describe a three-pool ETH/USDT/USDC/ETH sequence, illustrating a limitation of address-based classification; no all-in gain established.",
+      "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+      "sourceExplorerLink": "https://basescan.org/tx/0x009f0869c035769e1eee4ff1651e1949ec6f2054cae7866c916a417a0d407d17",
+      "individualReceiptVerified": false,
+      "netProfitVerified": false,
+      "groupId": "aft2026",
+      "publication": {
+        "title": "To Wait or To Probe: Arbitrage Competition on High-Throughput Blockchains",
+        "authors": [
+          "Fei Wu",
+          "Burak Öz"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2026.24",
+        "openFullText": "https://arxiv.org/html/2606.00720v2",
+        "fullTextVersion": "arXiv:2606.00720v2, 4 Aug 2026",
+        "referenceRepo": "https://github.com/M1kuW1ll/base_arb_competition/tree/ea76128dc4ca9147941aee9da352ac608ecc6a79",
+        "querySource": "https://github.com/M1kuW1ll/base_arb_competition/blob/ea76128dc4ca9147941aee9da352ac608ecc6a79/base_atomic_arbitrage.sql",
+        "querySourceSHA256": "6b78fd92567521b9ac4557558e0da63d694f174cb4daa056283804f0e78c83bb"
+      }
+    },
+    {
+      "caseId": "aft2025-01",
+      "chainId": 8453,
+      "transactionHash": "0x1d977d6867e2868b518a10803d64b414e428bd8e639d3c5054b2529cb55d18cb",
+      "sourceSection": "3, Case Study",
+      "sourceCitation": "Tx_A",
+      "sourceLabel": "Matched no-swaps control",
+      "sourceNote": "Authors report no token swaps; independently test receipt and logs.",
+      "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+      "sourceExplorerLink": "https://basescan.org/tx/0x1d977d6867e2868b518a10803d64b414e428bd8e639d3c5054b2529cb55d18cb",
+      "individualReceiptVerified": false,
+      "netProfitVerified": false,
+      "groupId": "aft2025",
+      "publication": {
+        "title": "Optimistic MEV in Ethereum Layer 2s: Why Blockspace Is Always in Demand",
+        "authors": [
+          "Ozan Solmaz",
+          "Lioba Heimbach",
+          "Yann Vonlanthen",
+          "Roger Wattenhofer"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2025.28",
+        "openFullText": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/html/LIPIcs.AFT.2025.28/LIPIcs.AFT.2025.28.html",
+        "publicationDate": "2025-10-06",
+        "referenceRepo": "https://github.com/kingbaldwin-iv/Optimistic-MEV/tree/a289b85f56a3292eee8afec4037c512b34edbf01"
+      }
+    },
+    {
+      "caseId": "aft2025-02",
+      "chainId": 8453,
+      "transactionHash": "0xb67825a6fa60e4bd9892076ead93c41f631460a53b8219036a5ace051f139bd7",
+      "sourceSection": "3, Case Study",
+      "sourceCitation": "Tx_B",
+      "sourceLabel": "Matched reported gross gain example",
+      "sourceNote": "Authors report a two-swap WETH/TYBG/WETH cycle with gain. All-in gas, loan premium and other balance flows not independently established.",
+      "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+      "sourceExplorerLink": "https://basescan.org/tx/0xb67825a6fa60e4bd9892076ead93c41f631460a53b8219036a5ace051f139bd7",
+      "individualReceiptVerified": false,
+      "netProfitVerified": false,
+      "groupId": "aft2025",
+      "publication": {
+        "title": "Optimistic MEV in Ethereum Layer 2s: Why Blockspace Is Always in Demand",
+        "authors": [
+          "Ozan Solmaz",
+          "Lioba Heimbach",
+          "Yann Vonlanthen",
+          "Roger Wattenhofer"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2025.28",
+        "openFullText": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/html/LIPIcs.AFT.2025.28/LIPIcs.AFT.2025.28.html",
+        "publicationDate": "2025-10-06",
+        "referenceRepo": "https://github.com/kingbaldwin-iv/Optimistic-MEV/tree/a289b85f56a3292eee8afec4037c512b34edbf01"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "tx",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x1d93f62a009974da3ae575e7c623d88f09693b3e4e64ff0eabbac821f3fa091e"
+      ]
+    },
+    {
+      "id": 3,
+      "role": "receipt",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x1d93f62a009974da3ae575e7c623d88f09693b3e4e64ff0eabbac821f3fa091e"
+      ]
+    },
+    {
+      "id": 4,
+      "role": "tx",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x47a91fe3b9c31818f6c7f6699f6675297a8b926af48084e0c17cf8504a44df14"
+      ]
+    },
+    {
+      "id": 5,
+      "role": "receipt",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x47a91fe3b9c31818f6c7f6699f6675297a8b926af48084e0c17cf8504a44df14"
+      ]
+    },
+    {
+      "id": 6,
+      "role": "tx",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0xc020e534c39e203e9f3a42ea5f89ca023e486c38e15ca55e2a183ead1f4c885d"
+      ]
+    },
+    {
+      "id": 7,
+      "role": "receipt",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0xc020e534c39e203e9f3a42ea5f89ca023e486c38e15ca55e2a183ead1f4c885d"
+      ]
+    },
+    {
+      "id": 8,
+      "role": "tx",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x2edd5bba978fbc4ded358f6f54f20643389c2dd02fd389ba55d06ab98e5ce358"
+      ]
+    },
+    {
+      "id": 9,
+      "role": "receipt",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x2edd5bba978fbc4ded358f6f54f20643389c2dd02fd389ba55d06ab98e5ce358"
+      ]
+    },
+    {
+      "id": 10,
+      "role": "tx",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x2ec4dbff9f3dd9f62ae648e32c49300283f742ef993b984fe2a92ec84ea24a22"
+      ]
+    },
+    {
+      "id": 11,
+      "role": "receipt",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x2ec4dbff9f3dd9f62ae648e32c49300283f742ef993b984fe2a92ec84ea24a22"
+      ]
+    },
+    {
+      "id": 12,
+      "role": "tx",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x11d2d594b738959a7be3ddb8bbc00f302e8d1414448c9821ed0e6e212e71e1dd"
+      ]
+    },
+    {
+      "id": 13,
+      "role": "receipt",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x11d2d594b738959a7be3ddb8bbc00f302e8d1414448c9821ed0e6e212e71e1dd"
+      ]
+    },
+    {
+      "id": 14,
+      "role": "tx",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0xe97cd4871c8c0707ef38fe092db088daf035ce464865a5637b65bb63b3ebd7f2"
+      ]
+    },
+    {
+      "id": 15,
+      "role": "receipt",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0xe97cd4871c8c0707ef38fe092db088daf035ce464865a5637b65bb63b3ebd7f2"
+      ]
+    },
+    {
+      "id": 16,
+      "role": "tx",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x05d5aeccc0ecc11013b62481ea92f47213c200e9ec6bad0c72598d306be40526"
+      ]
+    },
+    {
+      "id": 17,
+      "role": "receipt",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x05d5aeccc0ecc11013b62481ea92f47213c200e9ec6bad0c72598d306be40526"
+      ]
+    },
+    {
+      "id": 18,
+      "role": "tx",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x009f0869c035769e1eee4ff1651e1949ec6f2054cae7866c916a417a0d407d17"
+      ]
+    },
+    {
+      "id": 19,
+      "role": "receipt",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x009f0869c035769e1eee4ff1651e1949ec6f2054cae7866c916a417a0d407d17"
+      ]
+    },
+    {
+      "id": 20,
+      "role": "tx",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x1d977d6867e2868b518a10803d64b414e428bd8e639d3c5054b2529cb55d18cb"
+      ]
+    },
+    {
+      "id": 21,
+      "role": "receipt",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x1d977d6867e2868b518a10803d64b414e428bd8e639d3c5054b2529cb55d18cb"
+      ]
+    },
+    {
+      "id": 22,
+      "role": "tx",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0xb67825a6fa60e4bd9892076ead93c41f631460a53b8219036a5ace051f139bd7"
+      ]
+    },
+    {
+      "id": 23,
+      "role": "receipt",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0xb67825a6fa60e4bd9892076ead93c41f631460a53b8219036a5ace051f139bd7"
+      ]
+    }
+  ],
+  "dynamicHeaderRule": "After all 11 exact pairs reconcile, first-occurrence unique block numbers, all header_pre then all header_post; exact reconstructed hashes from tx+receipt pairs required; no additional query.",
+  "policy": "Preserve citation labels separately from raw logs. Signature/layout interpretation only; no protocol identity, token behavior, settlement, ownership, fee prediction, net profit or execution. Entire public projection withheld absent all terminal headers.",
+  "providerCompletenessProven": false,
+  "headerConsensusIndependentlyVerified": false,
+  "transactionTrieInclusionIndependentlyVerified": false,
+  "receiptTrieInclusionIndependentlyVerified": false,
+  "sourceBytecodeEquivalence": false,
+  "tokenBehaviorVerified": false,
+  "tokenSettlementProven": false,
+  "accountOwnershipInferred": false,
+  "authorLabelsIndependentlyValidated": false,
+  "actualProfitDetermined": false,
+  "allInCostDetermined": false,
+  "netProfitDetermined": false,
+  "quoteAttempted": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

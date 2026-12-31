@@ -1,0 +1,14 @@
+# Published Base cases: actual receipt calibration (2026-12-31)
+
+Read-only archive research. Fixed citation-order corpus: nine examples from [AFT 2026](https://doi.org/10.4230/LIPIcs.AFT.2026.24) and the matched control/example from [AFT 2025](https://doi.org/10.4230/LIPIcs.AFT.2025.28). These selected published cases are not a representative performance sample. Source reference and exact frozen request manifest are in evidence/.
+
+Actual acquisition 10:40:07.246–10:40:41.415 UTC: 45/45 requests, 11 transaction/receipt pairs status 1, 11 unique pre/post reconstructed headers, no quote/state/execution requests. Independent offline replay confirmed all four compressed/raw digest pins, same block hashes and 69 total emitted logs (counts 7,8,12,0,8,0,7,14,3,0,10, in citation order). This is provider-observed evidence, not an independent receipt trie proof. The excluded aggregator control emitted one V2-layout swap, three transfer layouts and three unknown logs; a swap signature alone is not an arbitrage classifier.
+
+## Matched historical case
+- The two AFT 2025 examples share outer recipient but different outer senders. Tx_A emitted zero logs; Tx_B emitted ten. The latter was author-labeled as an example with gross gain.
+- The WETH-address transfer layouts in Tx_B record 25814544473126383 units sent and 25847881311020407 received at the same intermediate address, neither outer party. Difference 33336837894024 units (approximately 0.12914% of emitted input). A further unclassified event at that address has a matching raw word. This does not prove token balance changes, ownership, payer identity, causality, or settlement.
+- Observed outer execution fee product 3250396396272 wei; L1 fee 93489406757 wei; operator fee fields absent. Subset 3343885803029 wei. Difference minus this subset is arithmetic only (29992952090995 units), not independently established all-in profit.
+- No actual trade by this project, no current opportunity, no executable candidate. Historical token/venue semantics, caller context, prior intra-block state, gas payer, and complete settlement remain unverified. Static source research identifies possible legacy Aerodrome and Sushi V2 pool addresses; deterministic static address matches do not establish historical runtime identity. Custom intermediate token transfer behavior (mutable fees and other conditions) blocks ordinary two-leg quote assumptions.
+
+## Reproduce without network
+`node monitor/published-case-calibration.mjs` and `node --test monitor/test/base-published-arb-cases*.test.mjs monitor/test/published-case-calibration.test.mjs`. 18 focused tests passed; independent review independently replayed actual receipts. Previous integrated 1306 passing checks remain a separate earlier baseline, not a new count. The raw journal and result are gzip archives with exact raw SHA256; raw journal duplicate is not committed. No wallet, signing, sending or state-changing call used.

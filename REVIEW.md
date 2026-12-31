@@ -2348,3 +2348,6 @@ check milestone is unchanged; no new full-suite total claimed for
 this standalone additive follow-up. Future predeclared historical
 observed arbitrage exemplars may provide a more useful market/path
 selection baseline than repeatedly sampling small marginal spreads.
+
+### Published-case calibration (2026-12-31)
+See [actual receipt calibration](docs/PUBLISHED_BASE_CASES_ACTUAL.md): 45/45 actual historical reads, 11 published receipts, 18 focused tests; a matched example contains positive raw WETH transfer difference, not verified net profit. Ordinary quote admission remains blocked by historical identity/token behavior; live execution disabled.

@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "academic_public_source_fixed_historical_case_ids",
+  "sourceReviewedDateUTC": "2026-12-31",
+  "chainId": 8453,
+  "scope": "Static publication citation witnesses only; no market, explorer transaction, RPC, trace or wallet queries. Authors\u2019 research cases are not a representative or random sample. No market hit rate, exact profit, strategy reconstruction or current opportunity follows. All eleven distinct cases fixed in publication citation order before any independent verification.",
+  "groups": [
+    {
+      "groupId": "aft2026",
+      "publication": {
+        "title": "To Wait or To Probe: Arbitrage Competition on High-Throughput Blockchains",
+        "authors": [
+          "Fei Wu",
+          "Burak \u00d6z"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2026.24",
+        "openFullText": "https://arxiv.org/html/2606.00720v2",
+        "fullTextVersion": "arXiv:2606.00720v2, 4 Aug 2026",
+        "referenceRepo": "https://github.com/M1kuW1ll/base_arb_competition/tree/ea76128dc4ca9147941aee9da352ac608ecc6a79",
+        "querySource": "https://github.com/M1kuW1ll/base_arb_competition/blob/ea76128dc4ca9147941aee9da352ac608ecc6a79/base_atomic_arbitrage.sql",
+        "querySourceSHA256": "6b78fd92567521b9ac4557558e0da63d694f174cb4daa056283804f0e78c83bb"
+      },
+      "studyCoverage": {
+        "chain": "Base",
+        "periodStart": "2025-06-01",
+        "periodEndInclusive": "2026-02-28",
+        "reportedCyclicArbitrageTransactions": 21374434,
+        "reportedUniqueBotAddresses": 4365,
+        "reportedTraceSample": 359752,
+        "repoAvailability": "Public source repository contains four SQL files and one classifier script, no released transaction rows."
+      },
+      "method": "Section 4.1: Dune-derived cyclic route candidates, ordered token paths; published SQL checks closed sequence and positive remaining nonzero token balance map after swap amounts. Query reports hashes, timing, route, hop count, volume, first pool, token balance and execution gas fields. The SQL is not a complete realized net-gain calculation; it does not reconcile all balance transfers, financing costs, L1 data/operator fees or custody. Section 4.2 traces classify pre-execution behavior; authors exclude false positive aggregator closed loops, caution route-local evaluation is ambiguous, singleton managers may hide venues, and capped transaction sampling can miss exceptional cases. No trace classifier or data query executed here.",
+      "cases": [
+        {
+          "caseId": "aft2026-01",
+          "chainId": 8453,
+          "transactionHash": "0x1d93f62a009974da3ae575e7c623d88f09693b3e4e64ff0eabbac821f3fa091e",
+          "sourceSection": "2",
+          "sourceCitation": 1,
+          "sourceLabel": "Off-chain discovery example",
+          "sourceNote": "Route-committed direct execution example; not an independent receipt or all-in gain.",
+          "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+          "sourceExplorerLink": "https://basescan.org/tx/0x1d93f62a009974da3ae575e7c623d88f09693b3e4e64ff0eabbac821f3fa091e",
+          "individualReceiptVerified": false,
+          "netProfitVerified": false
+        },
+        {
+          "caseId": "aft2026-02",
+          "chainId": 8453,
+          "transactionHash": "0x47a91fe3b9c31818f6c7f6699f6675297a8b926af48084e0c17cf8504a44df14",
+          "sourceSection": "2",
+          "sourceCitation": 2,
+          "sourceLabel": "Confined evaluation example",
+          "sourceNote": "Route-local evaluation example; authors note interpretation ambiguity.",
+          "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+          "sourceExplorerLink": "https://basescan.org/tx/0x47a91fe3b9c31818f6c7f6699f6675297a8b926af48084e0c17cf8504a44df14",
+          "individualReceiptVerified": false,
+          "netProfitVerified": false
+        },
+        {
+          "caseId": "aft2026-03",
+          "chainId": 8453,
+          "transactionHash": "0xc020e534c39e203e9f3a42ea5f89ca023e486c38e15ca55e2a183ead1f4c885d",
+          "sourceSection": "2",
+          "sourceCitation": 3,
+          "sourceLabel": "Broad discovery example",
+          "sourceNote": "Architecture classification illustration; no receipt or gain inference.",
+          "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+          "sourceExplorerLink": "https://basescan.org/tx/0xc020e534c39e203e9f3a42ea5f89ca023e486c38e15ca55e2a183ead1f4c885d",
+          "individualReceiptVerified": false,
+          "netProfitVerified": false
+        },
+        {
+          "caseId": "aft2026-04",
+          "chainId": 8453,
+          "transactionHash": "0x2edd5bba978fbc4ded358f6f54f20643389c2dd02fd389ba55d06ab98e5ce358",
+          "sourceSection": "2",
+          "sourceCitation": 4,
+          "sourceLabel": "Balance-read example",
+          "sourceNote": "Example of observed pool-state access category; no outcome asserted.",
+          "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+          "sourceExplorerLink": "https://basescan.org/tx/0x2edd5bba978fbc4ded358f6f54f20643389c2dd02fd389ba55d06ab98e5ce358",
+          "individualReceiptVerified": false,
+          "netProfitVerified": false
+        },
+        {
+          "caseId": "aft2026-05",
+          "chainId": 8453,
+          "transactionHash": "0x2ec4dbff9f3dd9f62ae648e32c49300283f742ef993b984fe2a92ec84ea24a22",
+          "sourceSection": "2",
+          "sourceCitation": 5,
+          "sourceLabel": "Quote helper example",
+          "sourceNote": "Example of an observed quote-helper category; no outcome asserted.",
+          "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+          "sourceExplorerLink": "https://basescan.org/tx/0x2ec4dbff9f3dd9f62ae648e32c49300283f742ef993b984fe2a92ec84ea24a22",
+          "individualReceiptVerified": false,
+          "netProfitVerified": false
+        },
+        {
+          "caseId": "aft2026-06",
+          "chainId": 8453,
+          "transactionHash": "0x11d2d594b738959a7be3ddb8bbc00f302e8d1414448c9821ed0e6e212e71e1dd",
+          "sourceSection": "2",
+          "sourceCitation": 6,
+          "sourceLabel": "State-view helper example",
+          "sourceNote": "Example of a state-view helper category; no outcome asserted.",
+          "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+          "sourceExplorerLink": "https://basescan.org/tx/0x11d2d594b738959a7be3ddb8bbc00f302e8d1414448c9821ed0e6e212e71e1dd",
+          "individualReceiptVerified": false,
+          "netProfitVerified": false
+        },
+        {
+          "caseId": "aft2026-07",
+          "chainId": 8453,
+          "transactionHash": "0xe97cd4871c8c0707ef38fe092db088daf035ce464865a5637b65bb63b3ebd7f2",
+          "sourceSection": "4.2",
+          "sourceCitation": 11,
+          "sourceLabel": "Excluded aggregator false-positive control",
+          "sourceNote": "Authors excluded this aggregator-mediated closed token loop from their architecture sample as a misleading cyclic pattern.",
+          "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+          "sourceExplorerLink": "https://basescan.org/tx/0xe97cd4871c8c0707ef38fe092db088daf035ce464865a5637b65bb63b3ebd7f2",
+          "individualReceiptVerified": false,
+          "netProfitVerified": false
+        },
+        {
+          "caseId": "aft2026-08",
+          "chainId": 8453,
+          "transactionHash": "0x05d5aeccc0ecc11013b62481ea92f47213c200e9ec6bad0c72598d306be40526",
+          "sourceSection": "5.1",
+          "sourceCitation": 12,
+          "sourceLabel": "Flash-loan example",
+          "sourceNote": "Cited as an example of more complex route-committed transactions using flash loans; no independent proof of net.",
+          "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+          "sourceExplorerLink": "https://basescan.org/tx/0x05d5aeccc0ecc11013b62481ea92f47213c200e9ec6bad0c72598d306be40526",
+          "individualReceiptVerified": false,
+          "netProfitVerified": false
+        },
+        {
+          "caseId": "aft2026-09",
+          "chainId": 8453,
+          "transactionHash": "0x009f0869c035769e1eee4ff1651e1949ec6f2054cae7866c916a417a0d407d17",
+          "sourceSection": "5.1",
+          "sourceCitation": 13,
+          "sourceLabel": "V4 cyclic route example",
+          "sourceNote": "Authors describe a three-pool ETH/USDT/USDC/ETH sequence, illustrating a limitation of address-based classification; no all-in gain established.",
+          "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+          "sourceExplorerLink": "https://basescan.org/tx/0x009f0869c035769e1eee4ff1651e1949ec6f2054cae7866c916a417a0d407d17",
+          "individualReceiptVerified": false,
+          "netProfitVerified": false
+        }
+      ]
+    },
+    {
+      "groupId": "aft2025",
+      "publication": {
+        "title": "Optimistic MEV in Ethereum Layer 2s: Why Blockspace Is Always in Demand",
+        "authors": [
+          "Ozan Solmaz",
+          "Lioba Heimbach",
+          "Yann Vonlanthen",
+          "Roger Wattenhofer"
+        ],
+        "conferenceDOI": "https://doi.org/10.4230/LIPIcs.AFT.2025.28",
+        "openFullText": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/html/LIPIcs.AFT.2025.28/LIPIcs.AFT.2025.28.html",
+        "publicationDate": "2025-10-06",
+        "referenceRepo": "https://github.com/kingbaldwin-iv/Optimistic-MEV/tree/a289b85f56a3292eee8afec4037c512b34edbf01"
+      },
+      "studyCoverage": {
+        "chains": [
+          "Ethereum",
+          "Arbitrum",
+          "Base",
+          "Optimism"
+        ],
+        "periodStart": "2023-08",
+        "periodEnd": "2025-05",
+        "releaseDescription": "Classification output is the validated cyclic-arbitrage contracts, not a full transaction-ID release."
+      },
+      "method": "Section 3 matched case study: two Base transactions interacting with same contract; authors report one no-swap outcome and one gross WETH gain. Section 4 separates candidate contract classification (closed swap sequence, positive token gain, router filtering) from transaction trade/interaction/residual and receipt success/revert. A success or contract label does not establish realized net profit.",
+      "cases": [
+        {
+          "caseId": "aft2025-01",
+          "chainId": 8453,
+          "transactionHash": "0x1d977d6867e2868b518a10803d64b414e428bd8e639d3c5054b2529cb55d18cb",
+          "sourceSection": "3, Case Study",
+          "sourceCitation": "Tx_A",
+          "sourceLabel": "Matched no-swaps control",
+          "sourceNote": "Authors report no token swaps; independently test receipt and logs.",
+          "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+          "sourceExplorerLink": "https://basescan.org/tx/0x1d977d6867e2868b518a10803d64b414e428bd8e639d3c5054b2529cb55d18cb",
+          "individualReceiptVerified": false,
+          "netProfitVerified": false
+        },
+        {
+          "caseId": "aft2025-02",
+          "chainId": 8453,
+          "transactionHash": "0xb67825a6fa60e4bd9892076ead93c41f631460a53b8219036a5ace051f139bd7",
+          "sourceSection": "3, Case Study",
+          "sourceCitation": "Tx_B",
+          "sourceLabel": "Matched reported gross gain example",
+          "sourceNote": "Authors report a two-swap WETH/TYBG/WETH cycle with gain. All-in gas, loan premium and other balance flows not independently established.",
+          "validationStatus": "published_historical_example_unverified_by_MOTUS_or_Flash-loan",
+          "sourceExplorerLink": "https://basescan.org/tx/0xb67825a6fa60e4bd9892076ead93c41f631460a53b8219036a5ace051f139bd7",
+          "individualReceiptVerified": false,
+          "netProfitVerified": false
+        }
+      ]
+    }
+  ],
+  "prospectiveValidation": {
+    "selection": "All 9 AFT2026 citations (including excluded aggregator) then both AFT2025 paired examples; preserve 11 denominator, no dollar-profit selection. No substitute when missing or invalid.",
+    "initialMaximumOriginReads": 45,
+    "readPlan": "One chainId, exactly two reads per case (eth_getTransactionByHash and eth_getTransactionReceipt), up to 11 exact unique full-header reads at receipt block numbers and up to 11 terminal header rechecks (max 45). Bind tx and receipt hashes/number/index/status, canonical raw logs and explicit unknowns. Retain first and repeated blocks, count unavailable separately; no header consensus/proof completeness claim.",
+    "interpretation": "A route-like receipt is not proof of net gain. Only separate source-verified token/venue decoding and same-transaction complete participant token/native balance conservation, actual loan premium and all L2/L1/operator costs, no unknown external flows, can qualify an independently evidenced gross/net result. No actor profiling, transaction replay for execution, signing or live trading."
+  }
+}
