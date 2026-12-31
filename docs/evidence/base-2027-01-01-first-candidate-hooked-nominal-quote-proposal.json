@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "profile": "first_candidate_hooked_nominal_quote_plan_v1",
+  "status": "proposed_not_acquired",
+  "timeWindow": {
+    "startUtc": "2027-01-01T00:45:00.000Z",
+    "endUtc": "2027-01-01T01:10:00.000Z"
+  },
+  "chainId": 8453,
+  "sourceType": "source_static_and_pinned_receipt_only_no_new_rpc",
+  "previousIdentity": {
+    "manifestSHA256": "5131a8f859cd1ba3ed4de086ee6436b0a3b9bf5394b9eb038785fdcc51d50463",
+    "resultGzipSHA256": "3446ce96e34b88c22ef0b7ff0ed566494b33b361c894e4d49f26ca7ac75691eb",
+    "journalGzipSHA256": "71ec0775d16f3c0dc9e5a7d9d19e6338b22cf75191e52091cafbb5883e3d501c",
+    "eventIdentityReuse": "25/25 prior exact archived origin results retained and independently replayed; no duplicate same-hash chain code reads needed"
+  },
+  "anchors": {
+    "parent": {
+      "blockNumber": "77428675",
+      "numberHex": "0x49d77c3",
+      "hash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+      "parentHash": "unknown until exact anchored header read",
+      "timestamp": "unknown until exact anchored header read"
+    },
+    "event": {
+      "blockNumber": "77428676",
+      "numberHex": "0x49d77c4",
+      "hash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+      "parentHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+      "timestamp": "0x6b359e8e",
+      "scope": "block-end, not transaction prestate"
+    }
+  },
+  "sourcePins": {
+    "v3Quoter": {
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/8453/0x3d4e44eb1374240ce5f1b871ab261cd16335b76a?fields=all",
+      "match": "match",
+      "matchId": "2877241",
+      "compiler": "0.7.6+commit.7338295f",
+      "archiveSHA256": "713a74f2d71b4d97e52668ac6379cc9fd33df257f6c28b45f84e04a02bcfae07",
+      "runtimeBytes": 8273,
+      "runtimeSHA256": "a204e355059d9c809bfc026503d49b4ecf8655f482a76040dec4bcb4618047b4",
+      "runtimeKeccak": "0xceb5b8bc35e09fc64b1c48c6b920e0d2e37d5710e4f3ef214e1a81f75acee51e",
+      "sourceHashes": {
+        "@uniswap/v3-core/contracts/interfaces/IUniswapV3Pool.sol": "0xfe6113d518466cd6652c85b111e01f33eb62157f49ae5ed7d5a3947a2044adb1",
+        "@uniswap/v3-core/contracts/interfaces/callback/IUniswapV3SwapCallback.sol": "0x3f485fb1a44e8fbeadefb5da07d66edab3cfe809f0ac4074b1e54e3eb3c4cf69",
+        "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolActions.sol": "0x9453dd0e7442188667d01d9b65de3f1e14e9511ff3e303179a15f6fc267f7634",
+        "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol": "0xe603ac5b17ecdee73ba2b27efdf386c257a19c14206e87eee77e2017b742d9e5",
+        "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolEvents.sol": "0x8071514d0fe5d17d6fbd31c191cdfb703031c24e0ece3621d88ab10e871375cd",
+        "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolImmutables.sol": "0xf6e5d2cd1139c4c276bdbc8e1d2b256e456c866a91f1b868da265c6d2685c3f7",
+        "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol": "0x759b78a2918af9e99e246dc3af084f654e48ef32bb4e4cb8a966aa3dcaece235",
+        "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolState.sol": "0x852dc1f5df7dcf7f11e7bb3eed79f0cea72ad4b25f6a9d2c35aafb48925fd49f",
+        "@uniswap/v3-core/contracts/libraries/BitMath.sol": "0x82e425066110aac05ed8a9fc90f9ee85142b6f434769447e49d4438a8d9fcd82",
+        "@uniswap/v3-core/contracts/libraries/SafeCast.sol": "0x4c12bf820c0b011f5490a209960ca34dd8af34660ef9e01de0438393d15e3fd8",
+        "@uniswap/v3-core/contracts/libraries/TickBitmap.sol": "0x2035bacd76333baa4ef2bbd6423561638e1b7e97cb19be5b4d61feeea3340364",
+        "@uniswap/v3-core/contracts/libraries/TickMath.sol": "0x1f864a2bf61ba05f3173eaf2e3f94c5e1da4bec0554757527b6d1ef1fe439e4e",
+        "@uniswap/v3-periphery/contracts/base/PeripheryImmutableState.sol": "0xd43c2355a7d5659b1fa1fb322647f760722d73a6a5e62ede53d426f3b406b795",
+        "@uniswap/v3-periphery/contracts/interfaces/IPeripheryImmutableState.sol": "0x7affcfeb5127c0925a71d6a65345e117c33537523aeca7bc98085ead8452519d",
+        "@uniswap/v3-periphery/contracts/libraries/BytesLib.sol": "0x68629e5b1a30b6490c6ae721c28117f6f963745462b007da0769758eb67f10d4",
+        "@uniswap/v3-periphery/contracts/libraries/CallbackValidation.sol": "0x490c80ca7f4a0ee0514041ddec0867e8a52b24febf1670991797af8fed9f3eec",
+        "@uniswap/v3-periphery/contracts/libraries/Path.sol": "0xb22c562b5175d50dbcc2224325666090d985f052abdcfe275c8dfc884e34de61",
+        "@uniswap/v3-periphery/contracts/libraries/PoolAddress.sol": "0x5edd84eb8ba7c12fd8cb6cffe52e1e9f3f6464514ee5f539c2283826209035a2",
+        "contracts/interfaces/IQuoterV2.sol": "0x7e931f0cd34811851031c4f1318f59b4a4b427a2d2e2968b8e5ed87a9f7f89d6",
+        "contracts/lens/QuoterV2.sol": "0x12ced06f6d4f8bf8090c70377c0fd5b265344fbb9b0fb0bd306ba3a6adf7658c",
+        "contracts/libraries/PoolTicksCounter.sol": "0x45df43e95351dc152cecc0c4aaa9303f322434cd4c3981464879f55b75462220"
+      },
+      "sourceCount": 21,
+      "sourceMatched": true,
+      "runtimeTransformationCount": 4,
+      "runtimeReconstructed": true,
+      "immutableValues": {
+        "1605": "0x00000000000000000000000033128a8fc17869897dce68ed026d694621f6fdfd",
+        "1609": "0x0000000000000000000000004200000000000000000000000000000000000006"
+      },
+      "poolInitCodeHash": "0xe34f199b19b2b4f47f68442619d555527d244f78a3297ea89325f843f87b8b54",
+      "derivedPool": "0xE1bfc5ADa1125718B53B2affC638Ba9981f6070F",
+      "abi": [
+        {
+          "name": "WETH9",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "factory",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "quoteExactInputSingle",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "params",
+              "type": "tuple",
+              "components": [
+                {
+                  "name": "tokenIn",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenOut",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "amountIn",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "fee",
+                  "type": "uint24",
+                  "internalType": "uint24"
+                },
+                {
+                  "name": "sqrtPriceLimitX96",
+                  "type": "uint160",
+                  "internalType": "uint160"
+                }
+              ],
+              "internalType": "struct IQuoterV2.QuoteExactInputSingleParams"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "amountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "sqrtPriceX96After",
+              "type": "uint160",
+              "internalType": "uint160"
+            },
+            {
+              "name": "initializedTicksCrossed",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "gasEstimate",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "nonpayable"
+        }
+      ]
+    },
+    "v4Quoter": {
+      "reference": "docs/V4_QUOTER_SOURCE_REFERENCE.md",
+      "runtimeBytes": 6118,
+      "runtimeSHA256": "b71b01a939b032fb6e96942e99842c0f219da9fef5d5d6f9098272d187341367",
+      "runtimeKeccak": "0x0db83a28f61d9261b79cefd2217ab6fa26fe355a066ff609c9f606edc4bcf4f5",
+      "staticMatch": "match"
+    }
+  },
+  "poolKey": {
+    "currency0": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+    "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "fee": 100,
+    "tickSpacing": 1,
+    "hooks": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+    "poolId": "0xc19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa"
+  },
+  "v3Pool": {
+    "pool": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+    "factory": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+    "token0": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+    "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "fee": 500,
+    "tickSpacing": 10
+  },
+  "fixedObservedLegs": {
+    "v3": {
+      "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "amountIn": "1499117",
+      "emittedAmountOut": "19709117344370735360",
+      "logIndex": "0x54"
+    },
+    "v4": {
+      "tokenIn": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+      "amountIn": "19709117344370735360",
+      "emittedAmountOut": "1501646",
+      "logIndex": "0x50"
+    }
+  },
+  "quoteCalls": {
+    "v3": {
+      "to": "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a",
+      "data": "0xc6a5026a000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000000000000000000000000000000000000016dfed00000000000000000000000000000000000000000000000000000000000001f40000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "v4Observed": {
+      "to": "0xe1a6c5803e3c44368b171bd680c7d32dfc92ca47",
+      "data": "0xaa9d21cb00000000000000000000000000000000000000000000000000000000000000200000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000001000000000000000000000000b0b24b89db0dafbe43c5b40226b63a179f59288000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000011184d9cd23b5390000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "v4Chained": {
+      "to": "0xe1a6c5803e3c44368b171bd680c7d32dfc92ca47",
+      "rule": "use exactly successful same-anchor canonical V3 nominal output only if strictly positive <= 100000000000000000000; if equal observed input reuse original quote; no substitution if unavailable",
+      "key": [
+        "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        100,
+        1,
+        "0xb0b24b89db0dafbe43c5b40226b63a179f592880"
+      ],
+      "zeroForOne": true,
+      "hookData": "0x"
+    }
+  },
+  "quoterBindings": [
+    {
+      "to": "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a",
+      "selector": "0xc45a0155",
+      "expected": "0x33128a8fc17869897dce68ed026d694621f6fdfd"
+    },
+    {
+      "to": "0xe1a6c5803e3c44368b171bd680c7d32dfc92ca47",
+      "selector": "0xdc4c90d3",
+      "expected": "0x498581ff718922c3f8e6a244956af099b2652b2b"
+    }
+  ],
+  "parentIdentity": {
+    "fromManifest": "same 22 exact identity requests excluding chain and headers; same addresses, expected static/runtime/slot/binding/decimals and exact nonzero PoolKey; replace only final block hash with parent hash; strict no arbitrary target substitution. Parent USDC code unknown behavior; compare archive exact runtime bytes, no inference of token settlement."
+  },
+  "budget": {
+    "maxReads": 41,
+    "chain": 1,
+    "header": 4,
+    "parentIdentity": 22,
+    "quoterCodeAndBinding": 8,
+    "quoteReads": 6,
+    "paceMs": 1200,
+    "timeoutMs": 12000,
+    "responseCapBytes": 600000,
+    "deadlineMs": 240000
+  },
+  "allInProfitVerified": false,
+  "executionAdmitted": false,
+  "transactionPrestateVerified": false,
+  "permissionlessSettlementVerified": false,
+  "v3FullInputVerified": false,
+  "v4FullSpecifiedDeltaConditional": true
+}
