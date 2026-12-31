@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "public_stored_compiler_artifact_historical_runtime_byte_comparison",
+  "sourcePins": {
+    "artifact": {
+      "name": "base-2026-12-31-v3-shock-sourcify-artifacts.json.gz",
+      "packed": "a65dd50e4af357dfc96dc45620aed0bbd5b73befc0549e718fe89b6c1f9b1dec",
+      "raw": "bb23aa1efd6f9d6cdea0ba632f86f5d57991af3a4254161fafded29452d5c39b",
+      "len": 990557
+    },
+    "result": {
+      "name": "base-2026-12-31-v3-shock-direct-result.json.gz",
+      "packed": "5fa025c93fd8003adc7ff10ab90eb125560acd3e32e699cfa79cbd33caf09f6a",
+      "raw": "0b4a7ae347b7f8a61ae6e95e3b7cfc6d5b20640c4f86f2822768d175aefb4394",
+      "len": 1486990
+    },
+    "journal": {
+      "name": "base-2026-12-31-v3-shock-direct-journal.jsonl.gz",
+      "packed": "9d90e43cdb302b484a27162f40ec9537e9e2af1072cadb71421e89e229b64a19",
+      "raw": "3a35bed80e065b8989893a9c1eccf9329c2141a457f16d82bfe05ee88a7fa77e",
+      "len": 1294274
+    },
+    "manifest": "82b27353f73d742875555d76db8d33489f5b52046ea2a58ce2709a692315c942"
+  },
+  "sourceSHA256": "4b78c144d2bd059be5200404761303776bfe9523e5a13f259b6b5bd90b8db601",
+  "pools": [
+    {
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3",
+      "feePips": 100,
+      "publicMatch": "match",
+      "exactMatch": false,
+      "compilerVersion": "0.7.6+commit.7338295f",
+      "compilerSettings": {
+        "metadata": {
+          "bytecodeHash": "none"
+        },
+        "libraries": {},
+        "optimizer": {
+          "runs": 800,
+          "enabled": true
+        },
+        "evmVersion": "istanbul",
+        "remappings": []
+      },
+      "metadataHashEmbedded": false,
+      "mainSourceGitBlob": "9e0982127248a69e3bf054049c7db966497793f9",
+      "mainSourceKeccak256": "0x9c9de173b1401976e47a62b4049a51ee97d4928b5d2fb571c7f40fc464276bcf",
+      "metadataMainSourceKeccakMatched": true,
+      "metadataSourceCount": 31,
+      "fullDependencySourceAudit": false,
+      "immutableTransformCount": 27,
+      "immutableValueCount": 7,
+      "immutableTransformsMatch": true,
+      "storedCompilationRuntimeMatchesHistoricalBytes": true,
+      "historicalCodeReceiptIds": [
+        8,
+        57,
+        106,
+        155
+      ],
+      "historicalCodeHeads": [
+        "0xcfa88da95bea822d381a70ae469c774617915e5898cfc4930eb07881a7b31d5c",
+        "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+        "0x1965ecf3a89e72889983732c4d5d0cd6a6001ed7effb965ceffaf91e1cd330e1",
+        "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371"
+      ],
+      "runtimeKeccak256": "0xc4cf5547246c44150ee6b531697f4b80171a18ce116dcffd894d91ad81d7ad1d",
+      "runtimeBytes": 22142,
+      "linearBytecodeScan": {
+        "sstore": 58,
+        "delegatecall": 0,
+        "callcode": 0,
+        "selfdestruct": 0,
+        "create": 0,
+        "create2": 0
+      },
+      "linearScanFormalReachabilityProof": false,
+      "independentLocalCompilerReproduction": false,
+      "writerInvariantVerified": false,
+      "sourceBytecodeEquivalence": false,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolId": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+      "venue": "uniswap-v3",
+      "feePips": 500,
+      "publicMatch": "match",
+      "exactMatch": false,
+      "compilerVersion": "0.7.6+commit.7338295f",
+      "compilerSettings": {
+        "metadata": {
+          "bytecodeHash": "none"
+        },
+        "libraries": {},
+        "optimizer": {
+          "runs": 800,
+          "enabled": true
+        },
+        "evmVersion": "istanbul",
+        "remappings": []
+      },
+      "metadataHashEmbedded": false,
+      "mainSourceGitBlob": "9e0982127248a69e3bf054049c7db966497793f9",
+      "mainSourceKeccak256": "0x9c9de173b1401976e47a62b4049a51ee97d4928b5d2fb571c7f40fc464276bcf",
+      "metadataMainSourceKeccakMatched": true,
+      "metadataSourceCount": 31,
+      "fullDependencySourceAudit": false,
+      "immutableTransformCount": 27,
+      "immutableValueCount": 7,
+      "immutableTransformsMatch": true,
+      "storedCompilationRuntimeMatchesHistoricalBytes": true,
+      "historicalCodeReceiptIds": [
+        10,
+        59,
+        108,
+        157
+      ],
+      "historicalCodeHeads": [
+        "0xcfa88da95bea822d381a70ae469c774617915e5898cfc4930eb07881a7b31d5c",
+        "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+        "0x1965ecf3a89e72889983732c4d5d0cd6a6001ed7effb965ceffaf91e1cd330e1",
+        "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371"
+      ],
+      "runtimeKeccak256": "0xcd06f61c6db6a1d8317548aaaa0aa83254624aec741534c51815810e977587ae",
+      "runtimeBytes": 22142,
+      "linearBytecodeScan": {
+        "sstore": 58,
+        "delegatecall": 0,
+        "callcode": 0,
+        "selfdestruct": 0,
+        "create": 0,
+        "create2": 0
+      },
+      "linearScanFormalReachabilityProof": false,
+      "independentLocalCompilerReproduction": false,
+      "writerInvariantVerified": false,
+      "sourceBytecodeEquivalence": false,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3",
+      "feePips": 100,
+      "publicMatch": "match",
+      "exactMatch": false,
+      "compilerVersion": "0.7.6+commit.7338295f",
+      "compilerSettings": {
+        "metadata": {
+          "bytecodeHash": "none"
+        },
+        "libraries": {},
+        "optimizer": {
+          "runs": 400,
+          "enabled": true
+        },
+        "evmVersion": "istanbul",
+        "remappings": []
+      },
+      "metadataHashEmbedded": false,
+      "mainSourceGitBlob": "537d45654c76637941c37d12d3240ca23e2809c0",
+      "mainSourceKeccak256": "0x8a0b7429eb7b946c540a5984b9ed60c4b1d30ab740eefa131c1df471e2aef99e",
+      "metadataMainSourceKeccakMatched": true,
+      "metadataSourceCount": 31,
+      "fullDependencySourceAudit": false,
+      "immutableTransformCount": 34,
+      "immutableValueCount": 6,
+      "immutableTransformsMatch": true,
+      "storedCompilationRuntimeMatchesHistoricalBytes": true,
+      "historicalCodeReceiptIds": [
+        7,
+        56,
+        105,
+        154
+      ],
+      "historicalCodeHeads": [
+        "0xcfa88da95bea822d381a70ae469c774617915e5898cfc4930eb07881a7b31d5c",
+        "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+        "0x1965ecf3a89e72889983732c4d5d0cd6a6001ed7effb965ceffaf91e1cd330e1",
+        "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371"
+      ],
+      "runtimeKeccak256": "0xa7148c289366d3a41d1761f623df1fd29d317f03d0377023fd58d49942043e60",
+      "runtimeBytes": 22962,
+      "linearBytecodeScan": {
+        "sstore": 64,
+        "delegatecall": 0,
+        "callcode": 0,
+        "selfdestruct": 0,
+        "create": 0,
+        "create2": 0
+      },
+      "linearScanFormalReachabilityProof": false,
+      "independentLocalCompilerReproduction": false,
+      "writerInvariantVerified": false,
+      "sourceBytecodeEquivalence": false,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolId": "0xb775272e537cc670c65dc852908ad47015244eaf",
+      "venue": "pancakeswap-v3",
+      "feePips": 500,
+      "publicMatch": "match",
+      "exactMatch": false,
+      "compilerVersion": "0.7.6+commit.7338295f",
+      "compilerSettings": {
+        "metadata": {
+          "bytecodeHash": "none"
+        },
+        "libraries": {},
+        "optimizer": {
+          "runs": 400,
+          "enabled": true
+        },
+        "evmVersion": "istanbul",
+        "remappings": []
+      },
+      "metadataHashEmbedded": false,
+      "mainSourceGitBlob": "537d45654c76637941c37d12d3240ca23e2809c0",
+      "mainSourceKeccak256": "0x8a0b7429eb7b946c540a5984b9ed60c4b1d30ab740eefa131c1df471e2aef99e",
+      "metadataMainSourceKeccakMatched": true,
+      "metadataSourceCount": 31,
+      "fullDependencySourceAudit": false,
+      "immutableTransformCount": 34,
+      "immutableValueCount": 6,
+      "immutableTransformsMatch": true,
+      "storedCompilationRuntimeMatchesHistoricalBytes": true,
+      "historicalCodeReceiptIds": [
+        9,
+        58,
+        107,
+        156
+      ],
+      "historicalCodeHeads": [
+        "0xcfa88da95bea822d381a70ae469c774617915e5898cfc4930eb07881a7b31d5c",
+        "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+        "0x1965ecf3a89e72889983732c4d5d0cd6a6001ed7effb965ceffaf91e1cd330e1",
+        "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371"
+      ],
+      "runtimeKeccak256": "0x210d5c4061543ec6140d41c4a43f859840382fb0a8f9be34e710bfd55c13a73e",
+      "runtimeBytes": 22962,
+      "linearBytecodeScan": {
+        "sstore": 64,
+        "delegatecall": 0,
+        "callcode": 0,
+        "selfdestruct": 0,
+        "create": 0,
+        "create2": 0
+      },
+      "linearScanFormalReachabilityProof": false,
+      "independentLocalCompilerReproduction": false,
+      "writerInvariantVerified": false,
+      "sourceBytecodeEquivalence": false,
+      "currentVerified": false,
+      "executable": false
+    }
+  ],
+  "coverage": {
+    "pools": 4,
+    "transformedRuntimeMatches": 4,
+    "historicalCodeReceiptMatches": 16,
+    "metadataMainSourceHashMatches": 4,
+    "publicExactMatches": 0,
+    "localRecompilations": 0
+  },
+  "notice": "Public stored compilation artifacts match all historical runtime bytes after exact reported immutable substitutions; metadata main source hashes matched independently streamed official Git blobs, but runtime embeds no metadata content hash, no independent local recompilation or full dependency/callpath proof. Linear opcode scan is not formal reachability or writer invariant. No source content retained or provider RPC performed.",
+  "sourceBytecodeEquivalence": false,
+  "writerInvariantVerified": false,
+  "fullStateVerified": false,
+  "intermediateStateVerified": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

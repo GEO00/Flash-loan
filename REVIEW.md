@@ -1799,3 +1799,44 @@ Its 92 pinned research archives preserve the 408 historical test-count
 label, earlier denominators, and separate sampled vs actual result lanes.
 No measured bill, live coverage, real positive candidate, trade or funds
 movement; no mobile or independent security-review claim.
+
+### Curve identity follow-up (same fixed prior head)
+
+101/101 calls (77.338 seconds, minimum 537 ms spacing) were collected
+for all eight original indexed StableSwap-NG lookup rows. Both header
+checks passed; all eight are observed plain registrations with two
+six-decimal tokens, expected published blueprint, correct reciprocal
+indices and zero base pool. Four native USDC/USDbC rows have standard
+asset types [0,0], identity-only candidates for a later frozen reserve
+review. Four native USDC/EURC rows have asset type 1 in the EURC slot
+and are withheld by the predeclared standard-asset scope. No missing
+rows, substitution, or effective price/fee/input consumption evidence.
+Separate public metadata comparison reproduced previously observed
+factory, views and math runtime bytes but did not independently compile
+the whole dependency closure or obtain verified plain/meta implementation
+source. Factory/math official pinned source uses a different compiler
+EVM target from the verifier content. No executable or quote admission.
+See [CURVE_NG_STAGE_B1_ACTUAL.md](docs/CURVE_NG_STAGE_B1_ACTUAL.md)
+and [CURVE_NG_VERIFIED_SOURCE_REFERENCE.md](docs/CURVE_NG_VERIFIED_SOURCE_REFERENCE.md).
+
+For the four fixed historical WETH V3 pool deployments, a separate
+public verified-compiler artifact comparison applied exact declared
+immutable transformations and matched the stored runtime to all 16
+independently archived code reads (four pools × four anchors).
+The audited official main-source content hashes also match, while the
+public verifier labels all four match (not exact_match), not an
+independent full compiler rebuild/dependency/call-path proof. The
+writer-invariant flag remains false; no common transaction-boundary
+state, price, or trade reconstructed. A separately predeclared 41-read
+parent/event spot/tick getter proposal is offline only and must remain
+conditional pending proof. See
+[V3_SHOCK_SOURCE_PROVENANCE.md](docs/V3_SHOCK_SOURCE_PROVENANCE.md)
+and [V3_SHOCK_SPOT_BOUNDARY_FEASIBILITY.md](docs/V3_SHOCK_SPOT_BOUNDARY_FEASIBILITY.md).
+
+Integrated Curve/source-provenance follow-up: **859 tests passed**
+(774 monitor, 69 isolated EVM, 16 legacy; no failures/skips), 338 JS
+source/test syntax files and five runtime boundaries. Optional real public
+metadata reference tests used retained temporary reference bytes. No
+further dashboard publication was needed for this follow-up; the private
+historical dashboard remains version 11. A separate four-pool Curve
+reserve-only plan is the next evidence gate, not a quote authorization.

@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Public compiler/runtime and source-content audit of five fixed prior published Curve NG identities; no provider calls, pool reads or source equivalence",
+  "head": {
+    "number": "77486951",
+    "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+    "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+    "timestampSeconds": 1798687765
+  },
+  "stageADeclarationSHA256": "647b958c76e3b9860ed39a0c3f88adc9490b6fcad78e541de626caf6ad524788",
+  "stageAResultGzipSHA256": "585463739966a0e4aa3ca872f728174761bbad4cd6d4943a04bbf26ebd72eec8",
+  "records": [
+    {
+      "role": "factory",
+      "address": "0xd2002373543ce3527023c75e7518c274a51ce712",
+      "stageAReceiptId": 3,
+      "stageARuntimeKeccak256": "0xa2360ff48b83e8eeb4a633f8f4c268a62c4f23c0d2da5b673423a2b58e7a78d2",
+      "stageARuntimeBytes": 14084,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0xd2002373543ce3527023c75e7518c274a51ce712?fields=runtimeBytecode,compilation,metadata",
+      "verifierHTTPStatus": 200,
+      "verifierResponseSHA256": "f65db8c3921cbced3133b2ed147a3a59ff8ce8fb8f1294243f8d260d2c9a3c8f",
+      "verifierResponseBytes": 82519,
+      "official": {
+        "url": "https://raw.githubusercontent.com/curvefi/stableswap-ng/3332cd44656ec64b3c048885e1dd71955254b262/contracts/main/CurveStableSwapFactoryNG.vy",
+        "commit": "3332cd44656ec64b3c048885e1dd71955254b262",
+        "sourceSHA256": "9a5ac8ad0c46902bd541010bf06065688cda6640fb3e151beae0a0715d6d6fe2",
+        "sourceKeccak256": "0x3af32eeb94b7d1c79cef9c8ab0b64baba697375fab0b4c1f7f9c8b22c1e4039f",
+        "gitBlobSHA1": "23c55dd549f6815dfd3aa5930397b470259a64a7",
+        "sourceBytes": 30361,
+        "evmVersionPragma": "shanghai",
+        "selectedFactualSignatures": [
+          {
+            "signatureFact": "def find_pool_for_coins(_from: address, _to: address, i: uint256 = 0) -> address:",
+            "line": 124
+          },
+          {
+            "signatureFact": "def get_n_coins(_pool: address) -> (uint256):",
+            "line": 152
+          },
+          {
+            "signatureFact": "def get_coins(_pool: address) -> DynArray[address, MAX_COINS]:",
+            "line": 175
+          },
+          {
+            "signatureFact": "def get_underlying_coins(_pool: address) -> DynArray[address, MAX_COINS]:",
+            "line": 186
+          },
+          {
+            "signatureFact": "def get_decimals(_pool: address) -> DynArray[uint256, MAX_COINS]:",
+            "line": 210
+          },
+          {
+            "signatureFact": "def get_balances(_pool: address) -> DynArray[uint256, MAX_COINS]:",
+            "line": 261
+          },
+          {
+            "signatureFact": "def get_implementation_address(_pool: address) -> address:",
+            "line": 419
+          },
+          {
+            "signatureFact": "def is_meta(_pool: address) -> bool:",
+            "line": 430
+          },
+          {
+            "signatureFact": "def get_pool_asset_types(_pool: address) -> DynArray[uint8, MAX_COINS]:",
+            "line": 441
+          }
+        ]
+      },
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false,
+      "quoteAttempted": false,
+      "executable": false,
+      "status": "verifier_runtime_exactly_matches_stage_a_selected_source_facts_agree",
+      "verifierRuntimeMatch": "match",
+      "matchId": "58748181",
+      "compilerVersion": "0.3.10+commit.91361694",
+      "compilerLanguage": "Vyper",
+      "metadataFieldNull": true,
+      "transformationCount": 0,
+      "verifierRecompiledEqualsStored": true,
+      "verifierStoredRuntimeEqualsActualStageA": true,
+      "verifiedSource": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0xd2002373543ce3527023c75e7518c274a51ce712?fields=sources",
+        "responseSHA256": "ab4638f481effcb38b46a54a75d9bdf82c221f83e3c0daad4226da150f2bdec9",
+        "responseBytes": 31713,
+        "sourcePath": "CurveStableswapFactoryNG.vy",
+        "contentSHA256": "f41d170e51193c692f6d4408b8ce3f70435b32217efa9ed8cebc114de9660137",
+        "contentKeccak256": "0xb906e9e78bb4d4ff2a7cf029cf0a0ed740025bb4dbc8a6883cecbe25d09518c0",
+        "contentBytes": 30357,
+        "evmVersionPragma": "paris",
+        "selectedFacts": [
+          {
+            "signatureFact": "def find_pool_for_coins(_from: address, _to: address, i: uint256 = 0) -> address:",
+            "line": 124
+          },
+          {
+            "signatureFact": "def get_n_coins(_pool: address) -> (uint256):",
+            "line": 152
+          },
+          {
+            "signatureFact": "def get_coins(_pool: address) -> DynArray[address, MAX_COINS]:",
+            "line": 175
+          },
+          {
+            "signatureFact": "def get_underlying_coins(_pool: address) -> DynArray[address, MAX_COINS]:",
+            "line": 186
+          },
+          {
+            "signatureFact": "def get_decimals(_pool: address) -> DynArray[uint256, MAX_COINS]:",
+            "line": 210
+          },
+          {
+            "signatureFact": "def get_balances(_pool: address) -> DynArray[uint256, MAX_COINS]:",
+            "line": 261
+          },
+          {
+            "signatureFact": "def get_implementation_address(_pool: address) -> address:",
+            "line": 419
+          },
+          {
+            "signatureFact": "def is_meta(_pool: address) -> bool:",
+            "line": 430
+          },
+          {
+            "signatureFact": "def get_pool_asset_types(_pool: address) -> DynArray[uint8, MAX_COINS]:",
+            "line": 441
+          }
+        ]
+      },
+      "officialSourceExactByteMatch": false,
+      "officialSourceDelta": "evm_pragma_paris_vs_shanghai_and_final_lf",
+      "sourceFactsTiedToObservedRuntimeViaVerifier": true,
+      "compilerTargetDifferenceMaterial": true
+    },
+    {
+      "role": "views",
+      "address": "0xa54f3c1dfa5f7dbf2564829d14b3b74a65d26ae2",
+      "stageAReceiptId": 4,
+      "stageARuntimeKeccak256": "0x69a8ef3f888c6d9391159ed67cc6b7b34fb7f86b95b7dd2085c96285fdb834ba",
+      "stageARuntimeBytes": 12469,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0xa54f3c1dfa5f7dbf2564829d14b3b74a65d26ae2?fields=runtimeBytecode,compilation,metadata",
+      "verifierHTTPStatus": 200,
+      "verifierResponseSHA256": "de4cab4a5809a7fa52b693aaf654681d75624a60b9ba784770e9040a8cf8aec8",
+      "verifierResponseBytes": 78079,
+      "official": {
+        "url": "https://raw.githubusercontent.com/curvefi/stableswap-ng/3332cd44656ec64b3c048885e1dd71955254b262/contracts/main/CurveStableSwapNGViews.vy",
+        "commit": "3332cd44656ec64b3c048885e1dd71955254b262",
+        "sourceSHA256": "7d4a46b9f8fa8ea9b42ab845f02ceb0d263dd0470435830f67fcca333632adff",
+        "sourceKeccak256": "0x1a4fdf6aef31c089dbedf9b9e1ee31456549411a2a887e7dc6a1316708ea0d9b",
+        "gitBlobSHA1": "cde392bc37ce71a1f4088f6b941a07697676a6d4",
+        "sourceBytes": 22225,
+        "evmVersionPragma": "paris",
+        "selectedFactualSignatures": [
+          {
+            "signatureFact": "def get_dy(i: int128, j: int128, dx: uint256, pool: address) -> uint256:",
+            "line": 59
+          },
+          {
+            "signatureFact": "def dynamic_fee(i: int128, j: int128, pool:address) -> uint256:",
+            "line": 304
+          },
+          {
+            "signatureFact": "def get_D(_xp: DynArray[uint256, MAX_COINS], _amp: uint256, N_COINS: uint256) -> uint256:",
+            "line": 596
+          }
+        ]
+      },
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false,
+      "quoteAttempted": false,
+      "executable": false,
+      "status": "verifier_runtime_exactly_matches_stage_a_selected_source_facts_agree",
+      "verifierRuntimeMatch": "match",
+      "matchId": "37781447",
+      "compilerVersion": "0.3.10+commit.91361694",
+      "compilerLanguage": "Vyper",
+      "metadataFieldNull": true,
+      "transformationCount": 0,
+      "verifierRecompiledEqualsStored": true,
+      "verifierStoredRuntimeEqualsActualStageA": true,
+      "verifiedSource": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0xa54f3c1dfa5f7dbf2564829d14b3b74a65d26ae2?fields=sources",
+        "responseSHA256": "0b87a1a1ec8cbd5af0ffb71d104e9959174adcf374d7e393d5bfefa8b4d72478",
+        "responseBytes": 23239,
+        "sourcePath": "CurveStableSwapNGViews.vy",
+        "contentSHA256": "9f225da583978daf09e1d57782b249399a245a502bb1feede03001dcffb8249d",
+        "contentKeccak256": "0x0a3b1c0933b316d420d43a594acb01a294c87a21b183c1be44a98456aea4cc0f",
+        "contentBytes": 22224,
+        "evmVersionPragma": "paris",
+        "selectedFacts": [
+          {
+            "signatureFact": "def get_dy(i: int128, j: int128, dx: uint256, pool: address) -> uint256:",
+            "line": 59
+          },
+          {
+            "signatureFact": "def dynamic_fee(i: int128, j: int128, pool:address) -> uint256:",
+            "line": 304
+          },
+          {
+            "signatureFact": "def get_D(_xp: DynArray[uint256, MAX_COINS], _amp: uint256, N_COINS: uint256) -> uint256:",
+            "line": 596
+          }
+        ]
+      },
+      "officialSourceExactByteMatch": false,
+      "officialSourceDelta": "final_lf_only",
+      "sourceFactsTiedToObservedRuntimeViaVerifier": true,
+      "compilerTargetDifferenceMaterial": false
+    },
+    {
+      "role": "math",
+      "address": "0xe265fc390e9129b7e337da23cd42e00c34da2ce3",
+      "stageAReceiptId": 5,
+      "stageARuntimeKeccak256": "0x4f6263feba4cab91fda445765caa3f4ba590be82fec8e577c32cdb46a42cc8ba",
+      "stageARuntimeBytes": 2920,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0xe265fc390e9129b7e337da23cd42e00c34da2ce3?fields=runtimeBytecode,compilation,metadata",
+      "verifierHTTPStatus": 200,
+      "verifierResponseSHA256": "cafc3abc458b1445b78d9467d0d1d897e2efec79371cae5b432dc5916c45db1c",
+      "verifierResponseBytes": 19770,
+      "official": {
+        "url": "https://raw.githubusercontent.com/curvefi/stableswap-ng/3332cd44656ec64b3c048885e1dd71955254b262/contracts/main/CurveStableSwapNGMath.vy",
+        "commit": "3332cd44656ec64b3c048885e1dd71955254b262",
+        "sourceSHA256": "39e268050f4a9d84ab83a76f0f6daf901129e8635175b640f2e458e16791e13e",
+        "sourceKeccak256": "0x69c19677bca4e9d96b6ff0ed7540425f4e39da34fedb3e41e4187f1203ac56bd",
+        "gitBlobSHA1": "25acc73e8b5cf0a0652bf833d7a1d9cd22cf83c5",
+        "sourceBytes": 8991,
+        "evmVersionPragma": "shanghai",
+        "selectedFactualSignatures": [
+          {
+            "signatureFact": "def get_y(",
+            "line": 18
+          },
+          {
+            "signatureFact": "def get_D(",
+            "line": 90
+          },
+          {
+            "signatureFact": "def get_y_D(",
+            "line": 143
+          }
+        ]
+      },
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false,
+      "quoteAttempted": false,
+      "executable": false,
+      "status": "verifier_runtime_exactly_matches_stage_a_selected_source_facts_agree",
+      "verifierRuntimeMatch": "match",
+      "matchId": "34005458",
+      "compilerVersion": "0.3.10+commit.91361694",
+      "compilerLanguage": "Vyper",
+      "metadataFieldNull": true,
+      "transformationCount": 0,
+      "verifierRecompiledEqualsStored": true,
+      "verifierStoredRuntimeEqualsActualStageA": true,
+      "verifiedSource": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0xe265fc390e9129b7e337da23cd42e00c34da2ce3?fields=sources",
+        "responseSHA256": "19b22e118dc02799c59f15dfc8ea465a32f218a94d3585204ee66cdb7be49bd0",
+        "responseBytes": 9573,
+        "sourcePath": "CurveStableSwapNGMath.vy",
+        "contentSHA256": "e8a29497f01dc340a7c6998c3c034dc5fa8ba67a729ef6cb770d2aaba48b0100",
+        "contentKeccak256": "0x37fc5fc088287d37c961346029148bc6da5c6e96addc8e056dbb60b3c2af9f79",
+        "contentBytes": 8987,
+        "evmVersionPragma": "paris",
+        "selectedFacts": [
+          {
+            "signatureFact": "def get_y(",
+            "line": 18
+          },
+          {
+            "signatureFact": "def get_D(",
+            "line": 90
+          },
+          {
+            "signatureFact": "def get_y_D(",
+            "line": 143
+          }
+        ]
+      },
+      "officialSourceExactByteMatch": false,
+      "officialSourceDelta": "evm_pragma_paris_vs_shanghai_and_final_lf",
+      "sourceFactsTiedToObservedRuntimeViaVerifier": true,
+      "compilerTargetDifferenceMaterial": true
+    },
+    {
+      "role": "plainImplementation",
+      "address": "0xf3a6aa40cf048a3960e9664847e9a7be025a390a",
+      "stageAReceiptId": 6,
+      "stageARuntimeKeccak256": "0xb7283520ec579d21cbcb603d7da789bccc5a7b1f48fe858af4ffd7dde9b16bc0",
+      "stageARuntimeBytes": 24540,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0xf3a6aa40cf048a3960e9664847e9a7be025a390a?fields=runtimeBytecode,compilation,metadata",
+      "verifierHTTPStatus": 404,
+      "verifierResponseSHA256": "50367be0eb373de9cb1852dff3759c296f014b53f988076424a72dc7b70fa686",
+      "verifierResponseBytes": 127,
+      "official": {
+        "url": "https://raw.githubusercontent.com/curvefi/stableswap-ng/3332cd44656ec64b3c048885e1dd71955254b262/contracts/main/CurveStableSwapNG.vy",
+        "commit": "3332cd44656ec64b3c048885e1dd71955254b262",
+        "sourceSHA256": "dfe8f8a4dda288c41c630ea4be9bb0e5d61244c50dfdeaf1981a098b55ee12ab",
+        "sourceKeccak256": "0xd4d3f00f01a85739bfd4884c128b9d004d49d0f10ecd8ae67e6094c8c13d8759",
+        "gitBlobSHA1": "f192932a22958735acad4ca24c977cc4e058f1aa",
+        "sourceBytes": 62013,
+        "evmVersionPragma": "shanghai",
+        "selectedFactualSignatures": [
+          {
+            "signatureFact": "def get_dy(i: int128, j: int128, dx: uint256) -> uint256:",
+            "line": 1702
+          },
+          {
+            "signatureFact": "def stored_rates() -> DynArray[uint256, MAX_COINS]:",
+            "line": 1805
+          },
+          {
+            "signatureFact": "def dynamic_fee(i: int128, j: int128) -> uint256:",
+            "line": 1811
+          }
+        ]
+      },
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false,
+      "quoteAttempted": false,
+      "executable": false,
+      "status": "verified_deployed_source_unavailable",
+      "verifierRuntimeMatch": null,
+      "verifierStoredRuntimeEqualsActualStageA": false,
+      "explorer": {
+        "url": "https://base.blockscout.com/api/v2/smart-contracts/0xf3a6aa40cf048a3960e9664847e9a7be025a390a",
+        "httpStatus": 403,
+        "responseSHA256": "6521f65b6112211a648aef3cc89b789c4b5b8e0db200a2800fb02710df671453",
+        "responseBytes": 5446
+      },
+      "officialSourceOnly": true,
+      "officialSourceExactByteMatch": null,
+      "sourceFactsTiedToObservedRuntime": false
+    },
+    {
+      "role": "metaImplementation",
+      "address": "0x635742dcc8313dcf8c904206037d962c042eafbd",
+      "stageAReceiptId": 7,
+      "stageARuntimeKeccak256": "0x9ee773a47a0d43c3244b1356d0dec5acc0777065c889445fa4f4aaa29a7b773a",
+      "stageARuntimeBytes": 23716,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0x635742dcc8313dcf8c904206037d962c042eafbd?fields=runtimeBytecode,compilation,metadata",
+      "verifierHTTPStatus": 404,
+      "verifierResponseSHA256": "ac20c3b78cdc53c2de4f35057b052dde94b5d065941d92f6a3231f6e2d5ae87c",
+      "verifierResponseBytes": 127,
+      "official": {
+        "url": "https://raw.githubusercontent.com/curvefi/stableswap-ng/3332cd44656ec64b3c048885e1dd71955254b262/contracts/main/CurveStableSwapMetaNG.vy",
+        "commit": "3332cd44656ec64b3c048885e1dd71955254b262",
+        "sourceSHA256": "e3c248d03a08b7a243448d806a87010a4e88154385293027bc54f96edde1a1c9",
+        "sourceKeccak256": "0xc7db5c7bfd8761ee86e8977344c3b984c00441c33e986324cfea47de5a3cbf7c",
+        "gitBlobSHA1": "62be99e3038fbe56c1db7f6ebe938406fb61b7e4",
+        "sourceBytes": 62815,
+        "evmVersionPragma": "paris",
+        "selectedFactualSignatures": [
+          {
+            "signatureFact": "def get_dy(i: int128, j: int128, dx: uint256) -> uint256:",
+            "line": 1695
+          },
+          {
+            "signatureFact": "def get_dy_underlying(i: int128, j: int128, dx: uint256) -> uint256:",
+            "line": 1709
+          },
+          {
+            "signatureFact": "def stored_rates() -> DynArray[uint256, MAX_COINS]:",
+            "line": 1815
+          },
+          {
+            "signatureFact": "def dynamic_fee(i: int128, j: int128) -> uint256:",
+            "line": 1822
+          }
+        ]
+      },
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false,
+      "quoteAttempted": false,
+      "executable": false,
+      "status": "verified_deployed_source_unavailable",
+      "verifierRuntimeMatch": null,
+      "verifierStoredRuntimeEqualsActualStageA": false,
+      "explorer": {
+        "url": "https://base.blockscout.com/api/v2/smart-contracts/0x635742dcc8313dcf8c904206037d962c042eafbd",
+        "httpStatus": 403,
+        "responseSHA256": "284ac988899021a7674bfc25ae0114a9c39be849f839db292d750cf646867285",
+        "responseBytes": 5447
+      },
+      "officialSourceOnly": true,
+      "officialSourceExactByteMatch": null,
+      "sourceFactsTiedToObservedRuntime": false
+    }
+  ],
+  "coverage": {
+    "publishedRoles": 5,
+    "verifierRuntimeRawMatches": 3,
+    "verifierSourceFactMatches": 3,
+    "officialExactSourceByteMatches": 0,
+    "verifiedDeploymentSourceUnavailable": 2
+  },
+  "blockers": [
+    "plain and meta implementation verified deployed source unavailable (Sourcify 404, public explorer 403)",
+    "factory/math EVM compiler target pragma differs from pinned official source",
+    "views has final-newline source byte difference; no exact-byte source claim",
+    "actual pool implementation/registry membership, asset/rate state, consumed input and effective fee not established"
+  ],
+  "sourceBytecodeEquivalence": false,
+  "independentCompilerRebuild": false,
+  "quoteAttempted": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

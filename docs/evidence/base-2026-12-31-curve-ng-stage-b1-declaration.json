@@ -1,0 +1,1424 @@
+{
+  "schemaVersion": 1,
+  "profileId": "curve-ng-stage-b1-registry-identity-v1",
+  "mode": "offline_manifest_no_transport",
+  "chainId": 8453,
+  "head": {
+    "number": "77486951",
+    "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+    "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+    "timestampSeconds": 1798687765
+  },
+  "sourceSHA256": {
+    "result": "585463739966a0e4aa3ca872f728174761bbad4cd6d4943a04bbf26ebd72eec8",
+    "journal": "f3a0d37aaebc163f0ceeb9e0eb0596b0420be20d67bc7668883295217c50c4ba",
+    "declaration": "647b958c76e3b9860ed39a0c3f88adc9490b6fcad78e541de626caf6ad524788"
+  },
+  "slots": [
+    {
+      "pair": "USDC/USDbC",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+      "index": 0,
+      "status": "nonzero_lookup_observed",
+      "poolAddress": "0xd4e59bfd7bce4a5bc1ee12ea930c7495831d6aef",
+      "receiptJournalId": 13,
+      "duplicateScope": null
+    },
+    {
+      "pair": "USDC/USDbC",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+      "index": 1,
+      "status": "nonzero_lookup_observed",
+      "poolAddress": "0x3a38e9b0b5cb034de01d5298fc2ed2d793c0c36f",
+      "receiptJournalId": 14,
+      "duplicateScope": null
+    },
+    {
+      "pair": "USDC/USDbC",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+      "index": 2,
+      "status": "nonzero_lookup_observed",
+      "poolAddress": "0x1ab35116c3fa0b2f507d8c8c3261d42683c1e31e",
+      "receiptJournalId": 15,
+      "duplicateScope": null
+    },
+    {
+      "pair": "USDC/USDbC",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+      "index": 3,
+      "status": "nonzero_lookup_observed",
+      "poolAddress": "0xbc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a",
+      "receiptJournalId": 16,
+      "duplicateScope": null
+    },
+    {
+      "pair": "USDC/EURC",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "index": 0,
+      "status": "nonzero_lookup_observed",
+      "poolAddress": "0x2540400d8964f55973988f09348b359ef58636f9",
+      "receiptJournalId": 17,
+      "duplicateScope": null
+    },
+    {
+      "pair": "USDC/EURC",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "index": 1,
+      "status": "nonzero_lookup_observed",
+      "poolAddress": "0x0c890040f2770b7d04ae151c78f1b9452b36a34c",
+      "receiptJournalId": 18,
+      "duplicateScope": null
+    },
+    {
+      "pair": "USDC/EURC",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "index": 2,
+      "status": "nonzero_lookup_observed",
+      "poolAddress": "0x2e99b1125fa5b87185317700facaf11bacfff782",
+      "receiptJournalId": 19,
+      "duplicateScope": null
+    },
+    {
+      "pair": "USDC/EURC",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "index": 3,
+      "status": "nonzero_lookup_observed",
+      "poolAddress": "0xfcd41d0b7041d4de602687018f4552d5f71b34a7",
+      "receiptJournalId": 20,
+      "duplicateScope": null
+    }
+  ],
+  "contracts": {
+    "factory": "0xd2002373543ce3527023c75e7518c274a51ce712",
+    "views": "0xa54f3c1dfa5f7dbf2564829d14b3b74a65d26ae2",
+    "math": "0xe265fc390e9129b7e337da23cd42e00c34da2ce3",
+    "plainImplementation": "0xf3a6aa40cf048a3960e9664847e9a7be025a390a",
+    "metaImplementation": "0x635742dcc8313dcf8c904206037d962c042eafbd"
+  },
+  "tokens": [
+    {
+      "symbol": "USDC",
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "decimals": 6
+    },
+    {
+      "symbol": "USDbC",
+      "address": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+      "decimals": 6
+    },
+    {
+      "symbol": "EURC",
+      "address": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "decimals": 6
+    }
+  ],
+  "bounds": {
+    "maxOriginReads": 101,
+    "minPaceMs": 520,
+    "plannedWaitMs": 525,
+    "maxResponseBytes": 600000,
+    "timeoutMs": 12000,
+    "retries": 0
+  },
+  "schedule": [
+    {
+      "method": "eth_chainId",
+      "params": [],
+      "role": "chain"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49e5b67",
+        false
+      ],
+      "role": "pre_header"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xd2002373543Ce3527023C75e7518C274A51ce712",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0xd2002373543ce3527023c75e7518c274a51ce712",
+      "role": "role_runtime",
+      "contractRole": "factory"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xA54f3c1DFa5f7DbF2564829d14b3B74a65d26Ae2",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0xa54f3c1dfa5f7dbf2564829d14b3b74a65d26ae2",
+      "role": "role_runtime",
+      "contractRole": "views"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xe265FC390E9129b7E337Da23cD42E00C34Da2CE3",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0xe265fc390e9129b7e337da23cd42e00c34da2ce3",
+      "role": "role_runtime",
+      "contractRole": "math"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xf3A6aa40cf048a3960E9664847E9a7be025a390a",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0xf3a6aa40cf048a3960e9664847e9a7be025a390a",
+      "role": "role_runtime",
+      "contractRole": "plainImplementation"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x635742dCC8313DCf8c904206037d962c042EAfBd",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0x635742dcc8313dcf8c904206037d962c042eafbd",
+      "role": "role_runtime",
+      "contractRole": "metaImplementation"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xe31593d8"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "views_implementation",
+      "role": "factory_pointer",
+      "contractRole": "views",
+      "address": "0xa54f3c1dfa5f7dbf2564829d14b3b74a65d26ae2"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xa13c8f81"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "math_implementation",
+      "role": "factory_pointer",
+      "contractRole": "math",
+      "address": "0xe265fc390e9129b7e337da23cd42e00c34da2ce3"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "data": "0x313ce567"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "decimals",
+      "role": "precision",
+      "token": {
+        "symbol": "USDC",
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "decimals": 6
+      }
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA",
+          "data": "0x313ce567"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "decimals",
+      "role": "precision",
+      "token": {
+        "symbol": "USDbC",
+        "address": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+        "decimals": 6
+      }
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x60a3E35Cc302bFA44Cb288Bc5a4F316Fdb1adb42",
+          "data": "0x313ce567"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "decimals",
+      "role": "precision",
+      "token": {
+        "symbol": "EURC",
+        "address": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "decimals": 6
+      }
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xD4e59bfd7bCe4A5Bc1Ee12Ea930C7495831D6aeF",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0xd4e59bfd7bce4a5bc1ee12ea930c7495831d6aef",
+      "role": "pool_runtime",
+      "row": 0
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6982eb0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "find_pool_for_coins",
+      "role": "lookup_recheck",
+      "row": 0
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6f20d6dd000000000000000000000000d4e59bfd7bce4a5bc1ee12ea930c7495831d6aef"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_base_pool",
+      "role": "metadata",
+      "row": 0
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x940494f1000000000000000000000000d4e59bfd7bce4a5bc1ee12ea930c7495831d6aef"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_n_coins",
+      "role": "metadata",
+      "row": 0
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x9ac90d3d000000000000000000000000d4e59bfd7bce4a5bc1ee12ea930c7495831d6aef"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coins",
+      "role": "metadata",
+      "row": 0
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x52b51555000000000000000000000000d4e59bfd7bce4a5bc1ee12ea930c7495831d6aef"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_decimals",
+      "role": "metadata",
+      "row": 0
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x510d98a4000000000000000000000000d4e59bfd7bce4a5bc1ee12ea930c7495831d6aef"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_implementation_address",
+      "role": "metadata",
+      "row": 0
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xe4d332a9000000000000000000000000d4e59bfd7bce4a5bc1ee12ea930c7495831d6aef"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "is_meta",
+      "role": "metadata",
+      "row": 0
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xa80f2464000000000000000000000000d4e59bfd7bce4a5bc1ee12ea930c7495831d6aef"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_pool_asset_types",
+      "role": "metadata",
+      "row": 0
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d000000000000000000000000d4e59bfd7bce4a5bc1ee12ea930c7495831d6aef000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 0,
+      "row": 0
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d000000000000000000000000d4e59bfd7bce4a5bc1ee12ea930c7495831d6aef000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 1,
+      "row": 0
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x3a38e9b0B5cB034De01d5298Fc2Ed2D793C0C36F",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0x3a38e9b0b5cb034de01d5298fc2ed2d793c0c36f",
+      "role": "pool_runtime",
+      "row": 1
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6982eb0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "find_pool_for_coins",
+      "role": "lookup_recheck",
+      "row": 1
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6f20d6dd0000000000000000000000003a38e9b0b5cb034de01d5298fc2ed2d793c0c36f"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_base_pool",
+      "role": "metadata",
+      "row": 1
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x940494f10000000000000000000000003a38e9b0b5cb034de01d5298fc2ed2d793c0c36f"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_n_coins",
+      "role": "metadata",
+      "row": 1
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x9ac90d3d0000000000000000000000003a38e9b0b5cb034de01d5298fc2ed2d793c0c36f"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coins",
+      "role": "metadata",
+      "row": 1
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x52b515550000000000000000000000003a38e9b0b5cb034de01d5298fc2ed2d793c0c36f"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_decimals",
+      "role": "metadata",
+      "row": 1
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x510d98a40000000000000000000000003a38e9b0b5cb034de01d5298fc2ed2d793c0c36f"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_implementation_address",
+      "role": "metadata",
+      "row": 1
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xe4d332a90000000000000000000000003a38e9b0b5cb034de01d5298fc2ed2d793c0c36f"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "is_meta",
+      "role": "metadata",
+      "row": 1
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xa80f24640000000000000000000000003a38e9b0b5cb034de01d5298fc2ed2d793c0c36f"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_pool_asset_types",
+      "role": "metadata",
+      "row": 1
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d0000000000000000000000003a38e9b0b5cb034de01d5298fc2ed2d793c0c36f000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 0,
+      "row": 1
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d0000000000000000000000003a38e9b0b5cb034de01d5298fc2ed2d793c0c36f000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 1,
+      "row": 1
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x1aB35116c3FA0B2F507d8C8C3261d42683c1e31e",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0x1ab35116c3fa0b2f507d8c8c3261d42683c1e31e",
+      "role": "pool_runtime",
+      "row": 2
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6982eb0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca0000000000000000000000000000000000000000000000000000000000000002"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "find_pool_for_coins",
+      "role": "lookup_recheck",
+      "row": 2
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6f20d6dd0000000000000000000000001ab35116c3fa0b2f507d8c8c3261d42683c1e31e"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_base_pool",
+      "role": "metadata",
+      "row": 2
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x940494f10000000000000000000000001ab35116c3fa0b2f507d8c8c3261d42683c1e31e"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_n_coins",
+      "role": "metadata",
+      "row": 2
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x9ac90d3d0000000000000000000000001ab35116c3fa0b2f507d8c8c3261d42683c1e31e"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coins",
+      "role": "metadata",
+      "row": 2
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x52b515550000000000000000000000001ab35116c3fa0b2f507d8c8c3261d42683c1e31e"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_decimals",
+      "role": "metadata",
+      "row": 2
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x510d98a40000000000000000000000001ab35116c3fa0b2f507d8c8c3261d42683c1e31e"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_implementation_address",
+      "role": "metadata",
+      "row": 2
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xe4d332a90000000000000000000000001ab35116c3fa0b2f507d8c8c3261d42683c1e31e"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "is_meta",
+      "role": "metadata",
+      "row": 2
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xa80f24640000000000000000000000001ab35116c3fa0b2f507d8c8c3261d42683c1e31e"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_pool_asset_types",
+      "role": "metadata",
+      "row": 2
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d0000000000000000000000001ab35116c3fa0b2f507d8c8c3261d42683c1e31e000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 0,
+      "row": 2
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d0000000000000000000000001ab35116c3fa0b2f507d8c8c3261d42683c1e31e000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 1,
+      "row": 2
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xbC3705b2bfD42d38e8FA2c8EFDC3Fdda645C3b2a",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0xbc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a",
+      "role": "pool_runtime",
+      "row": 3
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6982eb0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca0000000000000000000000000000000000000000000000000000000000000003"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "find_pool_for_coins",
+      "role": "lookup_recheck",
+      "row": 3
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6f20d6dd000000000000000000000000bc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_base_pool",
+      "role": "metadata",
+      "row": 3
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x940494f1000000000000000000000000bc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_n_coins",
+      "role": "metadata",
+      "row": 3
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x9ac90d3d000000000000000000000000bc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coins",
+      "role": "metadata",
+      "row": 3
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x52b51555000000000000000000000000bc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_decimals",
+      "role": "metadata",
+      "row": 3
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x510d98a4000000000000000000000000bc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_implementation_address",
+      "role": "metadata",
+      "row": 3
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xe4d332a9000000000000000000000000bc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "is_meta",
+      "role": "metadata",
+      "row": 3
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xa80f2464000000000000000000000000bc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_pool_asset_types",
+      "role": "metadata",
+      "row": 3
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d000000000000000000000000bc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 0,
+      "row": 3
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d000000000000000000000000bc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 1,
+      "row": 3
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x2540400D8964F55973988F09348B359ef58636F9",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0x2540400d8964f55973988f09348b359ef58636f9",
+      "role": "pool_runtime",
+      "row": 4
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6982eb0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb420000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "find_pool_for_coins",
+      "role": "lookup_recheck",
+      "row": 4
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6f20d6dd0000000000000000000000002540400d8964f55973988f09348b359ef58636f9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_base_pool",
+      "role": "metadata",
+      "row": 4
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x940494f10000000000000000000000002540400d8964f55973988f09348b359ef58636f9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_n_coins",
+      "role": "metadata",
+      "row": 4
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x9ac90d3d0000000000000000000000002540400d8964f55973988f09348b359ef58636f9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coins",
+      "role": "metadata",
+      "row": 4
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x52b515550000000000000000000000002540400d8964f55973988f09348b359ef58636f9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_decimals",
+      "role": "metadata",
+      "row": 4
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x510d98a40000000000000000000000002540400d8964f55973988f09348b359ef58636f9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_implementation_address",
+      "role": "metadata",
+      "row": 4
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xe4d332a90000000000000000000000002540400d8964f55973988f09348b359ef58636f9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "is_meta",
+      "role": "metadata",
+      "row": 4
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xa80f24640000000000000000000000002540400d8964f55973988f09348b359ef58636f9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_pool_asset_types",
+      "role": "metadata",
+      "row": 4
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d0000000000000000000000002540400d8964f55973988f09348b359ef58636f9000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb42"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 0,
+      "row": 4
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d0000000000000000000000002540400d8964f55973988f09348b359ef58636f900000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb42000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 1,
+      "row": 4
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x0C890040f2770b7D04AE151c78f1b9452b36a34c",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0x0c890040f2770b7d04ae151c78f1b9452b36a34c",
+      "role": "pool_runtime",
+      "row": 5
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6982eb0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb420000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "find_pool_for_coins",
+      "role": "lookup_recheck",
+      "row": 5
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6f20d6dd0000000000000000000000000c890040f2770b7d04ae151c78f1b9452b36a34c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_base_pool",
+      "role": "metadata",
+      "row": 5
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x940494f10000000000000000000000000c890040f2770b7d04ae151c78f1b9452b36a34c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_n_coins",
+      "role": "metadata",
+      "row": 5
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x9ac90d3d0000000000000000000000000c890040f2770b7d04ae151c78f1b9452b36a34c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coins",
+      "role": "metadata",
+      "row": 5
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x52b515550000000000000000000000000c890040f2770b7d04ae151c78f1b9452b36a34c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_decimals",
+      "role": "metadata",
+      "row": 5
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x510d98a40000000000000000000000000c890040f2770b7d04ae151c78f1b9452b36a34c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_implementation_address",
+      "role": "metadata",
+      "row": 5
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xe4d332a90000000000000000000000000c890040f2770b7d04ae151c78f1b9452b36a34c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "is_meta",
+      "role": "metadata",
+      "row": 5
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xa80f24640000000000000000000000000c890040f2770b7d04ae151c78f1b9452b36a34c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_pool_asset_types",
+      "role": "metadata",
+      "row": 5
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d0000000000000000000000000c890040f2770b7d04ae151c78f1b9452b36a34c000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb42"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 0,
+      "row": 5
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d0000000000000000000000000c890040f2770b7d04ae151c78f1b9452b36a34c00000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb42000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 1,
+      "row": 5
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x2e99B1125Fa5B87185317700FAcAf11BAcfFf782",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0x2e99b1125fa5b87185317700facaf11bacfff782",
+      "role": "pool_runtime",
+      "row": 6
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6982eb0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb420000000000000000000000000000000000000000000000000000000000000002"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "find_pool_for_coins",
+      "role": "lookup_recheck",
+      "row": 6
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6f20d6dd0000000000000000000000002e99b1125fa5b87185317700facaf11bacfff782"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_base_pool",
+      "role": "metadata",
+      "row": 6
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x940494f10000000000000000000000002e99b1125fa5b87185317700facaf11bacfff782"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_n_coins",
+      "role": "metadata",
+      "row": 6
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x9ac90d3d0000000000000000000000002e99b1125fa5b87185317700facaf11bacfff782"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coins",
+      "role": "metadata",
+      "row": 6
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x52b515550000000000000000000000002e99b1125fa5b87185317700facaf11bacfff782"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_decimals",
+      "role": "metadata",
+      "row": 6
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x510d98a40000000000000000000000002e99b1125fa5b87185317700facaf11bacfff782"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_implementation_address",
+      "role": "metadata",
+      "row": 6
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xe4d332a90000000000000000000000002e99b1125fa5b87185317700facaf11bacfff782"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "is_meta",
+      "role": "metadata",
+      "row": 6
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xa80f24640000000000000000000000002e99b1125fa5b87185317700facaf11bacfff782"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_pool_asset_types",
+      "role": "metadata",
+      "row": 6
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d0000000000000000000000002e99b1125fa5b87185317700facaf11bacfff782000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb42"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 0,
+      "row": 6
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d0000000000000000000000002e99b1125fa5b87185317700facaf11bacfff78200000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb42000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 1,
+      "row": 6
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xFCd41d0B7041D4DE602687018F4552d5f71b34a7",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "address": "0xfcd41d0b7041d4de602687018f4552d5f71b34a7",
+      "role": "pool_runtime",
+      "row": 7
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6982eb0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb420000000000000000000000000000000000000000000000000000000000000003"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "find_pool_for_coins",
+      "role": "lookup_recheck",
+      "row": 7
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x6f20d6dd000000000000000000000000fcd41d0b7041d4de602687018f4552d5f71b34a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_base_pool",
+      "role": "metadata",
+      "row": 7
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x940494f1000000000000000000000000fcd41d0b7041d4de602687018f4552d5f71b34a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_n_coins",
+      "role": "metadata",
+      "row": 7
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x9ac90d3d000000000000000000000000fcd41d0b7041d4de602687018f4552d5f71b34a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coins",
+      "role": "metadata",
+      "row": 7
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x52b51555000000000000000000000000fcd41d0b7041d4de602687018f4552d5f71b34a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_decimals",
+      "role": "metadata",
+      "row": 7
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0x510d98a4000000000000000000000000fcd41d0b7041d4de602687018f4552d5f71b34a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_implementation_address",
+      "role": "metadata",
+      "row": 7
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xe4d332a9000000000000000000000000fcd41d0b7041d4de602687018f4552d5f71b34a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "is_meta",
+      "role": "metadata",
+      "row": 7
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xa80f2464000000000000000000000000fcd41d0b7041d4de602687018f4552d5f71b34a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_pool_asset_types",
+      "role": "metadata",
+      "row": 7
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d000000000000000000000000fcd41d0b7041d4de602687018f4552d5f71b34a7000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb42"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 0,
+      "row": 7
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd2002373543Ce3527023C75e7518C274A51ce712",
+          "data": "0xeb85226d000000000000000000000000fcd41d0b7041d4de602687018f4552d5f71b34a700000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb42000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "get_coin_indices",
+      "role": "indices",
+      "direction": 1,
+      "row": 7
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49e5b67",
+        false
+      ],
+      "role": "post_header"
+    }
+  ],
+  "sourceBytecodeEquivalence": false,
+  "quoteAttempted": false,
+  "networkAllowed": false,
+  "currentVerified": false,
+  "executable": false
+}

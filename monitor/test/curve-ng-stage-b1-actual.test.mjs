@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {readVerifiedEvidence} from '../curve-ng-stage-b1-runner.mjs';
+const p=new URL('../../docs/evidence/base-2026-12-31-curve-ng-stage-b1-',import.meta.url).href;
+const source=f=>new URL(p+f),sha=b=>createHash('sha256').update(b).digest('hex');
+const r='91ee579525826058a44032e312f8ca59e22fae6cdc40ad74d0f556c310e042d0',j='f904ab18aa07d1529467b41ab97f6375861ff37aaa61b17a7004b200a6a383ae';
+test('sealed actual B1 independently replays all eight identities and preserves scope exclusions',()=>{
+ const a=readVerifiedEvidence(source('result.json.gz'),r,source('journal.jsonl.gz'),j);
+ assert.equal(sha(gunzipSync(readFileSync(source('result.json.gz')))),'cd62b9282f8e31b74d41deb332f115f231900600820bc32cfac3541c5b99bc11');
+ assert.equal(sha(gunzipSync(readFileSync(source('journal.jsonl.gz')))),'5e239f4c808330eea70c90261c28aadcd2f03a09c7d2bb00079ebeb49a10164a');
+ assert.equal(a.status,'observed_identity_only');assert.equal(a.sourceType,'historical_exact_hash_identity_observation');assert.equal(a.requests,101);assert.equal(a.failure,null);assert.equal(a.canonicalRecheckMatched,true);
+ assert.equal(Date.parse(a.journal.at(-1).finishedAt)-Date.parse(a.journal[0].startedAt),77338);
+ assert.equal(Math.min(...a.journal.slice(1).map((x,i)=>Date.parse(x.startedAt)-Date.parse(a.journal[i].finishedAt))),537);
+ assert.equal(a.rows.length,8);assert.ok(a.rows.every(r=>r.values.is_meta===false&&r.values.get_n_coins==='2'&&r.values.get_decimals.join()==='6,6'&&r.values.indices0[2]===true&&r.values.indices1[2]===true&&r.unavailableFields.length===0&&!r.executable&&!r.reservesVerified&&!r.sourceBytecodeEquivalent));
+ assert.equal(a.rows.filter(r=>r.status==='plain_identity_observed_requires_reserve_and_source_review'&&r.pair==='USDC/USDbC'&&r.values.get_pool_asset_types.join()==='0,0').length,4);
+ assert.equal(a.rows.filter(r=>r.status==='withheld_identity_or_asset_scope'&&r.pair==='USDC/EURC'&&r.reasonCodes.join()==='asset_types_unknown_or_nonstandard'&&r.values.get_pool_asset_types[r.values.get_coins.indexOf(r.token1)]==='1').length,4);
+ assert.ok(!a.candidateEligible&&!a.quoteAttempted&&!a.currentVerified&&!a.executable);
+});
