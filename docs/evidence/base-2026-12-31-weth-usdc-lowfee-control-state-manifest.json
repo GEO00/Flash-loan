@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "profile": "weth_usdc_fixed_lowfee_control_state_v1",
+  "purpose": "Two predeclared lowest-fee prior source/runtime-qualified WETH/native USDC standard V3 controls. Raw state only.",
+  "source": {
+    "referenceSHA256": {
+      "../docs/V3_SHOCK_SOURCE_PROVENANCE.md": "8f7f080b9fa0d39ccf6dd303ea1deb5e04ed80bb0533e398187e179869ff864c",
+      "../docs/evidence/base-2026-12-31-v3-shock-sourcify-provenance.json": "ddda0526497155889f11f8e55836d480136c6a777a437c6526e5db9cbe2ccd90",
+      "../docs/evidence/base-2026-12-31-v3-four-pool-quote-local-v2-parity.json": "dabddc056d0622f5cc814ecb7ff1f10ba830392ed791c14b989168bb6ebb1f66",
+      "../docs/evidence/base-2026-12-31-v3-four-pool-quote-declaration.json": "1c9aa6894c35e2effbb47284b7ab10dbcf8e89caa5b745bc927af8dc57c52346",
+      "../docs/evidence/base-2026-12-31-v3-four-pool-quote-result.json.gz": "45ef076a86743763310f36da9738b5daa731cbdcf7fbdbe02f0a874fa71cecc1",
+      "../docs/evidence/base-2026-12-31-v3-four-pool-quote-journal.jsonl.gz": "4fb46b9959e1b7e9f65ec2d342990d094ddb64abcc191b8a8c5c7ff77b551008",
+      "../docs/evidence/base-2026-12-31-weth-prospective-spot-journal.jsonl.gz": "5d823ff01ca0588f6e3641b444b1981572b8cdaf9ca664b4925d3c9d38192141",
+      "../docs/evidence/base-2026-12-31-hydrex-pool-state-manifest.json": "bf6e646959f412fcb4a137284ec310362ccf888f1ae54c32c649b7a9d696da2c",
+      "../docs/evidence/base-2026-12-31-hydrex-pool-state-result.json.gz": "fee95f6f5c4319ebe118c2b3a1f66b49cd8e69085817b9ad61d491bed816899e",
+      "../docs/evidence/base-2026-12-31-hydrex-pool-state-journal.jsonl.gz": "dae7a23538cc9df90e5f9a6f8a76f63bf77467b717150292dabae3839f1a53a3"
+    },
+    "observerSHA256": "dca416e98ad17257790dba4d1edf850cd86b4286c0bd18ac96d9d2a92f1531f0",
+    "runnerSHA256": "f2ff7bb26d298b44bc034afc2da7e264f379e727fd8b0ceb7a74761328ad1f63",
+    "priorSequencingRunnerSHA256": "358fd963b19872281b69ff6d918af1d702dbcff7432a83a23b30cc6572372ff8",
+    "headerSHA256": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5"
+  },
+  "chainId": 8453,
+  "head": {
+    "number": "77557033",
+    "numberHex": "0x49f6d29",
+    "hash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e",
+    "parentHash": "0x4da16deb30c4afb31594723840f0be3f40a14cb742895f2ecaaa30b3ca7b37a5",
+    "timestamp": "0x6b3602d6"
+  },
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T10:15:00.000Z",
+  "endUtc": "2026-12-31T10:40:00.000Z",
+  "limits": {
+    "maxOriginReads": 26,
+    "paceMs": 545,
+    "minPaceMs": 535,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 180000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 12582912,
+    "maxJournalBytes": 6291456
+  },
+  "pools": [
+    {
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3",
+      "feePips": 100,
+      "tickSpacing": 1,
+      "factory": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "runtime": {
+        "address": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "bytes": 22142,
+        "sha256": "b4643ef0a8e246ba6eee72c60cc51bed63a9d2f56057e6f28a6e16e10c1015b6",
+        "keccak256": "0xc4cf5547246c44150ee6b531697f4b80171a18ce116dcffd894d91ad81d7ad1d"
+      }
+    },
+    {
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3",
+      "feePips": 100,
+      "tickSpacing": 1,
+      "factory": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "runtime": {
+        "address": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "bytes": 22962,
+        "sha256": "fdaebdedd78f343e53474dfdcfb7ed46a88257aabf424802b66a19794476effb",
+        "keccak256": "0xa7148c289366d3a41d1761f623df1fd29d317f03d0377023fd58d49942043e60"
+      }
+    }
+  ],
+  "factories": {
+    "uniswap-v3": {
+      "address": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+      "bytes": 24535,
+      "sha256": "8545609892cc8d7d608dd4420ee110ab98448730570824fb029228e33846d28c",
+      "keccak256": "0x95707a4ac71f20181a63ef7d180e3c625be5d20fc8f6f980befa966bad568132"
+    },
+    "pancakeswap-v3": {
+      "address": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+      "bytes": 5151,
+      "sha256": "d897214b5c44a04cf1e9be8546eaa60afd4bf29ad9ab17c16db40fa6c2c89d00",
+      "keccak256": "0x8191d3ab1d55d3da9822199f28865415c99566b6f1aee4a4b16713f57930678c"
+    }
+  },
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49f6d29",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "factory_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "venue": "uniswap-v3"
+    },
+    {
+      "id": 4,
+      "role": "factory_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "venue": "pancakeswap-v3"
+    },
+    {
+      "id": 5,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3"
+    },
+    {
+      "id": 6,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3"
+    },
+    {
+      "id": 7,
+      "role": "decimals",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4200000000000000000000000000000000000006",
+          "data": "0x313ce567"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "token": "0x4200000000000000000000000000000000000006",
+      "expectedDecimals": 18
+    },
+    {
+      "id": 8,
+      "role": "decimals",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "data": "0x313ce567"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "expectedDecimals": 6
+    },
+    {
+      "id": 9,
+      "role": "registration",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+          "data": "0x1698ee820000000000000000000000004200000000000000000000000000000000000006000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3"
+    },
+    {
+      "id": 10,
+      "role": "registration",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+          "data": "0x1698ee820000000000000000000000004200000000000000000000000000000000000006000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3"
+    },
+    {
+      "id": 11,
+      "role": "factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3"
+    },
+    {
+      "id": 12,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3"
+    },
+    {
+      "id": 13,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3"
+    },
+    {
+      "id": 14,
+      "role": "fee",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+          "data": "0xddca3f43"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3"
+    },
+    {
+      "id": 15,
+      "role": "tick_spacing",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+          "data": "0xd0c93a7c"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3"
+    },
+    {
+      "id": 16,
+      "role": "slot0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+          "data": "0x3850c7bd"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3"
+    },
+    {
+      "id": 17,
+      "role": "liquidity",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+          "data": "0x1a686502"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3"
+    },
+    {
+      "id": 18,
+      "role": "factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3"
+    },
+    {
+      "id": 19,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3"
+    },
+    {
+      "id": 20,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3"
+    },
+    {
+      "id": 21,
+      "role": "fee",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "data": "0xddca3f43"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3"
+    },
+    {
+      "id": 22,
+      "role": "tick_spacing",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "data": "0xd0c93a7c"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3"
+    },
+    {
+      "id": 23,
+      "role": "slot0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "data": "0x3850c7bd"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3"
+    },
+    {
+      "id": 24,
+      "role": "liquidity",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "data": "0x1a686502"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3"
+    },
+    {
+      "id": 25,
+      "role": "lm_pool",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "data": "0x540d4918"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3"
+    },
+    {
+      "id": 26,
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49f6d29",
+        false
+      ]
+    }
+  ],
+  "policy": "Fixed fee100 controls not selected by price. Exact factory/pool runtime, registration, token identity/precision and canonical venue ABI. Pancake lmPool pointer opaque; no unknown address followup. Raw state only; require final canonical header.",
+  "sourceBytecodeEquivalence": false,
+  "tokenBehaviorVerified": false,
+  "externalLmHookVerified": false,
+  "feeContextIndependentlyVerified": false,
+  "tradableDepthVerified": false,
+  "providerCompletenessProven": false,
+  "headerConsensusIndependentlyVerified": false,
+  "currentVerified": false,
+  "quoteAttempted": false,
+  "candidateEligible": false,
+  "executable": false
+}

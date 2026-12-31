@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "profile": "hydrex_algebra_default_registry_identity_v1",
+  "purpose": "Identifies default registry mappings only. Does not qualify pools, custom deployers, hooks, fees or economics.",
+  "source": {
+    "referenceSHA256": {
+      "../docs/evidence/HYDREX_FACTORY_SOURCE_REFERENCE.json": "14013be3f0f067545b5dd2721f26dd2f07a0570433d38b8d95d9d1f3acf0466d",
+      "../docs/DEPTH_DISCOVERY_SOURCE_FOLLOWUP.md": "cc6ed57eb8ac03af7065b1df0c7dff18a7519062838168f67593ac76b9f6cf63",
+      "../docs/evidence/base-2026-12-31-aero-token-registry-manifest.json": "2a59a71d3b363e2aeab5682e31a6c2efe6bcbb72163698d66a43de208d0e86b7",
+      "../docs/evidence/base-2026-12-31-aero-token-registry-result.json.gz": "747dfd237c47e22bf3c9e85abcab958f5c26dbcb7fef28b3ddd8763445388449",
+      "../docs/evidence/base-2026-12-31-aero-token-registry-journal.jsonl.gz": "440aa11e7da8b7f0bf57831d16bdb5eb80896c4609633c425624cffaedeb3d1d"
+    },
+    "observerSHA256": "fdd1cd60674cc2bd55249f515dda7392d350b6661e8e3aeb6a86412082564e78",
+    "runnerSHA256": "3203f8bdc48dc56ad9f05736fd83c1ce6615e9d9791210d5dd00f953ffc87eac",
+    "headerSHA256": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5"
+  },
+  "chainId": 8453,
+  "head": {
+    "number": "77557033",
+    "numberHex": "0x49f6d29",
+    "hash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e",
+    "parentHash": "0x4da16deb30c4afb31594723840f0be3f40a14cb742895f2ecaaa30b3ca7b37a5",
+    "timestamp": "0x6b3602d6"
+  },
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T09:48:00.000Z",
+  "endUtc": "2026-12-31T10:10:00.000Z",
+  "limits": {
+    "maxOriginReads": 13,
+    "paceMs": 545,
+    "minPaceMs": 535,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 180000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 12582912,
+    "maxJournalBytes": 6291456
+  },
+  "factory": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+  "deployer": "0x1595a5d101d69d2a2bab2976839cc8eeeb13ab94",
+  "poolInitCodeHash": "0xa18736c3ee97fe3c96c9428c0cc2a9116facec18e84f95f9da30543f8238a782",
+  "runtime": {
+    "factory": {
+      "address": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+      "bytes": 10699,
+      "sha256": "b974b6292db06d29efc3aa3a9c453ca69c499e91daacf740c1a2986f37e7f05f",
+      "keccak256": "0x6f54720c3eb4326e8cf846308b98ab0c0d070a441ca11ba8cd00be0256af7084",
+      "offsets": [
+        1133,
+        1951,
+        3859,
+        6118
+      ],
+      "boundAddress": "0x1595a5d101d69d2a2bab2976839cc8eeeb13ab94"
+    },
+    "deployer": {
+      "address": "0x1595a5d101d69d2a2bab2976839cc8eeeb13ab94",
+      "bytes": 24137,
+      "sha256": "697b2dbcec0789daf5a824ac118a422581002d0b9260504344526bcb0315793a",
+      "keccak256": "0x9f665cc715ae27ee5b54fb1801a9fa70b6ee209da364dd9caa155d4b63ee4331",
+      "offsets": [
+        276,
+        332
+      ],
+      "boundAddress": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e"
+    }
+  },
+  "pairs": [
+    {
+      "pairId": "weth_usdc",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "predictedAddress": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29"
+    },
+    {
+      "pairId": "usdc_cbbtc",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "predictedAddress": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c"
+    },
+    {
+      "pairId": "weth_cbbtc",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "predictedAddress": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49f6d29",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "factory_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ]
+    },
+    {
+      "id": 4,
+      "role": "deployer_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x1595a5d101d69d2a2bab2976839cc8eeeb13ab94",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ]
+    },
+    {
+      "id": 5,
+      "role": "pool_deployer",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+          "data": "0x3119049a"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ]
+    },
+    {
+      "id": 6,
+      "role": "init_code_hash",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+          "data": "0xdc6fd8ab"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ]
+    },
+    {
+      "id": 7,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+          "data": "0xd9a641e10000000000000000000000004200000000000000000000000000000000000006000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_usdc",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "predictedAddress": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+      "direction": "forward"
+    },
+    {
+      "id": 8,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+          "data": "0xd9a641e1000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000004200000000000000000000000000000000000006"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_usdc",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "predictedAddress": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+      "direction": "reverse"
+    },
+    {
+      "id": 9,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+          "data": "0xd9a641e1000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "usdc_cbbtc",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "predictedAddress": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+      "direction": "forward"
+    },
+    {
+      "id": 10,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+          "data": "0xd9a641e1000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "usdc_cbbtc",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "predictedAddress": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+      "direction": "reverse"
+    },
+    {
+      "id": 11,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+          "data": "0xd9a641e10000000000000000000000004200000000000000000000000000000000000006000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_cbbtc",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "predictedAddress": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+      "direction": "forward"
+    },
+    {
+      "id": 12,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+          "data": "0xd9a641e1000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf0000000000000000000000004200000000000000000000000000000000000006"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_cbbtc",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "predictedAddress": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+      "direction": "reverse"
+    },
+    {
+      "id": 13,
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49f6d29",
+        false
+      ]
+    }
+  ],
+  "policy": "Exact fixed scope, no dynamic targets or retry. Both directional default mappings must agree, any nonzero address must match sorted CREATE2 prediction. No canonical projection without final historical header.",
+  "sourceBytecodeEquivalence": false,
+  "poolRuntimeVerified": false,
+  "poolMembershipIndependentlyVerified": false,
+  "tokenBehaviorVerified": false,
+  "customRegistryObserved": false,
+  "feeContextVerified": false,
+  "providerCompletenessProven": false,
+  "headerConsensusIndependentlyVerified": false,
+  "currentVerified": false,
+  "quoteAttempted": false,
+  "candidateEligible": false,
+  "executable": false
+}

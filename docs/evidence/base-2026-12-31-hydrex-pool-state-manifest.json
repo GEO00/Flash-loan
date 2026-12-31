@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "profile": "hydrex_algebra_default_pool_state_v1",
+  "purpose": "Fixed historical pool identity and raw storage-derived state. No fees, plugins, holdings, quotes or depth certified.",
+  "source": {
+    "priorRegistry": {
+      "prefix": "base-2026-12-31-hydrex-registry-identity-",
+      "manifestSHA256": "e9467eed19539e642a5424c90ee51a92f2fa79fb94820ed501307147c68b907a",
+      "resultGzipSHA256": "febf8141f8494f2f0e4334eaa0b1a8e253c3b4d695db16212b45e44aa697cceb",
+      "resultRawSHA256": "39f6e510b60ea1f6e807301b3ac3f0b6d43ad9fb85299c76943a37f9845a1f27",
+      "journalGzipSHA256": "743c17bb514711e0cb5c9b6d3172383a05db140e321a299992f4c8e98d75b6be",
+      "journalRawSHA256": "b7cbf4198c91457c05de038d81f4d76d5e9a3ef96fb2f49b8c89b3b6f232daba"
+    },
+    "poolWitnessSHA256": "ec9f9176b027e18a179711b7a4836bebb82151a8b50374ff63e545dc8bd737f7",
+    "observerSHA256": "8e9b2ee9466b92e23091ddb04951b454c86d84d8dae9d78d8a01f17dd323bf63",
+    "runnerSHA256": "e8783fa4e13521f25a1bca41aa47dbe6b9e9757b0e84e85e054596a314405d62",
+    "headerSHA256": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5"
+  },
+  "chainId": 8453,
+  "head": {
+    "number": "77557033",
+    "numberHex": "0x49f6d29",
+    "hash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e",
+    "parentHash": "0x4da16deb30c4afb31594723840f0be3f40a14cb742895f2ecaaa30b3ca7b37a5",
+    "timestamp": "0x6b3602d6"
+  },
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T10:00:00.000Z",
+  "endUtc": "2026-12-31T10:25:00.000Z",
+  "limits": {
+    "maxOriginReads": 30,
+    "paceMs": 545,
+    "minPaceMs": 535,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 180000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 12582912,
+    "maxJournalBytes": 6291456
+  },
+  "pools": [
+    {
+      "pairId": "weth_usdc",
+      "address": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+      "factory": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "runtimeBytes": 22493,
+      "runtimeSHA256": "c6388d0b848af457ac2effab3794e9f54de8c07451326f5917e9093b4d8ffb03",
+      "runtimeKeccak256": "0xc4a94d4fd43df1f3af7e65451fd4576b07af4f0bd73aeb9007902cf2696389df"
+    },
+    {
+      "pairId": "usdc_cbbtc",
+      "address": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+      "factory": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "runtimeBytes": 22493,
+      "runtimeSHA256": "97af516496399003bad2ef8da368faf53952989e12cece99b68ecd1fdf3801d5",
+      "runtimeKeccak256": "0xca00ec03427c03b96148913ed3ccaca45351189a9dd78b46d2bbd776ee255299"
+    },
+    {
+      "pairId": "weth_cbbtc",
+      "address": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+      "factory": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "runtimeBytes": 22493,
+      "runtimeSHA256": "51ad2396cfa01a7a4e03731fbe125a87a897870fc8ba6e08e72854f8575c1faf",
+      "runtimeKeccak256": "0xbb6f309a3696203c01a5046657b4ff3a06fbb246016ab59785b130359a59d151"
+    }
+  ],
+  "immutableOffsets": {
+    "factory": [
+      2192,
+      7520,
+      13126,
+      16165
+    ],
+    "token0": [
+      596,
+      3194,
+      4354,
+      5185,
+      6163,
+      6256,
+      7055,
+      10689,
+      11261,
+      12773,
+      19306
+    ],
+    "token1": [
+      2334,
+      3049,
+      4422,
+      5252,
+      6107,
+      6312,
+      7134,
+      10768,
+      12161,
+      12851,
+      19359
+    ]
+  },
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49f6d29",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_usdc",
+      "address": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29"
+    },
+    {
+      "id": 4,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "usdc_cbbtc",
+      "address": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c"
+    },
+    {
+      "id": 5,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_cbbtc",
+      "address": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44"
+    },
+    {
+      "id": 6,
+      "role": "factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_usdc",
+      "address": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29"
+    },
+    {
+      "id": 7,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_usdc",
+      "address": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29"
+    },
+    {
+      "id": 8,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_usdc",
+      "address": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29"
+    },
+    {
+      "id": 9,
+      "role": "global_state",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+          "data": "0xe76c01e4"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_usdc",
+      "address": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29"
+    },
+    {
+      "id": 10,
+      "role": "liquidity",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+          "data": "0x1a686502"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_usdc",
+      "address": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29"
+    },
+    {
+      "id": 11,
+      "role": "tick_spacing",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+          "data": "0xd0c93a7c"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_usdc",
+      "address": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29"
+    },
+    {
+      "id": 12,
+      "role": "plugin",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+          "data": "0xef01df4f"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_usdc",
+      "address": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29"
+    },
+    {
+      "id": 13,
+      "role": "stored_reserves",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+          "data": "0x0902f1ac"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_usdc",
+      "address": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29"
+    },
+    {
+      "id": 14,
+      "role": "factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "usdc_cbbtc",
+      "address": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c"
+    },
+    {
+      "id": 15,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "usdc_cbbtc",
+      "address": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c"
+    },
+    {
+      "id": 16,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "usdc_cbbtc",
+      "address": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c"
+    },
+    {
+      "id": 17,
+      "role": "global_state",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+          "data": "0xe76c01e4"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "usdc_cbbtc",
+      "address": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c"
+    },
+    {
+      "id": 18,
+      "role": "liquidity",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+          "data": "0x1a686502"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "usdc_cbbtc",
+      "address": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c"
+    },
+    {
+      "id": 19,
+      "role": "tick_spacing",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+          "data": "0xd0c93a7c"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "usdc_cbbtc",
+      "address": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c"
+    },
+    {
+      "id": 20,
+      "role": "plugin",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+          "data": "0xef01df4f"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "usdc_cbbtc",
+      "address": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c"
+    },
+    {
+      "id": 21,
+      "role": "stored_reserves",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+          "data": "0x0902f1ac"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "usdc_cbbtc",
+      "address": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c"
+    },
+    {
+      "id": 22,
+      "role": "factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_cbbtc",
+      "address": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44"
+    },
+    {
+      "id": 23,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_cbbtc",
+      "address": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44"
+    },
+    {
+      "id": 24,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_cbbtc",
+      "address": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44"
+    },
+    {
+      "id": 25,
+      "role": "global_state",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+          "data": "0xe76c01e4"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_cbbtc",
+      "address": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44"
+    },
+    {
+      "id": 26,
+      "role": "liquidity",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+          "data": "0x1a686502"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_cbbtc",
+      "address": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44"
+    },
+    {
+      "id": 27,
+      "role": "tick_spacing",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+          "data": "0xd0c93a7c"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_cbbtc",
+      "address": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44"
+    },
+    {
+      "id": 28,
+      "role": "plugin",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+          "data": "0xef01df4f"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_cbbtc",
+      "address": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44"
+    },
+    {
+      "id": 29,
+      "role": "stored_reserves",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+          "data": "0x0902f1ac"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "pairId": "weth_cbbtc",
+      "address": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44"
+    },
+    {
+      "id": 30,
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49f6d29",
+        false
+      ]
+    }
+  ],
+  "policy": "Check ALL three public-verifier archive runtime fingerprints and immutable bindings before any getter. Raw stored reserves are not token holdings or tradable depth. Do not follow plugin address. Require final canonical historical header; withhold partial projection.",
+  "sourceBytecodeEquivalence": false,
+  "tokenBehaviorVerified": false,
+  "pluginRuntimeVerified": false,
+  "pluginConfigurationIndependentlyVerified": false,
+  "feeContextVerified": false,
+  "tokenHoldingsVerified": false,
+  "tradableDepthVerified": false,
+  "providerCompletenessProven": false,
+  "headerConsensusIndependentlyVerified": false,
+  "currentVerified": false,
+  "quoteAttempted": false,
+  "candidateEligible": false,
+  "executable": false
+}

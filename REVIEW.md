@@ -2281,3 +2281,46 @@ tests passed. Fresh full rerun: 1,075 monitor passed, 0 failures,
 are not added to these totals. No deployed transaction or security
 clearance. Static Aero follow-up and Hydrex source witnesses remain
 prospective identity-only research, not live routes.
+
+## Consolidated faster actual venue and economics cohort
+
+The founder requested faster, safe iteration. Rather than separate UI
+updates and repeated whole-suite checks for each small increment, this
+[combined measurement and quote study](docs/FAST_VENUE_BATCH_ACTUAL.md)
+retains 535 actual read-only origins across independent fixed historical
+scopes. It includes eight Aero exact pool identities, three Hydrex
+default identities and raw state rows, 153 classified Aero returned swaps
+(141 concentrated in two new Aero pools), Hydrex same-cohort zero returns,
+two active CL raw configuration/holding observations, and the successful
+119-read variable-fee Basic conditional quote study. Prior Basic
+44/119 semantic custom-fee mismatch (raw31 vs expected0) is explicitly
+withheld and was not retried or altered: a new source-backed independent
+scope established raw override31/105/0 and all 12 exact nominal
+fee/output contexts. Four conditional chained historical quote rows
+(10/1000 USDC both orientations) all negative gross and under illustrative
+costs. No verified profit, transaction, actual execution fee, loan
+availability, or gas. No actual execution or funds used.
+
+Actual same-header raw marginal cycle comparisons for Aero CL and
+Hydrex, plus two predeclared 100-pip WETH/USDC controls, are reproducible
+offline. Forward fee-free +0.13545893% Hydrex, +0.09992728% Uniswap,
++0.10290839% Pancake; the raw configurations' illustrative fee
+multipliers make these small margins negative before size, gas, and
+financing. Dynamic fees and plugin/LM contexts remain unverified, so no
+execution eligibility established. No additional dashboard deployment
+was made for this batch. Next prioritize fixed highest-flow event
+parent/end-event state and cheaper qualified venue combinations rather
+than repeat losing historical sizes or quiet pool ranges.
+
+Frozen acquisition plans had independent, focused preflight and actual
+offline replay, including raw integer arithmetic and exact failure
+preservation. Integrated verification from the combined source: build
+and compile passed, 494 monitor syntax files and 5 dependency boundaries
+checked. Monitor discovery 1,207 passed, 0 failed, 4 optional
+source-preimage checks skipped (267.365 s); five separate Active CL
+observer tests outside monitor discovery passed; 69 local EVM,
+16 legacy and 9 offline Python passed. **1,306 distinct passing
+checks**, no duplicate targeted counts. Public verifier static byte
+fixtures were available for the explicitly gated Hydrex tests; no
+real network calls were used by this suite. No independent security
+clearance, production trading or actual return claim.

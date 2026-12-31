@@ -374,3 +374,16 @@ The narrow acquisition runner is not reachable from scan, watch, server
 or candidate/execution entry points. Source-qualified Hydrex factory and
 deployer identities remain a separate prospective venue; the documented
 staging stats endpoint has not been assumed to be a free production API.
+
+### Consolidated historical market and route research
+
+See [batched Aero/Hydrex actual evidence and fee-aware quotes](docs/FAST_VENUE_BATCH_ACTUAL.md).
+The combined study preserves fixed identity, returned activity,
+raw state, semantic rejection and later variable-fee quote scopes.
+The active CL/Hydrex and low-fee-control marginal comparisons are offline:
+`node monitor/active-cl-hydrex-marginal.mjs --compare-lowfee`.
+All new collectors are standalone reviewed research entry points, not
+part of scanner, watch, server or execution/candidate admission. Do not
+rerun recorded acquisition manifests or remove failed-attempt locks.
+Conditional historical quotes, raw balances and marginal rate products
+are not executable profit or proof of a fee, fill or security outcome.

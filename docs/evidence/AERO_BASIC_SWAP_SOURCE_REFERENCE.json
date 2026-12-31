@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "pinned_official_basic_swap_interface_and_common_implementation",
+  "officialRevision": "2ce1816b20948c26a2eec52419c9eccac3857136",
+  "sources": {
+    "eventInterface": {
+      "url": "https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/pools/IPool.sol",
+      "sha256": "33cb812030a3ecc6849e2241c3ad874f82268dabce67fd768fc03f9d32f0aa38"
+    },
+    "commonPoolImplementation": {
+      "url": "https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/pools/Pool.sol",
+      "sha256": "73347302acfae61a2491e667938a5db89e14596d3a94d2d1a8f804e1b099dde6",
+      "keccak256": "0xe9f9e84d0714dccf6e244c4deda76b2b1b7520b8758204655c2b3f57c0a33874",
+      "matchesBothVerifierMetadataSourceHashes": true
+    }
+  },
+  "verifierReferences": [
+    {
+      "implementation": "Basic stable",
+      "address": "0xf525988f88b7d8b64631d86070fec5bfdc50c174",
+      "matchId": 56639402,
+      "classification": "match"
+    },
+    {
+      "implementation": "Basic volatile",
+      "address": "0x0526cf035c1156b5c598b0d3c2445e38af2e8bde",
+      "matchId": 56639390,
+      "classification": "match"
+    }
+  ],
+  "event": {
+    "signature": "Swap(address,address,uint256,uint256,uint256,uint256)",
+    "topic0": "0xb3e2773606abfd36b5bd91394b3a54d1398336c65005baf7bf7a05efeffaf75b",
+    "indexedFields": [
+      "address sender",
+      "address to"
+    ],
+    "dataFieldsInOrder": [
+      "uint256 amount0In",
+      "uint256 amount1In",
+      "uint256 amount0Out",
+      "uint256 amount1Out"
+    ],
+    "dataWordCount": 4
+  },
+  "interpretation": "Basic input amounts are inferred from pool balance observations after outputs. Common swap logic segregates fees after that inference; the emitted amounts are pool-accounting inputs and outputs, not exact post-fee reserve deltas, independently traced token transfers, fee amounts or settled economic results. Only simple opposite-token nonzero input/output with other directions zero is classified; complex directions remain unclassified.",
+  "limitations": {
+    "sourceCompilationIndependent": false,
+    "sourceBytecodeEquivalence": false,
+    "historicalCodeThroughoutWindowVerified": false,
+    "actualTransferVerified": false,
+    "reserveDeltaVerified": false,
+    "feeContextVerified": false,
+    "executable": false
+  }
+}

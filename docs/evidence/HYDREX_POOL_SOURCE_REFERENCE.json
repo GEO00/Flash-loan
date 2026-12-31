@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "static_public_verifier_pool_source_runtime_reference",
+  "sourceDate": "2026-12-31",
+  "chainId": 8453,
+  "historicalIdentityAnchor": {
+    "blockNumber": "77557033",
+    "blockHash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e",
+    "role": "Candidate addresses previously returned by default factory lookup; pool-specific live runtime/state not verified by this static witness."
+  },
+  "factory": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e",
+  "deployer": "0x1595a5d101d69d2a2bab2976839cc8eeeb13ab94",
+  "officialDeploymentUrl": "https://hydrex.gitbook.io/home/resources/security-and-audits",
+  "factorySourceReference": "HYDREX_FACTORY_SOURCE_REFERENCE.json",
+  "sharedCompilation": {
+    "fullyQualifiedName": "contracts/AlgebraPool.sol:AlgebraPool",
+    "compilerVersion": "0.8.20+commit.a1b79de6",
+    "optimizer": {
+      "runs": 0,
+      "enabled": true
+    },
+    "evmVersion": "paris",
+    "metadata": {
+      "bytecodeHash": "none"
+    }
+  },
+  "sourceMetadataParity": {
+    "matched": 37,
+    "metadataEntries": 37,
+    "sortedDigestManifestSha256": "145bda1f9bcbfb2ea8fb2b742d0322f2fbde49b413e59dfe688e338aff85f6af",
+    "method": "All 37 source file UTF-8 Keccak hashes matched metadata for each archive. Manifest SHA hashes JSON.stringify(array of sorted-by-path objects {path,sha256,keccak256})."
+  },
+  "sharedSources": [
+    {
+      "path": "contracts/AlgebraPool.sol",
+      "sha256": "84836025053579b792eb93f90143f640cd570189ffaaf430f009f78915cf77ec",
+      "keccak256": "0xa05d95a7fccf0b778440a8b2c77353c7b2099520884d63b2e8b87bfc71d0daa8"
+    },
+    {
+      "path": "contracts/base/AlgebraPoolBase.sol",
+      "sha256": "17977d5a038afcb057ff2c2da96d31a41c197ded2af220fa4a9b82f535994f03",
+      "keccak256": "0xb462d29f7f1bf64a39bd4f743884b86a15841e61e6c0142315338faaa84d3c94"
+    },
+    {
+      "path": "contracts/base/SwapCalculation.sol",
+      "sha256": "f768d5515ae12426b1a4fb887aeb75f115cb0996910032636fc550e6f9ef38df",
+      "keccak256": "0x73b855584523bcbc41c5cd869a0018c8bcb5124de9ff94131d40af2a12aa269a"
+    },
+    {
+      "path": "contracts/interfaces/IAlgebraPool.sol",
+      "sha256": "a2b10212fa62556eabbf260c94e81224c213c6ff7c103b752ef82b62ea2897e9",
+      "keccak256": "0x3fb6363a2fae820c08b1ecaa0f7a371f961415385bdefd63d81a07328dfe3eaf"
+    },
+    {
+      "path": "contracts/interfaces/plugin/IAlgebraPlugin.sol",
+      "sha256": "ddda745b2ed401fd7f1e1c2cda754b8e61d101418fd063b5a08628a60b787abf",
+      "keccak256": "0x65363b8301f315f6c0749fdf6de7a33fe6b0c91c4d749b20b8d43692e9706043"
+    },
+    {
+      "path": "contracts/interfaces/pool/IAlgebraPoolEvents.sol",
+      "sha256": "53ce9bba525ac1363a14e683eeea4ba646eca2d59304819326eb6f09ebd3a962",
+      "keccak256": "0x118796301a7690008386b1b21eec3297a8ada410861b4cf07bd6c3bbd93e6a53"
+    },
+    {
+      "path": "contracts/libraries/Plugins.sol",
+      "sha256": "d1e6f1b1f9c305ce4c794ad60f3f4b01b14bb3df6acd6e4eb87a60e36ce261cc",
+      "keccak256": "0xf67440d5ade515b9057f38ebb2ff5330980e6584831111eea12513831588a2ed"
+    }
+  ],
+  "sharedRecompiledRuntimeKeccak256": "0xff3b0b7891696a91b74c45cbf2bef5f53fef2c5dcb8390fc5c8e77f7e292533c",
+  "sharedImmutablePositions": {
+    "wordBytes": 32,
+    "originalWord": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "encoding": "left-padded 20-byte address",
+    "groups": [
+      {
+        "immutableId": "2187",
+        "role": "factory",
+        "offsetsBytes": [
+          2192,
+          7520,
+          13126,
+          16165
+        ]
+      },
+      {
+        "immutableId": "2191",
+        "role": "token0",
+        "offsetsBytes": [
+          596,
+          3194,
+          4354,
+          5185,
+          6163,
+          6256,
+          7055,
+          10689,
+          11261,
+          12773,
+          19306
+        ]
+      },
+      {
+        "immutableId": "2195",
+        "role": "token1",
+        "offsetsBytes": [
+          2334,
+          3049,
+          4422,
+          5252,
+          6107,
+          6312,
+          7134,
+          10768,
+          12161,
+          12851,
+          19359
+        ]
+      }
+    ]
+  },
+  "pools": [
+    {
+      "pair": "WETH/USDC",
+      "address": "0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "archive": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0x82dbe18346a8656dbb5e76f74bf3ae279cc16b29?fields=abi,compilation,runtimeBytecode,metadata,sources",
+        "retrievedAt": "2026-12-31T09:50:00.294Z",
+        "responseBytes": 403874,
+        "responseSha256": "327ed455aa07014ac8c5b9b43b9bef6c0768a61874a0e0eb1a16e8e5a5113078"
+      },
+      "verification": {
+        "matchId": "10369470",
+        "match": "match",
+        "creationMatch": "match",
+        "runtimeMatch": "match",
+        "verifiedAt": "2025-11-22T17:04:44Z"
+      },
+      "runtime": {
+        "archivedOnchainBytes": 22493,
+        "archivedOnchainSha256": "c6388d0b848af457ac2effab3794e9f54de8c07451326f5917e9093b4d8ffb03",
+        "archivedOnchainKeccak256": "0xc4a94d4fd43df1f3af7e65451fd4576b07af4f0bd73aeb9007902cf2696389df",
+        "immutableTransformationCount": 26,
+        "transformedRecompiledEqualsArchivedOnchainByteForByte": true
+      },
+      "immutableBindings": [
+        {
+          "immutableId": "2187",
+          "role": "factory",
+          "address": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e"
+        },
+        {
+          "immutableId": "2191",
+          "role": "token0",
+          "address": "0x4200000000000000000000000000000000000006"
+        },
+        {
+          "immutableId": "2195",
+          "role": "token1",
+          "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        }
+      ]
+    },
+    {
+      "pair": "USDC/cbBTC",
+      "address": "0x0ba69825c4c033e72309f6ac0bde0023b15cc97c",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "archive": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0x0ba69825c4c033e72309f6ac0bde0023b15cc97c?fields=abi,compilation,runtimeBytecode,metadata,sources",
+        "retrievedAt": "2026-12-31T09:50:00.357Z",
+        "responseBytes": 403874,
+        "responseSha256": "268a7c913f571c4adb2eaedbf4052850cad6c4d19e1ad25dd1eb0c567d0c2a71"
+      },
+      "verification": {
+        "matchId": "10369484",
+        "match": "match",
+        "creationMatch": "match",
+        "runtimeMatch": "match",
+        "verifiedAt": "2025-11-22T17:05:13Z"
+      },
+      "runtime": {
+        "archivedOnchainBytes": 22493,
+        "archivedOnchainSha256": "97af516496399003bad2ef8da368faf53952989e12cece99b68ecd1fdf3801d5",
+        "archivedOnchainKeccak256": "0xca00ec03427c03b96148913ed3ccaca45351189a9dd78b46d2bbd776ee255299",
+        "immutableTransformationCount": 26,
+        "transformedRecompiledEqualsArchivedOnchainByteForByte": true
+      },
+      "immutableBindings": [
+        {
+          "immutableId": "2187",
+          "role": "factory",
+          "address": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e"
+        },
+        {
+          "immutableId": "2191",
+          "role": "token0",
+          "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        {
+          "immutableId": "2195",
+          "role": "token1",
+          "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+        }
+      ]
+    },
+    {
+      "pair": "WETH/cbBTC",
+      "address": "0x3f9b863ef4b295d6ba370215bcca3785fcc44f44",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "archive": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0x3f9b863ef4b295d6ba370215bcca3785fcc44f44?fields=abi,compilation,runtimeBytecode,metadata,sources",
+        "retrievedAt": "2026-12-31T09:50:00.381Z",
+        "responseBytes": 403874,
+        "responseSha256": "9fed6bedfe04a7c43b885be6db32e716771e693644a308c9a630fd5bd78846fe"
+      },
+      "verification": {
+        "matchId": "10369487",
+        "match": "match",
+        "creationMatch": "match",
+        "runtimeMatch": "match",
+        "verifiedAt": "2025-11-22T17:05:29Z"
+      },
+      "runtime": {
+        "archivedOnchainBytes": 22493,
+        "archivedOnchainSha256": "51ad2396cfa01a7a4e03731fbe125a87a897870fc8ba6e08e72854f8575c1faf",
+        "archivedOnchainKeccak256": "0xbb6f309a3696203c01a5046657b4ff3a06fbb246016ab59785b130359a59d151",
+        "immutableTransformationCount": 26,
+        "transformedRecompiledEqualsArchivedOnchainByteForByte": true
+      },
+      "immutableBindings": [
+        {
+          "immutableId": "2187",
+          "role": "factory",
+          "address": "0x36077d39cdc65e1e3fb65810430e5b2c4d5fa29e"
+        },
+        {
+          "immutableId": "2191",
+          "role": "token0",
+          "address": "0x4200000000000000000000000000000000000006"
+        },
+        {
+          "immutableId": "2195",
+          "role": "token1",
+          "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+        }
+      ]
+    }
+  ],
+  "abi": {
+    "views": {
+      "factory()": {
+        "selector": "0xc45a0155",
+        "outputs": [
+          {
+            "name": "",
+            "type": "address"
+          }
+        ]
+      },
+      "getReserves()": {
+        "selector": "0x0902f1ac",
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint128"
+          },
+          {
+            "name": "",
+            "type": "uint128"
+          }
+        ]
+      },
+      "globalState()": {
+        "selector": "0xe76c01e4",
+        "outputs": [
+          {
+            "name": "price",
+            "type": "uint160"
+          },
+          {
+            "name": "tick",
+            "type": "int24"
+          },
+          {
+            "name": "lastFee",
+            "type": "uint16"
+          },
+          {
+            "name": "pluginConfig",
+            "type": "uint8"
+          },
+          {
+            "name": "communityFee",
+            "type": "uint16"
+          },
+          {
+            "name": "unlocked",
+            "type": "bool"
+          }
+        ]
+      },
+      "liquidity()": {
+        "selector": "0x1a686502",
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint128"
+          }
+        ]
+      },
+      "plugin()": {
+        "selector": "0xef01df4f",
+        "outputs": [
+          {
+            "name": "",
+            "type": "address"
+          }
+        ]
+      },
+      "tickSpacing()": {
+        "selector": "0xd0c93a7c",
+        "outputs": [
+          {
+            "name": "",
+            "type": "int24"
+          }
+        ]
+      },
+      "token0()": {
+        "selector": "0x0dfe1681",
+        "outputs": [
+          {
+            "name": "",
+            "type": "address"
+          }
+        ]
+      },
+      "token1()": {
+        "selector": "0xd21220a7",
+        "outputs": [
+          {
+            "name": "",
+            "type": "address"
+          }
+        ]
+      }
+    },
+    "swapEvent": {
+      "signature": "Swap(address,address,int256,int256,uint160,uint128,int24,uint24,uint24)",
+      "topic0": "0x121cb44ee54098b1a04743c487e7460d8dd429b27f88b1f4d4767396e1a59f79",
+      "anonymous": false,
+      "indexed": [
+        {
+          "name": "sender",
+          "type": "address"
+        },
+        {
+          "name": "recipient",
+          "type": "address"
+        }
+      ],
+      "data": [
+        {
+          "name": "amount0",
+          "type": "int256"
+        },
+        {
+          "name": "amount1",
+          "type": "int256"
+        },
+        {
+          "name": "price",
+          "type": "uint160"
+        },
+        {
+          "name": "liquidity",
+          "type": "uint128"
+        },
+        {
+          "name": "tick",
+          "type": "int24"
+        },
+        {
+          "name": "overrideFee",
+          "type": "uint24"
+        },
+        {
+          "name": "pluginFee",
+          "type": "uint24"
+        }
+      ],
+      "dataBytes": 224
+    }
+  },
+  "caveats": {
+    "source": "Sourcify match (not exact_match); independent replay of verifier-declared immutable replacements is not independent compilation or audit. Static archives are not live chain evidence.",
+    "state": "globalState returns price/tick/lastFee/pluginConfig/communityFee/unlocked; stored reserves are not spendable depth or actual ERC20 holdings. No fee() call in initial read-only study because it may dispatch dynamic plugin.",
+    "fee": "Plugin config BEFORE_SWAP=1, AFTER_SWAP=2, DYNAMIC_FEE=128. Plugin callback sees caller/recipient/direction/amount/limit/pay-in-advance/data and plugin callers may bypass hooks. Swap computation uses nonzero overrideFee plus pluginFee, otherwise lastFee plus pluginFee (1e6 denominator); community fee is a separate share, 1e3 denominator. An event fee field is not by itself proof of future effective fee.",
+    "event": "Positive/negative deltas are pool accounting input/output, not user balance or V4 caller deltas. Exact ABI, canonical types and verified address required. Count ABI-valid records separately from opposing nonzero directional classification. No historical activity completeness assumed.",
+    "scope": "No chain RPC, quote, market/stats request, source code copy, trade or settlement evidence. Pool-specific historical code and state at pinned hash must be verified before activity scope; require independent exact plugin source/runtime/context before numerical quote admission."
+  }
+}

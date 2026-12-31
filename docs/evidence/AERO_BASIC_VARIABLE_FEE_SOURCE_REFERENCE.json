@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "static_fee_module_source_and_partial_failure_reference",
+  "chainId": 8453,
+  "head": {
+    "number": "77557033",
+    "numberHex": "0x49f6d29",
+    "hash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e",
+    "parentHash": "0x4da16deb30c4afb31594723840f0be3f40a14cb742895f2ecaaa30b3ca7b37a5",
+    "timestamp": "0x6b3602d6"
+  },
+  "officialSourceRevision": "2ce1816b20948c26a2eec52419c9eccac3857136",
+  "feeModule": {
+    "address": "0x7949de8d67e4f6b8509bdbb43ff0503af1247a7a",
+    "archiveUrl": "https://sourcify.dev/server/v2/contract/8453/0x7949de8d67e4f6b8509bdbb43ff0503af1247a7a?fields=runtimeBytecode,metadata,abi",
+    "archiveResponseBytes": 17975,
+    "archiveResponseSHA256": "d4f6653b6ac8576d5772b9776044cacf936e32a1e163012750b9f0b46976df0b",
+    "matchId": "56639419",
+    "match": "match",
+    "runtimeMatch": "match",
+    "archivedRuntimeBytes": 1503,
+    "archivedRuntimeSHA256": "79bb330ca46c626b1b3e78cb45f81ba739acd197594abb8d284687105db53f5a",
+    "archivedRuntimeKeccak256": "0xa56614fe447178e62c473ff1333d660c1dbb70965b4a059fae228bf52457c0f2",
+    "matchesPartialOrigin5Bytes": true,
+    "archivedRecompiledTransformationsMatch": true,
+    "immutableFactoryBinding": {
+      "factory": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+      "positionsBytes": [
+        234,
+        326,
+        718
+      ],
+      "word": "0x0000000000000000000000008e6a9fcd1d638cc760ffba397605fe3355de76d2",
+      "lengthBytes": 32
+    },
+    "metadataAuxdataTransformation": {
+      "offset": 1450,
+      "lengthBytes": 53
+    }
+  },
+  "sources": [
+    {
+      "path": "V3/src/fees/CustomFeeModule.sol",
+      "sha256": "8834f4923f9fe573d8ab9fd77fd2457c2545aef7b0c0ca7e2bed2e5f143ec4e5",
+      "keccak256": "0x831586c6a19d13ff0f75e61ae37b270fcb6a19f1d2be3e9d28e720d9741ac424",
+      "metadataKeccakMatched": true
+    },
+    {
+      "path": "V3/src/factories/PoolFactory.sol",
+      "sha256": "54e5d4db3e97761bd79d9954e6697a17460adfc220d30c9c90e2ae903b51693d",
+      "keccak256": "0xcc1b21504ea561889bf2140ee53e84081b51d006d5331486d8716e5429c05832",
+      "priorSourceWitness": "base-2026-12-30-aero-volatile-fee-source-reference.json",
+      "metadataKeccakMatched": true
+    }
+  ],
+  "partialPredecessor": {
+    "manifestSHA256": "beddbbcf77412eba544c31bc57c40660ce11fdb559d54920292ea1d467a25187",
+    "resultGzipSHA256": "10deef16d2bfb0e9e857e2385cff6b4f7c0eef26077f55ba4b4353ef77524fee",
+    "resultRawSHA256": "c8bf23d3281a8c52b07ec4dc3af6d3e29e87b8671bbb3f9a8ce57fd74986490a",
+    "journalGzipSHA256": "f8019aaa0f8297d02b2a585313c6e6dcd66ec83a94663b26ab664466a3115364",
+    "journalRawSHA256": "42cb540c8e7c2cb86f2e566c7f8b1b124ab94fa8d38d612c494ca058f69c58c5",
+    "requests": 44,
+    "failure": {
+      "id": 44,
+      "role": "raw_override",
+      "reason": "raw_override_mismatch"
+    },
+    "canonicalRecheckMatched": false,
+    "economicsWithheld": true,
+    "rawOrigin44": {
+      "pool": "0xf634058dc94e6bf8e828e27621320c423bc8b18e",
+      "method": "customFee(address)",
+      "selector": "0x4d419abc",
+      "raw": "0x000000000000000000000000000000000000000000000000000000000000001f",
+      "decoded": "31",
+      "qualified": false
+    }
+  },
+  "policy": {
+    "ordinaryRawRangeBps": [
+      0,
+      300
+    ],
+    "sentinel420": "explicit zero fee",
+    "raw0": "NoCustomFee revert in module; factory uses separately verified defaultFee",
+    "raw1To300": "literal base fee in bps if factory module staticcall succeeds and returns canonical within max base fee",
+    "malformedOrOutOfSourceRange": "reject",
+    "factoryMaxBaseFeeBps": 1000,
+    "factoryMaxTotalFeeBps": 2000,
+    "quoteContext": "Require base/total direct and metaquoter context all equal mapped base and MEV=0, non-toxic, exact independently computed quote outputs. Fee map alone is not effective execution fee.",
+    "denominator": 10000,
+    "limitations": "Static archive match not exact_match or independent compilation. Prior 44/119 has no terminal header, all state/economics withheld. Independent new fixed scope needed; no old archive changes, no actual quotation/settlement or profit claim."
+  }
+}

@@ -1,0 +1,1144 @@
+{
+  "schemaVersion": 1,
+  "profile": "aero_token_pool_identity_v1",
+  "purpose": "Historical same-header identity-only qualification of all eight pre-observed modern factory addresses, including legacy-token control. No market data or trade.",
+  "source": {
+    "priorRegistry": {
+      "prefix": "base-2026-12-31-aero-token-registry-",
+      "manifestSHA256": "2a59a71d3b363e2aeab5682e31a6c2efe6bcbb72163698d66a43de208d0e86b7",
+      "resultGzipSHA256": "747dfd237c47e22bf3c9e85abcab958f5c26dbcb7fef28b3ddd8763445388449",
+      "resultRawSHA256": "0c71b12c1204edc2da95b11f5f82e1718009daad3d26041ebaa88190f5193e3a",
+      "journalGzipSHA256": "440aa11e7da8b7f0bf57831d16bdb5eb80896c4609633c425624cffaedeb3d1d",
+      "journalRawSHA256": "8a1d2bb956cf1d892b17b7504c2416e0cfc718a524046764c61b89a36af7a0e2"
+    },
+    "priorImplementationJournals": {
+      "base-2026-12-31-aero-basic-identity-stage-b-journal.jsonl.gz": {
+        "gzip": "0f34e69164c4eea9120e97a1991f6fab7c43974b1fab012ed5c0ec88f3d39996",
+        "raw": "5216c4fe181f870975be902af9ea4cf035fa1f25d00510bea222b408473f8d34"
+      },
+      "base-2026-12-31-aero-new-cl-qualification-journal.jsonl.gz": {
+        "gzip": "9f5677933400e05390add1c8a426b889ed6c983c97cac4cf0cd78f7661340843",
+        "raw": "c4048c655c70898e9e6b612373efdcf05e54806bb3db6dbe3e884d6675fa6054"
+      }
+    },
+    "sourceWitnessSHA256": "811c0bbbd1a4a3568b3dbfdc8f45948357cef812e7327a57114a486dd1f59953",
+    "sourceFollowupSHA256": "cc6ed57eb8ac03af7065b1df0c7dff18a7519062838168f67593ac76b9f6cf63",
+    "observerSHA256": "4f75ff99a0797b139c3231d6df72fab96811de942bfeff4da837b38fc1745c50",
+    "runnerSHA256": "3203f8bdc48dc56ad9f05736fd83c1ce6615e9d9791210d5dd00f953ffc87eac",
+    "headerSHA256": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5"
+  },
+  "chainId": 8453,
+  "head": {
+    "number": "77557033",
+    "numberHex": "0x49f6d29",
+    "hash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e",
+    "parentHash": "0x4da16deb30c4afb31594723840f0be3f40a14cb742895f2ecaaa30b3ca7b37a5",
+    "timestamp": "0x6b3602d6"
+  },
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T09:48:00.000Z",
+  "endUtc": "2026-12-31T10:10:00.000Z",
+  "limits": {
+    "maxOriginReads": 68,
+    "paceMs": 545,
+    "minPaceMs": 535,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 180000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 12582912,
+    "maxJournalBytes": 6291456
+  },
+  "factories": [
+    {
+      "factoryRole": "stable",
+      "factoryAddress": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+      "factoryRuntime": {
+        "bytes": 11002,
+        "sha256": "2eac0b98f1300bd06c61790ddf0dd5cb9983efb3bcfa4012d6e94954a4d68f1a",
+        "keccak256": "0x3b34cd7ed303be01986b097c49f1a29d211783ef63f5e920db0ffb9291396cc2"
+      },
+      "factoryPriorReceiptId": 3,
+      "implementationAddress": "0xf525988f88b7d8b64631d86070fec5bfdc50c174",
+      "implementationRuntime": {
+        "bytes": 21479,
+        "sha256": "b6bba28a50d5c2829689dbaef3108068fb8c9516fd320bc785cb0e02d0f5e37c",
+        "keccak256": "0x9d1476a920eac769acf23251d79fd656f5566538080c06fc05573e5946b64a91"
+      },
+      "implementationPriorJournal": "base-2026-12-31-aero-basic-identity-stage-b-journal.jsonl.gz",
+      "implementationPriorReceiptId": 22,
+      "implementationPriorBlockHash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+    },
+    {
+      "factoryRole": "volatile",
+      "factoryAddress": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+      "factoryRuntime": {
+        "bytes": 11002,
+        "sha256": "9b51923b1a3d0854177d2aec17ce34d443abf46831b5331ffc5f428204bd7dad",
+        "keccak256": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0"
+      },
+      "factoryPriorReceiptId": 4,
+      "implementationAddress": "0x0526cf035c1156b5c598b0d3c2445e38af2e8bde",
+      "implementationRuntime": {
+        "bytes": 20148,
+        "sha256": "fcf9af68da796223efd06dd4c49a13515b7637a18d51ac81dd9e960c209d3e43",
+        "keccak256": "0x15269fbb3aca4305485be2669a8394ec6a14c75181e1eb4c2d46c5b1ee2a7782"
+      },
+      "implementationPriorJournal": "base-2026-12-31-aero-basic-identity-stage-b-journal.jsonl.gz",
+      "implementationPriorReceiptId": 35,
+      "implementationPriorBlockHash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+    },
+    {
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "factoryRuntime": {
+        "bytes": 9547,
+        "sha256": "900dd0737867952f7a419bf2ce1f03f9d91399c8dfe14302714c2013ee18ff98",
+        "keccak256": "0x6c09090837ace0aefe6bfa24a3bc772d13a9775b7e3109c9fece534a0ce053a6"
+      },
+      "factoryPriorReceiptId": 5,
+      "implementationAddress": "0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+      "implementationRuntime": {
+        "bytes": 24315,
+        "sha256": "428a094db337bf5b8ce4bc30dcad2e60e440cb832e69af79d652301cc561cced",
+        "keccak256": "0x041172c7cbffc45627f9dd52727a0124cd6eeb2b5830ab392df54f71a6948693"
+      },
+      "implementationPriorJournal": "base-2026-12-31-aero-new-cl-qualification-journal.jsonl.gz",
+      "implementationPriorReceiptId": 6,
+      "implementationPriorBlockHash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+    }
+  ],
+  "pools": [
+    {
+      "slotId": "new_aero/usdc|volatile",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "poolAddress": "0xf634058dc94e6bf8e828e27621320c423bc8b18e",
+      "factoryRole": "volatile",
+      "factoryAddress": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+      "implementationAddress": "0x0526cf035c1156b5c598b0d3c2445e38af2e8bde",
+      "token0": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "tickSpacing": null,
+      "priorRegistryReceiptId": 16,
+      "expectedClone": "0x363d3d373d3d3d363d730526cf035c1156b5c598b0d3c2445e38af2e8bde5af43d82803e903d91602b57fd5bf3",
+      "expectedPoolType": "V2_VOLATILE"
+    },
+    {
+      "slotId": "new_aero/usdc|cl:1",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "poolAddress": "0xb27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "implementationAddress": "0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+      "token0": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "tickSpacing": 1,
+      "priorRegistryReceiptId": 17,
+      "expectedClone": "0x363d3d373d3d3d363d731642634c8cb1c9f1b84c9a1a08534f8c3f4e89f85af43d82803e903d91602b57fd5bf3",
+      "expectedPoolType": null
+    },
+    {
+      "slotId": "new_aero/usdc|cl:100",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "poolAddress": "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "implementationAddress": "0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+      "token0": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "tickSpacing": 100,
+      "priorRegistryReceiptId": 20,
+      "expectedClone": "0x363d3d373d3d3d363d731642634c8cb1c9f1b84c9a1a08534f8c3f4e89f85af43d82803e903d91602b57fd5bf3",
+      "expectedPoolType": null
+    },
+    {
+      "slotId": "new_aero/usdc|cl:200",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "poolAddress": "0xd0acf293547457fb4fe9ee32ca93e89497626816",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "implementationAddress": "0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+      "token0": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "tickSpacing": 200,
+      "priorRegistryReceiptId": 22,
+      "expectedClone": "0x363d3d373d3d3d363d731642634c8cb1c9f1b84c9a1a08534f8c3f4e89f85af43d82803e903d91602b57fd5bf3",
+      "expectedPoolType": null
+    },
+    {
+      "slotId": "new_aero/weth|stable",
+      "pairId": "new_aero/weth",
+      "tokenId": "new_aero",
+      "poolAddress": "0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431",
+      "factoryRole": "stable",
+      "factoryAddress": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+      "implementationAddress": "0xf525988f88b7d8b64631d86070fec5bfdc50c174",
+      "token0": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "token1": "0x4200000000000000000000000000000000000006",
+      "tickSpacing": null,
+      "priorRegistryReceiptId": 24,
+      "expectedClone": "0x363d3d373d3d3d363d73f525988f88b7d8b64631d86070fec5bfdc50c1745af43d82803e903d91602b57fd5bf3",
+      "expectedPoolType": "V2_STABLE"
+    },
+    {
+      "slotId": "new_aero/weth|volatile",
+      "pairId": "new_aero/weth",
+      "tokenId": "new_aero",
+      "poolAddress": "0xc04ba378e83ff61cdb542ee4da88e1241cc54e60",
+      "factoryRole": "volatile",
+      "factoryAddress": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+      "implementationAddress": "0x0526cf035c1156b5c598b0d3c2445e38af2e8bde",
+      "token0": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "token1": "0x4200000000000000000000000000000000000006",
+      "tickSpacing": null,
+      "priorRegistryReceiptId": 25,
+      "expectedClone": "0x363d3d373d3d3d363d730526cf035c1156b5c598b0d3c2445e38af2e8bde5af43d82803e903d91602b57fd5bf3",
+      "expectedPoolType": "V2_VOLATILE"
+    },
+    {
+      "slotId": "new_aero/weth|cl:200",
+      "pairId": "new_aero/weth",
+      "tokenId": "new_aero",
+      "poolAddress": "0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "implementationAddress": "0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+      "token0": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "token1": "0x4200000000000000000000000000000000000006",
+      "tickSpacing": 200,
+      "priorRegistryReceiptId": 31,
+      "expectedClone": "0x363d3d373d3d3d363d731642634c8cb1c9f1b84c9a1a08534f8c3f4e89f85af43d82803e903d91602b57fd5bf3",
+      "expectedPoolType": null
+    },
+    {
+      "slotId": "legacy_aero/usdc|cl:1",
+      "pairId": "legacy_aero/usdc",
+      "tokenId": "legacy_aero",
+      "poolAddress": "0x8633de99c8905812921a1dc3c308715bb3dae2e1",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "implementationAddress": "0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "tickSpacing": 1,
+      "priorRegistryReceiptId": 35,
+      "expectedClone": "0x363d3d373d3d3d363d731642634c8cb1c9f1b84c9a1a08534f8c3f4e89f85af43d82803e903d91602b57fd5bf3",
+      "expectedPoolType": null
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49f6d29",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "implementation_code",
+      "method": "eth_getCode",
+      "params": [
+        "0xf525988f88b7d8b64631d86070fec5bfdc50c174",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "factoryRole": "stable"
+    },
+    {
+      "id": 4,
+      "role": "implementation_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x0526cf035c1156b5c598b0d3c2445e38af2e8bde",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 5,
+      "role": "implementation_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "factoryRole": "cl"
+    },
+    {
+      "id": 6,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0xf634058dc94e6bf8e828e27621320c423bc8b18e",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|volatile",
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 7,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0xb27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 8,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:100",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 9,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0xd0acf293547457fb4fe9ee32ca93e89497626816",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 10,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|stable",
+      "factoryRole": "stable"
+    },
+    {
+      "id": 11,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0xc04ba378e83ff61cdb542ee4da88e1241cc54e60",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|volatile",
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 12,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 13,
+      "role": "pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x8633de99c8905812921a1dc3c308715bb3dae2e1",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 14,
+      "role": "factory_implementation",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+          "data": "0x5c60da1b"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "factoryRole": "stable"
+    },
+    {
+      "id": 15,
+      "role": "factory_implementation",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+          "data": "0x5c60da1b"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 16,
+      "role": "factory_implementation",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0xcefa7799"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "factoryRole": "cl"
+    },
+    {
+      "id": 17,
+      "role": "cl_default_hook",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0xbc61849d"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ]
+    },
+    {
+      "id": 18,
+      "role": "is_pool",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+          "data": "0x5b16ebb7000000000000000000000000f634058dc94e6bf8e828e27621320c423bc8b18e"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|volatile",
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 19,
+      "role": "pool_factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf634058dc94e6bf8e828e27621320c423bc8b18e",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|volatile",
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 20,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf634058dc94e6bf8e828e27621320c423bc8b18e",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|volatile",
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 21,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf634058dc94e6bf8e828e27621320c423bc8b18e",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|volatile",
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 22,
+      "role": "pool_type",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf634058dc94e6bf8e828e27621320c423bc8b18e",
+          "data": "0x648da859"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|volatile",
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 23,
+      "role": "is_pool",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x5b16ebb7000000000000000000000000b27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 24,
+      "role": "pool_factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 25,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 26,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 27,
+      "role": "tick_spacing",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863",
+          "data": "0xd0c93a7c"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 28,
+      "role": "raw_hook",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0xa30e8371000000000000000000000000b27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 29,
+      "role": "resolved_hook",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0xd8f75299000000000000000000000000b27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 30,
+      "role": "is_pool",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x5b16ebb7000000000000000000000000422df9aa896e883c9cdcbad309c0785b7364a1cf"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:100",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 31,
+      "role": "pool_factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:100",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 32,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:100",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 33,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:100",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 34,
+      "role": "tick_spacing",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+          "data": "0xd0c93a7c"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:100",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 35,
+      "role": "raw_hook",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0xa30e8371000000000000000000000000422df9aa896e883c9cdcbad309c0785b7364a1cf"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:100",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 36,
+      "role": "resolved_hook",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0xd8f75299000000000000000000000000422df9aa896e883c9cdcbad309c0785b7364a1cf"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:100",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 37,
+      "role": "is_pool",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x5b16ebb7000000000000000000000000d0acf293547457fb4fe9ee32ca93e89497626816"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 38,
+      "role": "pool_factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0acf293547457fb4fe9ee32ca93e89497626816",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 39,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0acf293547457fb4fe9ee32ca93e89497626816",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 40,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0acf293547457fb4fe9ee32ca93e89497626816",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 41,
+      "role": "tick_spacing",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0acf293547457fb4fe9ee32ca93e89497626816",
+          "data": "0xd0c93a7c"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 42,
+      "role": "raw_hook",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0xa30e8371000000000000000000000000d0acf293547457fb4fe9ee32ca93e89497626816"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 43,
+      "role": "resolved_hook",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0xd8f75299000000000000000000000000d0acf293547457fb4fe9ee32ca93e89497626816"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 44,
+      "role": "is_pool",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+          "data": "0x5b16ebb700000000000000000000000039033ae7ed1e4f38c579f5e0691c0bfb3f915431"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|stable",
+      "factoryRole": "stable"
+    },
+    {
+      "id": 45,
+      "role": "pool_factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|stable",
+      "factoryRole": "stable"
+    },
+    {
+      "id": 46,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|stable",
+      "factoryRole": "stable"
+    },
+    {
+      "id": 47,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|stable",
+      "factoryRole": "stable"
+    },
+    {
+      "id": 48,
+      "role": "pool_type",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431",
+          "data": "0x648da859"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|stable",
+      "factoryRole": "stable"
+    },
+    {
+      "id": 49,
+      "role": "is_pool",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+          "data": "0x5b16ebb7000000000000000000000000c04ba378e83ff61cdb542ee4da88e1241cc54e60"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|volatile",
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 50,
+      "role": "pool_factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xc04ba378e83ff61cdb542ee4da88e1241cc54e60",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|volatile",
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 51,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xc04ba378e83ff61cdb542ee4da88e1241cc54e60",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|volatile",
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 52,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xc04ba378e83ff61cdb542ee4da88e1241cc54e60",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|volatile",
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 53,
+      "role": "pool_type",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xc04ba378e83ff61cdb542ee4da88e1241cc54e60",
+          "data": "0x648da859"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|volatile",
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 54,
+      "role": "is_pool",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x5b16ebb7000000000000000000000000c85d5cb72d1aad6f152a8decad228ae4a59ac9b3"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 55,
+      "role": "pool_factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 56,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 57,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 58,
+      "role": "tick_spacing",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3",
+          "data": "0xd0c93a7c"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 59,
+      "role": "raw_hook",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0xa30e8371000000000000000000000000c85d5cb72d1aad6f152a8decad228ae4a59ac9b3"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 60,
+      "role": "resolved_hook",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0xd8f75299000000000000000000000000c85d5cb72d1aad6f152a8decad228ae4a59ac9b3"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:200",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 61,
+      "role": "is_pool",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x5b16ebb70000000000000000000000008633de99c8905812921a1dc3c308715bb3dae2e1"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 62,
+      "role": "pool_factory",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8633de99c8905812921a1dc3c308715bb3dae2e1",
+          "data": "0xc45a0155"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 63,
+      "role": "token0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8633de99c8905812921a1dc3c308715bb3dae2e1",
+          "data": "0x0dfe1681"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 64,
+      "role": "token1",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8633de99c8905812921a1dc3c308715bb3dae2e1",
+          "data": "0xd21220a7"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 65,
+      "role": "tick_spacing",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8633de99c8905812921a1dc3c308715bb3dae2e1",
+          "data": "0xd0c93a7c"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 66,
+      "role": "raw_hook",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0xa30e83710000000000000000000000008633de99c8905812921a1dc3c308715bb3dae2e1"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 67,
+      "role": "resolved_hook",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0xd8f752990000000000000000000000008633de99c8905812921a1dc3c308715bb3dae2e1"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:1",
+      "factoryRole": "cl"
+    },
+    {
+      "id": 68,
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49f6d29",
+        false
+      ]
+    }
+  ],
+  "policy": "All eight expected clone runtimes must match before any getter. No hook calls except the three fixed CL factory pointer getters, no unknown target, pricing or market depth; any contradiction stops and full public outcome withheld.",
+  "registryMembershipVerified": false,
+  "sourceBytecodeEquivalence": false,
+  "sourceCompilationIndependent": false,
+  "tokenBehaviorVerified": false,
+  "feeContextVerified": false,
+  "hookSemanticsVerified": false,
+  "hookInvoked": false,
+  "activityObserved": false,
+  "liquidityObserved": false,
+  "depthVerified": false,
+  "providerCompletenessProven": false,
+  "headerConsensusIndependentlyVerified": false,
+  "currentVerified": false,
+  "quoteAttempted": false,
+  "candidateEligible": false,
+  "executable": false
+}
