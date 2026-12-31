@@ -1,0 +1,15 @@
+# Three documented historical residual patterns — not profit ground truth
+
+The fixed 11-example corpus remains a selected research sample. Three examples have particularly concrete observed event-arithmetic residuals, not verified independently owned/settled profit. Table amounts are raw units in the reported asset, with observed outer execution + L1 fee subset converted or compared as described below. The fee subset excludes unknown operator/private cost, and payer attribution and full settlement remain unverified.
+
+| Fixed source case / transaction | Emitted or signed-layout residual | Observed fee subset reference | Arithmetic difference | Fee subset / residual | Why original route remains withheld |
+|---|---:|---:|---:|---:|---|
+| AFT2025-02 `0xb67825a6fa60e4bd9892076ead93c41f631460a53b8219036a5ace051f139bd7` | 33336837894024 WETH raw | 3343885803029 native wei | 29992952090995 raw under assumed 1:1 native/wrapped arithmetic | 10.03% | Custom TYBG contingent transfer behavior; WETH identity/actual settlement and payer unknown |
+| AFT2026-08 `0x05d5aeccc0ecc11013b62481ea92f47213c200e9ec6bad0c72598d306be40526` | 63932 USDC raw | 895 USDC raw, actual historical oracle conversion rounded up | 63037 USDC raw | 1.40% | Clipper requires authorized signed/expiring quote; runtime/ownership/settlement and unobserved costs unknown |
+| AFT2026-09 `0x009f0869c035769e1eee4ff1651e1949ec6f2054cae7866c916a417a0d407d17` | 438457378281 native ETH raw | 367961741176 native wei | 70495637105 native raw | 83.92% | Original closing V4 nonzero hook excluded; complete intra-block state/settlement and payer unknown |
+
+Sources: the [actual original case receipts and layouts](PUBLISHED_BASE_CASES_ACTUAL.md), [actual USDC oracle fee reference](BASE_PUBLISHED_FLASH_FEE_REFERENCE_ACTUAL.md), and [original hookless pool-event compatibility](BASE_TRANSACTION_POOL_EVENT_RECONSTRUCTION.md). Amount units are not interchangeable across rows, and the first row compares WETH raw and native wei conditionally. We intentionally do not total them into USD, attach a win rate, or count them as a profitable-opportunity denominator. None of these three original routes was recreated as an executable transaction by our engine; the seven actual local historical cycle settlements used a *different* hookless closing key and all lost after historical base-fee costs.
+
+The strongest next candidate strategy should focus on accessible permissionless protocols with sufficient exact depth, not merely copy patterns that rely on inaccessible off-chain quotes or unverified token/hook semantics. A defensible recall benchmark needs a fixed source cohort with complete inclusion/receipt observations, known route and token identities, comparable prestate and appropriately verified economic outcomes. Provider/source labels, excluded cases, unavailable cases and unknown all-in economics must remain separate.
+
+Reproduce offline: `node monitor/published-case-calibration.mjs`, `node monitor/published-case-calibration.mjs --flash-loan`, `node monitor/published-case-calibration.mjs --v4` and the fee archive replay in the linked report. No new chain read, no trade.
