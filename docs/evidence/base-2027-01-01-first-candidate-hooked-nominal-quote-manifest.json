@@ -1,0 +1,558 @@
+{
+  "schemaVersion": 1,
+  "profile": "first_candidate_nonzero_hook_nominal_endpoint_study_v1",
+  "purpose": "Two immutable block endpoints, not transaction pre/post state. Prior exact event-end identity is replayed; parent code, proxy slot, configuration and hook getters are newly checked. USDC historical code bytes are compared, not behavior. V3 nominal output does not prove complete requested input consumed. V4 full specified simulated signed-delta guard is source-conditional, not real settlement. Nonzero hook only, fixed exact key. No retries, fallback, source substitution, profit, live status, execution, inclusion, or safe-slippage claim. Quote errors retain raw bounded responses without interpreting revert as success. Final both headers required for projection.",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "startUtc": "2027-01-01T00:45:00.000Z",
+  "endUtc": "2027-01-01T01:10:00.000Z",
+  "limits": {
+    "maxOriginReads": 41,
+    "paceMs": 1200,
+    "minPaceMs": 1190,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 240000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 16777216,
+    "maxJournalBytes": 12582912,
+    "maxQuoteGas": 30000000
+  },
+  "anchors": {
+    "parent": {
+      "blockNumber": "77428675",
+      "numberHex": "0x49d77c3",
+      "hash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+      "parentHash": "unknown until exact anchored header read",
+      "timestamp": "unknown until exact anchored header read"
+    },
+    "event": {
+      "blockNumber": "77428676",
+      "numberHex": "0x49d77c4",
+      "hash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+      "parentHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+      "timestamp": "0x6b359e8e",
+      "scope": "block-end, not transaction prestate"
+    }
+  },
+  "priorIdentity": {
+    "status": "observed_historical_identity_reference_only",
+    "eventHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+    "resultRawSHA256": "75adda0cde4363a37e0668fe7f3b237a8032d500c30934916adfdad6782deb20",
+    "journalRawSHA256": "3703f0d4bdeaea6cc9e2dedb4fc1fc2f402e1a5abdb40f1178bb831d4d0589bc",
+    "requests": 25
+  },
+  "sourcePins": {
+    "proposal": "56201d965f13dd9479adeb0da2cf35abfd0fb920605b4b7ba6b82d951a709f93",
+    "plan": "83a303a0fdee8fcebd5bb76d14acd4bdb907988f8d89a76e68000fa5d8ae84ea",
+    "eventManifest": "5131a8f859cd1ba3ed4de086ee6436b0a3b9bf5394b9eb038785fdcc51d50463",
+    "eventResult": "3446ce96e34b88c22ef0b7ff0ed566494b33b361c894e4d49f26ca7ac75691eb",
+    "eventJournal": "71ec0775d16f3c0dc9e5a7d9d19e6338b22cf75191e52091cafbb5883e3d501c",
+    "eventObserver": "1ef413845c4d533096314e3b1555c88a6996b1785cfe4a4a655c440de2be9c5a",
+    "eventRunner": "807547a9c3f2c41ed55f350003102b2202534b9562cea160c1d0db783bcccf42",
+    "v4Source": "cea8cbc03285b8505109617ce689cfcf42e48bba42444bf51336fc68317f25c5",
+    "v4PriorNote": "db3a7cbe958a0b3f89cec87cd3e79e5cc6bf4ba5cc4e08cd4965e73bb913cc0d",
+    "packageLock": "6723b7a4f9eda074a46799b2cbb34e26083a1edb0113215c6edbee6ff4de111d",
+    "observer": "fa0588a1ae2583343a5a417df5555a89802de15cb455228bc9137d726a98a1e9",
+    "runner": "a31c728d3e0dc7d1882378f54fbf8995a42918953e91e0e1065b53bf4cb5e02c",
+    "header": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5"
+  },
+  "requests": [
+    {
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "role": "parent_pre",
+      "anchor": "parent",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c3",
+        false
+      ]
+    },
+    {
+      "role": "event_pre",
+      "anchor": "event",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c4",
+        false
+      ]
+    },
+    {
+      "role": "parent_v3_pool_code",
+      "anchor": "parent",
+      "identityId": 3,
+      "method": "eth_getCode",
+      "params": [
+        "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_v3_factory_code",
+      "anchor": "parent",
+      "identityId": 4,
+      "method": "eth_getCode",
+      "params": [
+        "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_v4_manager_code",
+      "anchor": "parent",
+      "identityId": 5,
+      "method": "eth_getCode",
+      "params": [
+        "0x498581ff718922c3f8e6a244956af099b2652b2b",
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_v4_hook_code",
+      "anchor": "parent",
+      "identityId": 6,
+      "method": "eth_getCode",
+      "params": [
+        "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_axis_proxy_code",
+      "anchor": "parent",
+      "identityId": 7,
+      "method": "eth_getCode",
+      "params": [
+        "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_axis_historical_implementation_slot",
+      "anchor": "parent",
+      "identityId": 8,
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+        "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_axis_bound_implementation_code",
+      "anchor": "parent",
+      "identityId": 9,
+      "method": "eth_getCode",
+      "params": [
+        "0x24eb5084f83bea9f0eda8d53130bad9b62e08788",
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_usdc_code",
+      "anchor": "parent",
+      "identityId": 10,
+      "method": "eth_getCode",
+      "params": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_pool_factory",
+      "anchor": "parent",
+      "identityId": 11,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0xc45a0155"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_pool_token0",
+      "anchor": "parent",
+      "identityId": 12,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0x0dfe1681"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_pool_token1",
+      "anchor": "parent",
+      "identityId": 13,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0xd21220a7"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_pool_fee",
+      "anchor": "parent",
+      "identityId": 14,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0xddca3f43"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_pool_tickSpacing",
+      "anchor": "parent",
+      "identityId": 15,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0xd0c93a7c"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_factory_registration",
+      "anchor": "parent",
+      "identityId": 16,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+          "data": "0x1698ee820000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000001f4"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_factory_fee_spacing",
+      "anchor": "parent",
+      "identityId": 17,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+          "data": "0x22afcccb00000000000000000000000000000000000000000000000000000000000001f4"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_hook_manager",
+      "anchor": "parent",
+      "identityId": 18,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+          "data": "0xdc4c90d3"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_hook_start",
+      "anchor": "parent",
+      "identityId": 19,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+          "data": "0x8a451723c19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_hook_enabled",
+      "anchor": "parent",
+      "identityId": 20,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+          "data": "0x64a361c0c19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_hook_started",
+      "anchor": "parent",
+      "identityId": 21,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+          "data": "0xd79af5b4c19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_hook_key_hash",
+      "anchor": "parent",
+      "identityId": 22,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+          "data": "0xb126d1d00000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000001000000000000000000000000b0b24b89db0dafbe43c5b40226b63a179f592880"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_axis_decimals",
+      "anchor": "parent",
+      "identityId": 23,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+          "data": "0x313ce567"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_usdc_decimals",
+      "anchor": "parent",
+      "identityId": 24,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "data": "0x313ce567"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_v3_code",
+      "anchor": "parent",
+      "venue": "v3",
+      "method": "eth_getCode",
+      "params": [
+        "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a",
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_v3_binding",
+      "anchor": "parent",
+      "venue": "v3",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a",
+          "data": "0xc45a0155"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_v4_code",
+      "anchor": "parent",
+      "venue": "v4",
+      "method": "eth_getCode",
+      "params": [
+        "0xe1a6c5803e3c44368b171bd680c7d32dfc92ca47",
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_v4_binding",
+      "anchor": "parent",
+      "venue": "v4",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1a6c5803e3c44368b171bd680c7d32dfc92ca47",
+          "data": "0xdc4c90d3"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "event_v3_code",
+      "anchor": "event",
+      "venue": "v3",
+      "method": "eth_getCode",
+      "params": [
+        "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a",
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "role": "event_v3_binding",
+      "anchor": "event",
+      "venue": "v3",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a",
+          "data": "0xc45a0155"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "role": "event_v4_code",
+      "anchor": "event",
+      "venue": "v4",
+      "method": "eth_getCode",
+      "params": [
+        "0xe1a6c5803e3c44368b171bd680c7d32dfc92ca47",
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "role": "event_v4_binding",
+      "anchor": "event",
+      "venue": "v4",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1a6c5803e3c44368b171bd680c7d32dfc92ca47",
+          "data": "0xdc4c90d3"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "role": "parent_v3_nominal",
+      "anchor": "parent",
+      "venue": "v3",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a",
+          "data": "0xc6a5026a000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000000000000000000000000000000000000016dfed00000000000000000000000000000000000000000000000000000000000001f40000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_v4_observed",
+      "anchor": "parent",
+      "venue": "v4",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1a6c5803e3c44368b171bd680c7d32dfc92ca47",
+          "data": "0xaa9d21cb00000000000000000000000000000000000000000000000000000000000000200000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000001000000000000000000000000b0b24b89db0dafbe43c5b40226b63a179f59288000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000011184d9cd23b5390000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+      ]
+    },
+    {
+      "role": "parent_v4_chained",
+      "anchor": "parent",
+      "venue": "v4",
+      "method": "eth_call",
+      "conditional": "exact same-anchor canonical V3 nominal output 0 < output <= 100 AXIS, not identical fixed V4 observed input; otherwise omitted"
+    },
+    {
+      "role": "event_v3_nominal",
+      "anchor": "event",
+      "venue": "v3",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a",
+          "data": "0xc6a5026a000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000000000000000000000000000000000000016dfed00000000000000000000000000000000000000000000000000000000000001f40000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "role": "event_v4_observed",
+      "anchor": "event",
+      "venue": "v4",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1a6c5803e3c44368b171bd680c7d32dfc92ca47",
+          "data": "0xaa9d21cb00000000000000000000000000000000000000000000000000000000000000200000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000001000000000000000000000000b0b24b89db0dafbe43c5b40226b63a179f59288000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000011184d9cd23b5390000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "role": "event_v4_chained",
+      "anchor": "event",
+      "venue": "v4",
+      "method": "eth_call",
+      "conditional": "exact same-anchor canonical V3 nominal output 0 < output <= 100 AXIS, not identical fixed V4 observed input; otherwise omitted"
+    },
+    {
+      "role": "parent_post",
+      "anchor": "parent",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c3",
+        false
+      ]
+    },
+    {
+      "role": "event_post",
+      "anchor": "event",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c4",
+        false
+      ]
+    }
+  ],
+  "fixedObservedLegs": {
+    "v3": {
+      "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "amountIn": "1499117",
+      "emittedAmountOut": "19709117344370735360",
+      "logIndex": "0x54"
+    },
+    "v4": {
+      "tokenIn": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+      "amountIn": "19709117344370735360",
+      "emittedAmountOut": "1501646",
+      "logIndex": "0x50"
+    }
+  },
+  "poolKey": {
+    "currency0": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+    "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "fee": 100,
+    "tickSpacing": 1,
+    "hooks": "0xb0b24b89db0dafbe43c5b40226b63a179f592880",
+    "poolId": "0xc19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa"
+  },
+  "chainCapRaw": "100000000000000000000",
+  "conditionalV4FullSpecifiedDelta": true,
+  "transactionPrestateVerified": false,
+  "transactionBodyRootVerified": false,
+  "permissionlessSettlementVerified": false,
+  "tokenTransferBehaviorVerified": false,
+  "allInProfitVerified": false,
+  "profitDetermined": false,
+  "v3FullInputVerified": false,
+  "currentVerified": false,
+  "executable": false,
+  "executionAdmitted": false,
+  "hooklessEligible": false
+}
