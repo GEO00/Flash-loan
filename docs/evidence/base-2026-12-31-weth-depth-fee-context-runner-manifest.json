@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "provider": "alchemy_base_mainnet_api_key",
+  "sourceSHA256": {
+    "runner": "16e192a424531b8be8ba7f1406db5ae32f2481947cb214c0e42cacef060881db",
+    "plan": "4ace6d0b04cc7a2a13bce7a17b4f666969c09dff7a01a0fc6286390b549cdc94"
+  },
+  "declarationSHA256": "842400cd1fd60d842a34ceace3ea2f80cd5676b183a1b3fe59b123cefdd48748",
+  "schedule": [
+    {
+      "id": 1,
+      "method": "eth_chainId",
+      "params": [],
+      "role": "chain"
+    },
+    {
+      "id": 2,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd43",
+        false
+      ],
+      "role": "pre_header"
+    },
+    {
+      "id": 3,
+      "method": "eth_getCode",
+      "params": [
+        "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_factory_code"
+    },
+    {
+      "id": 4,
+      "method": "eth_getCode",
+      "params": [
+        "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_pool_code"
+    },
+    {
+      "id": 5,
+      "method": "eth_getCode",
+      "params": [
+        "0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_implementation_code"
+    },
+    {
+      "id": 6,
+      "method": "eth_getCode",
+      "params": [
+        "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_published_fee_module_code"
+    },
+    {
+      "id": 7,
+      "method": "eth_getCode",
+      "params": [
+        "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_metaquoter_code"
+    },
+    {
+      "id": 8,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0x0902f1ac"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_getReserves"
+    },
+    {
+      "id": 9,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xbae41cbf"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_feeModule"
+    },
+    {
+      "id": 10,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x5a6c72d0"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_defaultFee"
+    },
+    {
+      "id": 11,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xbc063e1a"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_MAX_FEE"
+    },
+    {
+      "id": 12,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xfa172435"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_mevTaxModule"
+    },
+    {
+      "id": 13,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x84a56562"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_feeModuleGasLimit"
+    },
+    {
+      "id": 14,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+          "data": "0x4d419abc000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_raw_published_volatile_fee_override"
+    },
+    {
+      "id": 15,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xb46c70b2"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_discountRegistry"
+    },
+    {
+      "id": 16,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xb187bd26"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_isPaused"
+    },
+    {
+      "id": 17,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xdf29d5bb000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "base_fee_zero_sender"
+    },
+    {
+      "id": 18,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xdb6b39b4000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "total_fee_zero_sender"
+    },
+    {
+      "id": 19,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xdb6b39b4000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c20000000000000000000000001ddfec5058180c207f55bb77d95acdd0d82278680000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "total_fee_metaquoter_sender_argument"
+    },
+    {
+      "id": 20,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd43",
+        false
+      ],
+      "role": "post_header"
+    },
+    {
+      "id": 21,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd44",
+        false
+      ],
+      "role": "pre_header"
+    },
+    {
+      "id": 22,
+      "method": "eth_getCode",
+      "params": [
+        "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_factory_code"
+    },
+    {
+      "id": 23,
+      "method": "eth_getCode",
+      "params": [
+        "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_pool_code"
+    },
+    {
+      "id": 24,
+      "method": "eth_getCode",
+      "params": [
+        "0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_implementation_code"
+    },
+    {
+      "id": 25,
+      "method": "eth_getCode",
+      "params": [
+        "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_published_fee_module_code"
+    },
+    {
+      "id": 26,
+      "method": "eth_getCode",
+      "params": [
+        "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_metaquoter_code"
+    },
+    {
+      "id": 27,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0x0902f1ac"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_getReserves"
+    },
+    {
+      "id": 28,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xbae41cbf"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_feeModule"
+    },
+    {
+      "id": 29,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x5a6c72d0"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_defaultFee"
+    },
+    {
+      "id": 30,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xbc063e1a"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_MAX_FEE"
+    },
+    {
+      "id": 31,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xfa172435"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_mevTaxModule"
+    },
+    {
+      "id": 32,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x84a56562"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_feeModuleGasLimit"
+    },
+    {
+      "id": 33,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+          "data": "0x4d419abc000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_raw_published_volatile_fee_override"
+    },
+    {
+      "id": 34,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xb46c70b2"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_discountRegistry"
+    },
+    {
+      "id": 35,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xb187bd26"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_isPaused"
+    },
+    {
+      "id": 36,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xdf29d5bb000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "base_fee_zero_sender"
+    },
+    {
+      "id": 37,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xdb6b39b4000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "total_fee_zero_sender"
+    },
+    {
+      "id": 38,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xdb6b39b4000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c20000000000000000000000001ddfec5058180c207f55bb77d95acdd0d82278680000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "total_fee_metaquoter_sender_argument"
+    },
+    {
+      "id": 39,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd44",
+        false
+      ],
+      "role": "post_header"
+    }
+  ],
+  "bounds": {
+    "maxOriginReads": 39,
+    "paceMs": 525,
+    "minimumObservedPaceMs": 520,
+    "timeoutMs": 12000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 12582912,
+    "maxJournalBytes": 8388608
+  },
+  "networkAuthorized": false,
+  "exactQuoteAttempted": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

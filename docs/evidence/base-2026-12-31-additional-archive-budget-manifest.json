@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "scope": "Fixed sixteen additional completed historical read-only sessions; excludes other campaigns, websocket traffic, failed/unarchived attempts and provider account consumption. Do not sum with overlapping studies without matching run identities.",
+  "sourceCheckpoint": "ae00114ccecf28a24af70105008a0e7ad37ee0b6",
+  "sourceTree": "0dd34f252cd7f7bf88d4a7f7dcb061cd66698757",
+  "publishedMethodRateReference": {
+    "observedDateUtc": "2026-12-31",
+    "url": "https://www.alchemy.com/docs/reference/compute-unit-costs",
+    "methodCu": {
+      "eth_chainId": 0,
+      "eth_call": 26,
+      "eth_getCode": 20,
+      "eth_getBlockByNumber": 20,
+      "eth_getLogs": 60,
+      "eth_getTransactionReceipt": 20,
+      "eth_getBlockReceipts": 20
+    },
+    "blockReceiptsThroughputCu": 500,
+    "billingNotObserved": true
+  },
+  "sources": [
+    {
+      "id": "aero-new-registry-discovery",
+      "sourceType": "historical_exact_hash_registry_discovery",
+      "status": "observed_registry_only",
+      "requests": 59,
+      "result": {
+        "name": "base-2026-12-31-aero-new-registry-discovery-result.json.gz",
+        "bytes": 33958,
+        "sha256": "8a919f487dc6021e474d449011286cf03232308dd6cd288de5104af37ea11a62",
+        "decodedBytes": 196354,
+        "decodedSHA256": "c0c6e7da9eebda4656e9bdd7c1164251be80842a4aa40ace0eebf8bab16dfaf7"
+      },
+      "journal": {
+        "name": "base-2026-12-31-aero-new-registry-discovery-journal.jsonl.gz",
+        "bytes": 29530,
+        "sha256": "72afecb8c045c8a92b194c4a4aa7caad41c17e0c260dcbab4e4f5e70c9ec0290",
+        "decodedBytes": 151559,
+        "decodedSHA256": "4440d9d139c53591bd18f1916558537c1f750590c53b8c2885145c114d714c25"
+      }
+    },
+    {
+      "id": "aero-basic-identity-stage-b",
+      "sourceType": "historical_basic_identity_only",
+      "status": "observed_identity_only",
+      "requests": 89,
+      "result": {
+        "name": "base-2026-12-31-aero-basic-identity-stage-b-result.json.gz",
+        "bytes": 56354,
+        "sha256": "c11ce25f0d60acb4c668affe3b451f1cdb9618e0dabee78d1beac546bca59cf4",
+        "decodedBytes": 259004,
+        "decodedSHA256": "e84fa4e8fdfd3a7042462971da096eefca68e8bd09a91bc33d93a598a7247f6f"
+      },
+      "journal": {
+        "name": "base-2026-12-31-aero-basic-identity-stage-b-journal.jsonl.gz",
+        "bytes": 53717,
+        "sha256": "0f34e69164c4eea9120e97a1991f6fab7c43974b1fab012ed5c0ec88f3d39996",
+        "decodedBytes": 236066,
+        "decodedSHA256": "5216c4fe181f870975be902af9ea4cf035fa1f25d00510bea222b408473f8d34"
+      }
+    },
+    {
+      "id": "aero-new-cl-qualification",
+      "sourceType": "historical_new_cl_identity_configuration_only",
+      "status": "observed_identity_only",
+      "requests": 188,
+      "result": {
+        "name": "base-2026-12-31-aero-new-cl-qualification-result.json.gz",
+        "bytes": 54021,
+        "sha256": "230f189e248f6b090df42e7732bcdfb43d673e382217bcea5ee464bd2faf191f",
+        "decodedBytes": 304271,
+        "decodedSHA256": "aaf5586fd76b07a3abeae57b7b8f2f4913de95a0d3fed918efd020a398142011"
+      },
+      "journal": {
+        "name": "base-2026-12-31-aero-new-cl-qualification-journal.jsonl.gz",
+        "bytes": 49960,
+        "sha256": "9f5677933400e05390add1c8a426b889ed6c983c97cac4cf0cd78f7661340843",
+        "decodedBytes": 246661,
+        "decodedSHA256": "c4048c655c70898e9e6b612373efdcf05e54806bb3db6dbe3e884d6675fa6054"
+      }
+    },
+    {
+      "id": "curve-ng-registry-discovery",
+      "sourceType": "historical_exact_hash_registry_discovery",
+      "status": "observed_registry_only",
+      "requests": 21,
+      "result": {
+        "name": "base-2026-12-31-curve-ng-registry-discovery-result.json.gz",
+        "bytes": 41582,
+        "sha256": "585463739966a0e4aa3ca872f728174761bbad4cd6d4943a04bbf26ebd72eec8",
+        "decodedBytes": 186966,
+        "decodedSHA256": "fb32752b92267ab08b14e7fab7cfa20831c6f4bd0ab0ad22c389c4468b82987d"
+      },
+      "journal": {
+        "name": "base-2026-12-31-curve-ng-registry-discovery-journal.jsonl.gz",
+        "bytes": 39848,
+        "sha256": "f3a0d37aaebc163f0ceeb9e0eb0596b0420be20d67bc7668883295217c50c4ba",
+        "decodedBytes": 176283,
+        "decodedSHA256": "30d74de03dfc1a172be0f76d2bf8886ba3302204a20adbd67225bc41f1bc304e"
+      }
+    },
+    {
+      "id": "curve-ng-stage-b1",
+      "sourceType": "historical_exact_hash_identity_observation",
+      "status": "observed_identity_only",
+      "requests": 101,
+      "result": {
+        "name": "base-2026-12-31-curve-ng-stage-b1-result.json.gz",
+        "bytes": 119926,
+        "sha256": "91ee579525826058a44032e312f8ca59e22fae6cdc40ad74d0f556c310e042d0",
+        "decodedBytes": 627557,
+        "decodedSHA256": "cd62b9282f8e31b74d41deb332f115f231900600820bc32cfac3541c5b99bc11"
+      },
+      "journal": {
+        "name": "base-2026-12-31-curve-ng-stage-b1-journal.jsonl.gz",
+        "bytes": 117359,
+        "sha256": "f904ab18aa07d1529467b41ab97f6375861ff37aaa61b17a7004b200a6a383ae",
+        "decodedBytes": 600421,
+        "decodedSHA256": "5e239f4c808330eea70c90261c28aadcd2f03a09c7d2bb00079ebeb49a10164a"
+      }
+    },
+    {
+      "id": "curve-ng-stage-b2",
+      "sourceType": "historical_exact_hash_reserve_configuration_observation",
+      "status": "observed_reserve_configuration_only",
+      "requests": 74,
+      "result": {
+        "name": "base-2026-12-31-curve-ng-stage-b2-result.json.gz",
+        "bytes": 83837,
+        "sha256": "a77a98f0d48e710433829d7630fece864bb120d50aaeb883962dc0c4ac77859a",
+        "decodedBytes": 425319,
+        "decodedSHA256": "8365a41e814be989fdb2df1b31c3840f1b5aa4800f9bba32fbed4d3f45a4513a"
+      },
+      "journal": {
+        "name": "base-2026-12-31-curve-ng-stage-b2-journal.jsonl.gz",
+        "bytes": 80891,
+        "sha256": "007bea07eecf8f17822a6165be70537e1f3e5630e968b73f942ebcffaa7ed9d3",
+        "decodedBytes": 397218,
+        "decodedSHA256": "a94f0d03e34d611b2014f2abc48432e1a560abac219047362882c1a610d46c17"
+      }
+    },
+    {
+      "id": "curve-ng-registry-continuation",
+      "sourceType": "historical_exact_hash_registry_continuation",
+      "status": "observed_registry_continuation_only",
+      "requests": 18,
+      "result": {
+        "name": "base-2026-12-31-curve-ng-registry-continuation-result.json.gz",
+        "bytes": 41535,
+        "sha256": "32d16f9b680da1ff8c3a275210ef2158371583d84f387c8a440ec2d53609f13b",
+        "decodedBytes": 187661,
+        "decodedSHA256": "8baab75992ac4fb091cc0404ebfa8ddfec784f4a7b0281430d14395087746086"
+      },
+      "journal": {
+        "name": "base-2026-12-31-curve-ng-registry-continuation-journal.jsonl.gz",
+        "bytes": 39580,
+        "sha256": "59f238af1eb37e9fd663f0214a22f1c8a02bcee65923dc41139ba420379b8dcd",
+        "decodedBytes": 174890,
+        "decodedSHA256": "c10fa420c546b0817d0f3247162898d1ed70c95d8502a2043a192a0109c10eef"
+      }
+    },
+    {
+      "id": "curve-ng-continuation-holdings",
+      "sourceType": "historical_exact_hash_token_holding_observation",
+      "status": "observed_token_holdings_only",
+      "requests": 23,
+      "result": {
+        "name": "base-2026-12-31-curve-ng-continuation-holdings-result.json.gz",
+        "bytes": 7776,
+        "sha256": "adb2f521c88c046bf4ce81890e923370186e202004f94fd90a9f6ea9f3c57dbb",
+        "decodedBytes": 42574,
+        "decodedSHA256": "acdf4f2d907c8d6fc80f39e483b3c2fabe0246af480897695d50fd62a2c243af"
+      },
+      "journal": {
+        "name": "base-2026-12-31-curve-ng-continuation-holdings-journal.jsonl.gz",
+        "bytes": 6371,
+        "sha256": "4cbee93e0404ef73f9f89ad228454f438d48ca8b764ded6a3871a6dc664e8c0e",
+        "decodedBytes": 28775,
+        "decodedSHA256": "7100164479a46684d86f204b9ab3b83ea9906ae78820a9f4885cb6dced5b9767"
+      }
+    },
+    {
+      "id": "curve-legacy-4pool",
+      "sourceType": "historical_legacy_4pool_identity_reserve_only",
+      "status": "observed_identity_and_reserve_only",
+      "requests": 39,
+      "result": {
+        "name": "base-2026-12-31-curve-legacy-4pool-result.json.gz",
+        "bytes": 22138,
+        "sha256": "360b112dece16fecbda5113e8a666c93dfa51bbc44a465ffe82c636cbf09bd1d",
+        "decodedBytes": 99953,
+        "decodedSHA256": "f20b11abb757df8dca9310c19cb946c9d9f414000f92ab3760b3f319517cffea"
+      },
+      "journal": {
+        "name": "base-2026-12-31-curve-legacy-4pool-journal.jsonl.gz",
+        "bytes": 20508,
+        "sha256": "393b24581d920c2f6bacff583e854bd8f411d5b794d162bb6aad82d7cb4f87da",
+        "decodedBytes": 88000,
+        "decodedSHA256": "ae4a3450f1fcaafe46527a93b2b8fd0e5e576671ca8edd989077bcb2ccba65f3"
+      }
+    },
+    {
+      "id": "curve-legacy-4pool-compare",
+      "sourceType": "historical_conditional_nominal_view",
+      "status": "observed",
+      "requests": 51,
+      "result": {
+        "name": "base-2026-12-31-curve-legacy-4pool-compare-result.json.gz",
+        "bytes": 67336,
+        "sha256": "aa1dd0972aa24e12c8b95d21c37e977f68f16b0c76cffefd283cb6955fea06b2",
+        "decodedBytes": 297634,
+        "decodedSHA256": "55ea9e59156ecad7dd2109104ca6ce361de3d9740e3fa749918bb34e254879b7"
+      },
+      "journal": {
+        "name": "base-2026-12-31-curve-legacy-4pool-compare-journal.jsonl.gz",
+        "bytes": 65578,
+        "sha256": "6860d1772432587c275a770ac461025f740ca45a8a8a086a78883bb53ee220b9",
+        "decodedBytes": 278195,
+        "decodedSHA256": "9e7d7fda5e90ce6c86c0db4f08737fbfd546a040e9beec4dd97bd9dbe7db9027"
+      }
+    },
+    {
+      "id": "v3-shock-transaction-receipts",
+      "sourceType": "actual_historical_provider_receipt_identity",
+      "status": "observed_receipt_identity_only",
+      "requests": 17,
+      "result": {
+        "name": "base-2026-12-31-v3-shock-transaction-receipts-result.json.gz",
+        "bytes": 44102,
+        "sha256": "3f0716ca1317ed9321f8ce379ea05d8192e571e7acaa93984b3468520111c147",
+        "decodedBytes": 137738,
+        "decodedSHA256": "57a4d6c2aa6646750e6fe0e551145fb81311433570a8204355196906367678a6"
+      },
+      "journal": {
+        "name": "base-2026-12-31-v3-shock-transaction-receipts-journal.jsonl.gz",
+        "bytes": 33764,
+        "sha256": "1255e915bf0813e8795ea6195346a5597b48c73042c7a817778430f3cf31e2e1",
+        "decodedBytes": 108500,
+        "decodedSHA256": "2b93fec0f6f6e58797f127fb03ba30dd3191fa1ab549c76e507456edd118acd4"
+      }
+    },
+    {
+      "id": "v3-shock-receipt-root",
+      "sourceType": "actual_historical_receipt_commitment_check",
+      "status": "observed",
+      "requests": 7,
+      "result": {
+        "name": "base-2026-12-31-v3-shock-receipt-root-result.json.gz",
+        "bytes": 134875,
+        "sha256": "1b50ab80ca96d740fdbf7dbd52143a5b9e57d9b296962853807cf5329437218d",
+        "decodedBytes": 1570497,
+        "decodedSHA256": "7647ec0fb387f9557460fd4944dd2961c30a655f79b45e2d83fc550f9f3bb21b"
+      },
+      "journal": {
+        "name": "base-2026-12-31-v3-shock-receipt-root-journal.jsonl.gz",
+        "bytes": 131482,
+        "sha256": "b0d4808140be32e55827e5d2843f05fcb9996aedcbdff4bb78c0063ca31a3fcb",
+        "decodedBytes": 1195400,
+        "decodedSHA256": "2ded427feedcb0b719fa5791ac91d2d16eee84e7f264c87692317a88bc113c80"
+      }
+    },
+    {
+      "id": "v3-shock-range-parity",
+      "sourceType": "actual_historical_range_vs_archived_wss",
+      "status": "observed_returned_log_identity_parity",
+      "requests": 62,
+      "result": {
+        "name": "base-2026-12-31-v3-shock-range-parity-result.json.gz",
+        "bytes": 137822,
+        "sha256": "f4124055f5820f9e10d36e3c7f4f313c0fbf1e15ac5f904959505409f39204c7",
+        "decodedBytes": 3239502,
+        "decodedSHA256": "9bf2cda087443508b79c31371d69c0ce615c6e39ef7dc6f3ef706858b57df362"
+      },
+      "journal": {
+        "name": "base-2026-12-31-v3-shock-range-parity-journal.jsonl.gz",
+        "bytes": 75918,
+        "sha256": "d5bc415d75a4109213563761df359a1948f745f56ffa945cbedee379d3f10513",
+        "decodedBytes": 611388,
+        "decodedSHA256": "68a548f0279bc09003abff2f0d07a1d7f9cf4f8f9e09125096798ac79967a025"
+      }
+    },
+    {
+      "id": "v3-shock-spot-endpoint",
+      "sourceType": "actual_exact_hash_historical_spot_endpoint_observation",
+      "status": "observed",
+      "requests": 41,
+      "result": {
+        "name": "base-2026-12-31-v3-shock-spot-endpoint-result.json.gz",
+        "bytes": 24805,
+        "sha256": "45dd939e3942f671abe5940cedc0868f8f24f2625127e3eaebb43360fdc690a6",
+        "decodedBytes": 150665,
+        "decodedSHA256": "1361a23d0afe6a020f4df2c8222999168129617ed8dd8a4a6f864e2775702421"
+      },
+      "journal": {
+        "name": "base-2026-12-31-v3-shock-spot-endpoint-journal.jsonl.gz",
+        "bytes": 22602,
+        "sha256": "95f76a47b241e1fa08be053078cfe5914a564a5d3420cd1fe3140652f9daa15a",
+        "decodedBytes": 100494,
+        "decodedSHA256": "1fe7ed51d7774f0dca350ac4a8bed6329c075f2a1fdec111809d3960343607da"
+      }
+    },
+    {
+      "id": "v3-flow-stratified-spot",
+      "sourceType": "actual_historical_aggregate_spot_liquidity",
+      "status": "observed_aggregate_spot_liquidity_only",
+      "requests": 78,
+      "result": {
+        "name": "base-2026-12-31-v3-flow-stratified-spot-result.json.gz",
+        "bytes": 499939,
+        "sha256": "85f6d6f1fb95a473c2a2faf58a458dc370b891afa3b09c2fa67bee03790107ba",
+        "decodedBytes": 2627196,
+        "decodedSHA256": "76a3f647bd8574dfc6e458507dfcc7a138e5b2929ad7c3a37683998d0adca7a3"
+      },
+      "journal": {
+        "name": "base-2026-12-31-v3-flow-stratified-spot-journal.jsonl.gz",
+        "bytes": 460749,
+        "sha256": "a46769e651baf9d9e9da3e32f48ad9666b070368cbecac5f3370341a1a29caa5",
+        "decodedBytes": 1967864,
+        "decodedSHA256": "41e6c2417d981883128cd61454cffa07fb33ed13183fe522a344c0c568b22528"
+      }
+    },
+    {
+      "id": "v3-flow-direct-followup",
+      "sourceType": "actual_historical_conditional_non_atomic_view_chain",
+      "status": "observed_conditional_view_chains",
+      "requests": 201,
+      "result": {
+        "name": "base-2026-12-31-v3-flow-direct-followup-result.json.gz",
+        "bytes": 309400,
+        "sha256": "550d4e140dfb58308d81b7fb3fafe4d65164e2f790ee7820d314cf3fb12b4409",
+        "decodedBytes": 1522535,
+        "decodedSHA256": "eddb3057f7399efa6eacda425a89b8e9290d29d40b23fadc6df4374f7252ec41"
+      },
+      "journal": {
+        "name": "base-2026-12-31-v3-flow-direct-followup-journal.jsonl.gz",
+        "bytes": 298619,
+        "sha256": "f3339358588f1dc8bfbaa945b3a0c12b8896ad387863ea7b1e3c0452d8008ddf",
+        "decodedBytes": 1246091,
+        "decodedSHA256": "fa488794cc0224fe87e9ce5337013f1cb3c6ef7093bb9b455df33a515d8200c9"
+      }
+    }
+  ]
+}

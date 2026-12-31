@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "offline_context_specific_nominal_fee_ceiling",
+  "sources": {
+    "depth": {
+      "result": "e3c78574bff1618ea96e2e005db3ae862faa4bf1707bf4731f70900d58c4ec6a",
+      "resultRaw": "1866d4cd5dac1e71cac988f0cb8e49fc9366ce53e184a4674513a2176c45ed31",
+      "journal": "a10e39400f8033e88d4ee806bb115fd3ac3859ed9e3656ec0830e55c045add32",
+      "journalRaw": "5ff5e813b803e06dce2f72c79def597af77d7f9b693be722dc15b8223c0be496",
+      "declaration": "3f9c306483735b0b936bf2cfb0f9dc8f3e9e1671c2ba26f1b23e4beeaf6d37ff"
+    },
+    "fee": {
+      "result": "a3c73583844d4f8e6250bea93e3487a78b636472abb6bac47f72bebcb9106487",
+      "resultRaw": "c8a8b1f203f6639580aa6697af3abc2359b05edbb27fde2cac6afc34fcdce2c2",
+      "journal": "c6f7697abf47863a80e462efc3b9554fce53c06198bf072d9c2ca1542e2cdd35",
+      "journalRaw": "a2ccca1f85370064efe1e82887967f53f59a86601cbee4c52412442237a98abc",
+      "declaration": "842400cd1fd60d842a34ceace3ea2f80cd5676b183a1b3fe59b123cefdd48748"
+    }
+  },
+  "plannedPriorRows": 8,
+  "priorConditionallyExcludedRows": 6,
+  "observedContextRows": 2,
+  "contextConditionallyExcludedRows": 2,
+  "contextConditionallyInconclusiveRows": 0,
+  "rows": [
+    {
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorZeroContextAfterReserveUpperUsdcUnits": "571114",
+      "headHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+      "order": "AERO_UNI",
+      "nominalPrincipalUsdcUnits": "1000000000",
+      "observedContextFeeBps": "30",
+      "observedContextMevFeeBps": "0",
+      "observedContextToxic": false,
+      "conditionalBasicFeeFloorUnits": "3000000",
+      "conditionalBasicFirstOutputUpperWethRaw": "606569990312141008",
+      "conditionalReturnedUpperUsdcUnits": "998118894",
+      "conditionalGrossUpperUsdcUnits": "-1881106",
+      "conditionalAfterReferenceFeeUpperUsdcUnits": "-2381106",
+      "conditionalAfterAssumedReserveUpperUsdcUnits": "-2431106",
+      "status": "conditional_context_gross_excluded",
+      "actualEffectiveExecutionFeeVerified": false,
+      "actualQuoteAttempted": false,
+      "actualConsumedInputVerified": false,
+      "loanAvailability": "unknown",
+      "actualExecutionGasUsdcUnits": null,
+      "currentVerified": false,
+      "candidateEligible": false,
+      "executable": false
+    },
+    {
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorZeroContextAfterReserveUpperUsdcUnits": "784203",
+      "headHash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+      "order": "AERO_UNI",
+      "nominalPrincipalUsdcUnits": "1000000000",
+      "observedContextFeeBps": "30",
+      "observedContextMevFeeBps": "0",
+      "observedContextToxic": false,
+      "conditionalBasicFeeFloorUnits": "3000000",
+      "conditionalBasicFirstOutputUpperWethRaw": "606569990312141008",
+      "conditionalReturnedUpperUsdcUnits": "998331344",
+      "conditionalGrossUpperUsdcUnits": "-1668656",
+      "conditionalAfterReferenceFeeUpperUsdcUnits": "-2168656",
+      "conditionalAfterAssumedReserveUpperUsdcUnits": "-2218656",
+      "status": "conditional_context_gross_excluded",
+      "actualEffectiveExecutionFeeVerified": false,
+      "actualQuoteAttempted": false,
+      "actualConsumedInputVerified": false,
+      "loanAvailability": "unknown",
+      "actualExecutionGasUsdcUnits": null,
+      "currentVerified": false,
+      "candidateEligible": false,
+      "executable": false
+    }
+  ],
+  "actualEffectiveExecutionFeeVerified": false,
+  "actualQuoteAttempted": false,
+  "actualConsumedInputVerified": false,
+  "actualExecutionGasUsdcUnits": null,
+  "loanAvailability": "unknown",
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false,
+  "notice": "Two exact $1000 same-hash observed sender-argument fee contexts only. No fee transfer to another amount/head, actual quote, execution fee, unit consumption, funding or realized return. Prior six conditional exclusions remain separate."
+}

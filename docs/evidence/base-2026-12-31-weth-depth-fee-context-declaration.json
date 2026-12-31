@@ -1,0 +1,1761 @@
+{
+  "schemaVersion": 1,
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "purpose": "Two same-hash $1000 USDC first-leg contextual Basic fee views only after zero-fee CP saturation screen, no amount-out quote, no consumption proof or eligibility",
+  "sourcePins": {
+    "depthSource": "5aaef8fdf5a1d868ce56fa9399e5c40d3f5e8ce5fc9c8d11b68abb7261aef587",
+    "depthRunner": "975932c93f4bb156f6214b6b5e97b5dada746363ef4e09c6360b9b84e23ed8ee",
+    "depthDeclaration": "3f9c306483735b0b936bf2cfb0f9dc8f3e9e1671c2ba26f1b23e4beeaf6d37ff",
+    "depthResultGzip": "e3c78574bff1618ea96e2e005db3ae862faa4bf1707bf4731f70900d58c4ec6a",
+    "depthResultRaw": "1866d4cd5dac1e71cac988f0cb8e49fc9366ce53e184a4674513a2176c45ed31",
+    "depthJournalGzip": "a10e39400f8033e88d4ee806bb115fd3ac3859ed9e3656ec0830e55c045add32",
+    "depthJournalRaw": "5ff5e813b803e06dce2f72c79def597af77d7f9b693be722dc15b8223c0be496"
+  },
+  "sourceSHA256": {
+    "collector": "4ace6d0b04cc7a2a13bce7a17b4f666969c09dff7a01a0fc6286390b549cdc94",
+    "depth": "5aaef8fdf5a1d868ce56fa9399e5c40d3f5e8ce5fc9c8d11b68abb7261aef587",
+    "depthRunner": "975932c93f4bb156f6214b6b5e97b5dada746363ef4e09c6360b9b84e23ed8ee",
+    "sourceSemantics": "f46681f112fd150c7e3bd21f9f3a2431eca7452ad2ea78fc53699bb327470380",
+    "header": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5"
+  },
+  "blocks": [
+    {
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "context": {
+        "pool": "0x800eb395b577b234c5065c8e0ccb0f3a1401b2c2",
+        "amountIn0Units": "0",
+        "amountIn1Units": "1000000000",
+        "reserve0": "1593011130878944466313",
+        "reserve1": "2617385252424",
+        "maximumFeeBps": "2000",
+        "feeUnknownBeforeRead": true
+      },
+      "cpBound": {
+        "principalUnits": "1000000000",
+        "zeroAeroFeeOutputUpperWethUnits": "608394478774350050",
+        "conditionalGrossUpperUsdcUnits": "1121114",
+        "afterReferenceFeeAndAssumedReserveUpperUsdcUnits": "571114",
+        "status": "conditional_inconclusive_not_quote",
+        "exactQuoteAttempted": false,
+        "executable": false
+      },
+      "fixed": [
+        {
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x49ebd43",
+            false
+          ],
+          "role": "pre_header",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          }
+        },
+        {
+          "method": "eth_getCode",
+          "params": [
+            "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_factory_code",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 9,
+          "expectedCodeHash": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0"
+        },
+        {
+          "method": "eth_getCode",
+          "params": [
+            "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_pool_code",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 25,
+          "expectedCodeHash": "0x7604f8b17690bd85de7be0b616a0c999322a6d44ae6f6786c314e5644c78a06a"
+        },
+        {
+          "method": "eth_getCode",
+          "params": [
+            "0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE",
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_implementation_code",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 20,
+          "expectedCodeHash": "0x15269fbb3aca4305485be2669a8394ec6a14c75181e1eb4c2d46c5b1ee2a7782"
+        },
+        {
+          "method": "eth_getCode",
+          "params": [
+            "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_published_fee_module_code",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 21,
+          "expectedCodeHash": "0xa56614fe447178e62c473ff1333d660c1dbb70965b4a059fae228bf52457c0f2"
+        },
+        {
+          "method": "eth_getCode",
+          "params": [
+            "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_metaquoter_code",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 7,
+          "expectedCodeHash": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+              "data": "0x0902f1ac"
+            },
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_getReserves",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 31,
+          "expectedRaw": "0x0000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648000000000000000000000000000000000000000000000000000000006b35d747"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xbae41cbf"
+            },
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_feeModule",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 15,
+          "expectedRaw": "0x0000000000000000000000007949de8d67e4f6b8509bdbb43ff0503af1247a7a"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0x5a6c72d0"
+            },
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_defaultFee",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 13,
+          "expectedRaw": "0x000000000000000000000000000000000000000000000000000000000000001e"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xbc063e1a"
+            },
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_MAX_FEE",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 14,
+          "expectedRaw": "0x00000000000000000000000000000000000000000000000000000000000007d0"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xfa172435"
+            },
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_mevTaxModule",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 18,
+          "expectedRaw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0x84a56562"
+            },
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_feeModuleGasLimit",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 16,
+          "expectedRaw": "0x000000000000000000000000000000000000000000000000000000000000ea60"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+              "data": "0x4d419abc000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+            },
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_raw_published_volatile_fee_override",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 34,
+          "expectedRaw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xb46c70b2"
+            },
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_discountRegistry",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 17,
+          "expectedRaw": "0x000000000000000000000000aa48aaef655fb7cd7acc04717f66022a4771a345"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xb187bd26"
+            },
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "recheck_aero_isPaused",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 12,
+          "expectedRaw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xdf29d5bb000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+            },
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "base_fee_zero_sender",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "fn": "getBaseFee",
+          "senderArgument": "0x0000000000000000000000000000000000000000",
+          "amountIn0Units": "0",
+          "amountIn1Units": "1000000000",
+          "storedReserve0": "1593011130878944466313",
+          "storedReserve1": "2617385252424",
+          "callFrom": "unspecified_provider_default_no_impersonation"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xdb6b39b4000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+            },
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "total_fee_zero_sender",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "fn": "getFee",
+          "senderArgument": "0x0000000000000000000000000000000000000000",
+          "amountIn0Units": "0",
+          "amountIn1Units": "1000000000",
+          "storedReserve0": "1593011130878944466313",
+          "storedReserve1": "2617385252424",
+          "callFrom": "unspecified_provider_default_no_impersonation"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xdb6b39b4000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c20000000000000000000000001ddfec5058180c207f55bb77d95acdd0d82278680000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+            },
+            "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+          ],
+          "role": "total_fee_metaquoter_sender_argument",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          },
+          "fn": "getFee",
+          "senderArgument": "0x1ddfec5058180c207f55bb77d95acdd0d8227868",
+          "amountIn0Units": "0",
+          "amountIn1Units": "1000000000",
+          "storedReserve0": "1593011130878944466313",
+          "storedReserve1": "2617385252424",
+          "callFrom": "unspecified_provider_default_no_impersonation"
+        },
+        {
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x49ebd43",
+            false
+          ],
+          "role": "post_header",
+          "head": {
+            "number": "77512003",
+            "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+            "timestampSeconds": 1798692776
+          }
+        }
+      ]
+    },
+    {
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "context": {
+        "pool": "0x800eb395b577b234c5065c8e0ccb0f3a1401b2c2",
+        "amountIn0Units": "0",
+        "amountIn1Units": "1000000000",
+        "reserve0": "1593011130878944466313",
+        "reserve1": "2617385252424",
+        "maximumFeeBps": "2000",
+        "feeUnknownBeforeRead": true
+      },
+      "cpBound": {
+        "principalUnits": "1000000000",
+        "zeroAeroFeeOutputUpperWethUnits": "608394478774350050",
+        "conditionalGrossUpperUsdcUnits": "1334203",
+        "afterReferenceFeeAndAssumedReserveUpperUsdcUnits": "784203",
+        "status": "conditional_inconclusive_not_quote",
+        "exactQuoteAttempted": false,
+        "executable": false
+      },
+      "fixed": [
+        {
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x49ebd44",
+            false
+          ],
+          "role": "pre_header",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          }
+        },
+        {
+          "method": "eth_getCode",
+          "params": [
+            "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_factory_code",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 55,
+          "expectedCodeHash": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0"
+        },
+        {
+          "method": "eth_getCode",
+          "params": [
+            "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_pool_code",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 71,
+          "expectedCodeHash": "0x7604f8b17690bd85de7be0b616a0c999322a6d44ae6f6786c314e5644c78a06a"
+        },
+        {
+          "method": "eth_getCode",
+          "params": [
+            "0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE",
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_implementation_code",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 66,
+          "expectedCodeHash": "0x15269fbb3aca4305485be2669a8394ec6a14c75181e1eb4c2d46c5b1ee2a7782"
+        },
+        {
+          "method": "eth_getCode",
+          "params": [
+            "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_published_fee_module_code",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 67,
+          "expectedCodeHash": "0xa56614fe447178e62c473ff1333d660c1dbb70965b4a059fae228bf52457c0f2"
+        },
+        {
+          "method": "eth_getCode",
+          "params": [
+            "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_metaquoter_code",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 53,
+          "expectedCodeHash": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+              "data": "0x0902f1ac"
+            },
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_getReserves",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 77,
+          "expectedRaw": "0x0000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648000000000000000000000000000000000000000000000000000000006b35d747"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xbae41cbf"
+            },
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_feeModule",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 61,
+          "expectedRaw": "0x0000000000000000000000007949de8d67e4f6b8509bdbb43ff0503af1247a7a"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0x5a6c72d0"
+            },
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_defaultFee",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 59,
+          "expectedRaw": "0x000000000000000000000000000000000000000000000000000000000000001e"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xbc063e1a"
+            },
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_MAX_FEE",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 60,
+          "expectedRaw": "0x00000000000000000000000000000000000000000000000000000000000007d0"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xfa172435"
+            },
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_mevTaxModule",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 64,
+          "expectedRaw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0x84a56562"
+            },
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_feeModuleGasLimit",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 62,
+          "expectedRaw": "0x000000000000000000000000000000000000000000000000000000000000ea60"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+              "data": "0x4d419abc000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+            },
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_raw_published_volatile_fee_override",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 80,
+          "expectedRaw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xb46c70b2"
+            },
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_discountRegistry",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 63,
+          "expectedRaw": "0x000000000000000000000000aa48aaef655fb7cd7acc04717f66022a4771a345"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xb187bd26"
+            },
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "recheck_aero_isPaused",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "priorDepthJournalId": 58,
+          "expectedRaw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xdf29d5bb000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+            },
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "base_fee_zero_sender",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "fn": "getBaseFee",
+          "senderArgument": "0x0000000000000000000000000000000000000000",
+          "amountIn0Units": "0",
+          "amountIn1Units": "1000000000",
+          "storedReserve0": "1593011130878944466313",
+          "storedReserve1": "2617385252424",
+          "callFrom": "unspecified_provider_default_no_impersonation"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xdb6b39b4000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+            },
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "total_fee_zero_sender",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "fn": "getFee",
+          "senderArgument": "0x0000000000000000000000000000000000000000",
+          "amountIn0Units": "0",
+          "amountIn1Units": "1000000000",
+          "storedReserve0": "1593011130878944466313",
+          "storedReserve1": "2617385252424",
+          "callFrom": "unspecified_provider_default_no_impersonation"
+        },
+        {
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+              "data": "0xdb6b39b4000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c20000000000000000000000001ddfec5058180c207f55bb77d95acdd0d82278680000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+            },
+            "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+          ],
+          "role": "total_fee_metaquoter_sender_argument",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          },
+          "fn": "getFee",
+          "senderArgument": "0x1ddfec5058180c207f55bb77d95acdd0d8227868",
+          "amountIn0Units": "0",
+          "amountIn1Units": "1000000000",
+          "storedReserve0": "1593011130878944466313",
+          "storedReserve1": "2617385252424",
+          "callFrom": "unspecified_provider_default_no_impersonation"
+        },
+        {
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x49ebd44",
+            false
+          ],
+          "role": "post_header",
+          "head": {
+            "number": "77512004",
+            "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+            "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+            "timestampSeconds": 1798692776
+          }
+        }
+      ]
+    }
+  ],
+  "retainedRows": [
+    {
+      "principalUnits": "1000000000",
+      "order": "UNI_AERO",
+      "marginalRatioNumerator": "16421378713411112786357692908532733472618909997717852953082281970838274048000",
+      "marginalRatioDenominator": "16462528368611029351116723211377628242693425903135994385853251043919300000000",
+      "returnedUpperUnits": "997500404",
+      "grossUpperUsdcUnits": "-2499596",
+      "status": "conditional_optimistic_gross_ceiling_nonpositive",
+      "actualAeroFeeUnknown": true,
+      "exactQuoteAttempted": false,
+      "currentVerified": false,
+      "candidateEligible": false,
+      "executable": false,
+      "cpBound": null,
+      "feeFollowup": "conditional_exclusion_no_fee_query",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      }
+    },
+    {
+      "principalUnits": "1000000000",
+      "order": "AERO_UNI",
+      "marginalRatioNumerator": "16454297104426723836441164849771939428572079190184426388660324418397340350000",
+      "marginalRatioDenominator": "16429593510166195884299842829947707326282051023229467686925744843259904000000",
+      "returnedUpperUnits": "1001503603",
+      "grossUpperUsdcUnits": "1503603",
+      "status": "conditional_optimistic_gross_ceiling_inconclusive",
+      "actualAeroFeeUnknown": true,
+      "exactQuoteAttempted": false,
+      "currentVerified": false,
+      "candidateEligible": false,
+      "executable": false,
+      "cpBound": {
+        "principalUnits": "1000000000",
+        "zeroAeroFeeOutputUpperWethUnits": "608394478774350050",
+        "conditionalGrossUpperUsdcUnits": "1121114",
+        "afterReferenceFeeAndAssumedReserveUpperUsdcUnits": "571114",
+        "status": "conditional_inconclusive_not_quote",
+        "exactQuoteAttempted": false,
+        "executable": false
+      },
+      "feeFollowup": "selected_context_only",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      }
+    },
+    {
+      "principalUnits": "5000000000",
+      "order": "UNI_AERO",
+      "marginalRatioNumerator": "16421378713411112786357692908532733472618909997717852953082281970838274048000",
+      "marginalRatioDenominator": "16462528368611029351116723211377628242693425903135994385853251043919300000000",
+      "returnedUpperUnits": "4987502024",
+      "grossUpperUsdcUnits": "-12497976",
+      "status": "conditional_optimistic_gross_ceiling_nonpositive",
+      "actualAeroFeeUnknown": true,
+      "exactQuoteAttempted": false,
+      "currentVerified": false,
+      "candidateEligible": false,
+      "executable": false,
+      "cpBound": null,
+      "feeFollowup": "conditional_exclusion_no_fee_query",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      }
+    },
+    {
+      "principalUnits": "5000000000",
+      "order": "AERO_UNI",
+      "marginalRatioNumerator": "16454297104426723836441164849771939428572079190184426388660324418397340350000",
+      "marginalRatioDenominator": "16429593510166195884299842829947707326282051023229467686925744843259904000000",
+      "returnedUpperUnits": "5007518017",
+      "grossUpperUsdcUnits": "7518017",
+      "status": "conditional_optimistic_gross_ceiling_inconclusive",
+      "actualAeroFeeUnknown": true,
+      "exactQuoteAttempted": false,
+      "currentVerified": false,
+      "candidateEligible": false,
+      "executable": false,
+      "cpBound": {
+        "principalUnits": "5000000000",
+        "zeroAeroFeeOutputUpperWethUnits": "3037332385480824615",
+        "conditionalGrossUpperUsdcUnits": "-2029623",
+        "afterReferenceFeeAndAssumedReserveUpperUsdcUnits": "-4579623",
+        "status": "conditional_gross_excluded",
+        "exactQuoteAttempted": false,
+        "executable": false
+      },
+      "feeFollowup": "conditional_exclusion_no_fee_query",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      }
+    },
+    {
+      "principalUnits": "1000000000",
+      "order": "UNI_AERO",
+      "marginalRatioNumerator": "16421378713411112786357692908532733472618909997717852953082281970838274048000",
+      "marginalRatioDenominator": "16466032417784922546797955418646034287491505739435839045665887029810625000000",
+      "returnedUpperUnits": "997288132",
+      "grossUpperUsdcUnits": "-2711868",
+      "status": "conditional_optimistic_gross_ceiling_nonpositive",
+      "actualAeroFeeUnknown": true,
+      "exactQuoteAttempted": false,
+      "currentVerified": false,
+      "candidateEligible": false,
+      "executable": false,
+      "cpBound": null,
+      "feeFollowup": "conditional_exclusion_no_fee_query",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      }
+    },
+    {
+      "principalUnits": "1000000000",
+      "order": "AERO_UNI",
+      "marginalRatioNumerator": "16457799401576030085524556440936711270347759986566121126143054086295719687500",
+      "marginalRatioDenominator": "16429593510166195884299842829947707326282051023229467686925744843259904000000",
+      "returnedUpperUnits": "1001716773",
+      "grossUpperUsdcUnits": "1716773",
+      "status": "conditional_optimistic_gross_ceiling_inconclusive",
+      "actualAeroFeeUnknown": true,
+      "exactQuoteAttempted": false,
+      "currentVerified": false,
+      "candidateEligible": false,
+      "executable": false,
+      "cpBound": {
+        "principalUnits": "1000000000",
+        "zeroAeroFeeOutputUpperWethUnits": "608394478774350050",
+        "conditionalGrossUpperUsdcUnits": "1334203",
+        "afterReferenceFeeAndAssumedReserveUpperUsdcUnits": "784203",
+        "status": "conditional_inconclusive_not_quote",
+        "exactQuoteAttempted": false,
+        "executable": false
+      },
+      "feeFollowup": "selected_context_only",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      }
+    },
+    {
+      "principalUnits": "5000000000",
+      "order": "UNI_AERO",
+      "marginalRatioNumerator": "16421378713411112786357692908532733472618909997717852953082281970838274048000",
+      "marginalRatioDenominator": "16466032417784922546797955418646034287491505739435839045665887029810625000000",
+      "returnedUpperUnits": "4986440660",
+      "grossUpperUsdcUnits": "-13559340",
+      "status": "conditional_optimistic_gross_ceiling_nonpositive",
+      "actualAeroFeeUnknown": true,
+      "exactQuoteAttempted": false,
+      "currentVerified": false,
+      "candidateEligible": false,
+      "executable": false,
+      "cpBound": null,
+      "feeFollowup": "conditional_exclusion_no_fee_query",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      }
+    },
+    {
+      "principalUnits": "5000000000",
+      "order": "AERO_UNI",
+      "marginalRatioNumerator": "16457799401576030085524556440936711270347759986566121126143054086295719687500",
+      "marginalRatioDenominator": "16429593510166195884299842829947707326282051023229467686925744843259904000000",
+      "returnedUpperUnits": "5008583867",
+      "grossUpperUsdcUnits": "8583867",
+      "status": "conditional_optimistic_gross_ceiling_inconclusive",
+      "actualAeroFeeUnknown": true,
+      "exactQuoteAttempted": false,
+      "currentVerified": false,
+      "candidateEligible": false,
+      "executable": false,
+      "cpBound": {
+        "principalUnits": "5000000000",
+        "zeroAeroFeeOutputUpperWethUnits": "3037332385480824615",
+        "conditionalGrossUpperUsdcUnits": "-965805",
+        "afterReferenceFeeAndAssumedReserveUpperUsdcUnits": "-3515805",
+        "status": "conditional_gross_excluded",
+        "exactQuoteAttempted": false,
+        "executable": false
+      },
+      "feeFollowup": "conditional_exclusion_no_fee_query",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "method": "eth_chainId",
+      "params": [],
+      "role": "chain"
+    },
+    {
+      "id": 2,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd43",
+        false
+      ],
+      "role": "pre_header",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      }
+    },
+    {
+      "id": 3,
+      "method": "eth_getCode",
+      "params": [
+        "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_factory_code",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 9,
+      "expectedCodeHash": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0"
+    },
+    {
+      "id": 4,
+      "method": "eth_getCode",
+      "params": [
+        "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_pool_code",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 25,
+      "expectedCodeHash": "0x7604f8b17690bd85de7be0b616a0c999322a6d44ae6f6786c314e5644c78a06a"
+    },
+    {
+      "id": 5,
+      "method": "eth_getCode",
+      "params": [
+        "0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_implementation_code",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 20,
+      "expectedCodeHash": "0x15269fbb3aca4305485be2669a8394ec6a14c75181e1eb4c2d46c5b1ee2a7782"
+    },
+    {
+      "id": 6,
+      "method": "eth_getCode",
+      "params": [
+        "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_published_fee_module_code",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 21,
+      "expectedCodeHash": "0xa56614fe447178e62c473ff1333d660c1dbb70965b4a059fae228bf52457c0f2"
+    },
+    {
+      "id": 7,
+      "method": "eth_getCode",
+      "params": [
+        "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_metaquoter_code",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 7,
+      "expectedCodeHash": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0"
+    },
+    {
+      "id": 8,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0x0902f1ac"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_getReserves",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 31,
+      "expectedRaw": "0x0000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648000000000000000000000000000000000000000000000000000000006b35d747"
+    },
+    {
+      "id": 9,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xbae41cbf"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_feeModule",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 15,
+      "expectedRaw": "0x0000000000000000000000007949de8d67e4f6b8509bdbb43ff0503af1247a7a"
+    },
+    {
+      "id": 10,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x5a6c72d0"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_defaultFee",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 13,
+      "expectedRaw": "0x000000000000000000000000000000000000000000000000000000000000001e"
+    },
+    {
+      "id": 11,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xbc063e1a"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_MAX_FEE",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 14,
+      "expectedRaw": "0x00000000000000000000000000000000000000000000000000000000000007d0"
+    },
+    {
+      "id": 12,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xfa172435"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_mevTaxModule",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 18,
+      "expectedRaw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": 13,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x84a56562"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_feeModuleGasLimit",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 16,
+      "expectedRaw": "0x000000000000000000000000000000000000000000000000000000000000ea60"
+    },
+    {
+      "id": 14,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+          "data": "0x4d419abc000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_raw_published_volatile_fee_override",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 34,
+      "expectedRaw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": 15,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xb46c70b2"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_discountRegistry",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 17,
+      "expectedRaw": "0x000000000000000000000000aa48aaef655fb7cd7acc04717f66022a4771a345"
+    },
+    {
+      "id": 16,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xb187bd26"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "recheck_aero_isPaused",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 12,
+      "expectedRaw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": 17,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xdf29d5bb000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "base_fee_zero_sender",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "fn": "getBaseFee",
+      "senderArgument": "0x0000000000000000000000000000000000000000",
+      "amountIn0Units": "0",
+      "amountIn1Units": "1000000000",
+      "storedReserve0": "1593011130878944466313",
+      "storedReserve1": "2617385252424",
+      "callFrom": "unspecified_provider_default_no_impersonation"
+    },
+    {
+      "id": 18,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xdb6b39b4000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "total_fee_zero_sender",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "fn": "getFee",
+      "senderArgument": "0x0000000000000000000000000000000000000000",
+      "amountIn0Units": "0",
+      "amountIn1Units": "1000000000",
+      "storedReserve0": "1593011130878944466313",
+      "storedReserve1": "2617385252424",
+      "callFrom": "unspecified_provider_default_no_impersonation"
+    },
+    {
+      "id": 19,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xdb6b39b4000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c20000000000000000000000001ddfec5058180c207f55bb77d95acdd0d82278680000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "total_fee_metaquoter_sender_argument",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "fn": "getFee",
+      "senderArgument": "0x1ddfec5058180c207f55bb77d95acdd0d8227868",
+      "amountIn0Units": "0",
+      "amountIn1Units": "1000000000",
+      "storedReserve0": "1593011130878944466313",
+      "storedReserve1": "2617385252424",
+      "callFrom": "unspecified_provider_default_no_impersonation"
+    },
+    {
+      "id": 20,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd43",
+        false
+      ],
+      "role": "post_header",
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      }
+    },
+    {
+      "id": 21,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd44",
+        false
+      ],
+      "role": "pre_header",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      }
+    },
+    {
+      "id": 22,
+      "method": "eth_getCode",
+      "params": [
+        "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_factory_code",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 55,
+      "expectedCodeHash": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0"
+    },
+    {
+      "id": 23,
+      "method": "eth_getCode",
+      "params": [
+        "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_pool_code",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 71,
+      "expectedCodeHash": "0x7604f8b17690bd85de7be0b616a0c999322a6d44ae6f6786c314e5644c78a06a"
+    },
+    {
+      "id": 24,
+      "method": "eth_getCode",
+      "params": [
+        "0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_implementation_code",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 66,
+      "expectedCodeHash": "0x15269fbb3aca4305485be2669a8394ec6a14c75181e1eb4c2d46c5b1ee2a7782"
+    },
+    {
+      "id": 25,
+      "method": "eth_getCode",
+      "params": [
+        "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_published_fee_module_code",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 67,
+      "expectedCodeHash": "0xa56614fe447178e62c473ff1333d660c1dbb70965b4a059fae228bf52457c0f2"
+    },
+    {
+      "id": 26,
+      "method": "eth_getCode",
+      "params": [
+        "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_metaquoter_code",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 53,
+      "expectedCodeHash": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0"
+    },
+    {
+      "id": 27,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0x0902f1ac"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_getReserves",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 77,
+      "expectedRaw": "0x0000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648000000000000000000000000000000000000000000000000000000006b35d747"
+    },
+    {
+      "id": 28,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xbae41cbf"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_feeModule",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 61,
+      "expectedRaw": "0x0000000000000000000000007949de8d67e4f6b8509bdbb43ff0503af1247a7a"
+    },
+    {
+      "id": 29,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x5a6c72d0"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_defaultFee",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 59,
+      "expectedRaw": "0x000000000000000000000000000000000000000000000000000000000000001e"
+    },
+    {
+      "id": 30,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xbc063e1a"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_MAX_FEE",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 60,
+      "expectedRaw": "0x00000000000000000000000000000000000000000000000000000000000007d0"
+    },
+    {
+      "id": 31,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xfa172435"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_mevTaxModule",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 64,
+      "expectedRaw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": 32,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x84a56562"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_feeModuleGasLimit",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 62,
+      "expectedRaw": "0x000000000000000000000000000000000000000000000000000000000000ea60"
+    },
+    {
+      "id": 33,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+          "data": "0x4d419abc000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_raw_published_volatile_fee_override",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 80,
+      "expectedRaw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": 34,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xb46c70b2"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_discountRegistry",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 63,
+      "expectedRaw": "0x000000000000000000000000aa48aaef655fb7cd7acc04717f66022a4771a345"
+    },
+    {
+      "id": 35,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xb187bd26"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "recheck_aero_isPaused",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "priorDepthJournalId": 58,
+      "expectedRaw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": 36,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xdf29d5bb000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "base_fee_zero_sender",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "fn": "getBaseFee",
+      "senderArgument": "0x0000000000000000000000000000000000000000",
+      "amountIn0Units": "0",
+      "amountIn1Units": "1000000000",
+      "storedReserve0": "1593011130878944466313",
+      "storedReserve1": "2617385252424",
+      "callFrom": "unspecified_provider_default_no_impersonation"
+    },
+    {
+      "id": 37,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xdb6b39b4000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "total_fee_zero_sender",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "fn": "getFee",
+      "senderArgument": "0x0000000000000000000000000000000000000000",
+      "amountIn0Units": "0",
+      "amountIn1Units": "1000000000",
+      "storedReserve0": "1593011130878944466313",
+      "storedReserve1": "2617385252424",
+      "callFrom": "unspecified_provider_default_no_impersonation"
+    },
+    {
+      "id": 38,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xdb6b39b4000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c20000000000000000000000001ddfec5058180c207f55bb77d95acdd0d82278680000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000565b786f6652c9d5890000000000000000000000000000000000000000000000000000026168517648"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "total_fee_metaquoter_sender_argument",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "fn": "getFee",
+      "senderArgument": "0x1ddfec5058180c207f55bb77d95acdd0d8227868",
+      "amountIn0Units": "0",
+      "amountIn1Units": "1000000000",
+      "storedReserve0": "1593011130878944466313",
+      "storedReserve1": "2617385252424",
+      "callFrom": "unspecified_provider_default_no_impersonation"
+    },
+    {
+      "id": 39,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd44",
+        false
+      ],
+      "role": "post_header",
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      }
+    }
+  ],
+  "bounds": {
+    "maxOriginReads": 39,
+    "paceMs": 525,
+    "minimumObservedPaceMs": 520,
+    "timeoutMs": 12000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 12582912,
+    "maxJournalBytes": 8388608
+  },
+  "selectedContexts": 2,
+  "selectedFeeReads": 6,
+  "exactQuoteAttempted": false,
+  "actualEffectiveExecutionFeeVerified": false,
+  "actualConsumedInputVerified": false,
+  "loanAvailability": "unknown",
+  "actualExecutionGasUsdcUnits": null,
+  "sourceBytecodeEquivalent": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false,
+  "networkAuthorized": false
+}

@@ -1,0 +1,1098 @@
+{
+  "schemaVersion": 1,
+  "provider": "alchemy_base_mainnet_api_key",
+  "sourceSHA256": {
+    "runner": "975932c93f4bb156f6214b6b5e97b5dada746363ef4e09c6360b9b84e23ed8ee",
+    "plan": "5aaef8fdf5a1d868ce56fa9399e5c40d3f5e8ce5fc9c8d11b68abb7261aef587",
+    "selector": "b1407378712e4674bfeb1f6b6cb0ef7d8006ad85e7ad04b11e17cf83539d230f"
+  },
+  "declarationSHA256": "3f9c306483735b0b936bf2cfb0f9dc8f3e9e1671c2ba26f1b23e4beeaf6d37ff",
+  "schedule": [
+    {
+      "id": 1,
+      "method": "eth_chainId",
+      "params": [],
+      "role": "chain"
+    },
+    {
+      "id": 2,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd43",
+        false
+      ],
+      "role": "pre_header"
+    },
+    {
+      "id": 3,
+      "method": "eth_getLogs",
+      "params": [
+        {
+          "blockHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+          "address": [
+            "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+            "0xd0b53d9277642d899df5c87a3966a349a798f224",
+            "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+            "0xb775272e537cc670c65dc852908ad47015244eaf",
+            "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+            "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+            "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+            "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+            "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef",
+            "0x7279c08a36333e12c3fc81747963264c100d66fb",
+            "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+            "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a",
+            "0x06959273e9a65433de71f5a452d529544e07ddd0",
+            "0x29ed55b18af0add137952cb3e29fb77b32fce426"
+          ]
+        }
+      ],
+      "role": "exact_logs"
+    },
+    {
+      "id": 4,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "data": "0x313ce567"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "precision"
+    },
+    {
+      "id": 5,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4200000000000000000000000000000000000006",
+          "data": "0x313ce567"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "precision"
+    },
+    {
+      "id": 6,
+      "method": "eth_getCode",
+      "params": [
+        "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_registry_code"
+    },
+    {
+      "id": 7,
+      "method": "eth_getCode",
+      "params": [
+        "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_metaquoter_code"
+    },
+    {
+      "id": 8,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+          "data": "0x3bf0c9fb"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_metaquoter_registry"
+    },
+    {
+      "id": 9,
+      "method": "eth_getCode",
+      "params": [
+        "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_factory_code"
+    },
+    {
+      "id": 10,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x3bf0c9fb"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_factoryRegistry"
+    },
+    {
+      "id": 11,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x5c60da1b"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_implementation"
+    },
+    {
+      "id": 12,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xb187bd26"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_isPaused"
+    },
+    {
+      "id": 13,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x5a6c72d0"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_defaultFee"
+    },
+    {
+      "id": 14,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xbc063e1a"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_MAX_FEE"
+    },
+    {
+      "id": 15,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xbae41cbf"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_feeModule"
+    },
+    {
+      "id": 16,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x84a56562"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_feeModuleGasLimit"
+    },
+    {
+      "id": 17,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xb46c70b2"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_discountRegistry"
+    },
+    {
+      "id": 18,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xfa172435"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_mevTaxModule"
+    },
+    {
+      "id": 19,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x062e1ba0"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_mevTaxModuleGasLimit"
+    },
+    {
+      "id": 20,
+      "method": "eth_getCode",
+      "params": [
+        "0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_implementation_code"
+    },
+    {
+      "id": 21,
+      "method": "eth_getCode",
+      "params": [
+        "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_published_fee_module_code"
+    },
+    {
+      "id": 22,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x531aa03e0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_pair_lookup"
+    },
+    {
+      "id": 23,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x5b16ebb7000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_factory_membership"
+    },
+    {
+      "id": 24,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xe3152b4c000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_registry_membership"
+    },
+    {
+      "id": 25,
+      "method": "eth_getCode",
+      "params": [
+        "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_pool_code"
+    },
+    {
+      "id": 26,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0xc45a0155"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_factory"
+    },
+    {
+      "id": 27,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0x648da859"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_POOL_TYPE"
+    },
+    {
+      "id": 28,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0x0dfe1681"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_token0"
+    },
+    {
+      "id": 29,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0xd21220a7"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_token1"
+    },
+    {
+      "id": 30,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0x392f37e9"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_metadata"
+    },
+    {
+      "id": 31,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0x0902f1ac"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_getReserves"
+    },
+    {
+      "id": 32,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4200000000000000000000000000000000000006",
+          "data": "0x70a08231000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_token_balance"
+    },
+    {
+      "id": 33,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "data": "0x70a08231000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_token_balance"
+    },
+    {
+      "id": 34,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+          "data": "0x4d419abc000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "aero_raw_published_volatile_fee_override"
+    },
+    {
+      "id": 35,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "data": "0x1698ee820000000000000000000000004200000000000000000000000000000000000006000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000001f4"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "v3_registration"
+    },
+    {
+      "id": 36,
+      "method": "eth_getCode",
+      "params": [
+        "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "v3_runtime"
+    },
+    {
+      "id": 37,
+      "method": "eth_getCode",
+      "params": [
+        "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "v3_runtime"
+    },
+    {
+      "id": 38,
+      "method": "eth_getCode",
+      "params": [
+        "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "v3_runtime"
+    },
+    {
+      "id": 39,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0xc45a0155"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "v3_factory"
+    },
+    {
+      "id": 40,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0x0dfe1681"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "v3_token0"
+    },
+    {
+      "id": 41,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0xd21220a7"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "v3_token1"
+    },
+    {
+      "id": 42,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0xddca3f43"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "v3_fee"
+    },
+    {
+      "id": 43,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0xd0c93a7c"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "v3_tickSpacing"
+    },
+    {
+      "id": 44,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0x3850c7bd"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "v3_slot0"
+    },
+    {
+      "id": 45,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0x1a686502"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "v3_liquidity"
+    },
+    {
+      "id": 46,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+          "data": "0x074b2e43"
+        },
+        "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751"
+      ],
+      "role": "reference_premium"
+    },
+    {
+      "id": 47,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd43",
+        false
+      ],
+      "role": "post_header"
+    },
+    {
+      "id": 48,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd44",
+        false
+      ],
+      "role": "pre_header"
+    },
+    {
+      "id": 49,
+      "method": "eth_getLogs",
+      "params": [
+        {
+          "blockHash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+          "address": [
+            "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+            "0xd0b53d9277642d899df5c87a3966a349a798f224",
+            "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+            "0xb775272e537cc670c65dc852908ad47015244eaf",
+            "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+            "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+            "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+            "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+            "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef",
+            "0x7279c08a36333e12c3fc81747963264c100d66fb",
+            "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+            "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a",
+            "0x06959273e9a65433de71f5a452d529544e07ddd0",
+            "0x29ed55b18af0add137952cb3e29fb77b32fce426"
+          ]
+        }
+      ],
+      "role": "exact_logs"
+    },
+    {
+      "id": 50,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "data": "0x313ce567"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "precision"
+    },
+    {
+      "id": 51,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4200000000000000000000000000000000000006",
+          "data": "0x313ce567"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "precision"
+    },
+    {
+      "id": 52,
+      "method": "eth_getCode",
+      "params": [
+        "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_registry_code"
+    },
+    {
+      "id": 53,
+      "method": "eth_getCode",
+      "params": [
+        "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_metaquoter_code"
+    },
+    {
+      "id": 54,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+          "data": "0x3bf0c9fb"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_metaquoter_registry"
+    },
+    {
+      "id": 55,
+      "method": "eth_getCode",
+      "params": [
+        "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_factory_code"
+    },
+    {
+      "id": 56,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x3bf0c9fb"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_factoryRegistry"
+    },
+    {
+      "id": 57,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x5c60da1b"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_implementation"
+    },
+    {
+      "id": 58,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xb187bd26"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_isPaused"
+    },
+    {
+      "id": 59,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x5a6c72d0"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_defaultFee"
+    },
+    {
+      "id": 60,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xbc063e1a"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_MAX_FEE"
+    },
+    {
+      "id": 61,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xbae41cbf"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_feeModule"
+    },
+    {
+      "id": 62,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x84a56562"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_feeModuleGasLimit"
+    },
+    {
+      "id": 63,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xb46c70b2"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_discountRegistry"
+    },
+    {
+      "id": 64,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0xfa172435"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_mevTaxModule"
+    },
+    {
+      "id": 65,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x062e1ba0"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_mevTaxModuleGasLimit"
+    },
+    {
+      "id": 66,
+      "method": "eth_getCode",
+      "params": [
+        "0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_implementation_code"
+    },
+    {
+      "id": 67,
+      "method": "eth_getCode",
+      "params": [
+        "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_published_fee_module_code"
+    },
+    {
+      "id": 68,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x531aa03e0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_pair_lookup"
+    },
+    {
+      "id": 69,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "data": "0x5b16ebb7000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_factory_membership"
+    },
+    {
+      "id": 70,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xe3152b4c000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_registry_membership"
+    },
+    {
+      "id": 71,
+      "method": "eth_getCode",
+      "params": [
+        "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_pool_code"
+    },
+    {
+      "id": 72,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0xc45a0155"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_factory"
+    },
+    {
+      "id": 73,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0x648da859"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_POOL_TYPE"
+    },
+    {
+      "id": 74,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0x0dfe1681"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_token0"
+    },
+    {
+      "id": 75,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0xd21220a7"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_token1"
+    },
+    {
+      "id": 76,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0x392f37e9"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_metadata"
+    },
+    {
+      "id": 77,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "data": "0x0902f1ac"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_getReserves"
+    },
+    {
+      "id": 78,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4200000000000000000000000000000000000006",
+          "data": "0x70a08231000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_token_balance"
+    },
+    {
+      "id": 79,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "data": "0x70a08231000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_token_balance"
+    },
+    {
+      "id": 80,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+          "data": "0x4d419abc000000000000000000000000800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "aero_raw_published_volatile_fee_override"
+    },
+    {
+      "id": 81,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "data": "0x1698ee820000000000000000000000004200000000000000000000000000000000000006000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000001f4"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "v3_registration"
+    },
+    {
+      "id": 82,
+      "method": "eth_getCode",
+      "params": [
+        "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "v3_runtime"
+    },
+    {
+      "id": 83,
+      "method": "eth_getCode",
+      "params": [
+        "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "v3_runtime"
+    },
+    {
+      "id": 84,
+      "method": "eth_getCode",
+      "params": [
+        "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "v3_runtime"
+    },
+    {
+      "id": 85,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0xc45a0155"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "v3_factory"
+    },
+    {
+      "id": 86,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0x0dfe1681"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "v3_token0"
+    },
+    {
+      "id": 87,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0xd21220a7"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "v3_token1"
+    },
+    {
+      "id": 88,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0xddca3f43"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "v3_fee"
+    },
+    {
+      "id": 89,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0xd0c93a7c"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "v3_tickSpacing"
+    },
+    {
+      "id": 90,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0x3850c7bd"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "v3_slot0"
+    },
+    {
+      "id": 91,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+          "data": "0x1a686502"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "v3_liquidity"
+    },
+    {
+      "id": 92,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+          "data": "0x074b2e43"
+        },
+        "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b"
+      ],
+      "role": "reference_premium"
+    },
+    {
+      "id": 93,
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd44",
+        false
+      ],
+      "role": "post_header"
+    }
+  ],
+  "bounds": {
+    "maxOriginReads": 93,
+    "paceMs": 525,
+    "minimumObservedPaceMs": 520,
+    "timeoutMs": 12000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 25165824,
+    "maxJournalBytes": 12582912
+  },
+  "networkAuthorized": false,
+  "exactQuoteAttempted": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

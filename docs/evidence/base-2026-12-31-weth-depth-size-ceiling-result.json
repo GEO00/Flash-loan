@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "offline_conditional_mixed_depth_saturation_replay",
+  "sources": {
+    "result": "e3c78574bff1618ea96e2e005db3ae862faa4bf1707bf4731f70900d58c4ec6a",
+    "resultRaw": "1866d4cd5dac1e71cac988f0cb8e49fc9366ce53e184a4674513a2176c45ed31",
+    "journal": "a10e39400f8033e88d4ee806bb115fd3ac3859ed9e3656ec0830e55c045add32",
+    "journalRaw": "5ff5e813b803e06dce2f72c79def597af77d7f9b693be722dc15b8223c0be496",
+    "declaration": "3f9c306483735b0b936bf2cfb0f9dc8f3e9e1671c2ba26f1b23e4beeaf6d37ff"
+  },
+  "blocks": [
+    {
+      "head": {
+        "number": "77512003",
+        "hash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "parentHash": "0xf5d0498368e6c93c6356974208ae5ada35ea4f69a6840b61e8d38d806697c581",
+        "timestampSeconds": 1798692776
+      },
+      "observation": {
+        "aeroStoredReserves": {
+          "reserve0": "1593011130878944466313",
+          "reserve1": "2617385252424",
+          "lastTimestamp": "1798690631"
+        },
+        "aeroTokenBalances": [
+          "1593011130878944466313",
+          "2617385252424"
+        ],
+        "uniSqrtPriceX96": "3214688251168228629454310",
+        "uniTick": -202258,
+        "uniActiveLiquidity": "3017483508766168607",
+        "premiumReferenceBps": "5",
+        "depthBlockers": [],
+        "sourceBytecodeEquivalent": false,
+        "actualAeroFeeUnknown": true,
+        "loanAvailability": "unknown",
+        "actualExecutionGasUsdcUnits": null,
+        "currentVerified": false,
+        "executable": false
+      },
+      "cases": [
+        {
+          "headHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+          "order": "UNI_AERO",
+          "domain": [
+            "10000000",
+            "5000000000"
+          ],
+          "continuousUpperCoefficients": {
+            "A": "16421378713411112786357692908532733472618909997717852953082281970838274048000",
+            "B": "16462528368611029351116723211377628242693425903135994385853251043919300000000",
+            "C": "6273963184518987423453871528496062582894304266741802495639552000"
+          },
+          "cases": [
+            {
+              "name": "gross_zero_basic_fee",
+              "referenceFeeBps": "0",
+              "assumedReserveUsdcUnits": "0",
+              "necessaryPositiveInterval": null,
+              "rows": [
+                {
+                  "principalUnits": "1000000000",
+                  "conditionalReturnedUpperUsdcUnits": "997120396",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-2879604",
+                  "status": "conditional_excluded"
+                },
+                {
+                  "principalUnits": "5000000000",
+                  "conditionalReturnedUpperUsdcUnits": "4978016272",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-21983728",
+                  "status": "conditional_excluded"
+                }
+              ]
+            },
+            {
+              "name": "historical_loan_reference_only",
+              "referenceFeeBps": "5",
+              "assumedReserveUsdcUnits": "0",
+              "necessaryPositiveInterval": null,
+              "rows": [
+                {
+                  "principalUnits": "1000000000",
+                  "conditionalReturnedUpperUsdcUnits": "997120396",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-3379604",
+                  "status": "conditional_excluded"
+                },
+                {
+                  "principalUnits": "5000000000",
+                  "conditionalReturnedUpperUsdcUnits": "4978016272",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-24483728",
+                  "status": "conditional_excluded"
+                }
+              ]
+            },
+            {
+              "name": "reference_plus_assumed_reserve",
+              "referenceFeeBps": "5",
+              "assumedReserveUsdcUnits": "50000",
+              "necessaryPositiveInterval": null,
+              "rows": [
+                {
+                  "principalUnits": "1000000000",
+                  "conditionalReturnedUpperUsdcUnits": "997120396",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-3429604",
+                  "status": "conditional_excluded"
+                },
+                {
+                  "principalUnits": "5000000000",
+                  "conditionalReturnedUpperUsdcUnits": "4978016272",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-24533728",
+                  "status": "conditional_excluded"
+                }
+              ]
+            }
+          ],
+          "actualAeroFeeUnknown": true,
+          "sourceBytecodeEquivalent": false,
+          "exactQuoteAttempted": false,
+          "actualConsumedInputVerified": false,
+          "actualExecutionGasUsdcUnits": null,
+          "loanAvailability": "unknown",
+          "currentVerified": false,
+          "candidateEligible": false,
+          "executable": false
+        },
+        {
+          "headHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+          "order": "AERO_UNI",
+          "domain": [
+            "10000000",
+            "5000000000"
+          ],
+          "continuousUpperCoefficients": {
+            "A": "16454297104426723836441164849771939428572079190184426388660324418397340350000",
+            "B": "16429593510166195884299842829947707326282051023229467686925744843259904000000",
+            "C": "6277101735386680763835789423207666416102355444464034512896000000"
+          },
+          "cases": [
+            {
+              "name": "gross_zero_basic_fee",
+              "referenceFeeBps": "0",
+              "assumedReserveUsdcUnits": "0",
+              "necessaryPositiveInterval": [
+                "10000000",
+                "3935509619"
+              ],
+              "rows": [
+                {
+                  "principalUnits": "1000000000",
+                  "conditionalReturnedUpperUsdcUnits": "1001121114",
+                  "conditionalAfterScenarioUpperUsdcUnits": "1121114",
+                  "status": "conditional_inconclusive"
+                },
+                {
+                  "principalUnits": "5000000000",
+                  "conditionalReturnedUpperUsdcUnits": "4997970377",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-2029623",
+                  "status": "conditional_excluded"
+                }
+              ]
+            },
+            {
+              "name": "historical_loan_reference_only",
+              "referenceFeeBps": "5",
+              "assumedReserveUsdcUnits": "0",
+              "necessaryPositiveInterval": [
+                "10000000",
+                "2625504240"
+              ],
+              "rows": [
+                {
+                  "principalUnits": "1000000000",
+                  "conditionalReturnedUpperUsdcUnits": "1001121114",
+                  "conditionalAfterScenarioUpperUsdcUnits": "621114",
+                  "status": "conditional_inconclusive"
+                },
+                {
+                  "principalUnits": "5000000000",
+                  "conditionalReturnedUpperUsdcUnits": "4997970377",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-4529623",
+                  "status": "conditional_excluded"
+                }
+              ]
+            },
+            {
+              "name": "reference_plus_assumed_reserve",
+              "referenceFeeBps": "5",
+              "assumedReserveUsdcUnits": "50000",
+              "necessaryPositiveInterval": [
+                "50804527",
+                "2574649739"
+              ],
+              "rows": [
+                {
+                  "principalUnits": "1000000000",
+                  "conditionalReturnedUpperUsdcUnits": "1001121114",
+                  "conditionalAfterScenarioUpperUsdcUnits": "571114",
+                  "status": "conditional_inconclusive"
+                },
+                {
+                  "principalUnits": "5000000000",
+                  "conditionalReturnedUpperUsdcUnits": "4997970377",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-4579623",
+                  "status": "conditional_excluded"
+                }
+              ]
+            }
+          ],
+          "actualAeroFeeUnknown": true,
+          "sourceBytecodeEquivalent": false,
+          "exactQuoteAttempted": false,
+          "actualConsumedInputVerified": false,
+          "actualExecutionGasUsdcUnits": null,
+          "loanAvailability": "unknown",
+          "currentVerified": false,
+          "candidateEligible": false,
+          "executable": false
+        }
+      ]
+    },
+    {
+      "head": {
+        "number": "77512004",
+        "hash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+        "parentHash": "0x86010305216e9fde6eb18b99c44c8b858e0f2b8d7db3104a0629bab8464c5751",
+        "timestampSeconds": 1798692776
+      },
+      "observation": {
+        "aeroStoredReserves": {
+          "reserve0": "1593011130878944466313",
+          "reserve1": "2617385252424",
+          "lastTimestamp": "1798690631"
+        },
+        "aeroTokenBalances": [
+          "1593011130878944466313",
+          "2617385252424"
+        ],
+        "uniSqrtPriceX96": "3215030356163104004209675",
+        "uniTick": -202256,
+        "uniActiveLiquidity": "3017483508766168607",
+        "premiumReferenceBps": "5",
+        "depthBlockers": [],
+        "sourceBytecodeEquivalent": false,
+        "actualAeroFeeUnknown": true,
+        "loanAvailability": "unknown",
+        "actualExecutionGasUsdcUnits": null,
+        "currentVerified": false,
+        "executable": false
+      },
+      "cases": [
+        {
+          "headHash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+          "order": "UNI_AERO",
+          "domain": [
+            "10000000",
+            "5000000000"
+          ],
+          "continuousUpperCoefficients": {
+            "A": "16421378713411112786357692908532733472618909997717852953082281970838274048000",
+            "B": "16466032417784922546797955418646034287491505739435839045665887029810625000000",
+            "C": "6273963184518987423453871528496062582894304266741802495639552000"
+          },
+          "cases": [
+            {
+              "name": "gross_zero_basic_fee",
+              "referenceFeeBps": "0",
+              "assumedReserveUsdcUnits": "0",
+              "necessaryPositiveInterval": null,
+              "rows": [
+                {
+                  "principalUnits": "1000000000",
+                  "conditionalReturnedUpperUsdcUnits": "996908285",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-3091715",
+                  "status": "conditional_excluded"
+                },
+                {
+                  "principalUnits": "5000000000",
+                  "conditionalReturnedUpperUsdcUnits": "4976958942",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-23041058",
+                  "status": "conditional_excluded"
+                }
+              ]
+            },
+            {
+              "name": "historical_loan_reference_only",
+              "referenceFeeBps": "5",
+              "assumedReserveUsdcUnits": "0",
+              "necessaryPositiveInterval": null,
+              "rows": [
+                {
+                  "principalUnits": "1000000000",
+                  "conditionalReturnedUpperUsdcUnits": "996908285",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-3591715",
+                  "status": "conditional_excluded"
+                },
+                {
+                  "principalUnits": "5000000000",
+                  "conditionalReturnedUpperUsdcUnits": "4976958942",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-25541058",
+                  "status": "conditional_excluded"
+                }
+              ]
+            },
+            {
+              "name": "reference_plus_assumed_reserve",
+              "referenceFeeBps": "5",
+              "assumedReserveUsdcUnits": "50000",
+              "necessaryPositiveInterval": null,
+              "rows": [
+                {
+                  "principalUnits": "1000000000",
+                  "conditionalReturnedUpperUsdcUnits": "996908285",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-3641715",
+                  "status": "conditional_excluded"
+                },
+                {
+                  "principalUnits": "5000000000",
+                  "conditionalReturnedUpperUsdcUnits": "4976958942",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-25591058",
+                  "status": "conditional_excluded"
+                }
+              ]
+            }
+          ],
+          "actualAeroFeeUnknown": true,
+          "sourceBytecodeEquivalent": false,
+          "exactQuoteAttempted": false,
+          "actualConsumedInputVerified": false,
+          "actualExecutionGasUsdcUnits": null,
+          "loanAvailability": "unknown",
+          "currentVerified": false,
+          "candidateEligible": false,
+          "executable": false
+        },
+        {
+          "headHash": "0x84b2cf056e6c4ed963adb09925de14036d7dacf1fd681e3e7fd655b0004bf64b",
+          "order": "AERO_UNI",
+          "domain": [
+            "10000000",
+            "5000000000"
+          ],
+          "continuousUpperCoefficients": {
+            "A": "16457799401576030085524556440936711270347759986566121126143054086295719687500",
+            "B": "16429593510166195884299842829947707326282051023229467686925744843259904000000",
+            "C": "6277101735386680763835789423207666416102355444464034512896000000"
+          },
+          "cases": [
+            {
+              "name": "gross_zero_basic_fee",
+              "referenceFeeBps": "0",
+              "assumedReserveUsdcUnits": "0",
+              "necessaryPositiveInterval": [
+                "10000000",
+                "4493457745"
+              ],
+              "rows": [
+                {
+                  "principalUnits": "1000000000",
+                  "conditionalReturnedUpperUsdcUnits": "1001334203",
+                  "conditionalAfterScenarioUpperUsdcUnits": "1334203",
+                  "status": "conditional_inconclusive"
+                },
+                {
+                  "principalUnits": "5000000000",
+                  "conditionalReturnedUpperUsdcUnits": "4999034195",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-965805",
+                  "status": "conditional_excluded"
+                }
+              ]
+            },
+            {
+              "name": "historical_loan_reference_only",
+              "referenceFeeBps": "5",
+              "assumedReserveUsdcUnits": "0",
+              "necessaryPositiveInterval": [
+                "10000000",
+                "3183173532"
+              ],
+              "rows": [
+                {
+                  "principalUnits": "1000000000",
+                  "conditionalReturnedUpperUsdcUnits": "1001334203",
+                  "conditionalAfterScenarioUpperUsdcUnits": "834203",
+                  "status": "conditional_inconclusive"
+                },
+                {
+                  "principalUnits": "5000000000",
+                  "conditionalReturnedUpperUsdcUnits": "4999034195",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-3465805",
+                  "status": "conditional_excluded"
+                }
+              ]
+            },
+            {
+              "name": "reference_plus_assumed_reserve",
+              "referenceFeeBps": "5",
+              "assumedReserveUsdcUnits": "50000",
+              "necessaryPositiveInterval": [
+                "41637576",
+                "3141485981"
+              ],
+              "rows": [
+                {
+                  "principalUnits": "1000000000",
+                  "conditionalReturnedUpperUsdcUnits": "1001334203",
+                  "conditionalAfterScenarioUpperUsdcUnits": "784203",
+                  "status": "conditional_inconclusive"
+                },
+                {
+                  "principalUnits": "5000000000",
+                  "conditionalReturnedUpperUsdcUnits": "4999034195",
+                  "conditionalAfterScenarioUpperUsdcUnits": "-3515805",
+                  "status": "conditional_excluded"
+                }
+              ]
+            }
+          ],
+          "actualAeroFeeUnknown": true,
+          "sourceBytecodeEquivalent": false,
+          "exactQuoteAttempted": false,
+          "actualConsumedInputVerified": false,
+          "actualExecutionGasUsdcUnits": null,
+          "loanAvailability": "unknown",
+          "currentVerified": false,
+          "candidateEligible": false,
+          "executable": false
+        }
+      ]
+    }
+  ],
+  "domain": [
+    "10000000",
+    "5000000000"
+  ],
+  "principalUnits": [
+    "1000000000",
+    "5000000000"
+  ],
+  "coverage": {
+    "gross_zero_basic_fee": {
+      "plannedRows": 8,
+      "conditionallyExcluded": 6,
+      "conditionalInconclusive": 2,
+      "withheld": 0,
+      "allSizeConditionalExcludedDirections": 2
+    },
+    "historical_loan_reference_only": {
+      "plannedRows": 8,
+      "conditionallyExcluded": 6,
+      "conditionalInconclusive": 2,
+      "withheld": 0,
+      "allSizeConditionalExcludedDirections": 2
+    },
+    "reference_plus_assumed_reserve": {
+      "plannedRows": 8,
+      "conditionallyExcluded": 6,
+      "conditionalInconclusive": 2,
+      "withheld": 0,
+      "allSizeConditionalExcludedDirections": 2
+    }
+  },
+  "actualQuoteAttempted": false,
+  "actualAeroFeeUnknown": true,
+  "actualConsumedInputVerified": false,
+  "actualExecutionGasUsdcUnits": null,
+  "loanAvailability": "unknown",
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false,
+  "notice": "Same-head zero-Basic-fee constant-product and monotone fixed-fee V3 marginal assumptions only. Intervals necessary, not attainable returns, optimal sizes, actual fees or funding. No provider call."
+}

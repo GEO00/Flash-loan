@@ -506,3 +506,66 @@ test('separate continuation token-only holdings and legacy 4pool stored/holding 
  assert.deepEqual(r.curveLegacyResearch,{asOfUtc:'2026-12-31T05:57:04.749Z',blockNumber:'77486951',originReads:39,plannedCoins:4,reconciledCoins:4,coins:[{symbol:'USDC',decimals:6,storedBalanceRaw:'26538926972',holdingRaw:'26539201918',adminResidueRaw:'274946'},{symbol:'USDbC',decimals:6,storedBalanceRaw:'25983929003',holdingRaw:'25984028752',adminResidueRaw:'99749'},{symbol:'axlUSDC',decimals:6,storedBalanceRaw:'26351222125',holdingRaw:'26351288567',adminResidueRaw:'66442'},{symbol:'crvUSD',decimals:18,storedBalanceRaw:'42320410023193646525074',holdingRaw:'42320672435506817538033',adminResidueRaw:'262412313171012959'}],sourceBytecodeEquivalence:false,tokenBehaviorVerified:false,fullDepthVerified:false,withdrawabilityVerified:false,quoteAttempted:false,currentVerified:false,candidateEligible:false,executable:false});
  assert.equal(r.curveNgResearch.scheduledPools,4);assert.equal(r.holdout.quotedRows,144);assert.ok(r.notice.length<5000);assert.doesNotMatch(JSON.stringify([r.curveContinuationResearch,r.curveLegacyResearch]),/0x[a-f0-9]{40}|https?:|journal/);
 });
+test('legacy four-coin comparison verifies all archived nominal native-USDC chains independently of identity-only checkpoint',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.curveLegacyCompareResearch,{asOfUtc:'2026-12-31T06:06:22.405Z',blockNumber:'77486951',originReads:51,readCap:53,elapsedMs:37454,minObservedPaceMs:525,
+  plannedRows:8,quotedRows:8,unavailableRows:0,uniqueQuoteViews:14,cacheHits:2,grossPositive:0,feePositive:0,assumedReservePositive:0,
+  bestTenGrossUsdcUnits:'-525',bestTenAfterFeeUsdcUnits:'-5525',bestTenAfterReserveUsdcUnits:'-55525',
+  bestThousandGrossUsdcUnits:'-202489',bestThousandAfterFeeUsdcUnits:'-702489',bestThousandAfterReserveUsdcUnits:'-752489',
+  loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',curveAPrecise:'37500',curveFeeRaw:'100000',curveFeeDenominator:'10000000000',canonicalRecheckMatched:true,
+  localArithmeticVerified:false,actualConsumedInputVerified:false,loanAvailability:'unknown',actualExecutionGasUsdcUnits:null,currentVerified:false,candidateEligible:false,executable:false});
+ assert.equal(r.curveLegacyResearch.originReads,39);assert.equal(r.curveLegacyResearch.quoteAttempted,false);assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);assert.equal(r.directEvidenceLedgerResearch.distinctStructuralKeys,1066);assert.equal(review.metrics.realizedProfit,null);
+ assert.doesNotMatch(JSON.stringify(r.curveLegacyCompareResearch),/0x[a-f0-9]{40}|https?:|journal/);
+});
+test('first-view counterfactual retains all actual second views and recomputes source-bounded ceilings',async()=>{
+ const r=await readResearchProgress();
+ assert.deepEqual(r.firstViewResourceResearch,{asOfUtc:'2026-12-31T06:00:38.028Z',plannedRows:168,priorConditionalDeclines:154,hypotheticalGrossExcludedRows:14,actualQuotedRows:14,
+  actualOriginReads:201,actualUniqueQuoteReads:20,actualUniqueFirstViewReads:6,actualUniqueSecondViewReads:14,hypotheticalAvoidableUniqueSecondReads:14,hypotheticalRequiredUniqueQuoteReads:6,hypotheticalOriginReads:187,
+  actualSavedReads:0,actualSavedCU:0,maxTenReturnedUpperUsdcUnits:'7654742',maxThousandReturnedUpperUsdcUnits:'94895383',counterfactualOnly:true,actualQuoteAttemptedInThisReplay:false,
+  currentVerified:false,candidateEligible:false,executable:false});
+ assert.equal(r.flowDirectResearch.quotedRows,14);assert.equal(r.flowScreenResearch.inconclusiveCeilings,14);assert.match(r.notice,/actual saved reads and CU zero/);
+ assert.doesNotMatch(JSON.stringify(r.firstViewResourceResearch),/0x[a-f0-9]{40}|https?:|journal/);
+});
+test('latest prior engineering checkpoint keeps exact prior tree identities and distinct checks apart from older checkpoints',async()=>{
+ const r=await readResearchProgress(),c=r.verifiedCheckpointResearch,review=await readOperationsReview();
+ assert.deepEqual(c,{sourceCommit:'ae00114ccecf28a24af70105008a0e7ad37ee0b6',sourceTree:'0dd34f252cd7f7bf88d4a7f7dcb061cd66698757',monitorTests:855,
+  monitorFullSuiteTests:854,monitorFinalArchiveTests:1,localEvmTests:69,legacyTests:16,javascriptAndEvmTests:940,pythonTests:4,totalVerifiedChecks:944,syntaxFiles:378,boundaries:5,
+  currentCandidateVerified:false,sourceStatus:'previous_independently_verified_engineering_checkpoint'});
+ assert.equal(c.monitorFullSuiteTests+c.monitorFinalArchiveTests,c.monitorTests);assert.equal(c.monitorTests+c.localEvmTests+c.legacyTests,c.javascriptAndEvmTests);
+ assert.equal(c.javascriptAndEvmTests+c.pythonTests,c.totalVerifiedChecks);assert.equal(r.testCounts.total,408);assert.equal(review.testCounts.total,387);assert.ok(r.notice.length<=4096);
+});
+test('additional archived method budget replays fixed 16 session subset without additive WSS or quota claim',async()=>{
+ const r=await readResearchProgress();
+ assert.deepEqual(r.additionalArchiveBudgetResearch,{asOfUtc:'2026-12-31T06:06:22.404Z',completedRuns:16,observedOriginRequests:1069,estimatedMethodCu:28116,
+  observedExactHashViewRecords:916,distinctExactMethodParamKeys:804,crossRunRepeatedKeys:77,crossRunRepeatedOccurrences:112,conflictingKeys:0,withinRunRepeatOccurrences:0,
+  nominalRepeatMethodCu:2576,actualRequestsSaved:0,actualCuSaved:0,safeToReuseEstablished:false,actualBilledCu:null,actualRemainingQuota:null,paidPlanAuthorized:false,currentVerified:false,executable:false});
+ assert.equal(r.paperBudgetResearch.totalKnownWssBytes,1716280);assert.equal(r.shockRangeParityResearch.originReads,62);assert.equal(r.shockRangeParityResearch.methodCuEstimate,3500);
+ assert.equal(r.curveLegacyCompareResearch.quotedRows,8);assert.equal(r.firstViewResourceResearch.actualSavedReads,0);assert.equal(r.verifiedCheckpointResearch.totalVerifiedChecks,944);
+ assert.ok(r.notice.length<=4096);assert.match(r.notice,/fixed overlapping-session subset, not summed with prior lanes/);
+ assert.doesNotMatch(JSON.stringify(r.additionalArchiveBudgetResearch),/0x[a-f0-9]{40}|https?:|journal/);
+});
+test('WETH measured historical depth and tightened conditional saturation retain original marginal rows without fee or quote claim',async()=>{
+ const r=await readResearchProgress();
+ assert.deepEqual(r.wethDepthResearch,{asOfUtc:'2026-12-31T06:22:22.909Z',originReads:93,readCap:93,elapsedMs:75069,minObservedPaceMs:527,
+  plannedHeads:2,completeHeads:2,marginalRows:8,marginalExcludedRows:4,marginalInconclusiveRows:4,withheldRows:0,tightenedRows:8,tightenedExcludedRows:6,tightenedInconclusiveRows:2,fiveThousandGrossExcludedRows:4,
+  aeroReserveWethRaw:'1593011130878944466313',aeroReserveUsdcRaw:'2617385252424',loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',
+  heads:[{blockNumber:'77512003',uniSqrtPriceX96:'3214688251168228629454310',uniTick:-202258,uniActiveLiquidityRaw:'3017483508766168607',survivingThousandAfterReserveUpperUsdcUnits:'571114'},
+   {blockNumber:'77512004',uniSqrtPriceX96:'3215030356163104004209675',uniTick:-202256,uniActiveLiquidityRaw:'3017483508766168607',survivingThousandAfterReserveUpperUsdcUnits:'784203'}],
+  actualAeroFeeUnknown:true,actualQuoteAttempted:false,actualConsumedInputVerified:false,loanAvailability:'unknown',actualExecutionGasUsdcUnits:null,currentVerified:false,candidateEligible:false,executable:false,sizeDomainRawUnits:['10000000','5000000000'],allSizeExcludedDirections:2});
+ assert.equal(r.additionalArchiveBudgetResearch.completedRuns,16);assert.equal(r.additionalArchiveBudgetResearch.observedOriginRequests,1069);assert.equal(r.verifiedCheckpointResearch.totalVerifiedChecks,944);
+ assert.equal(r.firstViewResourceResearch.actualSavedReads,0);assert.equal(r.curveLegacyCompareResearch.quotedRows,8);assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/WETH depth saturation is a conditional upper bound/);assert.ok(r.notice.length<=4096);assert.doesNotMatch(JSON.stringify(r.wethDepthResearch),/0x[a-f0-9]{40}|https?:|journal/);
+});
+test('two contextual WETH fee observations close only the retained two nominal research rows, not execution or market outcomes',async()=>{
+ const r=await readResearchProgress();
+ assert.deepEqual(r.wethDepthFeeResearch,{asOfUtc:'2026-12-31T06:27:17.325Z',originReads:39,readCap:39,elapsedMs:33125,minObservedPaceMs:528,
+  plannedContexts:2,observedContexts:2,observedFeeGetters:6,plannedPriorRows:8,priorConditionallyExcludedRows:6,contextConditionallyExcludedRows:2,contextConditionallyInconclusiveRows:0,
+  nominalPrincipalUsdcUnits:'1000000000',observedBaseFeeBps:30,totalZeroSenderFeeBps:30,totalMetaquoterArgumentFeeBps:30,totalFeeMevBps:0,totalFeeToxic:false,loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',
+  heads:[{blockNumber:'77512003',priorZeroFeeAfterReserveUpperUsdcUnits:'571114',contextGrossUpperUsdcUnits:'-1881106',contextAfterReferenceFeeUpperUsdcUnits:'-2381106',contextAfterAssumedReserveUpperUsdcUnits:'-2431106'},
+   {blockNumber:'77512004',priorZeroFeeAfterReserveUpperUsdcUnits:'784203',contextGrossUpperUsdcUnits:'-1668656',contextAfterReferenceFeeUpperUsdcUnits:'-2168656',contextAfterAssumedReserveUpperUsdcUnits:'-2218656'}],
+  actualEffectiveExecutionFeeVerified:false,actualQuoteAttempted:false,actualConsumedInputVerified:false,loanAvailability:'unknown',actualExecutionGasUsdcUnits:null,currentVerified:false,candidateEligible:false,executable:false});
+ assert.equal(r.wethDepthResearch.tightenedInconclusiveRows,2);assert.equal(r.wethDepthResearch.actualAeroFeeUnknown,true);assert.equal(r.additionalArchiveBudgetResearch.observedOriginRequests,1069);
+ assert.equal(r.verifiedCheckpointResearch.totalVerifiedChecks,944);assert.match(r.notice,/Contextual fee observations are not execution fees/);assert.ok(r.notice.length<=4096);
+ assert.doesNotMatch(JSON.stringify(r.wethDepthFeeResearch),/0x[a-f0-9]{40}|https?:|journal/);
+});

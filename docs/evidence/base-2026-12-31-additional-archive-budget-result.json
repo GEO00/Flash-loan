@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "archived_complete_read_only_method_accounting",
+  "manifestSHA256": "5904c5a8576801faf99fb675385a675fb60c79a6e2a3f037672adeb6806babdb",
+  "sourceCheckpoint": "ae00114ccecf28a24af70105008a0e7ad37ee0b6",
+  "sourceTree": "0dd34f252cd7f7bf88d4a7f7dcb061cd66698757",
+  "completedRuns": 16,
+  "observedOriginRequests": 1069,
+  "methodCounts": {
+    "eth_chainId": 16,
+    "eth_getBlockByNumber": 64,
+    "eth_getCode": 160,
+    "eth_call": 756,
+    "eth_getTransactionReceipt": 8,
+    "eth_getBlockReceipts": 2,
+    "eth_getLogs": 63
+  },
+  "estimatedMethodCu": 28116,
+  "rates": {
+    "observedDateUtc": "2026-12-31",
+    "url": "https://www.alchemy.com/docs/reference/compute-unit-costs",
+    "methodCu": {
+      "eth_chainId": 0,
+      "eth_call": 26,
+      "eth_getCode": 20,
+      "eth_getBlockByNumber": 20,
+      "eth_getLogs": 60,
+      "eth_getTransactionReceipt": 20,
+      "eth_getBlockReceipts": 20
+    },
+    "blockReceiptsThroughputCu": 500,
+    "billingNotObserved": true
+  },
+  "exactHashViewOverlap": {
+    "observedRecords": 916,
+    "distinctExactMethodParamKeys": 804,
+    "crossRunRepeatedKeys": 77,
+    "crossRunRepeatedOccurrences": 112,
+    "crossRunRepeatByMethod": {
+      "eth_getCode": 56,
+      "eth_call": 56
+    },
+    "conflictingKeys": 0,
+    "withinRunRepeatOccurrences": 0,
+    "nominalRepeatMethodCu": 2576,
+    "actualRequestsSaved": 0,
+    "actualCuSaved": 0,
+    "safeToReuseEstablished": false
+  },
+  "actualBilledCu": null,
+  "actualRemainingQuota": null,
+  "paidPlanAuthorized": false,
+  "currentVerified": false,
+  "executable": false,
+  "runs": [
+    {
+      "id": "aero-new-registry-discovery",
+      "observedRequests": 59,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 2,
+        "eth_getCode": 5,
+        "eth_call": 51
+      },
+      "estimatedCu": 1466,
+      "firstRequestUtc": "2026-12-31T04:51:09.564Z",
+      "lastResponseUtc": "2026-12-31T04:51:51.312Z",
+      "journalSHA256": "72afecb8c045c8a92b194c4a4aa7caad41c17e0c260dcbab4e4f5e70c9ec0290"
+    },
+    {
+      "id": "aero-basic-identity-stage-b",
+      "observedRequests": 89,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 2,
+        "eth_getCode": 13,
+        "eth_call": 73
+      },
+      "estimatedCu": 2198,
+      "firstRequestUtc": "2026-12-31T04:55:04.520Z",
+      "lastResponseUtc": "2026-12-31T04:56:12.740Z",
+      "journalSHA256": "0f34e69164c4eea9120e97a1991f6fab7c43974b1fab012ed5c0ec88f3d39996"
+    },
+    {
+      "id": "aero-new-cl-qualification",
+      "observedRequests": 188,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 2,
+        "eth_getCode": 16,
+        "eth_call": 169
+      },
+      "estimatedCu": 4754,
+      "firstRequestUtc": "2026-12-31T05:20:15.152Z",
+      "lastResponseUtc": "2026-12-31T05:22:27.383Z",
+      "journalSHA256": "9f5677933400e05390add1c8a426b889ed6c983c97cac4cf0cd78f7661340843"
+    },
+    {
+      "id": "curve-ng-registry-discovery",
+      "observedRequests": 21,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 2,
+        "eth_getCode": 5,
+        "eth_call": 13
+      },
+      "estimatedCu": 478,
+      "firstRequestUtc": "2026-12-31T05:23:04.023Z",
+      "lastResponseUtc": "2026-12-31T05:23:21.327Z",
+      "journalSHA256": "f3a0d37aaebc163f0ceeb9e0eb0596b0420be20d67bc7668883295217c50c4ba"
+    },
+    {
+      "id": "curve-ng-stage-b1",
+      "observedRequests": 101,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 2,
+        "eth_getCode": 13,
+        "eth_call": 85
+      },
+      "estimatedCu": 2510,
+      "firstRequestUtc": "2026-12-31T05:36:35.149Z",
+      "lastResponseUtc": "2026-12-31T05:37:52.487Z",
+      "journalSHA256": "f904ab18aa07d1529467b41ab97f6375861ff37aaa61b17a7004b200a6a383ae"
+    },
+    {
+      "id": "curve-ng-stage-b2",
+      "observedRequests": 74,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 2,
+        "eth_getCode": 11,
+        "eth_call": 60
+      },
+      "estimatedCu": 1820,
+      "firstRequestUtc": "2026-12-31T05:46:22.733Z",
+      "lastResponseUtc": "2026-12-31T05:47:19.833Z",
+      "journalSHA256": "007bea07eecf8f17822a6165be70537e1f3e5630e968b73f942ebcffaa7ed9d3"
+    },
+    {
+      "id": "curve-ng-registry-continuation",
+      "observedRequests": 18,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 2,
+        "eth_getCode": 5,
+        "eth_call": 10
+      },
+      "estimatedCu": 400,
+      "firstRequestUtc": "2026-12-31T05:52:16.600Z",
+      "lastResponseUtc": "2026-12-31T05:52:33.012Z",
+      "journalSHA256": "59f238af1eb37e9fd663f0214a22f1c8a02bcee65923dc41139ba420379b8dcd"
+    },
+    {
+      "id": "curve-ng-continuation-holdings",
+      "observedRequests": 23,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 2,
+        "eth_getCode": 2,
+        "eth_call": 18
+      },
+      "estimatedCu": 548,
+      "firstRequestUtc": "2026-12-31T05:55:24.400Z",
+      "lastResponseUtc": "2026-12-31T05:55:45.376Z",
+      "journalSHA256": "4cbee93e0404ef73f9f89ad228454f438d48ca8b764ded6a3871a6dc664e8c0e"
+    },
+    {
+      "id": "curve-legacy-4pool",
+      "observedRequests": 39,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 2,
+        "eth_getCode": 3,
+        "eth_call": 33
+      },
+      "estimatedCu": 958,
+      "firstRequestUtc": "2026-12-31T05:56:29.824Z",
+      "lastResponseUtc": "2026-12-31T05:57:04.746Z",
+      "journalSHA256": "393b24581d920c2f6bacff583e854bd8f411d5b794d162bb6aad82d7cb4f87da"
+    },
+    {
+      "id": "curve-legacy-4pool-compare",
+      "observedRequests": 51,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 2,
+        "eth_getCode": 9,
+        "eth_call": 39
+      },
+      "estimatedCu": 1234,
+      "firstRequestUtc": "2026-12-31T06:05:44.952Z",
+      "lastResponseUtc": "2026-12-31T06:06:22.404Z",
+      "journalSHA256": "6860d1772432587c275a770ac461025f740ca45a8a8a086a78883bb53ee220b9"
+    },
+    {
+      "id": "v3-shock-transaction-receipts",
+      "observedRequests": 17,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 8,
+        "eth_getTransactionReceipt": 8
+      },
+      "estimatedCu": 320,
+      "firstRequestUtc": "2026-12-31T05:16:59.228Z",
+      "lastResponseUtc": "2026-12-31T05:17:14.040Z",
+      "journalSHA256": "1255e915bf0813e8795ea6195346a5597b48c73042c7a817778430f3cf31e2e1"
+    },
+    {
+      "id": "v3-shock-receipt-root",
+      "observedRequests": 7,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 4,
+        "eth_getBlockReceipts": 2
+      },
+      "estimatedCu": 120,
+      "firstRequestUtc": "2026-12-31T05:24:13.593Z",
+      "lastResponseUtc": "2026-12-31T05:24:21.311Z",
+      "journalSHA256": "b0d4808140be32e55827e5d2843f05fcb9996aedcbdff4bb78c0063ca31a3fcb"
+    },
+    {
+      "id": "v3-shock-range-parity",
+      "observedRequests": 62,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 4,
+        "eth_getLogs": 57
+      },
+      "estimatedCu": 3500,
+      "firstRequestUtc": "2026-12-31T05:24:39.007Z",
+      "lastResponseUtc": "2026-12-31T05:25:30.506Z",
+      "journalSHA256": "d5bc415d75a4109213563761df359a1948f745f56ffa945cbedee379d3f10513"
+    },
+    {
+      "id": "v3-shock-spot-endpoint",
+      "observedRequests": 41,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 8,
+        "eth_call": 32
+      },
+      "estimatedCu": 992,
+      "firstRequestUtc": "2026-12-31T05:49:11.773Z",
+      "lastResponseUtc": "2026-12-31T05:49:41.003Z",
+      "journalSHA256": "95f76a47b241e1fa08be053078cfe5914a564a5d3420cd1fe3140652f9daa15a"
+    },
+    {
+      "id": "v3-flow-stratified-spot",
+      "observedRequests": 78,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 12,
+        "eth_getCode": 46,
+        "eth_getLogs": 6,
+        "eth_call": 13
+      },
+      "estimatedCu": 1858,
+      "firstRequestUtc": "2026-12-31T05:53:15.544Z",
+      "lastResponseUtc": "2026-12-31T05:54:16.895Z",
+      "journalSHA256": "a46769e651baf9d9e9da3e32f48ad9666b070368cbecac5f3370341a1a29caa5"
+    },
+    {
+      "id": "v3-flow-direct-followup",
+      "observedRequests": 201,
+      "methodCounts": {
+        "eth_chainId": 1,
+        "eth_getBlockByNumber": 8,
+        "eth_getCode": 32,
+        "eth_call": 160
+      },
+      "estimatedCu": 4960,
+      "firstRequestUtc": "2026-12-31T05:58:14.994Z",
+      "lastResponseUtc": "2026-12-31T06:00:38.025Z",
+      "journalSHA256": "f3339358588f1dc8bfbaa945b3a0c12b8896ad387863ea7b1e3c0452d8008ddf"
+    }
+  ],
+  "limitations": [
+    "Fixed subset only: 16 complete archived request journals; excludes other sessions, unarchived attempts, provider billing, websocket bytes and any account usage outside this set.",
+    "Method CU values are published reference rates observed on 2026-12-31, not invoice evidence. Throughput CU is not billed method CU.",
+    "Repeated exact hash-view keys are structural agreement across different observations, not safe cache equivalence. Identity, consistency and independent parity rechecks may be required; no actual savings or new provider authorization."
+  ]
+}

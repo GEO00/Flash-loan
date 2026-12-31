@@ -1995,3 +1995,54 @@ Pancake100→Curve. With historical 5 bps reference and assumed
 No actual consumed input, liquidity funding, transaction gas,
 atomic execution or current price verified, no actual financial return.
 See [CURVE_LEGACY_4POOL_COMPARE_RESEARCH.md](docs/CURVE_LEGACY_4POOL_COMPARE_RESEARCH.md).
+
+## Deeper historical WETH cross-family candidate triage
+
+Fixed event selection from archived 570 heads/551 returned logs, excluding
+previously sampled parent/event heads. A new Uni500 positive signed event
+of 13,035.927552 native USDC at 77512004 and its exact parent were selected
+before analysis. Exactly 93 read-only observations checked both canonical
+heads, Basic stored reserves and token holdings, V3 identity/active
+liquidity/spot, and historical Aave reference 5 bps. Basic reserves and
+balances were identical across the two heads, 1593.011130878944466313 WETH
+and 2,617,385.252424 native USDC. No quote was made. Four of eight linear
+zero-Basic-fee optimistic marginal rows were conditionally excluded.
+
+Integer constant-product saturation plus fixed-fee monotone V3 marginal
+ceiling reduced the eight fixed $1000/$5000 scenarios to six conditional
+exclusions and two $1000 Aero→Uni500 gross-inconclusive upper bounds
+(+0.571114/+0.784203 USDC after historical 5 bps reference and assumed
+0.05 reserve). These were upper envelopes, never quote results. See
+[WETH_DEPTH_SIZE_CEILING_ACTUAL.md](docs/WETH_DEPTH_SIZE_CEILING_ACTUAL.md).
+
+A subsequent frozen 39-read fee-only historical study observed both exact
+remaining $1000 first-leg sender-argument contexts, six getters all 30 bps,
+zero MEV and false toxic in direct and metaquoter fee observations. Under
+the reviewed fee-first CP saturation/marginal scenario, both conditional
+gross upper bounds are now negative (−1.881106 and −1.668656 USDC), or
+−2.431106 and −2.218656 after historical lender reference and assumed
+reserve. No actual amount-out quote, transferable fee context, deployed
+execution fee, consumed input, loan availability, measured gas, atomic
+trade or realized profit. Keep six earlier exclusions and two observed
+contextual conditional exclusions distinct. No more quote reads justified
+for this exact amount/head scope. See
+[WETH_DEPTH_FEE_CONTEXT_ACTUAL.md](docs/WETH_DEPTH_FEE_CONTEXT_ACTUAL.md).
+The additional independent replay file
+`base-2026-12-31-weth-depth-context-ceiling-result.json` preserves the exact
+contextual upper scenario with both pinned source families.
+
+Additional offline verification independently groups 30 actual nominal
+rows into 18 same-path groups and retains unresolved size intervals,
+rather than extrapolating sampled returns or average return ratios.
+Four unsupported Curve paths explicitly abstain. Twelve flow groups
+retain possible midpoint research probes only; two older V3 paths
+conditionally need no additional samples in the fixed domain. See
+[SIZE_INTERVAL_SCREEN.md](docs/SIZE_INTERVAL_SCREEN.md).
+
+An independent cost-accounting audit joins 16 exact separately sealed
+complete historical result/journal pairs: 1,069 observed requests,
+28,116 modeled method CU under published rates. Among 916 exact
+hash-pinned view/code observations, 804 distinct structural keys, 112
+cross-run repeated observations, zero conflicts. No actual savings,
+safe cache equivalence, account billing or remaining quota proven.
+See [ADDITIONAL_ARCHIVE_BUDGET.md](docs/ADDITIONAL_ARCHIVE_BUDGET.md).
