@@ -2324,3 +2324,27 @@ checks**, no duplicate targeted counts. Public verifier static byte
 fixtures were available for the explicitly gated Hydrex tests; no
 real network calls were used by this suite. No independent security
 clearance, production trading or actual return claim.
+
+## Follow-up event-centered historical raw state
+
+[Actual 85-read parent/event study](docs/ACTIVE_CL_EVENT_SCREEN_ACTUAL.md)
+completed one fixed historical scope at the two previously selected
+active CL accounting anchors, with exact parent linkage, both selected
+successful transaction receipts/logs, and 76 two-head code/state views
+reconciled. Raw fee-free forward marginal rose from +0.09601541936% at
+parent end to +0.11030058588% at event end; raw fee config bases unchanged,
+blockFee cache values changed from 0/0 to 239/1079. Independent exact
+arithmetic and actual archive replay agree. This is not intra-block
+synchronization, proof of selected transaction causation, effective fee
+or finite-size profitable quote. The largest selected returned swap
+events did not exhibit a large enough raw margin to demonstrate an
+after-cost opportunity. No live trade.
+
+Four new source/test syntax checks, 17/17 root and independent focused
+offline tests, and existing 4/4 architecture-boundary regression passed.
+This standalone research collector is not reachable from runtime
+scanner/watch/server/candidate gates. The earlier combined full 1,306
+check milestone is unchanged; no new full-suite total claimed for
+this standalone additive follow-up. Future predeclared historical
+observed arbitrage exemplars may provide a more useful market/path
+selection baseline than repeatedly sampling small marginal spreads.
