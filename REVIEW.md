@@ -1028,3 +1028,35 @@ build passed. Actual private-site local preview rendered and the
 "Inspect sampled blocks" disclosure expanded to all three verified rows.
 No live RPC, execution or account credentials on the hosted static copy;
 mobile responsive visual verification not completed in this pass.
+
+## System coherence review (2026-12-31 00:54–01:01 UTC)
+
+Founder-directed architecture audit, independent market and risk reviews.
+P0 reproduced: the two-leg gate accepted a live positive estimate with no
+completion head, whereas the three-leg gate withheld an advanced head even
+when timestamps matched. Two-leg matrix and basic scanner also classified
+without obtaining the final latest head. Three matrix and three scanner/API
+regressions failed on the old implementation; direct gate RED returned
+positive_estimate_only instead of withheld. A shared candidate-head policy
+and final-head producer checks correct the mismatch. Actual prior quote
+archive proves same-second head advance in two of three observations.
+Basic scanner cost values are explicitly supplied-cost what-if estimates
+with lender availability unknown; stale results stay archival through
+history/HTTP/UI. The historical fixed holdout exact-receipt replay is
+unchanged; all 144 rows remain negative.
+
+A new actual dedicated scan pinned block 77,441,962, completion head
+77,441,968. Both round trips were gross-negative; both superseded labels
+survived isolated history persistence. No raw receipt journal for this
+basic entry point; actual archived CLI output only. See
+[System design](docs/SYSTEM_DESIGN.md) for the subsystem map, explicit
+incomplete integrations and ordered architecture acceptance gates.
+
+Verified a clean root install using the scoped ethers ws 8.23.4 override
+and a clean standalone monitor install with direct dependencies, not relying
+on the root toolchain. Root build passed; 344 monitor, 69 local EVM and
+16 legacy checks passed (429 total; no skips), with 36 selected standalone
+monitor tests also passed (not double-counted). Standalone registry audit
+reported zero entries; root registry audit still reports 78 entries
+including eight critical. No production security, profit, trade or public
+deployment claim.

@@ -1,0 +1,140 @@
+# System design: evidence-first Base arbitrage research
+
+**Scope.** A functioning read-only research engine, not a trading bot ready to
+deploy. The design is judged by correct end-to-end decisions and repeatable
+observations, not by features or test counts. The original contracts and legacy
+automation are preserved, but the active monitor package is a separate,
+loopback-only, read-only boundary. No wallet, live execution, or paid provider
+action is authorized. This audit covers the active pipeline and its transition
+to local proof; it is not a full independent security audit of the legacy tree.
+
+## System goal and operational constraints
+
+- Find candidate paths dynamically among supported, independently registered
+  pools, with exact raw token arithmetic and bounded search.
+- Optimize size against observed pool state and real cost assumptions, not
+  nominal price differences or a single fixed amount.
+- Admit only coherent evidence: exact chain, block identity, ordered distinct
+  pools, exact chained output/input, observed lender fee and liquidity,
+  explicitly measured or conservative cost basis. Never derive opportunity
+  status from a stale quote, missing value, assumed zero or a dashboard number.
+- A positive estimate is a reason to evaluate a **disposable local** fork,
+  not to transmit a transaction. All active result schemas remain non-executable.
+
+Actual starting constraints: 144/144 frozen path-size holdout quotes were
+gross-negative, all negative under estimated costs and even the zero-fee
+counterfactual. A 40-head dedicated Alchemy sample measured 200 ms median
+notification interval. Three event-triggered fixed-path observations took
+535/484/484 ms, each superseded by two later heads. No profitable candidate
+or sustained live scan has been established.
+
+## Active subsystem map
+
+| Layer | Current responsible code | Boundary and missing integration |
+|---|---|---|
+| Provider/transport | `scanner.mjs:createRpc`, bounded reads, canonical-head-sample, event-quote-freshness | Read-only exact calls, sanitized provider limits; bounded experiments, not continuous operation. |
+| Canonical head/state | `canonical-invalidation.mjs`, `event-pool-state.mjs`, candidate-head-policy | Generation invalidates every old receipt; caller-attested registry reread required. Historical replay alone does not populate live cache. |
+| Pool discovery/quotes | `venues/`, `market-matrix.mjs`, `triangle-market.mjs`, `triangle-search.mjs` | Fixed supported venue/asset registry, bounded actual route search and exact chaining; broad serial scans are too slow. |
+| Sizing/research | `size-holdout.mjs`, `triangle-size-research.mjs` | Exact predeclared historical size comparisons; no extrapolation or new mining of the frozen holdout. |
+| Net assessment | `candidate-gate.mjs`, `triangle-candidate-gate.mjs`, `loan-availability.mjs`, `costs.mjs` | Shared head policy; separate route schemas and partially separate cost references. No borrowed amount or execution gas inferred. |
+| Replay | `fork-candidate.mjs`, local proof contracts/config | Local 31337 replay of supported two-leg historical matrix records only. Three-leg and event receipts not automatically compatible. |
+| Surfaces | `server.mjs`, `history.mjs`, `public/`, operations read model | Loopback read-only; private static hosted progress. Historical and live observations remain distinct; never display transactions or P&L without actual settlement. |
+| Legacy | `src/`, `services/`, `scripts/`, older frontends/contracts | Root npm legacy trading/deploy scripts disabled. Direct legacy entry points, dependencies, tests and contract permissions still need explicit quarantine and independent review; do not run them. |
+
+### Target ingestion-to-decision boundary
+
+```text
+Authorized read-only provider
+      ↓ exact canonical identity / generation / observed timestamp
+Verified pool registry + exact block-pinned quote receipts
+      ↓ bounded dynamic path and size search (raw units only)
+Evidence consistency + shared head freshness
+      ↓ observed fee, loan availability, explicit gas/margin basis
+Withheld / unavailable / superseded / nonpositive / positive estimate only
+      ↓ supported historical candidate + exact identity / admissibility
+Isolated local atomic replay and measured execution evidence
+      ↓ no actual trade connection
+Archive / history / operator projection
+```
+
+The head interval is not the quote TTL. Same latest **observed** head means
+the final observed number, hash and timestamp match; it is not a finality
+or execution guarantee. If any newer head arrived, reject live assessment
+even when both headers share the same integer-second timestamp. A
+superseded observation may retain an archival quote with its original source,
+but cannot retain a current positive candidate label. Missing, contradictory
+or regressed data is unavailable, not a fresher estimate. A valid historical
+quote is useful even when the current head is newer, with archival semantics.
+
+## Reproduced architecture defect and correction
+
+The two-leg candidate gate originally checked wall-clock freshness alone;
+the triangle gate checked final head identity. The two-leg matrix classified
+against its starting head before the final pinned-number check. The basic
+scanner similarly checked only its pinned block and labeled supplied-cost
+arithmetic as a positive estimate, even though actual borrowing availability
+was unknown. This is unsafe as a system design: Base can move five heads
+within one timestamp second. Direct regression reproduced a timestamp-fresh
+positive estimate despite absent or advanced completion head. Three matrix
+regressions and three scanner/API regressions reproduced the same boundary
+failure. All inputs were synthetic regression fixtures; the actual event
+archive independently substantiates the same-second supersession risk.
+
+Corrections: both gates now use one `candidateHeadRejection` implementation.
+Live matrix reserves two final checks, defers classification, compares the
+final latest head and withholds any superseded result. In the basic
+scanner, final height, hash and timestamp are verified and carried through
+HTTP, history, and the rendered view. Arithmetic using supplied costs stays
+a non-executable what-if, never a current candidate. Old history lacking
+completion proof remains readable as legacy/unverified. No historical
+holdout receipt or original denominator was rewritten.
+
+## Priorities and measurable integration gates
+
+| Order | Deliverable | Acceptance and stop condition |
+|---|---|---|
+| P0 | Same head policy across supported entry points | Equal-second next head withheld; absent, conflicting and regressed heads rejected; historical replay unchanged; no positive live label in API/history/UI. |
+| P0 | Isolated monitor dependency closure | Fresh monitor-only install (no root legacy packages) can import and exercise WS and HTTP research entry points. Lock explicit and npm registry audit disclosed, not security certification. |
+| P1 | Versioned normalized route evidence envelope | Exact ordered path, pool/venue/fee context, block hash/height, source receipt, integer amounts, current observed head, lender availability and cost basis. Reject different blocks, unknown fields and unsupported routes rather than silently converting. Compare actual historical receipt data through both path lengths. |
+| P1 | Reduce read round trips | First demonstrate a single-call research quote lens or local state quote arithmetic matches existing actual pinned receipts exactly; then predeclare bounded live timing experiment. No deployment, arbitrary target or clearance from elapsed time alone. If slower or inaccurate, reject instead of expanding it. |
+| P1 | One event-triggered dynamic search path | Integrate canonical generation token, block-pinned receipt cache, supported dynamic search and shared gate. One bounded in-flight attempt; no queue of obsolete heads. On each newer head invalidate every old ticket. Match actual receipts, measure same-head completion, stale rate, and failures. |
+| P2 | Cost-aware sizing and execution feasibility | Evaluate exact same-path multiple sizes only, current same-block lender and fee evidence incl Base data/operator costs. Use a separate local proof for each supported route/lender type; unsupported route is explicitly blocked. |
+| P2 | Operator visibility | Same projection of decision/reason/evidence across CLI, history, local API and private dashboard. Zero actual trades, no inferred profit/security/AI accuracy. |
+| P3 | Commercial readiness | Sustained out-of-sample paper observations, independent smart-contract and operations/security reviews, budget/risk authorization. Gate remains closed until real economic and execution evidence exists. |
+
+These steps should advance in dependency order. A faster quote is not useful
+if it bypasses the same identity and cost checks; additional venues or assets
+are justified by measured opportunity coverage, not a desire for bigger
+search counts. Existing historical observations are immutable, not new
+training labels. Local replay does not prove successful mainnet execution.
+
+### Actual coherent scanner evidence
+
+After the fixes, a one-off predeclared dedicated Base read-only scanner run
+at 00:59 UTC pinned 77,441,962 and observed completion head 77,441,968.
+Both $1,000 fixed WETH paths were quoted, gross -8.104183 and -9.422673 USDC,
+and after supplied 5 bps fee and $0.05 gas hypotheses -8.654183 and -9.972673
+USDC. Both were marked superseded, borrowing availability unverified,
+and explicitly non-executable. No raw RPC journal for this older scanner
+entry point; archive is the actual CLI output, not an independent receipt
+replay. Regression persists the same report into an isolated history file
+and confirms its superseded status survives reopening.
+
+Declaration SHA256 `7329a6add642c4e6fecf9f3056d1bae1b88394d2989141670ed8a246c2654b82`;
+actual scanner archive SHA256 `1e573bad8e4042f2d988827ade3008a43e0e24a47a65ec4032b77739cd78c80f`,
+in `docs/evidence/base-2026-12-31-scanner-coherence-{declaration,result}.json`.
+
+### Dependency boundary verification
+
+The isolated monitor used to declare only ethers despite its newer transport
+importing ws and https-proxy-agent. Corrected direct dependencies and the
+lock after reproducing an isolated import failure. The registry audit also
+reported two high entries for ethers' nested ws 8.23.1 (the same underlying
+WebSocket advisories), so pinned a narrow ethers 6.18.0 → ws 8.23.4 override
+in both package manifests and regenerated locks. An isolated clean monitor
+install resolved all three active libraries from its own node_modules,
+36/36 targeted tests passed, and `npm audit --package-lock-only` reported
+zero entries at this check. A separate fresh root install resolved ethers'
+ws to 8.23.4 and preserved all unrelated lock entries. Root/legacy audit still
+reports 78 vulnerability entries: 13 low, 16 moderate, 41 high, 8 critical.
+This is not a security certification; legacy production release stays blocked.

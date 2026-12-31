@@ -11,13 +11,13 @@ const old={number:'0x123',timestamp:'0x'+Math.floor(now/1000-3600).toString(16),
 const dec=new Interface(['function decimals() view returns(uint8)']);
 const P=['0x'+'a1'.repeat(20),'0x'+'b2'.repeat(20),'0x'+'c3'.repeat(20)];
 const loan={status:'observed_supported',supported:true,feeBasisPoints:'5',feeReferenceStatus:'observed',availableLiquidityUnits:'1000000000000',reserve:{flashLoanEnabled:true,paused:false,active:true}};
-function setup({reorg=false,wrongChain=false,badDecimals=false,alias=false,badBuy=false,loanReference=loan,maxRpc=130}={}){
- const calls=[],quotes=[];let final=0;
+function setup({reorg=false,wrongChain=false,badDecimals=false,alias=false,badBuy=false,loanReference=loan,maxRpc=130,finalHead=head}={}){
+ const calls=[],quotes=[];let final=0,latestReads=0;
  const rpc=async(method,params)=>{
   calls.push([method,params]);
   if(method==='eth_chainId')return wrongChain?'0x1':'0x2105';
   if(method==='eth_getBlockByNumber'){
-   if(params[0]==='latest')return head;
+   if(params[0]==='latest')return ++latestReads===1?head:finalHead;
    if(params[0]===old.number){final++;return reorg&&final>1?{...old,hash:'0x'+'33'.repeat(32)}:old;}
    if(params[0]===head.number)return reorg?{...head,hash:'0x'+'33'.repeat(32)}:head;
   }
@@ -89,4 +89,31 @@ test('campaign accepts genuine matrix discovery/buy partial coverage even when e
  assert.equal(campaign.coverage.failedSamples,0);
  assert.equal(campaign.samples[0].report.coverage[0].quotedBuys,2);
  assert.equal(campaign.coverage.quotedRows,3);
+});
+
+test('live matrix rechecks latest even when a new block shares the pinned timestamp; superseded results never become positive',async()=>{
+ const later={...head,number:'0x1001',hash:'0x'+'44'.repeat(32)};
+ const f=setup({finalHead:later}),r=await f.run({blockNumber:null});
+ assert.equal(f.calls.filter(([method,params])=>method==='eth_getBlockByNumber'&&params[0]==='latest').length,2);
+ assert.deepEqual(f.calls.slice(-2),[['eth_getBlockByNumber',[head.number,false]],['eth_getBlockByNumber',['latest',false]]]);
+ assert.equal(r.headAtStart.number,'4096');assert.equal(r.observedHead.number,'4097');assert.equal(r.block.number,'4096');
+ assert.equal(r.liveAssessment,'superseded_by_observed_head');assert.equal(r.status,'partial');
+ assert.equal(r.routes[1].status,'quoted');assert.equal(r.routes[1].assessment,'withheld');
+ assert.equal(r.routes[1].estimatedNetUsdcUnits,null);assert.equal(r.routes[1].grossSpreadUsdcUnits,'1000000');
+ assert.equal(r.routes[1].candidateEvidence.observedHead.number,'4097');
+ assert.ok(r.routes.every(x=>x.executable===false&&!/positive_estimate/.test(x.assessment??'')));
+});
+test('live matrix same head classifies only at completion; reserve both final rechecks under the read cap',async()=>{
+ const f=setup(),r=await f.run({blockNumber:null});
+ assert.equal(r.liveAssessment,'same_latest_observed_head');assert.deepEqual(r.observedHead,r.headAtStart);
+ assert.equal(r.routes[1].assessment,'positive_estimate_only');assert.equal(r.status,'complete');
+ const bounded=setup({maxRpc:13}),b=await bounded.run({blockNumber:null});
+ assert.equal(b.rpcCalls,13);assert.equal(b.status,'partial');
+ assert.deepEqual(bounded.calls.slice(-2),[['eth_getBlockByNumber',[head.number,false]],['eth_getBlockByNumber',['latest',false]]]);
+});
+test('live matrix refuses regressed, conflicting, aliased or missing final head identity',async()=>{
+ for(const finalHead of [{...head,number:'0xfff'}, {...head,hash:'0x'+'44'.repeat(32)},
+   {...head,number:'0x1001'}, {...head,number:'0x1001',hash:'0x'+'44'.repeat(32),timestamp:'0x'+(BigInt(head.timestamp)-1n).toString(16)},null]){
+  await assert.rejects(()=>setup({finalHead}).run({blockNumber:null}));
+ }
 });

@@ -89,3 +89,16 @@ c7effacf28b9d64495f81b75228fbf4266ac0ec87e8f1adc489ddd8a4dd06d89.
 - `npm run compile`: all 59 Solidity files compiled, 78 artifact typings generated.
 - Real-chain fork test is a separate integration milestone; no public RPC
   or new fork was executed in this dependency-only audit.
+
+## 2026-12-31 system coherence follow-up
+
+The active monitor now explicitly declares the WebSocket and HTTPS proxy
+transport dependencies used by the research entry points. A scoped override
+binds ethers 6.18.0 to ws 8.23.4 in root and monitor locks, addressing nested
+ws 8.23.1's two memory exhaustion/frame parsing advisories reported in the
+monitor precheck. The clean monitor-only install resolved its own 13 packages;
+36 targeted tests passed and the registry audit reported zero entries. The
+fresh root install resolved 925 packages and confirmed the scoped ethers
+override. Root audit reported 78 remaining entries (13 low, 16 moderate,
+41 high, 8 critical); do not run the legacy toolchain as a production bot.
+No inference of production security from npm audit results.

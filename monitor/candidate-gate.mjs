@@ -1,3 +1,4 @@
+import {candidateHeadRejection} from './candidate-head-policy.mjs';
 /**
  * Local evidence-consistency classifier for block-pinned Base native-USDC/allowed-intermediate quotes.
  *
@@ -29,7 +30,7 @@ const C=CANDIDATE_GATE_CONSTANTS;
 const INTERMEDIATES=new Set([C.weth,C.cbbtc,C.eurc,C.usdbc]);
 const U256=(1n<<256n)-1n, MAX_PRINCIPAL=100_000n*1_000_000n;
 const MAX_BLOCK_NUMBER=BigInt(Number.MAX_SAFE_INTEGER);
-const MAX_FRESHNESS=120_000, FUTURE_TOLERANCE=15_000;
+const MAX_FRESHNESS=120_000;
 const UTC=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const ZERO_ADDRESS='0x'+'0'.repeat(40);
 const ZERO_HASH='0x'+'0'.repeat(64);
@@ -66,7 +67,6 @@ function sameBlock(v,expected){
   return actual!==null&&actual.number===expected.number&&actual.idHash===expected.idHash&&
     (actual.time===null||actual.time===expected.time);
 }
-function fresh(time,nowMs,maxAge){return time<=nowMs+FUTURE_TOLERANCE&&nowMs-time<=maxAge;}
 function pair(a,b,selected){return (a===C.usdc&&b===selected)||(a===selected&&b===C.usdc);}
 function poolAddressSafe(v){
   return v!==null && v!==C.usdc && v!==C.aavePool && !INTERMEDIATES.has(v);
@@ -138,13 +138,8 @@ function classify(candidate,options){
       maxAge<1||maxAge>MAX_FRESHNESS)return reject('invalid_observation_clock');
   const expected=blockId(candidate.block,true);
   if(expected===null)return reject('invalid_block');
-  if(mode==='live'){
-    if(!fresh(expected.time,nowMs,maxAge))return reject('stale_or_future_live_block');
-  }else{
-    const head=blockId(candidate.observedHead,true);
-    if(head===null||!fresh(head.time,nowMs,maxAge)||expected.number>=head.number||
-       expected.time>head.time||expected.idHash===head.idHash)return reject('invalid_historical_head_or_block');
-  }
+  const headRejection=candidateHeadRejection({mode,expected,head:blockId(candidate.observedHead,true),nowMs,maxAge});
+  if(headRejection!==null)return reject(headRejection);
   const principal=uint(candidate.principalUnits,MAX_PRINCIPAL),returned=uint(candidate.returnedUnits);
   if(principal===null||principal===0n||returned===null||returned===0n)return reject('invalid_quote_amount');
   if(!Array.isArray(candidate.poolIds)||candidate.poolIds.length!==2)return reject('invalid_pool_ids');

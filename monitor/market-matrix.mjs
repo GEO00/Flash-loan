@@ -7,6 +7,7 @@ import {pancakeVenue} from './venues/pancake.mjs';
 import {sushiVenue} from './venues/sushi.mjs';
 import {observeLoanAvailability} from './loan-availability.mjs';
 import {classifyCandidate} from './candidate-gate.mjs';
+import {candidateHeadRejection} from './candidate-head-policy.mjs';
 
 const USDC={address:BASE.usdc,decimals:6};
 // Official Base and issuer-specific asset identities; no user-supplied token addresses.
@@ -62,16 +63,21 @@ export function makeMatrix({venueRegistry,loanReader,classifier,maxRpc=MAX_MATRI
     if(!Number.isInteger(paceMs)||paceMs<0||paceMs>5000||typeof rpc!=='function')throw Error('Invalid RPC pacing');
     const startedAt=new Date(clock(now)).toISOString(),mode=blockNumber===null?'live':'historical',asset=INTERMEDIATES[pair];
     let rpcCalls=0,budgetExhausted=false;
+    // Live assessments require both a pinned identity recheck and the latest
+    // observed head at completion. Preserve the historical single-recheck
+    // lane and its existing immutable receipts.
+    const reservedFinalReads=mode==='live'?2:1;
     const read=async(method,params=[],finalRead=false)=>{
       if(!['eth_chainId','eth_getBlockByNumber','eth_call'].includes(method))throw Error('Only pinned public reads allowed');
-      if(rpcCalls>=maxRpc-(finalRead?0:1)){budgetExhausted=true;throw Error('Matrix RPC budget exhausted');}
+      if(rpcCalls>=maxRpc-(finalRead?0:reservedFinalReads)){budgetExhausted=true;throw Error('Matrix RPC budget exhausted');}
       if(rpcCalls&&paceMs)await new Promise(resolve=>setTimeout(resolve,paceMs));
       rpcCalls++;
       return rpc(method,params);
     };
     if(await read('eth_chainId')!=='0x2105')throw Error('Base mainnet required');
-    const observedHead=blockMetadata(await read('eth_getBlockByNumber',['latest',false]));fresh(observedHead,clock(now));
-    const block=blockNumber===null?observedHead:blockMetadata(await read('eth_getBlockByNumber',['0x'+BigInt(blockNumber).toString(16),false]));
+    const headAtStart=blockMetadata(await read('eth_getBlockByNumber',['latest',false]));fresh(headAtStart,clock(now));
+    let observedHead=headAtStart;
+    const block=blockNumber===null?headAtStart:blockMetadata(await read('eth_getBlockByNumber',['0x'+BigInt(blockNumber).toString(16),false]));
     if(blockNumber!==null&&(block.number!==blockNumber||BigInt(block.number)>=BigInt(observedHead.number)||Date.parse(block.timestamp)>Date.parse(observedHead.timestamp)))throw Error('Historical target is not an older verified block');
     const call=(to,data)=>read('eth_call',[{to:getAddress(to),data},block.tag]);
     for(const token of [USDC,asset])decodeDecimals(await call(token.address,decimalsABI.encodeFunctionData('decimals')),token.decimals);
@@ -129,7 +135,7 @@ export function makeMatrix({venueRegistry,loanReader,classifier,maxRpc=MAX_MATRI
           gasBasis:gas===null?null:{kind:'explicit_reserve',block,amountUnits:String(gas)},
           loanAvailability:loan.status==='observed_supported'&&loan.supported===true||loan.status==='blocked'&&loan.supported===false?{status:loan.status==='blocked'?'observed_insufficient':'observed_available',provider:'Aave V3',block,asset:USDC.address,flashLoanEnabled:loan.reserve?.flashLoanEnabled,paused:loan.reserve?.paused,active:loan.reserve?.active,availableLiquidityUnits:loan.availableLiquidityUnits}:null
         };
-        const classified=classifier(record,{nowMs:clock(now),verifiedPools});
+        const classified=mode==='historical'?classifier(record,{nowMs:clock(now),verifiedPools}):{status:'withheld',estimatedNetUsdcUnits:null,reasonCodes:['awaiting_final_head_identity']};
         routes.push({amountUsdc:amount,status:'quoted',assessment:classified.status,executable:false,
           buyPool:briefPool(buy.pool),sellPool:briefPool(sell),
           intermediateUnits:String(buy.output),returnedUnits:String(returned),grossSpreadUsdcUnits:String(returned-input),
@@ -143,10 +149,40 @@ export function makeMatrix({venueRegistry,loanReader,classifier,maxRpc=MAX_MATRI
     // Never publish if exact final state identity cannot be checked.
     const final=blockMetadata(await read('eth_getBlockByNumber',[block.tag,false],true));
     if(!equalBlock(block,final))throw Error('Pinned block changed; discard matrix');
-    if(mode==='live')fresh(final,clock(now));
+    let liveAssessment=null,headLagBlocks=null;
+    if(mode==='live'){
+      fresh(final,clock(now));
+      observedHead=blockMetadata(await read('eth_getBlockByNumber',['latest',false],true));
+      const finishedClock=clock(now);fresh(observedHead,finishedClock);fresh(final,finishedClock);
+      const normalized=x=>({number:BigInt(x.number),idHash:x.hash,time:Date.parse(x.timestamp)});
+      const rejection=candidateHeadRejection({mode:'live',expected:normalized(block),head:normalized(observedHead),nowMs:finishedClock,maxAge:MAX_LIVE_AGE_MS});
+      if(/^0x0+$/.test(observedHead.hash)||/^0x0+$/.test(block.hash)||(rejection!==null&&rejection!=='live_head_advanced'))
+        throw Error('Invalid live observed head');
+      const lag=BigInt(observedHead.number)-BigInt(block.number);
+      liveAssessment=rejection===null?'same_latest_observed_head':'superseded_by_observed_head';
+      headLagBlocks=String(lag);
+      // Classify only after all quote and final-head receipts have arrived.
+      // The raw superseded quotes remain available as pinned research
+      // receipts, never as live positive candidates or estimated current net.
+      for(const route of routes.filter(r=>r.status==='quoted')){
+        route.candidateEvidence={...route.candidateEvidence,observedHead};
+        const classified=classifier(route.candidateEvidence,{nowMs:finishedClock,verifiedPools});
+        route.freshness=liveAssessment;
+        if(lag>0n){
+          route.assessment='withheld';
+          route.estimatedNetUsdcUnits=null;
+          route.reasoning=[...new Set(['live_head_advanced',...(classified.status==='withheld'?classified.reasonCodes??[]:[])])];
+        }else {
+          route.assessment=classified.status;
+          route.estimatedNetUsdcUnits=classified.estimatedNetUsdcUnits??null;
+          route.reasoning=classified.reasonCodes??[];
+        }
+      }
+    }
     const quoted=routes.filter(x=>x.status==='quoted').length;
-    const failed=discoveryFailures.length>0||discovered.some(x=>x.status==='unavailable'&&x.reason!=='not_registered_at_block')||coverage.some(x=>x.quotedBuys!==x.verifiedPools)||quoted!==routes.length||budgetExhausted;
+    const failed=(mode==='live'&&liveAssessment==='superseded_by_observed_head')||discoveryFailures.length>0||discovered.some(x=>x.status==='unavailable'&&x.reason!=='not_registered_at_block')||coverage.some(x=>x.quotedBuys!==x.verifiedPools)||quoted!==routes.length||budgetExhausted;
     return {mode,chainId:8453,pair,requested:{pair,amounts,blockNumber,gasReserveUsdc},block,observedHead,startedAt,finishedAt:new Date(clock(now)).toISOString(),status:quoted===0?'unavailable':failed?'partial':'complete',
+      ...(mode==='live'?{headAtStart,headLagBlocks,liveAssessment}:{}),
       rpcCalls,rpcCallLimit:maxRpc,discovery:discovered.map(briefPool),discoveryFailures,loanAvailability:loan,coverage,routes,executable:false,
       notice:'Bounded read-only shortlist, not an exhaustive search, executable trade, confirmed execution cost or guarantee. Each registered distinct sell pool uses the highest observed first-leg amount from another verified pool. Rare nonmonotonic/failed quotes and unsearched venues, tiers and sizes may hide candidates; failed reads are unavailable. Native USDC is the only principal. All positive estimates require independent atomic replay and actual fees.'};
   };

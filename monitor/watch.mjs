@@ -17,7 +17,7 @@ try{
   try{
    const result=await scan({amount,loanFeeBps:fee,gasUsdc:gas,rpc});
    await appendScan(result);
-   console.log(result.scannedAt,'block',result.block.number,result.routes.map(r=>r.status==='quoted'?r.grossSpreadUsdc+' USDC gross':'unavailable').join(' | '));
+   console.log(result.scannedAt,'pinned block',result.block.number,'latest observed head',result.observedHead.number,result.freshness,result.routes.map(r=>r.status==='quoted'?r.grossSpreadUsdc+' USDC gross':'unavailable').join(' | '));
   }catch(e){
    console.error('Scan unavailable or not retained:',e.message);
    if(e.message.includes('History limit reached')||/Base RPC (?:HTTP (?:429|503)|provider rate or service limit|stopped|unreachable or timed out)/.test(e.message)){process.exitCode=1;break;}

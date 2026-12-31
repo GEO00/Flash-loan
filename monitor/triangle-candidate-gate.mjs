@@ -1,3 +1,4 @@
+import {candidateHeadRejection} from './candidate-head-policy.mjs';
 /**
  * Local evidence-consistency classifier for block-pinned Base native-USDC three-leg quotes.
  *
@@ -27,7 +28,7 @@ const C=CANDIDATE_GATE_CONSTANTS;
 const INTERMEDIATES=new Set(Object.values(TRIANGLE_INTERMEDIATES).map(x=>x.address.toLowerCase()));
 const U256=(1n<<256n)-1n, MAX_PRINCIPAL=100_000n*1_000_000n;
 const MAX_BLOCK_NUMBER=BigInt(Number.MAX_SAFE_INTEGER);
-const MAX_FRESHNESS=120_000, FUTURE_TOLERANCE=15_000;
+const MAX_FRESHNESS=120_000;
 
 const UTC=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const ZERO_ADDRESS='0x'+'0'.repeat(40);
@@ -67,7 +68,6 @@ function sameBlock(v,expected){
   return actual!==null&&actual.number===expected.number&&actual.idHash===expected.idHash&&
     actual.time===expected.time;
 }
-function fresh(time,nowMs,maxAge){return time<=nowMs+FUTURE_TOLERANCE&&nowMs-time<=maxAge;}
 function edge(a,b){
   if(a===null||b===null||a===b)return null;
   return a<b?a+':'+b:b+':'+a;
@@ -151,21 +151,8 @@ function classify(candidate,options){
     const matches=b=>record(b)&&b.status==='observed_router_factory_match'&&addr(b.router)===UNISWAP_V2_ROUTER.toLowerCase()&&addr(b.factory)===UNISWAP_V2_FACTORY.toLowerCase()&&sameBlock(b.block,expected);
     if(!matches(binding)||!matches(observed))return reject('invalid_v2_router_binding');
   }
-  if(mode==='live'){
-    if(!fresh(expected.time,nowMs,maxAge))return reject('stale_or_future_live_block');
-    // A recent timestamp is not a current canonical head. Base's 200 ms
-    // blocks can share a whole-second timestamp. Match number/hash/time
-    // against the final head, or withhold the live assessment.
-    const head=blockId(candidate.observedHead,true);
-    if(head===null||!fresh(head.time,nowMs,maxAge)||head.number<expected.number||
-       head.time<expected.time||(head.number===expected.number&&(head.idHash!==expected.idHash||head.time!==expected.time))||
-       (head.number>expected.number&&head.idHash===expected.idHash))return reject('invalid_live_observed_head');
-    if(head.number>expected.number)return reject('live_head_advanced');
-  }else{
-    const head=blockId(candidate.observedHead,true);
-    if(head===null||!fresh(head.time,nowMs,maxAge)||expected.number>=head.number||
-       expected.time>head.time||expected.idHash===head.idHash)return reject('invalid_historical_head_or_block');
-  }
+  const headRejection=candidateHeadRejection({mode,expected,head:blockId(candidate.observedHead,true),nowMs,maxAge});
+  if(headRejection!==null)return reject(headRejection);
   const principal=uint(candidate.principalUnits,MAX_PRINCIPAL),returned=uint(candidate.returnedUnits);
   if(principal===null||principal===0n||returned===null||returned===0n)return reject('invalid_quote_amount');
   if(!Array.isArray(candidate.poolIds)||candidate.poolIds.length!==3)return reject('invalid_pool_ids');

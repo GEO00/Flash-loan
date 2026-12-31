@@ -1,0 +1,1 @@
+{"purpose":"Verify repaired ordinary read-only scanner completion head and output semantics on real dedicated Base data, not opportunity discovery.","principalUsdc":"1000","suppliedLoanFeeBps":"5","assumedGasReserveUsdc":"0.05","provider":"alchemy_base_mainnet_api_key","attempts":1,"noRetries":true,"noWalletOrTransactions":true}

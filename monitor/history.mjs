@@ -2,6 +2,7 @@ import { mkdir, appendFile, open, stat, unlink } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { parseUnits } from 'ethers';
 import { parseAmount } from './scanner.mjs';
+import {candidateHeadRejection} from './candidate-head-policy.mjs';
 
 const DEFAULT = resolve(process.cwd(),'monitor-data','scans.jsonl');
 const MAX_BYTES=2*1024*1024;
@@ -26,6 +27,16 @@ function exactTime(value){
   if(!Number.isFinite(n)||new Date(n).toISOString()!==value)throw new Error('Invalid history record');
   return n;
 }
+// Preserve completion-head evidence on new records without treating an
+// old stored observation as current. Legacy rows retain their old shape and
+// explicitly have no completion-head proof on the display.
+function headIdentity(v){
+  if(!v||typeof v.number!=='string'||! /^[1-9]\d{0,15}$/.test(v.number)||BigInt(v.number)>BigInt(Number.MAX_SAFE_INTEGER)||
+     typeof v.hash!=='string'||!/^0x[0-9a-f]{64}$/i.test(v.hash)||/^0x0+$/.test(v.hash.toLowerCase()))throw Error();
+  const number=BigInt(v.number),idHash=v.hash.toLowerCase(),time=exactTime(v.timestamp);
+  if(v.tag!==undefined&&v.tag!=='0x'+number.toString(16))throw Error();
+  return {number,idHash,time};
+}
 function validateRecord(r){
   try{
     if(!r||r.mode!=='read_only'||r.chainId!==8453||!r.block||
@@ -34,9 +45,18 @@ function validateRecord(r){
        typeof r.block.hash!=='string'||!/^0x[0-9a-f]{64}$/i.test(r.block.hash)||
        !Array.isArray(r.routes)||r.routes.length!==2)throw Error();
     const principal=parseAmount(r.inputUsdc);
-    const age=exactTime(r.scannedAt)-exactTime(r.block.timestamp);
+    const clock=exactTime(r.scannedAt),age=clock-exactTime(r.block.timestamp);
     // Same clock bound as the live scanner, not a claim that stored data remains fresh.
     if(age < -15000 || age > 120000)throw Error();
+    let freshnessFields={};
+    if(Object.hasOwn(r,'freshness')||Object.hasOwn(r,'observedHead')){
+      const pinned=headIdentity(r.block),head=headIdentity(r.observedHead);
+      const reason=candidateHeadRejection({mode:'live',expected:pinned,head,nowMs:clock,maxAge:120000});
+      if(reason!==null&&reason!=='live_head_advanced')throw Error();
+      const freshness=reason==='live_head_advanced'?'superseded_by_observed_head':'same_latest_observed_head';
+      if(r.freshness!==freshness||(r.executable!==undefined&&r.executable!==false))throw Error();
+      freshnessFields={freshness,observedHead:{number:head.number.toString(),hash:head.idHash,timestamp:r.observedHead.timestamp}};
+    }
     let quoted=0;
     const routes=r.routes.map((x,i)=>{
       const [buy,sell]=routeDirections[i];
@@ -53,7 +73,7 @@ function validateRecord(r){
     const status=quoted===2?'complete':quoted===1?'partial':'unavailable';
     if(r.status!==status)throw Error();
     // Only reviewed public quote fields; no arbitrary raw RPC or credentials.
-    return {mode:'read_only',chainId:8453,status,block:{number:r.block.number,hash:r.block.hash,timestamp:r.block.timestamp},scannedAt:r.scannedAt,inputUsdc:r.inputUsdc,routes};
+    return {mode:'read_only',chainId:8453,status,block:{number:r.block.number,hash:r.block.hash,timestamp:r.block.timestamp},scannedAt:r.scannedAt,inputUsdc:r.inputUsdc,routes,...freshnessFields};
   }catch{throw new Error('Invalid history record');}
 }
 export async function lockHistory(path=DEFAULT) {

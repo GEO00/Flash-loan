@@ -1,4 +1,5 @@
 import { Interface, formatUnits, parseUnits } from 'ethers';
+import {candidateHeadRejection} from './candidate-head-policy.mjs';
 
 export const BASE = Object.freeze({
   chainId: 8453n,
@@ -19,6 +20,7 @@ const MAX_AMOUNT = 100_000n * 1_000_000n;
 const MAX_BLOCK_AGE = 120;
 const MAX_RPC_RESPONSE_BYTES = 600_000;
 const wordHex = /^0x[0-9a-f]+$/i;
+const quantity=/^0x(?:0|[1-9a-f][0-9a-f]{0,15})$/i;
 export function parseAmount(value, name='amount', allowZero=false) {
   if (typeof value !== 'string' || !/^\d{1,6}(?:\.\d{1,6})?$/.test(value)) {
     throw new Error(`${name}: enter a decimal USDC amount with up to 6 decimal places`);
@@ -141,11 +143,16 @@ const quoteRoutes = [
   }},
 ];
 function verifyBlock(block, now) {
-  if(!block || !wordHex.test(block.number)||!wordHex.test(block.timestamp)||!/^0x[0-9a-f]{64}$/i.test(block.hash)) throw new Error('Missing canonical block metadata');
-  const time=Number(BigInt(block.timestamp));
-  if(!Number.isSafeInteger(time)||time>now/1000+15||now/1000-time>MAX_BLOCK_AGE)throw new Error('RPC block timestamp is stale or invalid');
-  return { number:BigInt(block.number).toString(), tag:block.number, hash:block.hash, timestamp:new Date(time*1000).toISOString() };
+  if(!Number.isSafeInteger(now)||now<0||now>8.64e15||!block||
+     typeof block.number!=='string'||!quantity.test(block.number)||typeof block.timestamp!=='string'||!quantity.test(block.timestamp)||
+     typeof block.hash!=='string'||!/^0x[0-9a-f]{64}$/i.test(block.hash)||/^0x0+$/.test(block.hash.toLowerCase()))throw new Error('Missing canonical block metadata');
+  const number=BigInt(block.number),seconds=BigInt(block.timestamp);
+  if(number<=0n||number>BigInt(Number.MAX_SAFE_INTEGER)||seconds<=0n||seconds>8640000000000n)throw new Error('Invalid block metadata');
+  const time=Number(seconds);
+  if(time>now/1000+15||now/1000-time>MAX_BLOCK_AGE)throw new Error('RPC block timestamp is stale or invalid');
+  return {number:number.toString(),tag:'0x'+number.toString(16),hash:block.hash.toLowerCase(),timestamp:new Date(time*1000).toISOString()};
 }
+const normalizedHead=header=>({number:BigInt(header.number),idHash:header.hash,time:Date.parse(header.timestamp)});
 export async function scan({ amount='1000', loanFeeBps=null, gasUsdc=null, rpc=createRpc(), now=Date.now } = {}) {
   const input=parseAmount(amount);
   const fee=parseFee(loanFeeBps);
@@ -179,9 +186,22 @@ export async function scan({ amount='1000', loanFeeBps=null, gasUsdc=null, rpc=c
   // Detect a reorg or inconsistent endpoint before displaying any quote.
   const final=await rpc('eth_getBlockByNumber',[block.tag,false]);
   const checked=verifyBlock(final,now());
-  if(checked.hash!==block.hash||checked.tag!==block.tag) throw new Error('Block changed during scan; discarded quotes');
-  return {mode:'read_only',network:'Base Mainnet',chainId:8453,block,scannedAt:new Date(now()).toISOString(),inputUsdc:formatUnits(input,6),
-    loanFeeReference,assumptions:{loanFeeBps:fee===null?null:fee.toString(),gasUsdc:gas===null?null:formatUnits(gas,6)},
+  if(checked.hash!==block.hash||checked.tag!==block.tag||checked.timestamp!==block.timestamp)throw new Error('Block changed during scan; discarded quotes');
+  // A valid old pinned header is not the latest observed head. Check the
+  // completion head independently, including same-second Base advances.
+  const rawLatest=await rpc('eth_getBlockByNumber',['latest',false]);
+  const completedAt=now(),observedHead=verifyBlock(rawLatest,completedAt);
+  const reason=candidateHeadRejection({mode:'live',expected:normalizedHead(block),head:normalizedHead(observedHead),nowMs:completedAt,maxAge:MAX_BLOCK_AGE*1000});
+  if(reason!==null&&reason!=='live_head_advanced')throw new Error('Completion head inconsistent or unavailable; discarded quotes');
+  const freshness=reason==='live_head_advanced'?'superseded_by_observed_head':'same_latest_observed_head';
+  for(const route of results)if(route.status==='quoted'){
+    // Preserve backward-compatible numerical what-if estimates, never
+    // label the legacy two-route quote scanner an admissible candidate.
+    route.assessment=freshness==='superseded_by_observed_head'?'superseded_quote_estimate_only':
+      route.estimatedNetUsdc===null?'costs_unknown':'what_if_cost_estimate_only';
+  }
+  return {mode:'read_only',network:'Base Mainnet',chainId:8453,block,observedHead,freshness,executable:false,scannedAt:new Date(completedAt).toISOString(),inputUsdc:formatUnits(input,6),
+    loanFeeReference,loanAvailability:{status:'unverified'},assumptions:{loanFeeBps:fee===null?null:fee.toString(),gasUsdc:gas===null?null:formatUnits(gas,6)},
     status:results.every(x=>x.status==='quoted')?'complete':results.some(x=>x.status==='quoted')?'partial':'unavailable',routes:results,
-    notice:'Independent read-only swap quotes at one block; not an atomic execution simulation, guaranteed profit, or a transaction. Gas reserve and supplied loan fee are user assumptions. Separate Aave V3 on-chain fee reference does not verify loan availability or execution costs. No wallet is connected.'};
+    notice:'Independent read-only swap quotes at one block; not an atomic execution simulation, guaranteed profit, or a transaction. Gas reserve and supplied loan fee are user assumptions. Separate Aave V3 on-chain fee reference does not verify loan availability or execution costs. Completion-head freshness is a bounded observation; superseded quotes are historical measurements only. No executable candidate or wallet.'};
 }

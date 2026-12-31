@@ -19,7 +19,7 @@ function fixture({block=B,mode='live',sameVenue=false,intermediate=BASE.weth,mid
     tokenIn,tokenOut,amountInUnits,amountOutUnits
   });
   const candidate={
-    source:'pinned_read_only_quotes',mode,chainId:8453,block:clone(block),
+    source:'pinned_read_only_quotes',mode,chainId:8453,block:clone(block),...(mode==='live'?{observedHead:clone(block)}:{}),
     principalUnits:P,returnedUnits:R,feeCeilUnits:FEE,gasReserveUnits:GAS,
     intermediateAsset:intermediate,poolIds:[A,D],legs:[leg(0,BASE.usdc,intermediate,P,mid),leg(1,intermediate,BASE.usdc,mid,R)],
     loanFeeReference:{status:'observed',provider:'Aave V3',basisPoints:'5',block:clone(block)},
@@ -232,4 +232,14 @@ test('malformed object does not throw or make caller-provided error text surface
   const output=classifyCandidate({get mode(){throw Error('should not propagate');}});
   assert.equal(output.status,'withheld');assert.equal(output.executable,false);
   assert.deepEqual(output.reasonCodes,['malformed_evidence']);
+});
+
+test('two-leg live gate requires final observed canonical head, not a timestamp-only fresh quote',()=>{
+ const f=fixture();
+ delete f.candidate.observedHead;withheld(f,'invalid_live_observed_head');
+ f.candidate.observedHead=clone(B);assert.equal(run(f).status,'positive_estimate_only');
+ f.candidate.observedHead={...B,number:(BigInt(B.number)+1n).toString(),hash:'0x'+'ef'.repeat(32)};
+ withheld(f,'live_head_advanced');
+ f.candidate.observedHead={...B,hash:'0x'+'ef'.repeat(32)};withheld(f,'invalid_live_observed_head');
+ f.candidate.observedHead={...B,number:(BigInt(B.number)-1n).toString()};withheld(f,'invalid_live_observed_head');
 });

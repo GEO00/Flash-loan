@@ -21,16 +21,42 @@ function utc(value){
 }
 function timeNode(value){const text=el('time',utc(value));if(Number.isFinite(Date.parse(value)))text.dateTime=value;return text;}
 function validBlock(value){return value&&typeof value.number==='string'&&/^\d{1,24}$/.test(value.number)&&typeof value.hash==='string'&&/^0x[0-9a-f]{64}$/i.test(value.hash)&&typeof value.timestamp==='string'&&Number.isFinite(Date.parse(value.timestamp));}
+// Legacy archive rows remain readable but never establish currentness. A
+// versioned completion observation must carry matching block identity and
+// time; missing or contradictory fields cannot become a same-head badge.
+function completionFreshness(data){
+  if(!Object.hasOwn(data,'freshness')&&!Object.hasOwn(data,'observedHead'))return 'legacy_unverified';
+  const h=data.observedHead,b=data.block,clock=Date.parse(data.scannedAt);
+  if(!validBlock(h)||!validBlock(b)||!Number.isFinite(clock)||! /^[1-9]\d{0,15}$/.test(h.number)||! /^[1-9]\d{0,15}$/.test(b.number)||
+    BigInt(h.number)>BigInt(Number.MAX_SAFE_INTEGER)||BigInt(b.number)>BigInt(Number.MAX_SAFE_INTEGER)||
+    /^0x0+$/i.test(h.hash)||/^0x0+$/i.test(b.hash)||data.executable===true)return null;
+  const n=BigInt(h.number),old=BigInt(b.number),t=Date.parse(h.timestamp),previous=Date.parse(b.timestamp);
+  if(clock-t>120000||clock-t < -15000||clock-previous>120000||clock-previous < -15000||
+    n<old||t<previous||(n===old&&(h.hash.toLowerCase()!==b.hash.toLowerCase()||t!==previous))||
+    (n>old&&h.hash.toLowerCase()===b.hash.toLowerCase()))return null;
+  const derived=n>old?'superseded_by_observed_head':'same_latest_observed_head';
+  return data.freshness===derived?derived:null;
+}
+function completionLabel(data){
+  const freshness=completionFreshness(data);
+  if(freshness==='superseded_by_observed_head')return 'A newer head (block '+data.observedHead.number+') was observed before completion. Historical quote only.';
+  if(freshness==='same_latest_observed_head')return 'Matched the latest observed head at completion, not a live feed.';
+  return 'Completion head unverified; quote is not a current opportunity.';
+}
+function quoteStyle(value){const kind=sign(value);return kind==='positive'?'what-if-positive':kind;}
 function validRoute(route,{history=false}={}){
-  if(!route||typeof route.buy!=='string'||typeof route.sell!=='string'||!['quoted','unavailable'].includes(route.status))return false;
+  if(!route||route.executable===true||typeof route.buy!=='string'||typeof route.sell!=='string'||!['quoted','unavailable'].includes(route.status))return false;
   if(route.status==='unavailable')return true;
   if(!decimal(route.outputUsdc)||!decimal(route.grossSpreadUsdc,{signed:true}))return false;
   if(history)return true;
   return (route.estimatedNetUsdc===null||decimal(route.estimatedNetUsdc,{signed:true}));
 }
 function validScan(data,{history=false}={}){
-  if(!data||data.mode!=='read_only'||data.chainId!==8453||!validBlock(data.block)||!decimal(data.inputUsdc)||!['complete','partial','unavailable'].includes(data.status)||!Array.isArray(data.routes)||data.routes.length<1||data.routes.length>20||!data.routes.every(r=>validRoute(r,{history})))return false;
+  if(!data||data.executable===true||data.mode!=='read_only'||data.chainId!==8453||!validBlock(data.block)||!decimal(data.inputUsdc)||!['complete','partial','unavailable'].includes(data.status)||!Array.isArray(data.routes)||data.routes.length<1||data.routes.length>20||!data.routes.every(r=>validRoute(r,{history})))return false;
+  if(completionFreshness(data)===null)return false;
   if(history)return true;
+  if(completionFreshness(data)!=='legacy_unverified'&&(data.executable!==false||data.loanAvailability?.status!=='unverified'||data.routes.some(r=>r.status==='quoted'&&
+    r.assessment!==(data.freshness==='superseded_by_observed_head'?'superseded_quote_estimate_only':r.estimatedNetUsdc===null?'costs_unknown':'what_if_cost_estimate_only'))))return false;
   const a=data.assumptions;
   if(!(a&&(a.loanFeeBps===null||typeof a.loanFeeBps==='string'&&/^\d{1,4}$/.test(a.loanFeeBps))&&(a.gasUsdc===null||decimal(a.gasUsdc))))return false;
   // A net estimate is only allowed when both explicit costs exist.
@@ -63,7 +89,11 @@ function snapshotContext(data){
   const details=el('details','','source-details');details.append(el('summary','Snapshot source'));
   const source=el('p','Block time: ');source.append(timeNode(data.block.timestamp));
   const completed=el('p','Scan completed: ');completed.append(timeNode(data.scannedAt));
-  details.append(source,completed,el('p','Block hash: '+data.block.hash,'hash'));
+  details.append(source,completed,el('p','Block hash: '+data.block.hash,'hash'),el('p',completionLabel(data)));
+  if(data.observedHead){
+    const final=el('p','Completion head: block '+data.observedHead.number+' · ');final.append(timeNode(data.observedHead.timestamp));
+    details.append(final,el('p','Completion head hash: '+data.observedHead.hash,'hash'));
+  }
   context.append(summary,details);context.hidden=false;
 }
 function display(data,settings){
@@ -79,14 +109,14 @@ function display(data,settings){
       row.append(el('p','Quote unavailable: '+(typeof route.reason==='string'?route.reason:'no usable price returned.'),'unsupported route-reason'));quotes.append(row);continue;
     }
     row.append(metric('Returned USDC',route.outputUsdc));
-    row.append(metric('Gross spread USDC',signed(route.grossSpreadUsdc),sign(route.grossSpreadUsdc)));
+    row.append(metric('Gross spread USDC',signed(route.grossSpreadUsdc),quoteStyle(route.grossSpreadUsdc)));
     const net=route.estimatedNetUsdc;
-    row.append(metric('Estimated net USDC',net===null?'Unknown':signed(net),net===null?'unsupported':sign(net)));
+    row.append(metric('What-if net USDC',net===null?'Unknown':signed(net),net===null?'unsupported':quoteStyle(net)));
     quotes.append(row);
   }
   const quoted=data.routes.filter(r=>r.status==='quoted').length;
   const baseMessage=quoted===data.routes.length?'All '+quoted+' routes quoted.':quoted===0?'No usable quotes.':quoted+' of '+data.routes.length+' routes quoted.';
-  const message=baseMessage+' '+(data.assumptions.loanFeeBps===null||data.assumptions.gasUsdc===null?'Net estimate withheld: enter both costs.':'Net estimate uses your cost assumptions, not measured execution costs.');
+  const message=baseMessage+' '+completionLabel(data)+' '+(data.assumptions.loanFeeBps===null||data.assumptions.gasUsdc===null?'Net estimate withheld (what-if): enter both costs.':'What-if net uses your cost assumptions, not measured execution costs.')+' Loan availability and execution are unverified.';
   lastSnapshot={message,settings};status.textContent=message;
 }
 for(const input of inputs){
@@ -138,9 +168,9 @@ async function loadHistory(){
   historyEl.replaceChildren();historyEl.classList.remove('empty');
   for(const scan of records){
    const row=el('article','','route history-row');
-   const title=el('div','','route-name');title.append(el('strong','Block '+scan.block.number),timeNode(scan.block.timestamp),el('small',scan.inputUsdc+' USDC · Historical'));
+   const title=el('div','','route-name');title.append(el('strong','Block '+scan.block.number),timeNode(scan.block.timestamp),el('small',scan.inputUsdc+' USDC · Historical'),el('small',completionLabel(scan)));
    row.append(title);
-   for(const route of scan.routes)row.append(metric(route.buy+' first · gross',route.status==='quoted'?signed(route.grossSpreadUsdc)+' USDC':'Unavailable',route.status==='quoted'?sign(route.grossSpreadUsdc):'unsupported'));
+   for(const route of scan.routes)row.append(metric(route.buy+' first · gross',route.status==='quoted'?signed(route.grossSpreadUsdc)+' USDC':'Unavailable',route.status==='quoted'?quoteStyle(route.grossSpreadUsdc):'unsupported'));
    historyEl.append(row);
   }
  }catch{historyStatus.textContent='History unavailable.';historyEl.textContent='Local history could not be loaded. Refresh to retry.';}

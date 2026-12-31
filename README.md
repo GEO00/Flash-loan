@@ -1,6 +1,6 @@
 # Flash Loan — Base arbitrage research
 
-A working **read-only** Base market monitor and isolated local flash-loan settlement experiment. The original multi-protocol bot, dashboards, contracts and deployment scripts are retained for review. They are **not** a production-ready trading system.
+A working **read-only** Base market monitor and isolated local flash-loan settlement experiment. The original multi-protocol bot, dashboards, contracts and deployment scripts are retained for review. They are **not** a production-ready trading system. See [the system design and integration gates](docs/SYSTEM_DESIGN.md) for the active architecture and next milestones.
 
 ## Start the working application
 
@@ -33,7 +33,7 @@ npm run scan -- 1000
 npm run scan -- 1000 5 1
 ```
 
-The second example's costs are inputs, not asserted current lender/gas fees. The monitor checks Base chain ID, anchors both quote legs at one recent block, validates token precision, compares Uniswap V3's 0.05% pool and Aerodrome volatile route in both directions, and rejects stale/reorganized blocks. Calculations use integer token units. An unavailable quote is not zero or a profitable opportunity. Net results remain unknown unless both cost inputs are supplied.
+The second example's costs are inputs, not asserted current lender/gas fees. The monitor checks Base chain ID, anchors both quote legs at one recent block, validates token precision, compares Uniswap V3's 0.05% pool and Aerodrome volatile route in both directions, and rechecks the pinned identity and latest observed head at completion. A newer head preserves gross quotes only as superseded observations; even same-head scanner cost arithmetic is a what-if estimate, not candidate admission. Calculations use integer token units. An unavailable quote is not zero or a profitable opportunity. Net results remain unknown unless both cost inputs are supplied.
 
 The interface also displays the current Aave V3 protocol fee from the same block as a reference; it is not automatically applied and does not establish loan availability.
 
@@ -89,7 +89,7 @@ The final optional number is an explicit USDC gas reserve assumption,
 not a gas measurement. The matrix verifies Aave USDC reserve flags,
 asset identity and a conservative liquidity cap (same-block minimum of
 reserve virtual balance, actual USDC held by aUSDC, and aUSDC total supply).
-Even a positive historical estimate is not executable. The frozen
+Live matrix rows are classified only after rechecking both the pinned block and the final observed latest head. A newer same-second head withholds the live classification; raw pinned quote amounts remain research evidence. Even a positive historical estimate is not executable. The frozen
 campaign obtained 99 real round-trip quotes from four pairs and two sizes;
 all gross spreads were negative. See the actual evidence archive in
 [docs/evidence](docs/evidence/README.md).

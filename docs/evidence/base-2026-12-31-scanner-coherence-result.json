@@ -1,0 +1,63 @@
+{
+  "mode": "read_only",
+  "network": "Base Mainnet",
+  "chainId": 8453,
+  "block": {
+    "number": "77441962",
+    "tag": "0x49dabaa",
+    "hash": "0x9fd23be9c514e9c48ed079b82d71c48f490296921ef14dc5783e9caf58ec2600",
+    "timestamp": "2026-12-31T00:59:28.000Z"
+  },
+  "observedHead": {
+    "number": "77441968",
+    "tag": "0x49dabb0",
+    "hash": "0x47bd1c2aacadab91abcf3798eb7e078086f204c3e4a7b76c0da7331ddeb93e6b",
+    "timestamp": "2026-12-31T00:59:29.000Z"
+  },
+  "freshness": "superseded_by_observed_head",
+  "executable": false,
+  "scannedAt": "2026-12-31T00:59:29.157Z",
+  "inputUsdc": "1000.0",
+  "loanFeeReference": {
+    "status": "observed",
+    "provider": "Aave V3",
+    "basisPoints": "5"
+  },
+  "loanAvailability": {
+    "status": "unverified"
+  },
+  "assumptions": {
+    "loanFeeBps": "5",
+    "gasUsdc": "0.05"
+  },
+  "status": "complete",
+  "routes": [
+    {
+      "buy": "Uniswap V3 · 0.05%",
+      "sell": "Aerodrome · volatile",
+      "status": "quoted",
+      "intermediateWeth": "0.611467573837262995",
+      "inputUsdc": "1000.0",
+      "outputUsdc": "991.895817",
+      "grossSpreadUsdc": "-8.104183",
+      "assumedLoanFeeUsdc": "0.5",
+      "assumedGasUsdc": "0.05",
+      "estimatedNetUsdc": "-8.654183",
+      "assessment": "superseded_quote_estimate_only"
+    },
+    {
+      "buy": "Aerodrome · volatile",
+      "sell": "Uniswap V3 · 0.05%",
+      "status": "quoted",
+      "intermediateWeth": "0.606380104708259567",
+      "inputUsdc": "1000.0",
+      "outputUsdc": "990.577327",
+      "grossSpreadUsdc": "-9.422673",
+      "assumedLoanFeeUsdc": "0.5",
+      "assumedGasUsdc": "0.05",
+      "estimatedNetUsdc": "-9.972673",
+      "assessment": "superseded_quote_estimate_only"
+    }
+  ],
+  "notice": "Independent read-only swap quotes at one block; not an atomic execution simulation, guaranteed profit, or a transaction. Gas reserve and supplied loan fee are user assumptions. Separate Aave V3 on-chain fee reference does not verify loan availability or execution costs. Completion-head freshness is a bounded observation; superseded quotes are historical measurements only. No executable candidate or wallet."
+}
