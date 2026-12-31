@@ -27,3 +27,11 @@ dual-subscription exact-log cohort. Both strict 520 ms minimum
 gaps passed, distinct from the previous WETH pace exception. Total
 five reviewed direct-state profiles reconstruct 311 actual reads.
 The profile still performs no network or quote execution.
+
+The fixed event-selected WETH/native USDC fee500 state lane adds
+`fee500_weth_preflight_v2` and `fee500_weth_historical_v2` (27+39
+direct reads), scoped only to both reviewed 500-pip pools at
+77,474,371. Strict pace and raw replay passed; observed spacing 10,
+words [-81,-80,-79] frozen from preflight. Total seven reviewed
+profiles reconstruct 377 historical reads. Local 500 fee arithmetic
+is a separate versioned experimental test, not implicit scope approval.

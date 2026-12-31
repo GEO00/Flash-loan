@@ -1,0 +1,495 @@
+{
+  "purpose": "Actual independent historical read-only 4-pool WETH/native USDC 100+500-pip quote sample; no selection by economics, no local non100 parity implied.",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "scopeId": "weth-usdc-common-low-fees-v2",
+  "scopeSourceSHA256": "58405ef77df38419e94d755ea1fcd83c8480623c1d2e895739942f9665f605f5",
+  "registrySourceSHA256": "cf800fc31ab9735fe125bfc387e40511794628bdff726ea3cbfe36d997cd0701",
+  "targetEventStateDeclarationSHA256": "09e5bd3997c697ae1fb9f3cf462d69edd4716b078294570cbdf46aa6c37bd27d",
+  "head": {
+    "number": "77474371",
+    "hash": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723",
+    "parentHash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+    "timestampSeconds": 1798685249
+  },
+  "tokens": [
+    {
+      "symbol": "USDC",
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "decimals": 6
+    },
+    {
+      "symbol": "WETH",
+      "address": "0x4200000000000000000000000000000000000006",
+      "decimals": 18
+    }
+  ],
+  "amountsUsdcUnits": [
+    "10000000",
+    "1000000000"
+  ],
+  "pools": [
+    {
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3",
+      "feePips": 100,
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+      "lens": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+      "priorTickSpacing": 1,
+      "priorRuntimeHash": "0xa7148c289366d3a41d1761f623df1fd29d317f03d0377023fd58d49942043e60"
+    },
+    {
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3",
+      "feePips": 100,
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+      "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+      "priorTickSpacing": 1,
+      "priorRuntimeHash": "0xc4cf5547246c44150ee6b531697f4b80171a18ce116dcffd894d91ad81d7ad1d"
+    },
+    {
+      "poolId": "0xb775272e537cc670c65dc852908ad47015244eaf",
+      "venue": "pancakeswap-v3",
+      "feePips": 500,
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+      "lens": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+      "priorTickSpacing": null,
+      "priorRuntimeHash": null
+    },
+    {
+      "poolId": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+      "venue": "uniswap-v3",
+      "feePips": 500,
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+      "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+      "priorTickSpacing": null,
+      "priorRuntimeHash": null
+    }
+  ],
+  "paths": [
+    {
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ],
+      "venues": [
+        "pancakeswap-v3",
+        "uniswap-v3"
+      ],
+      "fees": [
+        100,
+        100
+      ]
+    },
+    {
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xb775272e537cc670c65dc852908ad47015244eaf"
+      ],
+      "venues": [
+        "pancakeswap-v3",
+        "pancakeswap-v3"
+      ],
+      "fees": [
+        100,
+        500
+      ]
+    },
+    {
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xd0b53d9277642d899df5c87a3966a349a798f224"
+      ],
+      "venues": [
+        "pancakeswap-v3",
+        "uniswap-v3"
+      ],
+      "fees": [
+        100,
+        500
+      ]
+    },
+    {
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ],
+      "venues": [
+        "uniswap-v3",
+        "pancakeswap-v3"
+      ],
+      "fees": [
+        100,
+        100
+      ]
+    },
+    {
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0xb775272e537cc670c65dc852908ad47015244eaf"
+      ],
+      "venues": [
+        "uniswap-v3",
+        "pancakeswap-v3"
+      ],
+      "fees": [
+        100,
+        500
+      ]
+    },
+    {
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0xd0b53d9277642d899df5c87a3966a349a798f224"
+      ],
+      "venues": [
+        "uniswap-v3",
+        "uniswap-v3"
+      ],
+      "fees": [
+        100,
+        500
+      ]
+    },
+    {
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolIds": [
+        "0xb775272e537cc670c65dc852908ad47015244eaf",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ],
+      "venues": [
+        "pancakeswap-v3",
+        "pancakeswap-v3"
+      ],
+      "fees": [
+        500,
+        100
+      ]
+    },
+    {
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolIds": [
+        "0xb775272e537cc670c65dc852908ad47015244eaf",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ],
+      "venues": [
+        "pancakeswap-v3",
+        "uniswap-v3"
+      ],
+      "fees": [
+        500,
+        100
+      ]
+    },
+    {
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolIds": [
+        "0xb775272e537cc670c65dc852908ad47015244eaf",
+        "0xd0b53d9277642d899df5c87a3966a349a798f224"
+      ],
+      "venues": [
+        "pancakeswap-v3",
+        "uniswap-v3"
+      ],
+      "fees": [
+        500,
+        500
+      ]
+    },
+    {
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolIds": [
+        "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ],
+      "venues": [
+        "uniswap-v3",
+        "pancakeswap-v3"
+      ],
+      "fees": [
+        500,
+        100
+      ]
+    },
+    {
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolIds": [
+        "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ],
+      "venues": [
+        "uniswap-v3",
+        "uniswap-v3"
+      ],
+      "fees": [
+        500,
+        100
+      ]
+    },
+    {
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolIds": [
+        "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "0xb775272e537cc670c65dc852908ad47015244eaf"
+      ],
+      "venues": [
+        "uniswap-v3",
+        "pancakeswap-v3"
+      ],
+      "fees": [
+        500,
+        500
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ]
+    },
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xb775272e537cc670c65dc852908ad47015244eaf"
+      ]
+    },
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xd0b53d9277642d899df5c87a3966a349a798f224"
+      ]
+    },
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ]
+    },
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0xb775272e537cc670c65dc852908ad47015244eaf"
+      ]
+    },
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0xd0b53d9277642d899df5c87a3966a349a798f224"
+      ]
+    },
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0xb775272e537cc670c65dc852908ad47015244eaf",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ]
+    },
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0xb775272e537cc670c65dc852908ad47015244eaf",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ]
+    },
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0xb775272e537cc670c65dc852908ad47015244eaf",
+        "0xd0b53d9277642d899df5c87a3966a349a798f224"
+      ]
+    },
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ]
+    },
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ]
+    },
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "0xb775272e537cc670c65dc852908ad47015244eaf"
+      ]
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ]
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xb775272e537cc670c65dc852908ad47015244eaf"
+      ]
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xd0b53d9277642d899df5c87a3966a349a798f224"
+      ]
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ]
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0xb775272e537cc670c65dc852908ad47015244eaf"
+      ]
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0xd0b53d9277642d899df5c87a3966a349a798f224"
+      ]
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0xb775272e537cc670c65dc852908ad47015244eaf",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ]
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0xb775272e537cc670c65dc852908ad47015244eaf",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ]
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0xb775272e537cc670c65dc852908ad47015244eaf",
+        "0xd0b53d9277642d899df5c87a3966a349a798f224"
+      ]
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ]
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ]
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "0xb775272e537cc670c65dc852908ad47015244eaf"
+      ]
+    }
+  ],
+  "expectedQuoterHashes": {
+    "pancakeswap-v3": "0x945e158b4d4b58c41ade0a10f7e6df0a3c631468fcd762eced1b3fe38fe1f812",
+    "uniswap-v3": "0xceb5b8bc35e09fc64b1c48c6b920e0d2e37d5710e4f3ef214e1a81f75acee51e"
+  },
+  "loanHelperSHA256": "187837c44e7ef8c06928522a95d03e8e65e4911e6b9c604d328e9eaff6145ec0",
+  "gasReserveUsdcUnits": "50000",
+  "gasBasis": "Explicit assumed 0.05 USDC reserve, not measured fee. Gross observed from quotes; fee-only and after-assumed-reserve estimates not execution, use conservative ceil(principal*bps/10000) from observed same-block Aave reference if available.",
+  "readPlan": "Exactly one chain, before block header, all four factory registrations, WETH/USDC precision, both quoter and all 4 pool code reads, per pool factory/token0/token1/fee/tickSpacing (20), ten fixed Aave loan helper reads for fee/reserve/virtual and underlying balances/supply, 8 first-leg quotes (4 pools × 2 amounts) plus 24 exact-chained second-leg quotes (all ordered distinct pool pairs × 2), final canonical block header. 77 maximum origin reads, 32 quote cap, no retry/fallback, 520ms wait and observed gap >=500ms. Same-block quote only; no state override/swap/session/wallet/real transaction, no net candidate claims, no local 500 math.",
+  "maxReads": 77,
+  "maxQuotes": 32,
+  "paceMs": 520,
+  "minimumObservedPaceMs": 500,
+  "maxResponseBytes": 600000,
+  "timeoutMs": 12000
+}

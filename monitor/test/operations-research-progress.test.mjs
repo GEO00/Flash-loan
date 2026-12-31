@@ -97,3 +97,44 @@ test('WETH event, bloom, state and quote research remains separate and preserves
  assert.equal(review.executable,false);
  assert.equal(review.metrics.realizedProfit,null);
 });
+test('dual subscription, strict state and four-pool quote checkpoint preserves receipt and cost provenance',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.dualStreamResearch,{asOfUtc:'2026-12-31T02:54:00Z',heads:6,scopeLogs:12,headsUnsubscribed:true,logsUnsubscribed:true,matchedLogs:12,matchedBlocks:6,exactBlocks:6,
+  localArrivalOffsetMinMs:2,localArrivalOffsetMaxMs:8,teardownLogs:4,exactReads:19,firstNonemptyOrderedLogs:3,coveredStateMatched:2,coveredStateTotal:2,
+  strictPreflightPassed:true,preflightMinObservedMs:520,preflightRequiredMs:500,preflightPaceViolations:0,projectionIterations:60,projectionMedianUs:5337,projectionP95Us:15471,projectionMatchedRoutes:4,
+  broaderPools:4,broaderFeePips:[100,500],broaderOriginReads:77,broaderUniqueQuoteCalls:32,broaderRows:24,grossPositive:0,feePositive:0,assumedReservePositive:0,
+  loanFeeBps:5,loanCapacityUsdcUnits:'21766013520072',assumedGasReserveUsdcUnits:'50000',localComparedPaths:4,localExactPaths:4,localComparedLegs:8,localExactLegs:8,notComparedNon100Rows:20,
+  currentVerified:false,executable:false});
+ assert.equal(r.asOfUtc,'2026-12-31T01:51:00Z');
+ assert.equal(r.wethEventResearch.asOfUtc,'2026-12-31T02:24:00Z');
+ assert.equal(r.wethEventResearch.strictPreflightPassed,false);
+ assert.equal(r.wethEventResearch.actualQuotePaths,8);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.equal(r.sizeDirectionHoldout.actualPaths,8);
+ assert.equal(r.liveLocal.quotedRows,6);
+ assert.match(r.notice,/receipt offsets use one local clock, not network latency/);
+ assert.match(r.notice,/Loaded projection timing is CPU-only/);
+ assert.match(r.notice,/20 non-100-pip rows not locally compared/);
+ assert.match(r.notice,/historical references, not available funding now/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
+test('subsequent four-pool V2 parity matches earlier direct quotes without inflating observed or prior local100 counts',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.fourPoolV2Research,{asOfUtc:'2026-12-31T03:00:00Z',historicalBlocks:1,stateOriginReads:66,preflightOriginReads:27,stateGetterOriginReads:39,preflightMinObservedMs:521,stateMinObservedMs:520,requiredPaceMs:500,strictPacingPassed:true,
+  actualRoutes:24,localMatchedRoutes:24,uniqueDirectLegs:32,localExactUniqueLegs:32,fee100Legs:16,fee500Legs:16,abstainedLegs:0,mismatchLegs:0,uniqueLocalQuotes:32,cacheHits:16,grossPositive:0,currentVerified:false,executable:false});
+ assert.equal(r.asOfUtc,'2026-12-31T01:51:00Z');
+ assert.equal(r.wethEventResearch.asOfUtc,'2026-12-31T02:24:00Z');
+ assert.equal(r.dualStreamResearch.asOfUtc,'2026-12-31T02:54:00Z');
+ assert.equal(r.dualStreamResearch.broaderRows,24);
+ assert.equal(r.dualStreamResearch.localExactPaths,4);
+ assert.equal(r.dualStreamResearch.notComparedNon100Rows,20);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/same single historical block, not new market observations/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});

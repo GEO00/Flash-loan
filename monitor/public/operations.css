@@ -49,3 +49,11 @@ main{padding:0 30px 24px;max-width:1600px;margin:auto;width:100%;min-width:0}.to
 
 .weth-caution{font-size:12px;line-height:1.5;color:var(--ink);margin:6px 0 10px;padding-left:9px;border-left:2px solid #e9b969}
 .weth-research .v3-highlight{overflow-wrap:anywhere}
+
+.dual-research .progress-results dd{max-width:58%;line-height:1.45}
+.dual-research .v3-highlight{overflow-wrap:anywhere}
+
+.fourpool-v2[hidden]{display:none}
+.fourpool-v2{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;min-width:0}
+.fourpool-v2 h4{font-size:15px;margin:4px 0;line-height:1.35}
+.fourpool-v2 .progress-copy{margin:4px 0 7px}

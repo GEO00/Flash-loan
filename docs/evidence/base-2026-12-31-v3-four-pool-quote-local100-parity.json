@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "head": {
+    "number": "77474371",
+    "hash": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723",
+    "parentHash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+    "timestampSeconds": 1798685249
+  },
+  "source": "strict_independent_same_block_100_pip_state_and_direct_quoter",
+  "quoteArchiveSHA256": "b3a782874471a14fb2b2f375027eac18cdd8512dd24f338e84374aaa96f664a6",
+  "stateLogReceiptSHA256": "03fbc58ea632463e8d1ff3779142bdb4c5ef6f3e2435006bed27052f009f2e77",
+  "statePreflightStrictPacing": true,
+  "stateStrictPacing": true,
+  "coverage": {
+    "totalObservedDirectRows": 24,
+    "compared100Rows": 4,
+    "exact100Rows": 4,
+    "compared100Legs": 8,
+    "exact100Legs": 8,
+    "non100RowsNotLocallyCompared": 20
+  },
+  "rows": [
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ],
+      "actualReturnedUnits": "9997830",
+      "localReturnedUnits": "9997830",
+      "actualGrossUsdcUnits": "-2170",
+      "localGrossUsdcUnits": "-2170",
+      "status": "exact_numeric_parity",
+      "legs": [
+        {
+          "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "amountInUnits": "10000000",
+          "actualAmountOutUnits": "6069991380398529",
+          "actualSqrtPriceX96": "3215615407928085526572678",
+          "actualInitializedTicksCrossed": 0,
+          "local": {
+            "status": "quoted",
+            "amountOutUnits": "6069991380398529",
+            "finalSqrtPriceX96": "3215615407928085526572678",
+            "finalTick": -202252,
+            "initializedTicksCrossed": 0,
+            "consumedInputUnits": "10000000",
+            "reasonCodes": [
+              "amount_arithmetic_only",
+              "lm_pool_hooks_not_validated"
+            ],
+            "executable": false
+          },
+          "status": "exact_numeric_parity"
+        },
+        {
+          "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+          "amountInUnits": "6069991380398529",
+          "actualAmountOutUnits": "9997830",
+          "actualSqrtPriceX96": "3215570934068661274332588",
+          "actualInitializedTicksCrossed": 0,
+          "local": {
+            "status": "quoted",
+            "amountOutUnits": "9997830",
+            "finalSqrtPriceX96": "3215570934068661274332588",
+            "finalTick": -202252,
+            "initializedTicksCrossed": 0,
+            "consumedInputUnits": "6069991380398529",
+            "reasonCodes": [
+              "amount_arithmetic_only"
+            ],
+            "executable": false
+          },
+          "status": "exact_numeric_parity"
+        }
+      ],
+      "executable": false
+    },
+    {
+      "principalUnits": "10000000",
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ],
+      "actualReturnedUnits": "9997954",
+      "localReturnedUnits": "9997954",
+      "actualGrossUsdcUnits": "-2046",
+      "localGrossUsdcUnits": "-2046",
+      "status": "exact_numeric_parity",
+      "legs": [
+        {
+          "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+          "amountInUnits": "10000000",
+          "actualAmountOutUnits": "6069978892195774",
+          "actualSqrtPriceX96": "3215631976687928783077400",
+          "actualInitializedTicksCrossed": 0,
+          "local": {
+            "status": "quoted",
+            "amountOutUnits": "6069978892195774",
+            "finalSqrtPriceX96": "3215631976687928783077400",
+            "finalTick": -202252,
+            "initializedTicksCrossed": 0,
+            "consumedInputUnits": "10000000",
+            "reasonCodes": [
+              "amount_arithmetic_only"
+            ],
+            "executable": false
+          },
+          "status": "exact_numeric_parity"
+        },
+        {
+          "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "amountInUnits": "6069978892195774",
+          "actualAmountOutUnits": "9997954",
+          "actualSqrtPriceX96": "3215607405638056492427181",
+          "actualInitializedTicksCrossed": 0,
+          "local": {
+            "status": "quoted",
+            "amountOutUnits": "9997954",
+            "finalSqrtPriceX96": "3215607405638056492427181",
+            "finalTick": -202252,
+            "initializedTicksCrossed": 0,
+            "consumedInputUnits": "6069978892195774",
+            "reasonCodes": [
+              "amount_arithmetic_only",
+              "lm_pool_hooks_not_validated"
+            ],
+            "executable": false
+          },
+          "status": "exact_numeric_parity"
+        }
+      ],
+      "executable": false
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ],
+      "actualReturnedUnits": "998721637",
+      "localReturnedUnits": "998721637",
+      "actualGrossUsdcUnits": "-1278363",
+      "localGrossUsdcUnits": "-1278363",
+      "status": "exact_numeric_parity",
+      "legs": [
+        {
+          "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "amountInUnits": "1000000000",
+          "actualAmountOutUnits": "606924369352857293",
+          "actualSqrtPriceX96": "3216011549196906101881634",
+          "actualInitializedTicksCrossed": 1,
+          "local": {
+            "status": "quoted",
+            "amountOutUnits": "606924369352857293",
+            "finalSqrtPriceX96": "3216011549196906101881634",
+            "finalTick": -202250,
+            "initializedTicksCrossed": 1,
+            "consumedInputUnits": "1000000000",
+            "reasonCodes": [
+              "amount_arithmetic_only",
+              "lm_pool_hooks_not_validated"
+            ],
+            "executable": false
+          },
+          "status": "exact_numeric_parity"
+        },
+        {
+          "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+          "amountInUnits": "606924369352857293",
+          "actualAmountOutUnits": "998721637",
+          "actualSqrtPriceX96": "3212552741271568638587504",
+          "actualInitializedTicksCrossed": 0,
+          "local": {
+            "status": "quoted",
+            "amountOutUnits": "998721637",
+            "finalSqrtPriceX96": "3212552741271568638587504",
+            "finalTick": -202271,
+            "initializedTicksCrossed": 0,
+            "consumedInputUnits": "606924369352857293",
+            "reasonCodes": [
+              "amount_arithmetic_only"
+            ],
+            "executable": false
+          },
+          "status": "exact_numeric_parity"
+        }
+      ],
+      "executable": false
+    },
+    {
+      "principalUnits": "1000000000",
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ],
+      "actualReturnedUnits": "998733921",
+      "localReturnedUnits": "998733921",
+      "actualGrossUsdcUnits": "-1266079",
+      "localGrossUsdcUnits": "-1266079",
+      "status": "exact_numeric_parity",
+      "legs": [
+        {
+          "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+          "amountInUnits": "1000000000",
+          "actualAmountOutUnits": "606428021482480556",
+          "actualSqrtPriceX96": "3218653632697022621420218",
+          "actualInitializedTicksCrossed": 1,
+          "local": {
+            "status": "quoted",
+            "amountOutUnits": "606428021482480556",
+            "finalSqrtPriceX96": "3218653632697022621420218",
+            "finalTick": -202233,
+            "initializedTicksCrossed": 1,
+            "consumedInputUnits": "1000000000",
+            "reasonCodes": [
+              "amount_arithmetic_only"
+            ],
+            "executable": false
+          },
+          "status": "exact_numeric_parity"
+        },
+        {
+          "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "amountInUnits": "606428021482480556",
+          "actualAmountOutUnits": "998733921",
+          "actualSqrtPriceX96": "3215211737792156418489012",
+          "actualInitializedTicksCrossed": 0,
+          "local": {
+            "status": "quoted",
+            "amountOutUnits": "998733921",
+            "finalSqrtPriceX96": "3215211737792156418489012",
+            "finalTick": -202254,
+            "initializedTicksCrossed": 0,
+            "consumedInputUnits": "606428021482480556",
+            "reasonCodes": [
+              "amount_arithmetic_only",
+              "lm_pool_hooks_not_validated"
+            ],
+            "executable": false
+          },
+          "status": "exact_numeric_parity"
+        }
+      ],
+      "executable": false
+    }
+  ],
+  "local500ArithmeticVerified": false,
+  "sourceBytecodeEquivalence": false,
+  "providerCompletenessProven": false,
+  "currentVerified": false,
+  "executable": false
+}

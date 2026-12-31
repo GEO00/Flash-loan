@@ -283,3 +283,26 @@ replay of exact historical receipts and not a live freshness
 measurement. Separate actual quoter checks and current loan/cost
 and final-head gates remain required. A general production state
 feed is not demonstrated.
+
+Widened protocol scope must not mutate V1 frozen arithmetic: pure
+reviewed topology ledger derives 24 historical registrations and
+fixed ordered route sets, without pricing or caller-created markets.
+A four-pool direct research pass at the first nonempty dual head
+completed 24/24 routes; 100-only local state/quote parity 4/4 routes
+and 8/8 legs, all 20 non100 rows locally unvalidated. All 24 direct
+quotes gross-negative before costs. A separate versioned reviewed
+500-pip engine can be experimentally compared only with verified
+independently captured state and the immutable direct observations.
+
+A versioned four-pool candidate subsequently matched all 24 direct
+historical routes at the same block, including sixteen fee500
+independent quote legs. Strict same-block raw state capture was
+66 reads; frozen fee500 bitmap scope, existing fee100 reference.
+V2 imports immutable V1 TickMath and uses the same amount loop
+outside stricter reviewed identity/fee/spacing; byte-diff tests
+protect the shared algorithm. Keep V1 artifact compatibility and
+V2 isolated from live admission. Before production consolidation,
+prove historical replay equivalence and isolate immutable artifacts
+from the one shared active implementation. Do not elevate one
+sample's local arithmetic parity to a validated current quote,
+guaranteed liquidity, or a commercial trading engine.

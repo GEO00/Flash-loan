@@ -326,3 +326,100 @@ test('WETH lane preserves failure and scoped bloom limitations, separate date, m
  renderResearchProgress(p,root);renderResearchProgress(undefined,root);
  assert.equal($('weth-event-research').hidden,true);assert.equal($('research-progress').hidden,true);assert.equal($('weth-logs').textContent,'');
 });
+
+const dualStreamResearchFixture=()=>({
+ asOfUtc:'2026-12-31T04:00:00Z',heads:6,scopeLogs:12,headsUnsubscribed:true,logsUnsubscribed:true,matchedLogs:12,matchedBlocks:6,exactBlocks:6,localArrivalOffsetMinMs:2,localArrivalOffsetMaxMs:8,teardownLogs:4,exactReads:19,firstNonemptyOrderedLogs:3,coveredStateMatched:2,coveredStateTotal:2,strictPreflightPassed:true,preflightMinObservedMs:520,preflightRequiredMs:500,preflightPaceViolations:0,projectionIterations:60,projectionMedianUs:5337,projectionP95Us:15471,projectionMatchedRoutes:4,broaderPools:4,broaderFeePips:[100,500],broaderOriginReads:77,broaderUniqueQuoteCalls:32,broaderRows:24,grossPositive:0,feePositive:0,assumedReservePositive:0,assumedGasReserveUsdcUnits:'50000',loanFeeBps:5,loanCapacityUsdcUnits:'21766013520072',localComparedPaths:4,localExactPaths:4,localComparedLegs:8,localExactLegs:8,notComparedNon100Rows:20,currentVerified:false,executable:false
+});
+test('dual-stream optional research lane preserves older denominators and rejects unsupported state, coverage, savings or trading claims',async()=>{
+ const older={...await progressFixture(),...v3ResearchFixture(),wethEventResearch:wethEventResearchFixture()},p={...older,dualStreamResearch:dualStreamResearchFixture()};
+ assert.equal(validateResearchProgress(older),older);
+ assert.equal(validateResearchProgress(p),p);
+ assert.ok(Date.parse(p.dualStreamResearch.asOfUtc)>Date.parse(p.wethEventResearch.asOfUtc));
+ const d=await readOperationsReview();
+ assert.equal(validateOperationsReview({...d,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(buildRows({...d,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.holdout.quotedRows,144);assert.equal(p.localV3.parityLegs,6);assert.equal(p.wethEventResearch.totalLogs,23);
+ const mutations=[
+  x=>x.asOfUtc='2026-02-30T04:00:00Z',x=>x.heads++,x=>x.scopeLogs++,x=>x.headsUnsubscribed=false,x=>x.logsUnsubscribed=false,x=>x.matchedBlocks--,x=>x.exactReads--,x=>x.localArrivalOffsetMaxMs=1,x=>x.localArrivalOffsetMinMs=-1,x=>x.teardownLogs=0,
+  x=>x.firstNonemptyOrderedLogs=13,x=>x.coveredStateMatched--,x=>x.strictPreflightPassed=false,x=>x.preflightMinObservedMs=499,x=>x.preflightPaceViolations=1,x=>x.projectionIterations=0,x=>x.projectionP95Us=1000,
+  x=>x.broaderPools=5,x=>x.broaderFeePips.push(3000),x=>x.broaderOriginReads=31,x=>x.broaderUniqueQuoteCalls=23,x=>x.broaderRows=25,x=>x.grossPositive=1,x=>x.feePositive=1,x=>x.assumedReservePositive=1,x=>x.assumedGasReserveUsdcUnits='-1',x=>x.loanFeeBps=10001,x=>x.loanCapacityUsdcUnits='0',
+  x=>x.localExactPaths--,x=>x.localComparedLegs--,x=>x.localExactLegs--,x=>x.notComparedNon100Rows--,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1',x=>delete x.strictPreflightPassed
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.dualStreamResearch);assert.throws(()=>validateResearchProgress(x));}
+ assert.throws(()=>validateResearchProgress({...p,dualStreamResearch:null}));
+});
+test('dual-stream lane displays separately dated observations, CPU-only timings, wider historical quotes and local coverage limitation',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older={...await progressFixture(),...v3ResearchFixture(),wethEventResearch:wethEventResearchFixture()},p={...older,dualStreamResearch:dualStreamResearchFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('dual-stream-research').hidden,false);
+ assert.equal($('weth-event-research').hidden,false);
+ assert.equal($('v3-research').hidden,false);
+ assert.equal($('holdout-coverage').textContent,'144 / 144');
+ assert.match($('dual-date').textContent,/04:00:00 UTC/);
+ assert.match($('weth-date').textContent,/02:24:00 UTC/);
+ assert.equal($('dual-stream').textContent,'6 heads · 12 scoped logs');
+ assert.equal($('dual-reconcile').textContent,'12 / 12 logs · 6 / 6 blocks · 19 reads');
+ assert.equal($('dual-offset').textContent,'2–8 ms');
+ assert.equal($('dual-teardown').textContent,'Both unsubscribed · 4 teardown logs retained separately');
+ assert.equal($('dual-state').textContent,'2 / 2 pools · 3 ordered logs');
+ assert.equal($('dual-pacing').textContent,'520 ms ≥ 500 ms · 0 violations');
+ assert.equal($('dual-cpu').textContent,'5.337 ms median / 15.471 ms p95 · 4 estimates × 60 iterations');
+ assert.equal($('dual-routes').textContent,'24 ordered routes · 4 pools · 100/500 pip tiers');
+ assert.equal($('dual-calls').textContent,'32 unique quotes · 77 origin reads');
+ assert.equal($('dual-gross').textContent,'0');
+ assert.equal($('dual-fee').textContent,'0');
+ assert.equal($('dual-net').textContent,'0');
+ assert.equal($('dual-local-paths').textContent,'4 / 4');
+ assert.equal($('dual-local-legs').textContent,'8 / 8');
+ assert.equal($('dual-local-uncompared').textContent,'20');
+ assert.match($('dual-aave').textContent,/21,766,013.520072 USDC capacity, 5 bps fee; assumed 0.05 USDC gas reserve/);
+ assert.match($('dual-aave').textContent,/Neither current borrowing availability nor measured transaction cost is established/);
+ assert.match(html,/Arrival offset is not network latency/);
+ assert.match(html,/Offline CPU timing excludes acquiring state/);
+ assert.match(html,/no current quote evaluation, live trade, measured execution costs or realized return/);
+ renderResearchProgress(older,root);assert.equal($('dual-stream-research').hidden,true);assert.equal($('weth-event-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('dual-')&&id!=='dual-stream-research'&&id!=='dual-title')assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);
+ assert.equal($('dual-stream-research').hidden,true);assert.equal($('research-progress').hidden,true);assert.equal($('dual-routes').textContent,'');
+});
+
+const fourPoolV2Fixture=()=>({
+ asOfUtc:'2026-12-31T04:01:00Z',historicalBlocks:1,stateOriginReads:66,preflightOriginReads:27,stateGetterOriginReads:39,preflightMinObservedMs:521,stateMinObservedMs:520,requiredPaceMs:500,strictPacingPassed:true,actualRoutes:24,localMatchedRoutes:24,uniqueDirectLegs:32,localExactUniqueLegs:32,fee100Legs:16,fee500Legs:16,abstainedLegs:0,mismatchLegs:0,uniqueLocalQuotes:32,cacheHits:16,grossPositive:0,currentVerified:false,executable:false
+});
+test('later full four-pool V2 comparison keeps old research frozen and validates exact scope, pacing, reads and quote parity',async()=>{
+ const older={...await progressFixture(),...v3ResearchFixture(),wethEventResearch:wethEventResearchFixture(),dualStreamResearch:dualStreamResearchFixture()},p={...older,fourPoolV2Research:fourPoolV2Fixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ const d=await readOperationsReview();assert.equal(validateOperationsReview({...d,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(p.holdout.quotedRows,144);assert.equal(p.dualStreamResearch.localComparedPaths,4);assert.equal(p.dualStreamResearch.notComparedNon100Rows,20);
+ const mutations=[
+  x=>x.asOfUtc='2026-12-31T04:00:00Z',x=>x.asOfUtc='invalid',x=>x.historicalBlocks=2,x=>x.stateOriginReads++,x=>x.preflightOriginReads++,x=>x.stateGetterOriginReads++,x=>x.preflightMinObservedMs=499,x=>x.stateMinObservedMs=499,x=>x.requiredPaceMs=522,x=>x.strictPacingPassed=false,x=>x.actualRoutes--,x=>x.localMatchedRoutes--,x=>x.uniqueDirectLegs--,x=>x.localExactUniqueLegs--,x=>x.fee100Legs--,x=>x.fee500Legs--,x=>x.abstainedLegs=1,x=>x.mismatchLegs=1,x=>x.uniqueLocalQuotes--,x=>x.cacheHits--,x=>x.grossPositive=1,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1',x=>delete x.strictPacingPassed
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.fourPoolV2Research);assert.throws(()=>validateResearchProgress(x));}
+ const missing=structuredClone(p);delete missing.dualStreamResearch;assert.throws(()=>validateResearchProgress(missing));
+ assert.throws(()=>validateResearchProgress({...p,fourPoolV2Research:null}));
+});
+test('later four-pool results render inside prior dual lane without replacing old counts and clear separately on archive changes',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older={...await progressFixture(),...v3ResearchFixture(),wethEventResearch:wethEventResearchFixture(),dualStreamResearch:dualStreamResearchFixture()},p={...older,fourPoolV2Research:fourPoolV2Fixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('fourpool-v2-research').hidden,false);
+ assert.equal($('dual-stream-research').hidden,false);
+ assert.match($('fourpool-v2-date').textContent,/04:01:00 UTC/);assert.match($('dual-date').textContent,/04:00:00 UTC/);
+ assert.equal($('dual-local-paths').textContent,'4 / 4');assert.equal($('dual-local-uncompared').textContent,'20');
+ assert.equal($('fourpool-v2-parity').textContent,'24 / 24 routes · 32 / 32 unique exact legs');
+ assert.equal($('fourpool-v2-legs').textContent,'16 legs at 100 pips · 16 at 500 pips · 0 mismatches · 0 abstentions');
+ assert.equal($('fourpool-v2-state').textContent,'Independent fee500 state: 66 origin reads (27 preflight, 39 state). Strict pacing passed: 521 / 520 ms observed ≥ 500 ms required.');
+ assert.equal($('fourpool-v2-computations').textContent,'32 unique local quote computations · 16 cache hits');
+ assert.equal($('fourpool-v2-limits').textContent,'0 gross-positive routes; no execution or cost measurement.');
+ assert.match(html,/One fixed historical block. A later model comparison, not a change to the earlier 100-pip-only checkpoint/);
+ assert.match(html,/No current market eligibility, production readiness or permission to trade is established/);
+ renderResearchProgress(older,root);assert.equal($('fourpool-v2-research').hidden,true);assert.equal($('dual-stream-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('fourpool-v2-')&&id!=='fourpool-v2-research'&&id!=='fourpool-v2-title')assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);
+ assert.equal($('fourpool-v2-research').hidden,true);assert.equal($('research-progress').hidden,true);assert.equal($('fourpool-v2-parity').textContent,'');
+});

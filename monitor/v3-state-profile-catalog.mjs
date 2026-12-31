@@ -401,6 +401,156 @@ const records={
     },
     "scopeKind": "bounded_state",
     "executable": false
+  },
+  "fee500_weth_preflight_v2": {
+    "schemaVersion": 2,
+    "id": "fee500_weth_preflight_v2",
+    "chainId": 8453,
+    "provider": "alchemy_base_mainnet_api_key",
+    "mode": "historical_read_only",
+    "blockRule": "exact_hash_with_number_recheck",
+    "blockContinuity": "ordered_fixed",
+    "blocks": [
+      {
+        "number": "77474371",
+        "hash": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723",
+        "parentHash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+        "timestampSeconds": 1798685249
+      }
+    ],
+    "tokens": [
+      {
+        "address": "0x4200000000000000000000000000000000000006",
+        "decimals": 18
+      },
+      {
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "decimals": 6
+      }
+    ],
+    "loanReference": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+    "pools": [
+      {
+        "venue": "pancakeswap-v3",
+        "pool": "0xb775272e537cc670c65dc852908ad47015244eaf",
+        "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+        "lens": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+        "feePips": 500,
+        "tickSpacing": 10,
+        "bitmapWords": [],
+        "anchorTick": -202252,
+        "poolRuntimeKeccak256": "0x210d5c4061543ec6140d41c4a43f859840382fb0a8f9be34e710bfd55c13a73e",
+        "lensRuntimeKeccak256": "0xbf1bb07babb013f146395ed6e1127f8f48d598f1765bc660a91d7b164cf93ff8"
+      },
+      {
+        "venue": "uniswap-v3",
+        "pool": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+        "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+        "feePips": 500,
+        "tickSpacing": 10,
+        "bitmapWords": [],
+        "anchorTick": -202251,
+        "poolRuntimeKeccak256": "0xcd06f61c6db6a1d8317548aaaa0aa83254624aec741534c51815810e977587ae",
+        "lensRuntimeKeccak256": "0xbf1bb07babb013f146395ed6e1127f8f48d598f1765bc660a91d7b164cf93ff8"
+      }
+    ],
+    "bounds": {
+      "maxReads": 27,
+      "paceMs": 500,
+      "maxResponseBytes": 600000,
+      "timeoutMs": 12000,
+      "retries": 0
+    },
+    "origin": {
+      "sourceType": "historical_provider_archive",
+      "declarationSHA256": "f686b33d8bbdc42de4bb77c14014d3621c8bf39d22c543cdc9f67d285ebe7c4d",
+      "upstreamSHA256": "b3a782874471a14fb2b2f375027eac18cdd8512dd24f338e84374aaa96f664a6",
+      "archiveSHA256": "67f1efe8eb741033c922489ce01e4cdcb8f4bf817347516e01cb458f77cfc796",
+      "journalSHA256": "5499045aaa9ddf15c660b4890a9ee8a8f30abba6ce1fad4c0d78cde9a38e9e46",
+      "anchorPreflightSHA256": null
+    },
+    "scopeKind": "identity_preflight",
+    "executable": false
+  },
+  "fee500_weth_historical_v2": {
+    "schemaVersion": 2,
+    "id": "fee500_weth_historical_v2",
+    "chainId": 8453,
+    "provider": "alchemy_base_mainnet_api_key",
+    "mode": "historical_read_only",
+    "blockRule": "exact_hash_with_number_recheck",
+    "blockContinuity": "ordered_fixed",
+    "blocks": [
+      {
+        "number": "77474371",
+        "hash": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723",
+        "parentHash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+        "timestampSeconds": 1798685249
+      }
+    ],
+    "tokens": [
+      {
+        "address": "0x4200000000000000000000000000000000000006",
+        "decimals": 18
+      },
+      {
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "decimals": 6
+      }
+    ],
+    "loanReference": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+    "pools": [
+      {
+        "venue": "pancakeswap-v3",
+        "pool": "0xb775272e537cc670c65dc852908ad47015244eaf",
+        "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+        "lens": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+        "feePips": 500,
+        "tickSpacing": 10,
+        "bitmapWords": [
+          -81,
+          -80,
+          -79
+        ],
+        "anchorTick": -202252,
+        "poolRuntimeKeccak256": "0x210d5c4061543ec6140d41c4a43f859840382fb0a8f9be34e710bfd55c13a73e",
+        "lensRuntimeKeccak256": "0xbf1bb07babb013f146395ed6e1127f8f48d598f1765bc660a91d7b164cf93ff8"
+      },
+      {
+        "venue": "uniswap-v3",
+        "pool": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+        "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+        "feePips": 500,
+        "tickSpacing": 10,
+        "bitmapWords": [
+          -81,
+          -80,
+          -79
+        ],
+        "anchorTick": -202251,
+        "poolRuntimeKeccak256": "0xcd06f61c6db6a1d8317548aaaa0aa83254624aec741534c51815810e977587ae",
+        "lensRuntimeKeccak256": "0xbf1bb07babb013f146395ed6e1127f8f48d598f1765bc660a91d7b164cf93ff8"
+      }
+    ],
+    "bounds": {
+      "maxReads": 39,
+      "paceMs": 500,
+      "maxResponseBytes": 600000,
+      "timeoutMs": 12000,
+      "retries": 0
+    },
+    "origin": {
+      "sourceType": "historical_provider_archive",
+      "declarationSHA256": "a70e3c396dea4881cbeb92444922ae1103441ce6fceae0f05d6b7d9ecd71d2f8",
+      "upstreamSHA256": "b3a782874471a14fb2b2f375027eac18cdd8512dd24f338e84374aaa96f664a6",
+      "archiveSHA256": "81c2bffd870f14a2881159b153159e05e7cd3a4cecb0bea7a6279c5dd42b9d22",
+      "journalSHA256": "a335fca432655cc5878505433edf015260e6483ffb6c653887b98934bc49f73b",
+      "anchorPreflightSHA256": "67f1efe8eb741033c922489ce01e4cdcb8f4bf817347516e01cb458f77cfc796"
+    },
+    "scopeKind": "bounded_state",
+    "executable": false
   }
 };
 

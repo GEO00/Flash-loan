@@ -1,0 +1,57 @@
+{
+  "purpose": "Independent 500-pip WETH-native USDC exact historical state same-block getter evidence; fixed two pools by fee tier, no economics selection",
+  "sourceArchive": "base-2026-12-31-v3-four-pool-quote-result.json.gz",
+  "sourceArchiveSha256": "b3a782874471a14fb2b2f375027eac18cdd8512dd24f338e84374aaa96f664a6",
+  "sourceArchiveGzipSHA256": "45ef076a86743763310f36da9738b5daa731cbdcf7fbdbe02f0a874fa71cecc1",
+  "sourceQuoteDeclarationSHA256": "1c9aa6894c35e2effbb47284b7ab10dbcf8e89caa5b745bc927af8dc57c52346",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "blocks": [
+    {
+      "number": "77474371",
+      "hash": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723",
+      "parentHash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+      "timestampSeconds": 1798685249
+    }
+  ],
+  "token0": "0x4200000000000000000000000000000000000006",
+  "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "aave": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+  "fee": 500,
+  "pools": [
+    {
+      "venue": "pancakeswap-v3",
+      "pool": "0xb775272e537cc670c65dc852908ad47015244eaf",
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "lens": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+      "expectedRuntimeKeccak256": "0x210d5c4061543ec6140d41c4a43f859840382fb0a8f9be34e710bfd55c13a73e",
+      "expectedTickSpacing": 10,
+      "bitmapWords": [
+        -81,
+        -80,
+        -79
+      ]
+    },
+    {
+      "venue": "uniswap-v3",
+      "pool": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+      "expectedRuntimeKeccak256": "0xcd06f61c6db6a1d8317548aaaa0aa83254624aec741534c51815810e977587ae",
+      "expectedTickSpacing": 10,
+      "bitmapWords": [
+        -81,
+        -80,
+        -79
+      ]
+    }
+  ],
+  "maxReads": 39,
+  "paceMs": 500,
+  "acquisitionSleepMs": 520,
+  "maxResponseBytes": 600000,
+  "timeoutMs": 12000,
+  "executable": false,
+  "preflightArchive": "base-2026-12-31-v3-fee500-state-preflight-result.json",
+  "preflightSHA256": "67f1efe8eb741033c922489ce01e4cdcb8f4bf817347516e01cb458f77cfc796"
+}

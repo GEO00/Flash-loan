@@ -532,3 +532,65 @@ offset to the timing and claim a current candidate: stream logs
 can arrive late and have no independent completion signal. Direct
 quoter comparison is separate; no automatic inference of true prices
 from local post-state estimates.
+
+### Broader predeclared four-pool direct market search
+
+Following immutable V3 registry evidence (24 registrations across
+USDC/WETH/cbBTC, eight per pair, no claim of comprehensive quoted
+coverage), extend WETH/native USDC to both common 100 and 500 fee-pip
+tiers across PancakeSwap and Uniswap. Four pools, all twelve ordered
+distinct-pool routes, both $10/$1,000 principal: 24 planned rows,
+not selected by returns. Separate fixed block 77,474,371, chosen
+as first nonempty dual-stream head before seeing quote outcomes.
+77/77 origin requests including identity, factory, fee, decimal,
+runtime, loan reference and canonical checks; 32 unique quote calls,
+24/24 completed rows, recorded min 519 ms ≥ 500 requirement,
+52.696 s. Both 100-tier pools spacing 1, both 500-tier spacing 10
+from actual getters; no guessed tier mapping.
+
+All 24 gross negative; also 0 positive after estimated Aave premium
+or assumed 0.05 USDC gas reserve. Historical Aave premium 5 bps,
+observed same-block cap 21,766,013.520072 USDC, not future or actual
+borrow guarantee. No measured execution costs. Best $10: −0.002046
+USDC gross Uni100→Pancake100. Best $1,000: −0.626362 USDC gross
+Pancake100→Uni500, −1.126362 estimated after fee, −1.176362 after
+assumed reserve. These are hypothetical historical quotes, no loss
+realized. Direct quote subset independently validates the earlier
+loaded projection/post-state model at the exact event block:
+4/4 100-only routes, 8/8 legs exact raw amounts, sqrt price and
+initialized crossing count; prior state cohort strict pacing passes.
+20 mixed/non100 rows not locally compared in this V1 checkpoint.
+No local 500 authorization, trading or current/future net.
+
+Fixed declaration SHA1c9aa6894c35e2effbb47284b7ab10dbcf8e89caa5b745bc927af8dc57c52346;
+result raw SHAb3a782874471a14fb2b2f375027eac18cdd8512dd24f338e84374aaa96f664a6;
+journal raw SHAcda3e66899d0f385c73170da82f5af2474670757a9242e1369c4d6350bf0847f;
+local100-only parity SHAebc6810f4ab421ecb4bc9b8b636519fc0cb76da161d91fec768a0f3a82a73734.
+Compressed raw bytes pinned; offline `npm run --silent v3:four-pool-review`.
+See `V3_MULTITIER_SCOPE_REVIEW.md` for next immutable 8-pool/12-pool
+planning denominators (112/304 rows) and the migration boundary.
+
+### Later fee500 state and four-pool local V2 parity
+
+A separate predefined 500-pip same-block state scope captured 66
+actual reads (27 preflight, 39 state) at 77,474,371. Strict min
+521/520 ms vs recorded requirement >=500, both registered identities,
+runtime hashes and spacing 10 rechecked. Freeze [-81,-80,-79]
+before independent getters; exact raw replay and V2 profile contract
+pass. Reconciliation raw SHA
+23436c84d80e2f13b5ce54eba35a82aaaaa4a79c7ef6779ed4193a09dc4fb675.
+
+Freeze candidate source and six synthetic scope/rounding/fee/tick
+crossing/graph tests before actual 500 evidence evaluation. The new
+experimental four-pool math reuses V1 tick helpers and its identical
+amount-loop body with reviewed identity/fee/spacing validation,
+without altering frozen V1. Actual V2 graph matches all 24/24
+direct routing rows and 32/32 unique independently observed quote
+legs (100 and 500 fee-pip 16 each); zero mismatches or abstentions.
+32 unique local quotes, 16 cache hits, no unsearched path in the
+declared denominator; all direct gross-negative. Exact parity SHA
+dabddc056d0622f5cc814ecb7ff1f10ba830392ed791c14b989168bb6ebb1f66.
+No live feed, current candidate, source equivalence, or execution
+inference. Prior 02:54 dashboard local100-only subset remains
+historical evidence, later V2 validation is separate. See
+`V3_MULTITIER_SCOPE_REVIEW.md` for architecture limits.

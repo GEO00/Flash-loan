@@ -1243,3 +1243,41 @@ consensus proof or execution. The pure profile contract reconstructs
 Build and 549 automated checks passed (464 monitor, 69 local EVM,
 16 legacy; zero failures/skips). No live quote admission, borrower
 availability, profitability or security audit.
+
+### Expanded four-pool market and versioned V2 parity
+
+Predeclared both common 100/500 tiers on WETH/USDC across both venues:
+four pools, twelve ordered distinct-pool round trips at $10 and
+$1,000, all 24 direct historical quote rows completed with 32 unique
+quoter calls and 77 origin reads at the first nonempty dual head.
+0 gross-positive, 0 positive after observed fee reference and
+0 after estimated fee/assumed gas reserve. Observed Aave reference
+5 bps and same-block capacity 21,766,013.520072 USDC; not a guarantee.
+Best $1,000 route gross −0.626362, estimated fee/reserve result
+−1.176362 USDC. No measured actual gas or settled loss. The separate
+earlier comparison retained 4/4 exact local100 rows and 8/8 legs.
+
+Independent strict same-block fee500 state 66 origin reads, both
+reviewed pool identities, spacing 10 and frozen bitmap windows
+replayed; versioned V2 source and synthetic tests frozen before
+holdout evaluation. It matches all 24/24 direct route rows and
+32/32 independent unique quote legs (16 at each fee tier), zero
+abstentions/mismatches, 32 computations plus 16 local cache hits.
+Archived V1 source remains unchanged, V2 isolated to one reviewed
+historical scope; no current eligibility or price guarantee. Profile
+contract now reconstructs 377 historical direct state reads across
+seven scoped declarations, preserving upstream pacing exceptions.
+See `docs/V3_MULTITIER_SCOPE_REVIEW.md` and
+`docs/QUOTE_LATENCY_DESIGN.md` for exact reproducibility and scope.
+
+Two separately dated dashboard checkpoints (02:54 and 03:00 UTC)
+preserve the earlier local100-only comparison and newer 24/24 local
+parity. Projection SHA907e3b056145d2c556e54ed0b1d61127801052adf331d90c6880bc7fc5a7116e.
+Actual desktop browser render inspected; no mobile visual claim.
+
+Final integrated build and 576 automated checks passed (491 monitor,
+69 local EVM, 16 legacy; no failures/skips).
+No current profitable candidate, execution, measured costs, or
+independent security audit. Next widen beyond this pair and
+measure bounded speculative-state updates without compromising the
+separate exact verification and current-head admission gates.
