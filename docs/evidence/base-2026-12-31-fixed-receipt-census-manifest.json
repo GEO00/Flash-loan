@@ -1,0 +1,659 @@
+{
+  "schemaVersion": 1,
+  "profile": "first_ten_frozen_websocket_heads_fixed_receipt_census_v1",
+  "source": {
+    "pins": {
+      "stream": [
+        "base-2026-12-31-alchemy-head-sample.json",
+        "b8386ae8fc8051d724384c54536699ff10172e6aea8ac531af3d4031b54f8075"
+      ],
+      "weth": [
+        "base-2026-12-31-weth-prospective-range-declaration.json",
+        "c1397fdb9769a8d8597fcd6aa8ab96c33d4d62d0fdc72284276fe39e2bc6e812"
+      ],
+      "stable": [
+        "base-2026-12-31-stable-cl-prospective-range-declaration.json",
+        "2bded7185bb82c9e960fc359db897f06060b6eca29dc625257a37f5ef818ded5"
+      ],
+      "aero": [
+        "base-2026-12-31-aero-token-pool-activity-manifest.json",
+        "fc21e9118af48940d42cc6fe9daa8192370e91e61b47910a8aa0544b63d1748c"
+      ],
+      "v4": [
+        "base-2026-12-31-v4-event-census-manifest.json",
+        "966ee6c13a785ea827d0bbbed1fddbdf18a105ef8981f32503518caa25f1e2c8"
+      ]
+    },
+    "observerSHA256": "0366f82fa2cb100dd72fec861360a6a3aca8b0dd878176c60da677ac735fd921",
+    "runnerSHA256": "8a6431bce25efea3c5442e03eb0923a6a33568f68b1173488cf79101e7082f1e",
+    "headerSHA256": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5",
+    "receiptVerifierSHA256": "8cd958dfba2bf14538415557c5e88e6da205873d6dc6b3a11a795846b7f957db"
+  },
+  "chainId": 8453,
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T11:50:00.000Z",
+  "endUtc": "2026-12-31T12:15:00.000Z",
+  "limits": {
+    "maxOriginReads": 31,
+    "paceMs": 1200,
+    "minPaceMs": 1190,
+    "timeoutMs": 20000,
+    "maxElapsedMs": 360000,
+    "maxResponseBytes": 4194304,
+    "maxArchiveBytes": 134217728,
+    "maxJournalBytes": 67108864,
+    "maxReceiptsPerBlock": 512,
+    "maxLogsPerBlock": 4096
+  },
+  "heads": [
+    {
+      "number": "77428676",
+      "hash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+      "parentHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+      "timestampSeconds": 1798676110,
+      "receivedWallMs": 1798676110719,
+      "elapsedMs": 2672
+    },
+    {
+      "number": "77428677",
+      "hash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+      "parentHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+      "timestampSeconds": 1798676111,
+      "receivedWallMs": 1798676110941,
+      "elapsedMs": 2894
+    },
+    {
+      "number": "77428678",
+      "hash": "0x1690c93326e43c9ca28b21585b565e17116d8fa3c7d52669a8c22f8d662d6bca",
+      "parentHash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+      "timestampSeconds": 1798676111,
+      "receivedWallMs": 1798676111129,
+      "elapsedMs": 3082
+    },
+    {
+      "number": "77428679",
+      "hash": "0xb18aac5db08546097749bd62a0fc370895f7ca18ba093bd19a2209c9ceec2b4a",
+      "parentHash": "0x1690c93326e43c9ca28b21585b565e17116d8fa3c7d52669a8c22f8d662d6bca",
+      "timestampSeconds": 1798676111,
+      "receivedWallMs": 1798676111328,
+      "elapsedMs": 3281
+    },
+    {
+      "number": "77428680",
+      "hash": "0x018945956f4cefa0517f425367c755d626ece102274b8120021fe792aed21973",
+      "parentHash": "0xb18aac5db08546097749bd62a0fc370895f7ca18ba093bd19a2209c9ceec2b4a",
+      "timestampSeconds": 1798676111,
+      "receivedWallMs": 1798676111528,
+      "elapsedMs": 3481
+    },
+    {
+      "number": "77428681",
+      "hash": "0xf48a5133a16dbd3457f98a8b5ef6c568ffe423efb65a4d3de15e15ec80446855",
+      "parentHash": "0x018945956f4cefa0517f425367c755d626ece102274b8120021fe792aed21973",
+      "timestampSeconds": 1798676111,
+      "receivedWallMs": 1798676111720,
+      "elapsedMs": 3673
+    },
+    {
+      "number": "77428682",
+      "hash": "0xbd10e29c64133d5c013a83e3181110b3ee8206da32e85007dc31c32a0c78be4e",
+      "parentHash": "0xf48a5133a16dbd3457f98a8b5ef6c568ffe423efb65a4d3de15e15ec80446855",
+      "timestampSeconds": 1798676112,
+      "receivedWallMs": 1798676111932,
+      "elapsedMs": 3885
+    },
+    {
+      "number": "77428683",
+      "hash": "0x8cb1b28efcae25e1bf1c9f1c6e9e2be0c97a9e75448cb21569918e6b7a1fb315",
+      "parentHash": "0xbd10e29c64133d5c013a83e3181110b3ee8206da32e85007dc31c32a0c78be4e",
+      "timestampSeconds": 1798676112,
+      "receivedWallMs": 1798676112148,
+      "elapsedMs": 4101
+    },
+    {
+      "number": "77428684",
+      "hash": "0x586a8204c55d75c9850056442ad422a1e1879e3e768ca666167804f7b7bc1e51",
+      "parentHash": "0x8cb1b28efcae25e1bf1c9f1c6e9e2be0c97a9e75448cb21569918e6b7a1fb315",
+      "timestampSeconds": 1798676112,
+      "receivedWallMs": 1798676112319,
+      "elapsedMs": 4272
+    },
+    {
+      "number": "77428685",
+      "hash": "0x365ca70f37853ae4a51fac79705ee8d0c7dc274e2202380d1ad67f55087ac126",
+      "parentHash": "0x586a8204c55d75c9850056442ad422a1e1879e3e768ca666167804f7b7bc1e51",
+      "timestampSeconds": 1798676112,
+      "receivedWallMs": 1798676112533,
+      "elapsedMs": 4486
+    }
+  ],
+  "keys": [
+    {
+      "key": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "address": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "scopeFamily": "weth_registry",
+      "venue": "uniswap-v3",
+      "swapKind": "v3",
+      "swapTopic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+    },
+    {
+      "key": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+      "address": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+      "scopeFamily": "weth_registry",
+      "venue": "uniswap-v3",
+      "swapKind": "v3",
+      "swapTopic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+    },
+    {
+      "key": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "address": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "scopeFamily": "weth_registry",
+      "venue": "pancakeswap-v3",
+      "swapKind": "pancake",
+      "swapTopic": "0x19b47279256b2a23a1665c810c8d55a1758940ee09377d4f8d26497a3577dc83"
+    },
+    {
+      "key": "0xb775272e537cc670c65dc852908ad47015244eaf",
+      "address": "0xb775272e537cc670c65dc852908ad47015244eaf",
+      "scopeFamily": "weth_registry",
+      "venue": "pancakeswap-v3",
+      "swapKind": "pancake",
+      "swapTopic": "0x19b47279256b2a23a1665c810c8d55a1758940ee09377d4f8d26497a3577dc83"
+    },
+    {
+      "key": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+      "address": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+      "scopeFamily": "stable_registry",
+      "venue": "aero-new-cl",
+      "swapKind": "v3",
+      "swapTopic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+    },
+    {
+      "key": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+      "address": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+      "scopeFamily": "stable_registry",
+      "venue": "aero-new-cl",
+      "swapKind": "v3",
+      "swapTopic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+    },
+    {
+      "key": "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef",
+      "address": "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef",
+      "scopeFamily": "stable_registry",
+      "venue": "uniswap-v3",
+      "swapKind": "v3",
+      "swapTopic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+    },
+    {
+      "key": "0x7279c08a36333e12c3fc81747963264c100d66fb",
+      "address": "0x7279c08a36333e12c3fc81747963264c100d66fb",
+      "scopeFamily": "stable_registry",
+      "venue": "uniswap-v3",
+      "swapKind": "v3",
+      "swapTopic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+    },
+    {
+      "key": "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+      "address": "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+      "scopeFamily": "stable_registry",
+      "venue": "pancakeswap-v3",
+      "swapKind": "pancake",
+      "swapTopic": "0x19b47279256b2a23a1665c810c8d55a1758940ee09377d4f8d26497a3577dc83"
+    },
+    {
+      "key": "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a",
+      "address": "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a",
+      "scopeFamily": "stable_registry",
+      "venue": "pancakeswap-v3",
+      "swapKind": "pancake",
+      "swapTopic": "0x19b47279256b2a23a1665c810c8d55a1758940ee09377d4f8d26497a3577dc83"
+    },
+    {
+      "key": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+      "address": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+      "scopeFamily": "stable_registry",
+      "venue": "uniswap-v3",
+      "swapKind": "v3",
+      "swapTopic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+    },
+    {
+      "key": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+      "address": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+      "scopeFamily": "stable_registry",
+      "venue": "pancakeswap-v3",
+      "swapKind": "pancake",
+      "swapTopic": "0x19b47279256b2a23a1665c810c8d55a1758940ee09377d4f8d26497a3577dc83"
+    },
+    {
+      "key": "0xf634058dc94e6bf8e828e27621320c423bc8b18e",
+      "address": "0xf634058dc94e6bf8e828e27621320c423bc8b18e",
+      "scopeFamily": "aero_registry",
+      "venue": "aero-new-basic",
+      "swapKind": "basic",
+      "swapTopic": "0xb3e2773606abfd36b5bd91394b3a54d1398336c65005baf7bf7a05efeffaf75b"
+    },
+    {
+      "key": "0xb27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863",
+      "address": "0xb27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863",
+      "scopeFamily": "aero_registry",
+      "venue": "aero-new-cl",
+      "swapKind": "v3",
+      "swapTopic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+    },
+    {
+      "key": "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+      "address": "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+      "scopeFamily": "aero_registry",
+      "venue": "aero-new-cl",
+      "swapKind": "v3",
+      "swapTopic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+    },
+    {
+      "key": "0xd0acf293547457fb4fe9ee32ca93e89497626816",
+      "address": "0xd0acf293547457fb4fe9ee32ca93e89497626816",
+      "scopeFamily": "aero_registry",
+      "venue": "aero-new-cl",
+      "swapKind": "v3",
+      "swapTopic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+    },
+    {
+      "key": "0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431",
+      "address": "0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431",
+      "scopeFamily": "aero_registry",
+      "venue": "aero-new-basic",
+      "swapKind": "basic",
+      "swapTopic": "0xb3e2773606abfd36b5bd91394b3a54d1398336c65005baf7bf7a05efeffaf75b"
+    },
+    {
+      "key": "0xc04ba378e83ff61cdb542ee4da88e1241cc54e60",
+      "address": "0xc04ba378e83ff61cdb542ee4da88e1241cc54e60",
+      "scopeFamily": "aero_registry",
+      "venue": "aero-new-basic",
+      "swapKind": "basic",
+      "swapTopic": "0xb3e2773606abfd36b5bd91394b3a54d1398336c65005baf7bf7a05efeffaf75b"
+    },
+    {
+      "key": "0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3",
+      "address": "0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3",
+      "scopeFamily": "aero_registry",
+      "venue": "aero-new-cl",
+      "swapKind": "v3",
+      "swapTopic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+    },
+    {
+      "key": "0x8633de99c8905812921a1dc3c308715bb3dae2e1",
+      "address": "0x8633de99c8905812921a1dc3c308715bb3dae2e1",
+      "scopeFamily": "aero_registry",
+      "venue": "aero-new-cl",
+      "swapKind": "v3",
+      "swapTopic": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+    },
+    {
+      "key": "0xf97566d3f65c048c9fa568ac3346c7970fd8030e62eeb5c0bdf409fe17c7c511",
+      "address": "0x498581ff718922c3f8e6a244956af099b2652b2b",
+      "scopeFamily": "v4_registry",
+      "venue": "uniswap-v4",
+      "swapKind": "v4",
+      "swapTopic": "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f"
+    },
+    {
+      "key": "0x90333bb05c258fe0dddb2840ef66f1a05165aa7dac6815d24e807cc6ebd943a0",
+      "address": "0x498581ff718922c3f8e6a244956af099b2652b2b",
+      "scopeFamily": "v4_registry",
+      "venue": "uniswap-v4",
+      "swapKind": "v4",
+      "swapTopic": "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f"
+    },
+    {
+      "key": "0x4ca7dd5d68319a4b73b14d821d8ebd621c1c5cf6b2d40016d3e37240aa954fd2",
+      "address": "0x498581ff718922c3f8e6a244956af099b2652b2b",
+      "scopeFamily": "v4_registry",
+      "venue": "uniswap-v4",
+      "swapKind": "v4",
+      "swapTopic": "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f"
+    },
+    {
+      "key": "0x12d76c5c8ec8edffd3c143995b0aa43fe44a6d71eb9113796272909e54b8e078",
+      "address": "0x498581ff718922c3f8e6a244956af099b2652b2b",
+      "scopeFamily": "v4_registry",
+      "venue": "uniswap-v4",
+      "swapKind": "v4",
+      "swapTopic": "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f"
+    }
+  ],
+  "scopeAddresses": [
+    "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+    "0xd0b53d9277642d899df5c87a3966a349a798f224",
+    "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+    "0xb775272e537cc670c65dc852908ad47015244eaf",
+    "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+    "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+    "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef",
+    "0x7279c08a36333e12c3fc81747963264c100d66fb",
+    "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+    "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a",
+    "0x06959273e9a65433de71f5a452d529544e07ddd0",
+    "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+    "0xf634058dc94e6bf8e828e27621320c423bc8b18e",
+    "0xb27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863",
+    "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+    "0xd0acf293547457fb4fe9ee32ca93e89497626816",
+    "0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431",
+    "0xc04ba378e83ff61cdb542ee4da88e1241cc54e60",
+    "0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3",
+    "0x8633de99c8905812921a1dc3c308715bb3dae2e1",
+    "0x498581ff718922c3f8e6a244956af099b2652b2b"
+  ],
+  "requests": [
+    {
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": [],
+      "id": 1
+    },
+    {
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c4",
+        false
+      ],
+      "blockHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+      "id": 2
+    },
+    {
+      "role": "receipts",
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ],
+      "blockHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+      "id": 3
+    },
+    {
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c4",
+        false
+      ],
+      "blockHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+      "id": 4
+    },
+    {
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c5",
+        false
+      ],
+      "blockHash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+      "id": 5
+    },
+    {
+      "role": "receipts",
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ],
+      "blockHash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+      "id": 6
+    },
+    {
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c5",
+        false
+      ],
+      "blockHash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+      "id": 7
+    },
+    {
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c6",
+        false
+      ],
+      "blockHash": "0x1690c93326e43c9ca28b21585b565e17116d8fa3c7d52669a8c22f8d662d6bca",
+      "id": 8
+    },
+    {
+      "role": "receipts",
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0x1690c93326e43c9ca28b21585b565e17116d8fa3c7d52669a8c22f8d662d6bca"
+      ],
+      "blockHash": "0x1690c93326e43c9ca28b21585b565e17116d8fa3c7d52669a8c22f8d662d6bca",
+      "id": 9
+    },
+    {
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c6",
+        false
+      ],
+      "blockHash": "0x1690c93326e43c9ca28b21585b565e17116d8fa3c7d52669a8c22f8d662d6bca",
+      "id": 10
+    },
+    {
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c7",
+        false
+      ],
+      "blockHash": "0xb18aac5db08546097749bd62a0fc370895f7ca18ba093bd19a2209c9ceec2b4a",
+      "id": 11
+    },
+    {
+      "role": "receipts",
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0xb18aac5db08546097749bd62a0fc370895f7ca18ba093bd19a2209c9ceec2b4a"
+      ],
+      "blockHash": "0xb18aac5db08546097749bd62a0fc370895f7ca18ba093bd19a2209c9ceec2b4a",
+      "id": 12
+    },
+    {
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c7",
+        false
+      ],
+      "blockHash": "0xb18aac5db08546097749bd62a0fc370895f7ca18ba093bd19a2209c9ceec2b4a",
+      "id": 13
+    },
+    {
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c8",
+        false
+      ],
+      "blockHash": "0x018945956f4cefa0517f425367c755d626ece102274b8120021fe792aed21973",
+      "id": 14
+    },
+    {
+      "role": "receipts",
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0x018945956f4cefa0517f425367c755d626ece102274b8120021fe792aed21973"
+      ],
+      "blockHash": "0x018945956f4cefa0517f425367c755d626ece102274b8120021fe792aed21973",
+      "id": 15
+    },
+    {
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c8",
+        false
+      ],
+      "blockHash": "0x018945956f4cefa0517f425367c755d626ece102274b8120021fe792aed21973",
+      "id": 16
+    },
+    {
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c9",
+        false
+      ],
+      "blockHash": "0xf48a5133a16dbd3457f98a8b5ef6c568ffe423efb65a4d3de15e15ec80446855",
+      "id": 17
+    },
+    {
+      "role": "receipts",
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0xf48a5133a16dbd3457f98a8b5ef6c568ffe423efb65a4d3de15e15ec80446855"
+      ],
+      "blockHash": "0xf48a5133a16dbd3457f98a8b5ef6c568ffe423efb65a4d3de15e15ec80446855",
+      "id": 18
+    },
+    {
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c9",
+        false
+      ],
+      "blockHash": "0xf48a5133a16dbd3457f98a8b5ef6c568ffe423efb65a4d3de15e15ec80446855",
+      "id": 19
+    },
+    {
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77ca",
+        false
+      ],
+      "blockHash": "0xbd10e29c64133d5c013a83e3181110b3ee8206da32e85007dc31c32a0c78be4e",
+      "id": 20
+    },
+    {
+      "role": "receipts",
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0xbd10e29c64133d5c013a83e3181110b3ee8206da32e85007dc31c32a0c78be4e"
+      ],
+      "blockHash": "0xbd10e29c64133d5c013a83e3181110b3ee8206da32e85007dc31c32a0c78be4e",
+      "id": 21
+    },
+    {
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77ca",
+        false
+      ],
+      "blockHash": "0xbd10e29c64133d5c013a83e3181110b3ee8206da32e85007dc31c32a0c78be4e",
+      "id": 22
+    },
+    {
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77cb",
+        false
+      ],
+      "blockHash": "0x8cb1b28efcae25e1bf1c9f1c6e9e2be0c97a9e75448cb21569918e6b7a1fb315",
+      "id": 23
+    },
+    {
+      "role": "receipts",
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0x8cb1b28efcae25e1bf1c9f1c6e9e2be0c97a9e75448cb21569918e6b7a1fb315"
+      ],
+      "blockHash": "0x8cb1b28efcae25e1bf1c9f1c6e9e2be0c97a9e75448cb21569918e6b7a1fb315",
+      "id": 24
+    },
+    {
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77cb",
+        false
+      ],
+      "blockHash": "0x8cb1b28efcae25e1bf1c9f1c6e9e2be0c97a9e75448cb21569918e6b7a1fb315",
+      "id": 25
+    },
+    {
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77cc",
+        false
+      ],
+      "blockHash": "0x586a8204c55d75c9850056442ad422a1e1879e3e768ca666167804f7b7bc1e51",
+      "id": 26
+    },
+    {
+      "role": "receipts",
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0x586a8204c55d75c9850056442ad422a1e1879e3e768ca666167804f7b7bc1e51"
+      ],
+      "blockHash": "0x586a8204c55d75c9850056442ad422a1e1879e3e768ca666167804f7b7bc1e51",
+      "id": 27
+    },
+    {
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77cc",
+        false
+      ],
+      "blockHash": "0x586a8204c55d75c9850056442ad422a1e1879e3e768ca666167804f7b7bc1e51",
+      "id": 28
+    },
+    {
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77cd",
+        false
+      ],
+      "blockHash": "0x365ca70f37853ae4a51fac79705ee8d0c7dc274e2202380d1ad67f55087ac126",
+      "id": 29
+    },
+    {
+      "role": "receipts",
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0x365ca70f37853ae4a51fac79705ee8d0c7dc274e2202380d1ad67f55087ac126"
+      ],
+      "blockHash": "0x365ca70f37853ae4a51fac79705ee8d0c7dc274e2202380d1ad67f55087ac126",
+      "id": 30
+    },
+    {
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77cd",
+        false
+      ],
+      "blockHash": "0x365ca70f37853ae4a51fac79705ee8d0c7dc274e2202380d1ad67f55087ac126",
+      "id": 31
+    }
+  ],
+  "policy": "First ten archived WSS arrivals, contiguous frozen hashes; no profit selection. Verify provided header reconstruction, full receipt content trie root, bloom, receipt and log order, gas. The RPC transaction hash list is not verified against transaction trie; known address/PoolId registry was identified later, so only log pattern census, not historical venue identity/profit or whole-market recall. No independent prior scoped-log comparison.",
+  "wholeMarketCoverage": false,
+  "historicalPoolIdentityVerified": false,
+  "transactionBodyRootVerified": false,
+  "headerConsensusIndependentlyVerified": false,
+  "independentPriorScopedLogsMatched": false,
+  "transactionBoundaryStateVerified": false,
+  "fullStateVerified": false,
+  "providerCompletenessProven": false,
+  "exactQuoteAttempted": false,
+  "profitDetermined": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}
