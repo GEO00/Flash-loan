@@ -2241,3 +2241,43 @@ in the monitor total; mocks and local EVM do not prove live execution.
 The private dashboard preview was inspected with all four scope rows
 expanded at 325 px content width: no horizontal overflow or application
 console error observed. No positive net candidate and no live trading.
+
+## Actual address-qualified Aero token registry
+The [fixed historical lookup study](docs/AERO_TOKEN_REGISTRY_ACTUAL.md)
+completed 51/51 origins at Base block 77557033, with 36/36 reconciled
+lookup slots, prior exact runtime fingerprints for all three modern
+factories, four observed token precision getters, and matching before/after
+reconstructed header. New Aero and legacy Aero are separate token
+addresses with different code but each returned 18 decimals. Eight
+distinct nonzero factory addresses (7 new-Aero, 1 legacy control) and
+28 scoped zero responses are archived. These are not proof of pool code,
+membership, liquidity, depth, fee context or positive opportunity.
+Independent offline replay checked actual exact schedule, raw ABI,
+fingerprints and timing; no additional RPC. The historical dashboard
+preview showed 8/36, separate identities, all 36 slots grouped into
+14 visible expanded groups, no horizontal overflow at 325 px content
+width, no application-console error (extension-only metadata warning).
+
+[Separate source follow-up](docs/DEPTH_DISCOVERY_SOURCE_FOLLOWUP.md)
+pins current Aero source interfaces and the official indexer schema but
+not a confirmed current hosted endpoint. Hydrex factory/deployer static
+verifier witness reconstructs archive bytes from metadata/reciprocal
+immutables, not an independent compile or historical runtime check;
+13 prospective identity reads would be a distinct venue investigation.
+The staging statistics endpoint remains unsupported for this purpose.
+No quote, economic result, live trade or funds risked in this milestone.
+
+Final integrated verification: build/compile passed, 458 source/test
+syntax files and five runtime dependency boundaries. The first full
+monitor run exposed one genuine integration regression: exact raw-length
+overrides were added for small Aero archives, while the existing invariant
+reserves that exception solely for the earlier oversized shock archive.
+Removed the unnecessary overrides (digest pins and default 4 MiB cap
+unchanged); no test expectation was weakened. Both focused regression
+tests passed. Fresh full rerun: 1,075 monitor passed, 0 failures,
+4 optional source-preimage checks skipped (285.802 s); 69 local EVM,
+16 legacy characterization, 9 offline Python (4+4+1) passed:
+**1,169 distinct passing checks**. Targeted subsets and static review
+are not added to these totals. No deployed transaction or security
+clearance. Static Aero follow-up and Hydrex source witnesses remain
+prospective identity-only research, not live routes.

@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "static_public_verifier_source_and_reciprocal_immutable_binding_witness",
+  "chainId": "8453",
+  "referenceDateUtc": "2026-12-31",
+  "officialDeployment": {
+    "url": "https://hydrex.gitbook.io/home/resources/security-and-audits",
+    "reviewMethod": "Web source viewer returned official table; direct GET received HTTP 403, so official page byte hash unavailable.",
+    "factory": "0x36077D39cdC65E1e3FB65810430E5b2c4D5fA29E",
+    "poolDeployer": "0x1595A5D101d69D2a2bAB2976839cC8eeEb13Ab94"
+  },
+  "verifierClassificationReference": "https://docs.sourcify.dev/docs/exact-match-vs-match/",
+  "sdk": {
+    "repository": "https://github.com/hydrexfi/hydrex-sdk",
+    "revision": "d8f2f80127a367cc8995dbc14fc78818ed5249cb",
+    "files": [
+      {
+        "path": "src/utils/computePoolAddress.ts",
+        "gitBlobId": "8ae0715521a62e43bab64ca25df2113208f8c255",
+        "sha256": "dd5bb1bf2304b6b797175a3cd5b6ca57ad458ae81887508012676b97635d04a5",
+        "keccak256": "0x88b5e7dbf68bb87402ab25e5e5891eed924751a394e4c987afe58b259d302662",
+        "url": "https://github.com/hydrexfi/hydrex-sdk/blob/d8f2f80127a367cc8995dbc14fc78818ed5249cb/src/utils/computePoolAddress.ts",
+        "gitBlobFingerprintVerified": true
+      },
+      {
+        "path": "src/constants/addresses.ts",
+        "gitBlobId": "9b4b622bfc3b9bafadf3b5c1adb2ff7d12c37508",
+        "sha256": "766e06ad268a4c136fa07507415d1b45ff732d8eb728a30419cfad65ed776c5b",
+        "keccak256": "0xd7be1065b26a329d86e0fae874c17c07886d77e931e0001f6fd34d1e9a9f0a8f",
+        "url": "https://github.com/hydrexfi/hydrex-sdk/blob/d8f2f80127a367cc8995dbc14fc78818ed5249cb/src/constants/addresses.ts",
+        "gitBlobFingerprintVerified": true
+      },
+      {
+        "path": "src/constants/chainIds.ts",
+        "gitBlobId": "b7241b8c99c4b5468794b805e25f2c796ed981b0",
+        "sha256": "5d6cb6f1bab721e004d04a2af919775cc71ad56d882c64abdbae473cefe676f5",
+        "keccak256": "0x6bb235f88bbcea51f17df9f49effe98169ed5540cc5eb5668e009d0b812f6caa",
+        "url": "https://github.com/hydrexfi/hydrex-sdk/blob/d8f2f80127a367cc8995dbc14fc78818ed5249cb/src/constants/chainIds.ts",
+        "gitBlobFingerprintVerified": true
+      }
+    ],
+    "poolDeployer": "0x1595A5D101d69D2a2bAB2976839cC8eeEb13Ab94",
+    "poolInitCodeHash": "0xa18736c3ee97fe3c96c9428c0cc2a9116facec18e84f95f9da30543f8238a782"
+  },
+  "contracts": [
+    {
+      "role": "factory",
+      "address": "0x36077D39cdC65E1e3FB65810430E5b2c4D5fA29E",
+      "archive": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0x36077D39cdC65E1e3FB65810430E5b2c4D5fA29E?fields=abi,compilation,sources,runtimeBytecode",
+        "retrievedAt": "2026-12-31T09:21:04.871Z",
+        "responseBytes": 215619,
+        "responseSha256": "116510afa7a32f90ce3af4736cd9f2564987af1d751d666ec7dbb680180d4541"
+      },
+      "metadataArchive": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0x36077D39cdC65E1e3FB65810430E5b2c4D5fA29E?fields=metadata",
+        "retrievedAt": "2026-12-31T09:21:43.361Z",
+        "responseBytes": 34463,
+        "responseSha256": "cc6b781b35fc5dc4b8cf8ec72643127a5a2aaf7a9d34d15e49dc15b5c0dfd1dc"
+      },
+      "verification": {
+        "matchId": "39174972",
+        "creationMatch": "match",
+        "runtimeMatch": "match",
+        "verifiedAt": "2026-06-30T05:46:52Z",
+        "match": "match",
+        "chainId": "8453",
+        "address": "0x36077D39cdC65E1e3FB65810430E5b2c4D5fA29E"
+      },
+      "compilation": {
+        "language": "Solidity",
+        "compiler": "solc",
+        "compilerVersion": "0.8.20+commit.a1b79de6",
+        "fullyQualifiedName": "contracts/AlgebraFactory.sol:AlgebraFactory",
+        "optimizer": {
+          "runs": 1000000,
+          "enabled": true
+        },
+        "evmVersion": "paris",
+        "metadata": {
+          "bytecodeHash": "none"
+        }
+      },
+      "mainSource": {
+        "path": "contracts/AlgebraFactory.sol",
+        "sha256": "ee6d187a2e23ae4bd0f5dac5337226a95dcb66c533406544cc8c90dba9b4b06c",
+        "keccak256": "0xba34779d023224e25819f6f6c21a45906cc5d5a6cc2a1b6adbaa4fb28127ced4"
+      },
+      "sourceMetadataParity": {
+        "matched": 31,
+        "metadataEntries": 31,
+        "sortedDigestManifestSha256": "e82748e9a7607e5497bfb6fa937bac7ef349c278a27f2e57deff63ae5c06e6f9",
+        "method": "Sort source paths lexically; for each hash UTF-8 source content SHA-256 and Ethereum Keccak-256; assert Keccak equals metadata source entry; hash JSON.stringify(array of objects with keys path,sha256,keccak256) without whitespace."
+      },
+      "runtime": {
+        "archivedOnchainBytes": 10699,
+        "archivedOnchainSha256": "b974b6292db06d29efc3aa3a9c453ca69c499e91daacf740c1a2986f37e7f05f",
+        "archivedOnchainKeccak256": "0x6f54720c3eb4326e8cf846308b98ab0c0d070a441ca11ba8cd00be0256af7084",
+        "archiveRecompiledBytes": 10699,
+        "archiveRecompiledSha256": "03f54080cdfaca3cb980f8f1570f74e4c73ca5f8622674a389ae914fd8f5347e",
+        "archiveRecompiledKeccak256": "0xbc8eb0621e75bcef46e510bcf3bab658ffa7bbff235e7f98b20aac9017b17642",
+        "immutableTransformations": [
+          {
+            "id": "3218",
+            "offsetBytes": 1133,
+            "lengthBytes": 32,
+            "originalWord": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "replacementWord": "0x0000000000000000000000001595a5d101d69d2a2bab2976839cc8eeeb13ab94"
+          },
+          {
+            "id": "3218",
+            "offsetBytes": 1951,
+            "lengthBytes": 32,
+            "originalWord": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "replacementWord": "0x0000000000000000000000001595a5d101d69d2a2bab2976839cc8eeeb13ab94"
+          },
+          {
+            "id": "3218",
+            "offsetBytes": 3859,
+            "lengthBytes": 32,
+            "originalWord": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "replacementWord": "0x0000000000000000000000001595a5d101d69d2a2bab2976839cc8eeeb13ab94"
+          },
+          {
+            "id": "3218",
+            "offsetBytes": 6118,
+            "lengthBytes": 32,
+            "originalWord": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "replacementWord": "0x0000000000000000000000001595a5d101d69d2a2bab2976839cc8eeeb13ab94"
+          }
+        ],
+        "transformedArchiveRecompiledEqualsArchiveOnchainByteForByte": true,
+        "auxdataTransformations": 0
+      },
+      "selectedAbi": {
+        "constructorInputTypes": [
+          "address"
+        ],
+        "views": {
+          "POOL_INIT_CODE_HASH()": {
+            "selector": "0xdc6fd8ab",
+            "outputs": [
+              "bytes32"
+            ]
+          },
+          "computeCustomPoolAddress(address,address,address)": {
+            "selector": "0x1ba89df4",
+            "outputs": [
+              "address"
+            ]
+          },
+          "computePoolAddress(address,address)": {
+            "selector": "0xd8ed2241",
+            "outputs": [
+              "address"
+            ]
+          },
+          "customPoolByPair(address,address,address)": {
+            "selector": "0x23da36cc",
+            "outputs": [
+              "address"
+            ]
+          },
+          "poolByPair(address,address)": {
+            "selector": "0xd9a641e1",
+            "outputs": [
+              "address"
+            ]
+          },
+          "poolDeployer()": {
+            "selector": "0x3119049a",
+            "outputs": [
+              "address"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "role": "deployer",
+      "address": "0x1595A5D101d69D2a2bAB2976839cC8eeEb13Ab94",
+      "archive": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0x1595A5D101d69D2a2bAB2976839cC8eeEb13Ab94?fields=abi,compilation,sources,runtimeBytecode",
+        "retrievedAt": "2026-12-31T09:21:05.481Z",
+        "responseBytes": 289711,
+        "responseSha256": "c62672395becb3b7c901b386823d7c5a273caa75bab7767a59ee76cc81a9d50d"
+      },
+      "metadataArchive": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0x1595A5D101d69D2a2bAB2976839cC8eeEb13Ab94?fields=metadata",
+        "retrievedAt": "2026-12-31T09:21:43.278Z",
+        "responseBytes": 13884,
+        "responseSha256": "028eae415d4fb453e49f47de7c44ebf5a4045aeadd7bd77ec89f1e39079867ea"
+      },
+      "verification": {
+        "matchId": "36316543",
+        "creationMatch": "match",
+        "runtimeMatch": "match",
+        "verifiedAt": "2026-06-25T19:58:09Z",
+        "match": "match",
+        "chainId": "8453",
+        "address": "0x1595A5D101d69D2a2bAB2976839cC8eeEb13Ab94"
+      },
+      "compilation": {
+        "language": "Solidity",
+        "compiler": "solc",
+        "compilerVersion": "0.8.20+commit.a1b79de6",
+        "fullyQualifiedName": "contracts/AlgebraPoolDeployer.sol:AlgebraPoolDeployer",
+        "optimizer": {
+          "runs": 0,
+          "enabled": true
+        },
+        "evmVersion": "paris",
+        "metadata": {
+          "bytecodeHash": "none"
+        }
+      },
+      "mainSource": {
+        "path": "contracts/AlgebraPoolDeployer.sol",
+        "sha256": "952d1d7e200a96cd0bec4a98e6f83508bf12bf2e4ccabb6b68438b7363b4ef55",
+        "keccak256": "0x0338a28b61c503d079fd851fe0328f891ad4eedbf9165d673e95dea06adecb63"
+      },
+      "sourceMetadataParity": {
+        "matched": 38,
+        "metadataEntries": 38,
+        "sortedDigestManifestSha256": "b32829302f1281222ebd698a9f436b98aad79a602d2f82641ff21ac73c8752c0",
+        "method": "Sort source paths lexically; for each hash UTF-8 source content SHA-256 and Ethereum Keccak-256; assert Keccak equals metadata source entry; hash JSON.stringify(array of objects with keys path,sha256,keccak256) without whitespace."
+      },
+      "runtime": {
+        "archivedOnchainBytes": 24137,
+        "archivedOnchainSha256": "697b2dbcec0789daf5a824ac118a422581002d0b9260504344526bcb0315793a",
+        "archivedOnchainKeccak256": "0x9f665cc715ae27ee5b54fb1801a9fa70b6ee209da364dd9caa155d4b63ee4331",
+        "archiveRecompiledBytes": 24137,
+        "archiveRecompiledSha256": "10febd1c2c09550cc69a40b585700925ce73545823cbbd5c36fc0d196e8d1cdf",
+        "archiveRecompiledKeccak256": "0x80730dca85bbd0432378a89e4317a9cf954538a69e1b6e16dfad180a569980b5",
+        "immutableTransformations": [
+          {
+            "id": "2152",
+            "offsetBytes": 276,
+            "lengthBytes": 32,
+            "originalWord": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "replacementWord": "0x00000000000000000000000036077d39cdc65e1e3fb65810430e5b2c4d5fa29e"
+          },
+          {
+            "id": "2152",
+            "offsetBytes": 332,
+            "lengthBytes": 32,
+            "originalWord": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "replacementWord": "0x00000000000000000000000036077d39cdc65e1e3fb65810430e5b2c4d5fa29e"
+          }
+        ],
+        "transformedArchiveRecompiledEqualsArchiveOnchainByteForByte": true,
+        "auxdataTransformations": 0
+      },
+      "selectedAbi": {
+        "constructorInputTypes": [
+          "address"
+        ],
+        "views": {
+          "getDeployParameters()": {
+            "selector": "0x04889e26",
+            "outputs": [
+              "address",
+              "address",
+              "address",
+              "address"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "interpretation": {
+    "factory": "Main source public immutable poolDeployer assigned by constructor; no-tier default poolByPair mapping writes both token orders during creation. CREATE2 default prediction uses main deployer and sorted standard ABI-encoded address pair salt; custom namespace uses an additional deployer address and is excluded.",
+    "deployer": "Private immutable factory assigned by constructor, and deployed pool creation requires that caller. getDeployParameters reports transient deployment parameters, not a stable factory getter. Reciprocal immutable address words inspected and archive byte parity reproduced.",
+    "scope": "Source/verification archive only. No Base RPC, historical chain code parity, pool lookup, stats/quote, trade, or execution. Match is not exact_match and archival recompiled bytes were not independently compiled. Metadata source hash agreement does not constitute an audit. A predicted address does not establish deployed/registered pool. Runtime byte parity must be separately checked at the pinned block; source evidence alone cannot admit a market."
+  }
+}

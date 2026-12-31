@@ -361,3 +361,16 @@ A later [fixed historical V4 event census](docs/V4_EVENT_CENSUS_ACTUAL.md)
 reconciled 100 ten-block ranges and returned one classified Swap across
 four fixed keys. The event is caller accounting, not a verified fill
 or profit signal; no quote or follow-up receipt was acquired.
+
+### Address-qualified market discovery (historical research only)
+
+The next selected Aero research scope is the
+[fixed new/legacy token registry census](docs/AERO_TOKEN_REGISTRY_SCOPE.md)
+and [independent source follow-up](docs/DEPTH_DISCOVERY_SOURCE_FOLLOWUP.md).
+The two token addresses are never merged by symbol, even though migration
+exists. Historical registration responses do not establish a pool's
+liquidity, effective fee, swap behavior, executable quote or profit.
+The narrow acquisition runner is not reachable from scan, watch, server
+or candidate/execution entry points. Source-qualified Hydrex factory and
+deployer identities remain a separate prospective venue; the documented
+staging stats endpoint has not been assumed to be a free production API.

@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Static source identity witness for all eight actual historical factory-returned addresses; prospective 68-read identity study only",
+  "historicalAnchor": {
+    "chainId": 8453,
+    "blockNumber": "77557033",
+    "blockHash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+  },
+  "actualRegistryJournal": {
+    "file": "base-2026-12-31-aero-token-registry-journal.jsonl.gz",
+    "gzipSHA256": "440aa11e7da8b7f0bf57831d16bdb5eb80896c4609633c425624cffaedeb3d1d",
+    "rawSHA256": "8a1d2bb956cf1d892b17b7504c2416e0cfc718a524046764c61b89a36af7a0e2"
+  },
+  "staticWitness": {
+    "basicStableFactory": {
+      "address": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "verifierContract": "V3/src/factories/StablePoolFactory.sol:StablePoolFactory",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": null,
+      "verifierRuntimeBytes": 11002,
+      "verifierRuntimeSHA256": "2eac0b98f1300bd06c61790ddf0dd5cb9983efb3bcfa4012d6e94954a4d68f1a",
+      "verifierTransformationCount": 5,
+      "actualJournal": "base-2026-12-31-aero-token-registry-journal.jsonl.gz",
+      "actualJournalId": 3,
+      "actualBlockHash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e",
+      "actualRuntimeSHA256": "2eac0b98f1300bd06c61790ddf0dd5cb9983efb3bcfa4012d6e94954a4d68f1a",
+      "actualRuntimeBytes": 11002,
+      "runtimeSHA256Parity": true,
+      "archivedRuntimeBytesComparedDirectly": true,
+      "sourceCompilationIndependent": false,
+      "immutableOffsetsCompared": [
+        {
+          "offset": 1115,
+          "value": "0x0000000000000000000000007b2a2c12dc5ea2a31455952a05031c3e4bb28f3e"
+        },
+        {
+          "offset": 1344,
+          "value": "0x000000000000000000000000f525988f88b7d8b64631d86070fec5bfdc50c174"
+        },
+        {
+          "offset": 7816,
+          "value": "0x000000000000000000000000f525988f88b7d8b64631d86070fec5bfdc50c174"
+        },
+        {
+          "offset": 8254,
+          "value": "0x0000000000000000000000007b2a2c12dc5ea2a31455952a05031c3e4bb28f3e"
+        }
+      ],
+      "implementationPointerEvidence": {
+        "verifierImmutableId": "46",
+        "verifierDeclaredValue": "0x000000000000000000000000f525988f88b7d8b64631d86070fec5bfdc50c174",
+        "actualArchivedRuntimeOffsets": [
+          1344,
+          7816
+        ],
+        "matchesBothObservedWords": true,
+        "expectedImplementationAddress": "0xf525988f88b7d8b64631d86070fec5bfdc50c174",
+        "sameBlockGetterObserved": false
+      }
+    },
+    "basicVolatileFactory": {
+      "address": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0x8e6a9fcd1d638cc760ffba397605fe3355de76d2?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "verifierContract": "V3/src/factories/VolatilePoolFactory.sol:VolatilePoolFactory",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": "match",
+      "verifierRuntimeBytes": 11002,
+      "verifierRuntimeSHA256": "9b51923b1a3d0854177d2aec17ce34d443abf46831b5331ffc5f428204bd7dad",
+      "verifierTransformationCount": 5,
+      "actualJournal": "base-2026-12-31-aero-token-registry-journal.jsonl.gz",
+      "actualJournalId": 4,
+      "actualBlockHash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e",
+      "actualRuntimeSHA256": "9b51923b1a3d0854177d2aec17ce34d443abf46831b5331ffc5f428204bd7dad",
+      "actualRuntimeBytes": 11002,
+      "runtimeSHA256Parity": true,
+      "archivedRuntimeBytesComparedDirectly": true,
+      "sourceCompilationIndependent": false,
+      "immutableOffsetsCompared": [
+        {
+          "offset": 1115,
+          "value": "0x0000000000000000000000007b2a2c12dc5ea2a31455952a05031c3e4bb28f3e"
+        },
+        {
+          "offset": 1344,
+          "value": "0x0000000000000000000000000526cf035c1156b5c598b0d3c2445e38af2e8bde"
+        },
+        {
+          "offset": 7816,
+          "value": "0x0000000000000000000000000526cf035c1156b5c598b0d3c2445e38af2e8bde"
+        },
+        {
+          "offset": 8254,
+          "value": "0x0000000000000000000000007b2a2c12dc5ea2a31455952a05031c3e4bb28f3e"
+        }
+      ],
+      "implementationPointerEvidence": {
+        "verifierImmutableId": "46",
+        "verifierDeclaredValue": "0x0000000000000000000000000526cf035c1156b5c598b0d3c2445e38af2e8bde",
+        "actualArchivedRuntimeOffsets": [
+          1344,
+          7816
+        ],
+        "matchesBothObservedWords": true,
+        "expectedImplementationAddress": "0x0526cf035c1156b5c598b0d3c2445e38af2e8bde",
+        "sameBlockGetterObserved": false
+      }
+    },
+    "clFactory": {
+      "address": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0x9cb220581b91b0c83223012fe69688b92ad07a76?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "verifierContract": "contracts/core/CLFactory.sol:CLFactory",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": "match",
+      "verifierRuntimeBytes": 9547,
+      "verifierRuntimeSHA256": "900dd0737867952f7a419bf2ce1f03f9d91399c8dfe14302714c2013ee18ff98",
+      "verifierTransformationCount": 9,
+      "actualJournal": "base-2026-12-31-aero-token-registry-journal.jsonl.gz",
+      "actualJournalId": 5,
+      "actualBlockHash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e",
+      "actualRuntimeSHA256": "900dd0737867952f7a419bf2ce1f03f9d91399c8dfe14302714c2013ee18ff98",
+      "actualRuntimeBytes": 9547,
+      "runtimeSHA256Parity": true,
+      "archivedRuntimeBytesComparedDirectly": true,
+      "sourceCompilationIndependent": false,
+      "immutableOffsetsCompared": [
+        {
+          "offset": 2061,
+          "value": "0x0000000000000000000000001642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8"
+        },
+        {
+          "offset": 2187,
+          "value": "0x0000000000000000000000007b2a2c12dc5ea2a31455952a05031c3e4bb28f3e"
+        },
+        {
+          "offset": 2712,
+          "value": "0x0000000000000000000000007b2a2c12dc5ea2a31455952a05031c3e4bb28f3e"
+        },
+        {
+          "offset": 2951,
+          "value": "0x0000000000000000000000007b2a2c12dc5ea2a31455952a05031c3e4bb28f3e"
+        },
+        {
+          "offset": 3098,
+          "value": "0x0000000000000000000000007b2a2c12dc5ea2a31455952a05031c3e4bb28f3e"
+        },
+        {
+          "offset": 3405,
+          "value": "0x0000000000000000000000007b2a2c12dc5ea2a31455952a05031c3e4bb28f3e"
+        },
+        {
+          "offset": 4285,
+          "value": "0x0000000000000000000000004857db576ee0e45f10525ec59527bfd10beec60b"
+        },
+        {
+          "offset": 5947,
+          "value": "0x0000000000000000000000001642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8"
+        }
+      ],
+      "implementationPointerEvidence": {
+        "verifierImmutableId": "22",
+        "verifierDeclaredValue": "0x0000000000000000000000001642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+        "actualArchivedRuntimeOffsets": [
+          2061,
+          5947
+        ],
+        "matchesBothObservedWords": true,
+        "expectedImplementationAddress": "0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+        "sameBlockGetterObserved": false
+      }
+    },
+    "newAeroToken": {
+      "address": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "verifierContract": "V3/src/token/Token.sol:Token",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": "match",
+      "verifierRuntimeBytes": 3513,
+      "verifierRuntimeSHA256": "2ed9911b8a3578e225118bb3ee48db5e27d9ce05bd0968d30bdb9ec750dfe347",
+      "verifierTransformationCount": 11,
+      "actualJournal": "base-2026-12-31-aero-token-registry-journal.jsonl.gz",
+      "actualJournalId": 6,
+      "actualBlockHash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e",
+      "actualRuntimeSHA256": "2ed9911b8a3578e225118bb3ee48db5e27d9ce05bd0968d30bdb9ec750dfe347",
+      "actualRuntimeBytes": 3513,
+      "runtimeSHA256Parity": true,
+      "archivedRuntimeBytesComparedDirectly": true,
+      "sourceCompilationIndependent": false,
+      "selectedSourceSHA256": {
+        "V3/src/token/Token.sol": "e9c7276fc6d18d27ad138744fa930315b93d4ee2525835c35b38899b4c83a16d"
+      },
+      "immutableOffsetsCompared": [
+        {
+          "offset": 403,
+          "value": "0x000000000000000000000000bf7977e1521e9a3032bf7243ee4712f311f13915"
+        },
+        {
+          "offset": 598,
+          "value": "0x00000000000000000000000022a2f7340a3fb4c7c389d91ee954766b12476721"
+        },
+        {
+          "offset": 637,
+          "value": "0x0000000000000000000000006dae95fe833f190640db1176f8c8a2e50c6a66c0"
+        },
+        {
+          "offset": 799,
+          "value": "0x00000000000000000000000059268a34ba897e82368fee39839ffc661d4f9c97"
+        },
+        {
+          "offset": 1156,
+          "value": "0xbf01fc4e5f7eb1f2eee29681cd6d2cda1045d51fd80c223d1eaea49e08734bf9"
+        },
+        {
+          "offset": 1339,
+          "value": "0x00000000000000000000000059268a34ba897e82368fee39839ffc661d4f9c97"
+        },
+        {
+          "offset": 1464,
+          "value": "0x000000000000000000000000bf7977e1521e9a3032bf7243ee4712f311f13915"
+        },
+        {
+          "offset": 1696,
+          "value": "0xbf01fc4e5f7eb1f2eee29681cd6d2cda1045d51fd80c223d1eaea49e08734bf9"
+        },
+        {
+          "offset": 2411,
+          "value": "0x00000000000000000000000022a2f7340a3fb4c7c389d91ee954766b12476721"
+        },
+        {
+          "offset": 2496,
+          "value": "0x0000000000000000000000006dae95fe833f190640db1176f8c8a2e50c6a66c0"
+        }
+      ]
+    },
+    "basicStableImpl": {
+      "address": "0xf525988f88b7d8b64631d86070fec5bfdc50c174",
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0xf525988f88b7d8b64631d86070fec5bfdc50c174?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "verifierContract": "V3/src/pools/StablePool.sol:StablePool",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": "match",
+      "verifierRuntimeBytes": 21479,
+      "verifierRuntimeSHA256": "b6bba28a50d5c2829689dbaef3108068fb8c9516fd320bc785cb0e02d0f5e37c",
+      "verifierTransformationCount": 2,
+      "actualJournal": "base-2026-12-31-aero-basic-identity-stage-b-journal.jsonl.gz",
+      "actualJournalId": 22,
+      "actualBlockHash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+      "actualRuntimeSHA256": "b6bba28a50d5c2829689dbaef3108068fb8c9516fd320bc785cb0e02d0f5e37c",
+      "actualRuntimeBytes": 21479,
+      "runtimeSHA256Parity": true,
+      "archivedRuntimeBytesComparedDirectly": false,
+      "sourceCompilationIndependent": false,
+      "selectedSourceSHA256": {
+        "V3/src/pools/StablePool.sol": "4daf50a9aa867e69aa3b25e369ad266716f1b409f87409fb1c804f5edd0e4fd3",
+        "V3/src/interfaces/pools/IPool.sol": "33cb812030a3ecc6849e2241c3ad874f82268dabce67fd768fc03f9d32f0aa38"
+      }
+    },
+    "basicVolatileImpl": {
+      "address": "0x0526cf035c1156b5c598b0d3c2445e38af2e8bde",
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0x0526cf035c1156b5c598b0d3c2445e38af2e8bde?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "verifierContract": "V3/src/pools/VolatilePool.sol:VolatilePool",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": "match",
+      "verifierRuntimeBytes": 20148,
+      "verifierRuntimeSHA256": "fcf9af68da796223efd06dd4c49a13515b7637a18d51ac81dd9e960c209d3e43",
+      "verifierTransformationCount": 2,
+      "actualJournal": "base-2026-12-31-aero-basic-identity-stage-b-journal.jsonl.gz",
+      "actualJournalId": 35,
+      "actualBlockHash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+      "actualRuntimeSHA256": "fcf9af68da796223efd06dd4c49a13515b7637a18d51ac81dd9e960c209d3e43",
+      "actualRuntimeBytes": 20148,
+      "runtimeSHA256Parity": true,
+      "archivedRuntimeBytesComparedDirectly": false,
+      "sourceCompilationIndependent": false,
+      "selectedSourceSHA256": {
+        "V3/src/pools/VolatilePool.sol": "0761cc6ee745de1b5b155bfd364c52ce7889ed8293af25645fc8df893fd91467",
+        "V3/src/interfaces/pools/IPool.sol": "33cb812030a3ecc6849e2241c3ad874f82268dabce67fd768fc03f9d32f0aa38"
+      }
+    },
+    "clImpl": {
+      "address": "0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "verifierContract": "contracts/core/CLPool.sol:CLPool",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": "match",
+      "verifierRuntimeBytes": 24315,
+      "verifierRuntimeSHA256": "428a094db337bf5b8ce4bc30dcad2e60e440cb832e69af79d652301cc561cced",
+      "verifierTransformationCount": 17,
+      "actualJournal": "base-2026-12-31-aero-new-cl-qualification-journal.jsonl.gz",
+      "actualJournalId": 6,
+      "actualBlockHash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+      "actualRuntimeSHA256": "428a094db337bf5b8ce4bc30dcad2e60e440cb832e69af79d652301cc561cced",
+      "actualRuntimeBytes": 24315,
+      "runtimeSHA256Parity": true,
+      "archivedRuntimeBytesComparedDirectly": false,
+      "sourceCompilationIndependent": false,
+      "selectedSourceSHA256": {
+        "contracts/core/interfaces/pool/ICLPoolConstants.sol": "a1b2f989fbe4f90384a4689ef094cfcd9970e71a94e54a6883ced231674746b7"
+      }
+    }
+  },
+  "poolStaticAvailability": [
+    {
+      "journalId": 16,
+      "pair": "new AERO/USDC",
+      "factoryRole": "basicVolatileFactory",
+      "expectedImplementationRole": "basicVolatileImpl",
+      "factoryReturnedAddress": "0xf634058dc94e6bf8e828e27621320c423bc8b18e",
+      "tickSpacing": null,
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0xf634058dc94e6bf8e828e27621320c423bc8b18e?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "httpStatus": 404,
+      "staticSourceRecordAvailable": false,
+      "chainCodeOrProxyVerified": false
+    },
+    {
+      "journalId": 17,
+      "pair": "new AERO/USDC",
+      "factoryRole": "clFactory",
+      "expectedImplementationRole": "clImpl",
+      "factoryReturnedAddress": "0xb27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863",
+      "tickSpacing": 1,
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0xb27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "httpStatus": 404,
+      "staticSourceRecordAvailable": false,
+      "chainCodeOrProxyVerified": false
+    },
+    {
+      "journalId": 20,
+      "pair": "new AERO/USDC",
+      "factoryRole": "clFactory",
+      "expectedImplementationRole": "clImpl",
+      "factoryReturnedAddress": "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+      "tickSpacing": 100,
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0x422df9aa896e883c9cdcbad309c0785b7364a1cf?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "httpStatus": 404,
+      "staticSourceRecordAvailable": false,
+      "chainCodeOrProxyVerified": false
+    },
+    {
+      "journalId": 22,
+      "pair": "new AERO/USDC",
+      "factoryRole": "clFactory",
+      "expectedImplementationRole": "clImpl",
+      "factoryReturnedAddress": "0xd0acf293547457fb4fe9ee32ca93e89497626816",
+      "tickSpacing": 200,
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0xd0acf293547457fb4fe9ee32ca93e89497626816?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "httpStatus": 404,
+      "staticSourceRecordAvailable": false,
+      "chainCodeOrProxyVerified": false
+    },
+    {
+      "journalId": 24,
+      "pair": "new AERO/WETH",
+      "factoryRole": "basicStableFactory",
+      "expectedImplementationRole": "basicStableImpl",
+      "factoryReturnedAddress": "0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431",
+      "tickSpacing": null,
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "httpStatus": 404,
+      "staticSourceRecordAvailable": false,
+      "chainCodeOrProxyVerified": false
+    },
+    {
+      "journalId": 25,
+      "pair": "new AERO/WETH",
+      "factoryRole": "basicVolatileFactory",
+      "expectedImplementationRole": "basicVolatileImpl",
+      "factoryReturnedAddress": "0xc04ba378e83ff61cdb542ee4da88e1241cc54e60",
+      "tickSpacing": null,
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0xc04ba378e83ff61cdb542ee4da88e1241cc54e60?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "httpStatus": 404,
+      "staticSourceRecordAvailable": false,
+      "chainCodeOrProxyVerified": false
+    },
+    {
+      "journalId": 31,
+      "pair": "new AERO/WETH",
+      "factoryRole": "clFactory",
+      "expectedImplementationRole": "clImpl",
+      "factoryReturnedAddress": "0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3",
+      "tickSpacing": 200,
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "httpStatus": 404,
+      "staticSourceRecordAvailable": false,
+      "chainCodeOrProxyVerified": false
+    },
+    {
+      "journalId": 35,
+      "pair": "legacy AERO/USDC",
+      "factoryRole": "clFactory",
+      "expectedImplementationRole": "clImpl",
+      "factoryReturnedAddress": "0x8633de99c8905812921a1dc3c308715bb3dae2e1",
+      "tickSpacing": 1,
+      "verifierStaticSourceUrl": "https://sourcify.dev/server/v2/contract/8453/0x8633de99c8905812921a1dc3c308715bb3dae2e1?fields=compilation,abi,runtimeBytecode,sources,metadata",
+      "httpStatus": 404,
+      "staticSourceRecordAvailable": false,
+      "chainCodeOrProxyVerified": false
+    }
+  ],
+  "officialSources": {
+    "V3/src/token/Token.sol": {
+      "url": "https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/token/Token.sol",
+      "officialSourceSHA256": "e9c7276fc6d18d27ad138744fa930315b93d4ee2525835c35b38899b4c83a16d",
+      "equalsVerifierSelectedSourceSHA256": true
+    },
+    "V3/src/pools/StablePool.sol": {
+      "url": "https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/pools/StablePool.sol",
+      "officialSourceSHA256": "4daf50a9aa867e69aa3b25e369ad266716f1b409f87409fb1c804f5edd0e4fd3",
+      "equalsVerifierSelectedSourceSHA256": true
+    },
+    "V3/src/pools/VolatilePool.sol": {
+      "url": "https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/pools/VolatilePool.sol",
+      "officialSourceSHA256": "0761cc6ee745de1b5b155bfd364c52ce7889ed8293af25645fc8df893fd91467",
+      "equalsVerifierSelectedSourceSHA256": true
+    },
+    "V3/src/interfaces/pools/IPool.sol": {
+      "url": "https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/pools/IPool.sol",
+      "officialSourceSHA256": "33cb812030a3ecc6849e2241c3ad874f82268dabce67fd768fc03f9d32f0aa38",
+      "equalsVerifierSelectedSourceSHA256": true
+    },
+    "V3/src/factories/PoolFactory.sol": {
+      "url": "https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/factories/PoolFactory.sol",
+      "officialSourceSHA256": "54e5d4db3e97761bd79d9954e6697a17460adfc220d30c9c90e2ae903b51693d",
+      "equalsVerifierSelectedSourceSHA256": null
+    },
+    "deployment-addresses/root-base.json": {
+      "url": "https://github.com/dromos-labs/metadex-public/blob/2ce1816b20948c26a2eec52419c9eccac3857136/deployment-addresses/root-base.json",
+      "officialSourceSHA256": "52479d88310f0cb1adf935786e90ec8d7add31e89cd8635cd9e0f307a1fc74b7",
+      "githubBlobSHA1": "70b4ce598b33312286d320812cea9bf96e6f2faa"
+    },
+    "contracts/core/CLFactory.sol": {
+      "url": "https://github.com/dromos-labs/metadex-slipstream-public/blob/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/CLFactory.sol",
+      "officialSourceSHA256": "184653b17798799b229e949bb5cd4a5359a50e92d97eaa1db07113cb59fd35d3",
+      "equalsVerifierSelectedSourceSHA256": null
+    },
+    "contracts/core/interfaces/ICLFactory.sol": {
+      "url": "https://github.com/dromos-labs/metadex-slipstream-public/blob/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/interfaces/ICLFactory.sol",
+      "officialSourceSHA256": "cbd1e42a6f8dd72618694573fb4a1dd95e58017723a3175af88b63a554a00114",
+      "equalsVerifierSelectedSourceSHA256": null
+    },
+    "contracts/core/interfaces/pool/ICLPoolConstants.sol": {
+      "url": "https://github.com/dromos-labs/metadex-slipstream-public/blob/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/interfaces/pool/ICLPoolConstants.sol",
+      "officialSourceSHA256": "a1b2f989fbe4f90384a4689ef094cfcd9970e71a94e54a6883ced231674746b7",
+      "equalsVerifierSelectedSourceSHA256": true
+    }
+  },
+  "abi": {
+    "bothBasicAndClPools": {
+      "token0()": [
+        "0x0dfe1681",
+        "address"
+      ],
+      "token1()": [
+        "0xd21220a7",
+        "address"
+      ],
+      "factory()": [
+        "0xc45a0155",
+        "address"
+      ],
+      "POOL_TYPE()": [
+        "0x648da859",
+        "bytes32"
+      ]
+    },
+    "basicOnly": {
+      "stable()": [
+        "0x22be3de1",
+        "ABSENT in both actual implementation verifier ABIs; do not send"
+      ],
+      "basicPoolTypeExpected": [
+        "V2_STABLE",
+        "V2_VOLATILE"
+      ]
+    },
+    "clOnly": {
+      "tickSpacing()": [
+        "0xd0c93a7c",
+        "int24"
+      ]
+    },
+    "bothFactories": {
+      "isPool(address)": [
+        "0x5b16ebb7",
+        "bool"
+      ]
+    },
+    "basicFactories": {
+      "getPool(address,address)": [
+        "0x531aa03e",
+        "address"
+      ],
+      "implementation()": [
+        "0x5c60da1b",
+        "address"
+      ]
+    },
+    "clFactory": {
+      "getPool(address,address,int24)": [
+        "0x28af8d0b",
+        "address"
+      ],
+      "poolImplementation()": [
+        "0xcefa7799",
+        "address"
+      ],
+      "defaultSwapHook()": [
+        "0xbc61849d",
+        "address"
+      ],
+      "poolSwapHook(address)": [
+        "0xa30e8371",
+        "address"
+      ],
+      "getPoolSwapHook(address)": [
+        "0xd8f75299",
+        "address"
+      ]
+    }
+  },
+  "prospective68ReadScope": {
+    "maxOriginReads": 68,
+    "fixedTargets": "three implementation addresses, three factory addresses, all eight returned addresses; no unknown targets",
+    "order": [
+      "chain ID (1)",
+      "pre-header (1)",
+      "implementation code (3)",
+      "pool code (8)",
+      "factory implementation getter (3)",
+      "CL factory default hook pointer (1)",
+      "remaining identity getters per fixed row in journal order (50)",
+      "post-header (1)"
+    ],
+    "expectedCloneRuntime": "0x363d3d373d3d3d363d73 + expected lowercase implementation address without 0x + 5af43d82803e903d91602b57fd5bf3",
+    "basicEachAfterCode": [
+      "factory.isPool(address)",
+      "pool.factory()",
+      "pool.token0()",
+      "pool.token1()",
+      "pool.POOL_TYPE()"
+    ],
+    "clEachAfterCode": [
+      "factory.isPool(address)",
+      "pool.factory()",
+      "pool.token0()",
+      "pool.token1()",
+      "pool.tickSpacing()",
+      "factory.poolSwapHook(address)",
+      "factory.getPoolSwapHook(address)"
+    ],
+    "verify": "Replay existing source-bound 51-read archive incl three factory runtime bytes and all exact mappings at same canonical block. Check exact implementation runtime and all eight clone runtime forms before membership/pool getters. Compare factory immutable getter expected address and sorted tokens. Check raw arrow zero means default resolved pointer; unknown pointer never queried. No activity, depth or pricing stage. Stop on mismatch/failure; keep raw observations and withhold reconciled results absent terminal reconstructed header. Same historical observation only."
+  },
+  "limitations": [
+    "All eight 404 responses concern availability of static verifier source records; no chain absence, no actual pool clone/runtime proof yet.",
+    "All seven contracts have match, not exact_match, classification; source/metadata transformations do not prove independent compilation or semantic equivalence.",
+    "Implementation verifier runtime SHA agrees with historical evidence at 77486951, not yet the future same-header sample at 77557033.",
+    "New AERO verifier archived runtime bytes match exact retained 77557033 runtime; no token behavior, transfer, callback, privilege state, current runtime or price proof.",
+    "No qualified active hook configuration, fee, registry membership beyond factory, liquidity, activity, market/economic data, settlement, complete source closure or independent consensus."
+  ],
+  "actualMarketQuery": false,
+  "actualBaseRPCQuery": false,
+  "actualTransaction": false,
+  "sourceBytecodeEquivalence": false,
+  "candidateEligible": false,
+  "executable": false
+}

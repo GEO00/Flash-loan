@@ -785,3 +785,47 @@ test('V4 event census exposes all four fixed keys only after exact pinned replay
   assert.throws(()=>projectResearchProgress(mutant),/Research progress evidence invalid or unavailable/);
  }
 });
+
+test('address-qualified Aero registry archive projection is scoped, exact and never an economic observation',async()=>{
+ const prefix='base-2026-12-31-aero-token-registry-';
+ const source=RESEARCH_ARCHIVES.filter(p=>p.name.startsWith(prefix)),r=await readResearchProgress();
+ if(source.length===0){assert.equal(Object.hasOwn(r,'aeroTokenRegistryObservation'),false);return;}
+ assert.equal(source.length,3);
+ const p=r.aeroTokenRegistryObservation,a=JSON.parse(gunzipSync(await readFile(new URL('../../docs/evidence/'+prefix+'result.json.gz',import.meta.url))));
+ const full=a.status==='observed_registry_only',q=a.projection;
+ assert.equal(p.originReads,a.requests);assert.equal(p.originReadCap,51);
+ assert.equal(p.blockNumber,'77557033');assert.equal(p.blockHash,'0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e');
+ assert.equal(p.canonicalRecheckMatched,full);assert.equal(p.plannedSlots,36);
+ for(const k of ['rawRetainedLookupSlots','reconciledSlots','nonzeroLookupRows','zeroAddressRows','perToken','lookups','tokens','factories','enabledSpacings'])assert.deepEqual(p[k],q[k]);
+ assert.ok(['poolRuntimeVerified','tokenBehaviorVerified','sourceBytecodeEquivalence','registryMembershipVerified','feeContextVerified','providerCompletenessVerified','currentVerified','candidateEligible','executable'].every(k=>p[k]===false));
+ if(full){
+  assert.equal(p.originReads,51);assert.equal(p.reconciledSlots,36);assert.equal(p.nonzeroLookupRows+p.zeroAddressRows,36);
+  assert.equal(p.perToken[0].address,'0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee');assert.equal(p.perToken[1].address,'0x940181a94a35a4569e4529a3cdfb74e38fd98631');
+  assert.equal(p.lookups.filter(x=>x.tokenId==='new_aero').length,18);
+  assert.equal(p.lookups.filter(x=>x.tokenId==='legacy_aero').length,18);
+  assert.equal(new Set(p.lookups.filter(x=>x.poolAddress!==null).map(x=>x.poolAddress)).size,p.nonzeroLookupRows);
+  assert.deepEqual(p.enabledSpacings.sorted,[1,10,50,100,150,200,250]);
+  assert.equal(p.nonzeroLookupRows,8);assert.equal(p.zeroAddressRows,28);
+  assert.deepEqual(p.perToken.map(t=>[t.nonzeroLookupRows,t.zeroAddressRows]),[[7,11],[1,17]]);
+  assert.deepEqual(p.tokens.map(t=>t.decimals),[18,18,6,18]);
+  assert.notEqual(p.tokens[0].runtime.keccak256,p.tokens[1].runtime.keccak256);
+  assert.deepEqual(p.lookups.filter(x=>x.poolAddress!==null).map(x=>[x.slotId,x.poolAddress,x.receiptJournalId]),[
+   ['new_aero/usdc|volatile','0xf634058dc94e6bf8e828e27621320c423bc8b18e',16],
+   ['new_aero/usdc|cl:1','0xb27460d0e2b4ec0fd2b2c29f0c2b29d4c045f863',17],
+   ['new_aero/usdc|cl:100','0x422df9aa896e883c9cdcbad309c0785b7364a1cf',20],
+   ['new_aero/usdc|cl:200','0xd0acf293547457fb4fe9ee32ca93e89497626816',22],
+   ['new_aero/weth|stable','0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431',24],
+   ['new_aero/weth|volatile','0xc04ba378e83ff61cdb542ee4da88e1241cc54e60',25],
+   ['new_aero/weth|cl:200','0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3',31],
+   ['legacy_aero/usdc|cl:1','0x8633de99c8905812921a1dc3c308715bb3dae2e1',35]
+  ]);
+ }else{
+  for(const k of ['nonzeroLookupRows','zeroAddressRows','perToken','lookups','tokens','factories','enabledSpacings'])assert.equal(p[k],null);
+  assert.equal(p.reconciledSlots,0);
+ }
+ // Existing historical samples are not overwritten or relabelled.
+ assert.equal(r.v4EventCensusResearch.originReads,109);assert.equal(r.holdout.quotedRows,144);
+ assert.doesNotMatch(JSON.stringify(p),/https?:|wss?:|"journal"|"rawResult"|"endpoint"|"providerURL"/);
+ const b=await evidence();
+ for(const pin of source){const i=RESEARCH_ARCHIVES.indexOf(pin),bad=b.slice();bad[i]=Buffer.from(b[i]);bad[i][bad[i].length-1]^=1;assert.throws(()=>projectResearchProgress(bad),/Research progress evidence invalid or unavailable/);}
+});

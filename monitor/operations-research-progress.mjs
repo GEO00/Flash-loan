@@ -10,6 +10,7 @@ import {PREFIX as V4_FINITE_PREFIX,replay as replayV4Finite,bytes as finiteBytes
 import {V4_QUOTE_ROWS,V4_ASSUMPTIONS} from './v4-quote-study.mjs';
 import {PREFIX as V4_EVENT_PREFIX,replay as replayV4Events,bytes as eventBytes,journalBytes as eventJournalBytes} from './v4-event-census.mjs';
 import {V4_KEYS} from './v4-identity-state.mjs';
+import {PREFIX as AERO_TOKEN_PREFIX,replay as replayAeroToken,bytes as aeroTokenBytes,journalBytes as aeroTokenJournalBytes} from './aero-token-registry-observation.mjs';
 import {analyzeMixedDepth,analyzeContextualAeroFirstFee} from './weth-depth-size-ceiling.mjs';
 import {BUDGET_RESEARCH_SOURCES,BILLING_ASSUMPTIONS,projectPaperBudget,compareRetrospectiveRanges,compareArchivedShockRangeCosts,DEFAULT_PAPER_POLICY} from './paper-monitor-budget.mjs';
 
@@ -26,6 +27,12 @@ const V4_EVENT_ARCHIVES=Object.freeze([
  {name:'base-2026-12-31-v4-event-census-manifest.json',sha:'966ee6c13a785ea827d0bbbed1fddbdf18a105ef8981f32503518caa25f1e2c8'},
  {name:'base-2026-12-31-v4-event-census-result.json.gz',sha:'ac9937aace4a465d1d03eb61a616bb542aea6b935565328145f1bc191575e073',rawSha:'e8b854f6a3204d2a7ebbee1f3f21df7cf2e6ba543cd832d205c10d436aaeca83'},
  {name:'base-2026-12-31-v4-event-census-journal.jsonl.gz',sha:'87f7f7f2c1524121ab19d75949a9f6ec0281bd9d69df4245d1a7cf2181cafec8',rawSha:'6151ad2108e467254d0c536396015286bd46bef64e87c81a3073dd46e0f521ba',jsonl:true}
+]);
+// Only actual historical archives, pinned after independent replay.
+const AERO_TOKEN_ARCHIVES=Object.freeze([
+ {name:'base-2026-12-31-aero-token-registry-manifest.json',sha:'2a59a71d3b363e2aeab5682e31a6c2efe6bcbb72163698d66a43de208d0e86b7'},
+ {name:'base-2026-12-31-aero-token-registry-result.json.gz',sha:'747dfd237c47e22bf3c9e85abcab958f5c26dbcb7fef28b3ddd8763445388449',rawSha:'0c71b12c1204edc2da95b11f5f82e1718009daad3d26041ebaa88190f5193e3a'},
+ {name:'base-2026-12-31-aero-token-registry-journal.jsonl.gz',sha:'440aa11e7da8b7f0bf57831d16bdb5eb80896c4609633c425624cffaedeb3d1d',rawSha:'8a1d2bb956cf1d892b17b7504c2416e0cfc718a524046764c61b89a36af7a0e2',jsonl:true}
 ]);
 export const RESEARCH_ARCHIVES=Object.freeze([
  {name:'base-2026-12-30-size-holdout-declaration.json',sha:DECLARATION_SHA},
@@ -199,7 +206,8 @@ export const RESEARCH_ARCHIVES=Object.freeze([
  {name:'base-2026-12-31-v4-hookless-identity-result.json.gz',sha:'ba952a3977931d2cdc773c96c1831c2402d05da79f59153f0fa87d0778e7bc9f',rawSha:'df6e647121b38f9237b3aa8d6ec837fb889a686684f2000b3a394b47ed16789a'},
  {name:'base-2026-12-31-v4-hookless-identity-journal.jsonl.gz',sha:'3d0e716d07be3fe65e4b326572ed41cc300d95fd6147a82b5f9e309651ea2819',rawSha:'0fb0b44718b066e1acb3c6fd7cebd93f2cdf70142f359f807bb0453d6f3722c5',jsonl:true},
  ...V4_FINITE_ARCHIVES,
- ...V4_EVENT_ARCHIVES
+ ...V4_EVENT_ARCHIVES,
+ ...AERO_TOKEN_ARCHIVES
 ].map(Object.freeze));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const requireEvidence=(ok)=>{if(!ok)throw Error('Research progress evidence invalid or unavailable');};
@@ -231,7 +239,7 @@ function parseArchive(bytes,source){
  const decoded=raw.toString('utf8');
  if(source.jsonl){
   // An explicitly hash-pinned empty event journal is an acquisition failure, not a zero-event census.
-  if(source.name===V4_EVENT_PREFIX+'journal.jsonl.gz'&&decoded===''&&source.rawSha===sha(Buffer.alloc(0)))return [];
+  if([V4_EVENT_PREFIX,AERO_TOKEN_PREFIX].some(p=>source.name===p+'journal.jsonl.gz')&&decoded===''&&source.rawSha===sha(Buffer.alloc(0)))return [];
   requireEvidence(decoded.endsWith('\n'));return decoded.slice(0,-1).split('\n').map(line=>JSON.parse(line));
  }
  return JSON.parse(decoded);
@@ -2005,6 +2013,7 @@ export function projectResearchProgress(bytes){
   v4IdentityResearch:projectV4IdentityArchive(bytes),
   ...(V4_FINITE_ARCHIVES.length?{v4FiniteSizeResearch:projectV4FiniteSizeArchive(bytes)}:{}),
   ...(V4_EVENT_ARCHIVES.length?{v4EventCensusResearch:projectV4EventCensusArchive(bytes)}:{}),
+  ...(AERO_TOKEN_ARCHIVES.length?{aeroTokenRegistryObservation:projectAeroTokenArchive(bytes)}:{}),
   latestVerifiedCheckpointResearch:{sourceCommit:"a74d63fb27fbc23d0acf655eb562089a8a827314",sourceTree:"8b8227ed5e627db94879b6be3ed4d4c878128b25",monitorTests:946,localEvmTests:69,legacyTests:16,javascriptAndEvmTests:1031,pythonTests:8,totalVerifiedChecks:1039,syntaxFiles:425,boundaries:5,optionalPublicReferenceTestsNotRegistered:7,registeredFailures:0,registeredSkips:0,currentCandidateVerified:false,sourceStatus:"latest_previous_verified_engineering_checkpoint"},
   // Independent engineering run on the frozen previous tree, not a test run
   // of this candidate. 854 full monitor checks plus one distinct final archive.
@@ -3080,4 +3089,39 @@ function projectV4EventCensusArchive(bytes){
   m.limits.maxOriginReads===109&&m.requests.length===109);
  let verified;try{verified=replayV4Events(a,m,j);}catch{requireEvidence(false);}
  return projectV4EventCensusVerified(verified);
+}
+
+function projectAeroTokenArchive(bytes){
+ const get=n=>{
+  const i=RESEARCH_ARCHIVES.findIndex(p=>p.name===AERO_TOKEN_PREFIX+n);
+  requireEvidence(i>=0);return [RESEARCH_ARCHIVES[i],parseArchive(bytes[i],RESEARCH_ARCHIVES[i]),bytes[i]];
+ };
+ const [mp,m,mb]=get('manifest.json'),[ap,a,ab]=get('result.json.gz'),[jp,j,jb]=get('journal.jsonl.gz');
+ requireEvidence(aeroTokenBytes(m).equals(mb)&&aeroTokenBytes(a).equals(gunzipSync(ab,{maxOutputLength:ap.rawLength??LIMIT}))&&
+  aeroTokenJournalBytes(j).equals(gunzipSync(jb,{maxOutputLength:jp.rawLength??LIMIT}))&&a.manifestSHA256===mp.sha&&a.journalSHA256===jp.rawSha&&ap.rawSha&&
+  m.limits.maxOriginReads===51&&m.requests.length===51);
+ let verified;try{verified=replayAeroToken(a,m,j);}catch{requireEvidence(false);}
+ return projectAeroTokenVerified(verified);
+}
+
+function projectAeroTokenVerified(a){
+ const p=a.projection,full=a.status==='observed_registry_only';
+ const sourceFlags=['poolRuntimeVerified','tokenBehaviorVerified','sourceBytecodeEquivalence','registryMembershipVerified','feeContextVerified','providerCompletenessProven','currentVerified','candidateEligible','executable','quoteAttempted'];
+ requireEvidence(a.sourceType==='historical_aero_address_qualified_registry'&&
+  (full||a.status==='partial_or_unavailable')&&sourceFlags.every(k=>a[k]===false)&&
+  a.head.number==='77557033'&&a.head.hash==='0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e'&&
+  Number.isInteger(a.requests)&&a.requests>=0&&a.requests<=51&&p.plannedSlots===36&&
+  Number.isInteger(p.rawRetainedLookupSlots)&&p.rawRetainedLookupSlots>=0&&p.rawRetainedLookupSlots<=36&&
+  p.canonicalRecheckMatched===full);
+ if(full)requireEvidence(a.requests===51&&a.failure===null&&p.reconciledSlots===36&&p.rawRetainedLookupSlots===36&&
+  p.nonzeroLookupRows+p.zeroAddressRows===36&&p.lookups.length===36&&p.perToken.length===2&&p.tokens.length===4&&p.factories.length===3);
+ else requireEvidence(p.reconciledSlots===0&&p.nonzeroLookupRows===null&&p.zeroAddressRows===null&&p.perToken===null&&p.lookups===null&&p.tokens===null&&p.factories===null&&p.enabledSpacings===null&&typeof a.failure?.reason==='string');
+ // Exactly the replayed projection; no raw provider request/response, journal,
+ // transport or endpoint details enter the web response.
+ return {sourceType:a.sourceType,status:a.status,asOfUtc:a.finishedAt,blockNumber:a.head.number,blockHash:a.head.hash,originReads:a.requests,originReadCap:51,
+  failureReason:a.failure?.reason??null,canonicalRecheckMatched:p.canonicalRecheckMatched,plannedSlots:p.plannedSlots,
+  rawRetainedLookupSlots:p.rawRetainedLookupSlots,reconciledSlots:p.reconciledSlots,nonzeroLookupRows:p.nonzeroLookupRows,zeroAddressRows:p.zeroAddressRows,
+  perToken:p.perToken,lookups:p.lookups,tokens:p.tokens,factories:p.factories,enabledSpacings:p.enabledSpacings,
+  poolRuntimeVerified:false,tokenBehaviorVerified:false,sourceBytecodeEquivalence:false,registryMembershipVerified:false,feeContextVerified:false,
+  providerCompletenessVerified:false,currentVerified:false,candidateEligible:false,executable:false};
 }

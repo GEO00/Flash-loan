@@ -1,0 +1,1054 @@
+{
+  "schemaVersion": 1,
+  "profile": "aero_address_qualified_registry_v1",
+  "purpose": "Fixed historical modern Aero lookup matrix with distinct legacy AERO same-factory address controls. Registry response, not pool identity or quote.",
+  "source": {
+    "historicalWindow": {
+      "prefix": "base-2026-12-31-v4-event-census-",
+      "manifestFile": "manifest.json",
+      "manifestSHA256": "966ee6c13a785ea827d0bbbed1fddbdf18a105ef8981f32503518caa25f1e2c8",
+      "resultGzipSHA256": "ac9937aace4a465d1d03eb61a616bb542aea6b935565328145f1bc191575e073",
+      "resultRawSHA256": "e8b854f6a3204d2a7ebbee1f3f21df7cf2e6ba543cd832d205c10d436aaeca83",
+      "journalGzipSHA256": "87f7f7f2c1524121ab19d75949a9f6ec0281bd9d69df4245d1a7cf2181cafec8",
+      "journalRawSHA256": "6151ad2108e467254d0c536396015286bd46bef64e87c81a3073dd46e0f521ba"
+    },
+    "priorModernRegistry": {
+      "prefix": "base-2026-12-31-aero-new-registry-discovery-",
+      "manifestFile": "declaration.json",
+      "manifestSHA256": "447d232d0c391cd94f3d572a3364a7b0af59b2f5e1a89403c88d020b40d5f733",
+      "resultGzipSHA256": "8a919f487dc6021e474d449011286cf03232308dd6cd288de5104af37ea11a62",
+      "resultRawSHA256": "c0c6e7da9eebda4656e9bdd7c1164251be80842a4aa40ace0eebf8bab16dfaf7",
+      "journalGzipSHA256": "72afecb8c045c8a92b194c4a4aa7caad41c17e0c260dcbab4e4f5e70c9ec0290",
+      "journalRawSHA256": "4440d9d139c53591bd18f1916558537c1f750590c53b8c2885145c114d714c25"
+    },
+    "priorModernRegistryHead": {
+      "number": "77486951",
+      "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+      "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+      "timestampSeconds": 1798687765
+    },
+    "priorEnabledSpacingReceiptId": 13,
+    "sourceReferenceSHA256": {
+      "../docs/AERO_TOKEN_REGISTRY_SCOPE.md": "89fff381df943a55d09e3be29de0abda11acaf6f28aedf8301be95b54452a817",
+      "../docs/DEPTH_SOURCE_REVIEW.md": "dcdf1fa12e2f1ed1b29e4b2b68828f9254e1e121efe611fc8ad37a8722f62859",
+      "../docs/AERO_UPGRADE_RESEARCH.md": "4233b6fc8e626873f657992063649fc98991382557143012cd9a43cc4c163c91",
+      "../docs/AERO_NEW_REGISTRY_DISCOVERY_RESEARCH.md": "079255c5f6bbb413406e19b91ad5ac49c9be6593ab186560df2d1c9e262a593d",
+      "../docs/evidence/base-2026-12-30-aero-sourcify-abi-reference.json": "ea2852c2efb83d9e1f8dc75999de0bf63aef69d381363c06fd5a31aeb64481b3"
+    },
+    "observerSHA256": "391d711a609ca40549222fb821158e8b66a010e7dadeee1770cbdc210579f192",
+    "runnerSHA256": "e800a2ec07e10f359d5368d295d2ea397e8f895ea90afe2a7074b4ee33cc5733",
+    "headerSHA256": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5"
+  },
+  "chainId": 8453,
+  "head": {
+    "number": "77557033",
+    "numberHex": "0x49f6d29",
+    "hash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e",
+    "parentHash": "0x4da16deb30c4afb31594723840f0be3f40a14cb742895f2ecaaa30b3ca7b37a5",
+    "timestamp": "0x6b3602d6"
+  },
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T09:25:00.000Z",
+  "endUtc": "2026-12-31T09:33:00.000Z",
+  "limits": {
+    "maxOriginReads": 51,
+    "paceMs": 545,
+    "minPaceMs": 535,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 180000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 12582912,
+    "maxJournalBytes": 6291456
+  },
+  "tokens": [
+    {
+      "tokenId": "new_aero",
+      "address": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "displayName": "New AERO (source-identified)",
+      "expectedDecimals": null
+    },
+    {
+      "tokenId": "legacy_aero",
+      "address": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "displayName": "Legacy AERO (address control)",
+      "expectedDecimals": null
+    },
+    {
+      "tokenId": "usdc",
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "displayName": "USDC",
+      "expectedDecimals": 6
+    },
+    {
+      "tokenId": "weth",
+      "address": "0x4200000000000000000000000000000000000006",
+      "displayName": "WETH",
+      "expectedDecimals": 18
+    }
+  ],
+  "factories": [
+    {
+      "factoryRole": "stable",
+      "address": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+      "keccak256": "0x3b34cd7ed303be01986b097c49f1a29d211783ef63f5e920db0ffb9291396cc2",
+      "bytes": 11002,
+      "sha256": "2eac0b98f1300bd06c61790ddf0dd5cb9983efb3bcfa4012d6e94954a4d68f1a",
+      "priorReceiptId": 4
+    },
+    {
+      "factoryRole": "volatile",
+      "address": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+      "keccak256": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0",
+      "bytes": 11002,
+      "sha256": "9b51923b1a3d0854177d2aec17ce34d443abf46831b5331ffc5f428204bd7dad",
+      "priorReceiptId": 5
+    },
+    {
+      "factoryRole": "cl",
+      "address": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "keccak256": "0x6c09090837ace0aefe6bfa24a3bc772d13a9775b7e3109c9fece534a0ce053a6",
+      "bytes": 9547,
+      "sha256": "900dd0737867952f7a419bf2ce1f03f9d91399c8dfe14302714c2013ee18ff98",
+      "priorReceiptId": 6
+    }
+  ],
+  "enabledSpacingScope": [
+    1,
+    10,
+    50,
+    100,
+    150,
+    200,
+    250
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49f6d29",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "factory_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "factoryRole": "stable"
+    },
+    {
+      "id": 4,
+      "role": "factory_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "factoryRole": "volatile"
+    },
+    {
+      "id": 5,
+      "role": "factory_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "factoryRole": "cl"
+    },
+    {
+      "id": 6,
+      "role": "token_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "tokenId": "new_aero"
+    },
+    {
+      "id": 7,
+      "role": "token_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "tokenId": "legacy_aero"
+    },
+    {
+      "id": 8,
+      "role": "token_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "tokenId": "usdc"
+    },
+    {
+      "id": 9,
+      "role": "token_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x4200000000000000000000000000000000000006",
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "tokenId": "weth"
+    },
+    {
+      "id": 10,
+      "role": "precision",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+          "data": "0x313ce567"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "tokenId": "new_aero"
+    },
+    {
+      "id": 11,
+      "role": "precision",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+          "data": "0x313ce567"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "tokenId": "legacy_aero"
+    },
+    {
+      "id": 12,
+      "role": "precision",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "data": "0x313ce567"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "tokenId": "usdc"
+    },
+    {
+      "id": 13,
+      "role": "precision",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4200000000000000000000000000000000000006",
+          "data": "0x313ce567"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "tokenId": "weth"
+    },
+    {
+      "id": 14,
+      "role": "enabled_spacings",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x9cbbbe86"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ]
+    },
+    {
+      "id": 15,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+          "data": "0x531aa03e0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|stable",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "stable",
+      "factoryAddress": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+      "tickSpacing": null
+    },
+    {
+      "id": 16,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+          "data": "0x531aa03e0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|volatile",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "volatile",
+      "factoryAddress": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+      "tickSpacing": null
+    },
+    {
+      "id": 17,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:1",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 1
+    },
+    {
+      "id": 18,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000000000000000000000a"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:10",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 10
+    },
+    {
+      "id": 19,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000000000032"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:50",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 50
+    },
+    {
+      "id": 20,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:100",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 100
+    },
+    {
+      "id": 21,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000000000096"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:150",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 150
+    },
+    {
+      "id": 22,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000000c8"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:200",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 200
+    },
+    {
+      "id": 23,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000000fa"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/usdc|cl:250",
+      "pairId": "new_aero/usdc",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 250
+    },
+    {
+      "id": 24,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+          "data": "0x531aa03e0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee0000000000000000000000004200000000000000000000000000000000000006"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|stable",
+      "pairId": "new_aero/weth",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "stable",
+      "factoryAddress": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+      "tickSpacing": null
+    },
+    {
+      "id": 25,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+          "data": "0x531aa03e0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee0000000000000000000000004200000000000000000000000000000000000006"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|volatile",
+      "pairId": "new_aero/weth",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "volatile",
+      "factoryAddress": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+      "tickSpacing": null
+    },
+    {
+      "id": 26,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee00000000000000000000000042000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:1",
+      "pairId": "new_aero/weth",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 1
+    },
+    {
+      "id": 27,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:10",
+      "pairId": "new_aero/weth",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 10
+    },
+    {
+      "id": 28,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee00000000000000000000000042000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000032"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:50",
+      "pairId": "new_aero/weth",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 50
+    },
+    {
+      "id": 29,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee00000000000000000000000042000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:100",
+      "pairId": "new_aero/weth",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 100
+    },
+    {
+      "id": 30,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee00000000000000000000000042000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000096"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:150",
+      "pairId": "new_aero/weth",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 150
+    },
+    {
+      "id": 31,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee000000000000000000000000420000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000c8"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:200",
+      "pairId": "new_aero/weth",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 200
+    },
+    {
+      "id": 32,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000003f5bf3edac59d650d8fdf9657a71f2f904a3a4ee000000000000000000000000420000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000fa"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "new_aero/weth|cl:250",
+      "pairId": "new_aero/weth",
+      "tokenId": "new_aero",
+      "tokenAddress": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 250
+    },
+    {
+      "id": 33,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+          "data": "0x531aa03e000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd98631"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|stable",
+      "pairId": "legacy_aero/usdc",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "stable",
+      "factoryAddress": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+      "tickSpacing": null
+    },
+    {
+      "id": 34,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+          "data": "0x531aa03e000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd98631"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|volatile",
+      "pairId": "legacy_aero/usdc",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "volatile",
+      "factoryAddress": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+      "tickSpacing": null
+    },
+    {
+      "id": 35,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd986310000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:1",
+      "pairId": "legacy_aero/usdc",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 1
+    },
+    {
+      "id": 36,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd98631000000000000000000000000000000000000000000000000000000000000000a"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:10",
+      "pairId": "legacy_aero/usdc",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 10
+    },
+    {
+      "id": 37,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd986310000000000000000000000000000000000000000000000000000000000000032"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:50",
+      "pairId": "legacy_aero/usdc",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 50
+    },
+    {
+      "id": 38,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd986310000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:100",
+      "pairId": "legacy_aero/usdc",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 100
+    },
+    {
+      "id": 39,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd986310000000000000000000000000000000000000000000000000000000000000096"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:150",
+      "pairId": "legacy_aero/usdc",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 150
+    },
+    {
+      "id": 40,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd9863100000000000000000000000000000000000000000000000000000000000000c8"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:200",
+      "pairId": "legacy_aero/usdc",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 200
+    },
+    {
+      "id": 41,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd9863100000000000000000000000000000000000000000000000000000000000000fa"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/usdc|cl:250",
+      "pairId": "legacy_aero/usdc",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "usdc",
+      "referenceTokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 250
+    },
+    {
+      "id": 42,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+          "data": "0x531aa03e0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd98631"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/weth|stable",
+      "pairId": "legacy_aero/weth",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "stable",
+      "factoryAddress": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+      "tickSpacing": null
+    },
+    {
+      "id": 43,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+          "data": "0x531aa03e0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd98631"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/weth|volatile",
+      "pairId": "legacy_aero/weth",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "volatile",
+      "factoryAddress": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+      "tickSpacing": null
+    },
+    {
+      "id": 44,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd986310000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/weth|cl:1",
+      "pairId": "legacy_aero/weth",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 1
+    },
+    {
+      "id": 45,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd98631000000000000000000000000000000000000000000000000000000000000000a"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/weth|cl:10",
+      "pairId": "legacy_aero/weth",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 10
+    },
+    {
+      "id": 46,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd986310000000000000000000000000000000000000000000000000000000000000032"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/weth|cl:50",
+      "pairId": "legacy_aero/weth",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 50
+    },
+    {
+      "id": 47,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd986310000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/weth|cl:100",
+      "pairId": "legacy_aero/weth",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 100
+    },
+    {
+      "id": 48,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd986310000000000000000000000000000000000000000000000000000000000000096"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/weth|cl:150",
+      "pairId": "legacy_aero/weth",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 150
+    },
+    {
+      "id": 49,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd9863100000000000000000000000000000000000000000000000000000000000000c8"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/weth|cl:200",
+      "pairId": "legacy_aero/weth",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 200
+    },
+    {
+      "id": 50,
+      "role": "lookup",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+          "data": "0x28af8d0b0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000940181a94a35a4569e4529a3cdfb74e38fd9863100000000000000000000000000000000000000000000000000000000000000fa"
+        },
+        "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e"
+      ],
+      "slotId": "legacy_aero/weth|cl:250",
+      "pairId": "legacy_aero/weth",
+      "tokenId": "legacy_aero",
+      "tokenAddress": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "referenceTokenId": "weth",
+      "referenceTokenAddress": "0x4200000000000000000000000000000000000006",
+      "factoryRole": "cl",
+      "factoryAddress": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "tickSpacing": 250
+    },
+    {
+      "id": 51,
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49f6d29",
+        false
+      ]
+    }
+  ],
+  "policy": "No economic selection or expansion: same modern factories for all four fixed address-pairs; old token is a separate address control, not old venues. Exact canonical current historical-header enabled set must agree with prior set. No retry. Withhold all qualified projection without full reconciliation.",
+  "poolRuntimeVerified": false,
+  "registryMembershipVerified": false,
+  "sourceBytecodeEquivalence": false,
+  "tokenBehaviorVerified": false,
+  "tokenSymbolVerified": false,
+  "feeContextVerified": false,
+  "hookSemanticsVerified": false,
+  "providerCompletenessProven": false,
+  "headerConsensusIndependentlyVerified": false,
+  "currentVerified": false,
+  "quoteAttempted": false,
+  "candidateEligible": false,
+  "executable": false
+}

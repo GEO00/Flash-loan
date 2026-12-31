@@ -1610,3 +1610,78 @@ test('V4 event census rejects scope, counts, raw anchor numeric tampering and pr
   const bad=structuredClone(x);Object.assign(bad.rows[0].selectedAnchor,m);assert.throws(()=>validateResearchProgress({...old,v4EventCensusResearch:bad}));
  }
 });
+
+// Synthetic address-qualified registry projection. Invented token code and
+// pool lookups, with the actual predeclared identity scope and factory pins.
+function aeroAddressRegistryFixture(){
+ const tokens=[
+  ['new_aero','0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee','New AERO (source-identified)',null,8],
+  ['legacy_aero','0x940181a94a35a4569e4529a3cdfb74e38fd98631','Legacy AERO (address control)',null,18],
+  ['usdc','0x833589fcd6edb6e08f4c7c32d4f71b54bda02913','USDC',6,6],
+  ['weth','0x4200000000000000000000000000000000000006','WETH',18,18]
+ ].map(([tokenId,address,displayName,expectedDecimals,decimals],i)=>({tokenId,address,displayName,expectedDecimals,decimals,runtime:{bytes:400+i,sha256:'ab'.repeat(32),keccak256:'0x'+'cd'.repeat(32)},codeReceiptJournalId:6+i,precisionReceiptJournalId:10+i,tokenBehaviorVerified:false,tokenSymbolVerified:false,sourceBytecodeEquivalence:false}));
+ const factories=[
+  ['stable','0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d',11002,'2eac0b98f1300bd06c61790ddf0dd5cb9983efb3bcfa4012d6e94954a4d68f1a','0x3b34cd7ed303be01986b097c49f1a29d211783ef63f5e920db0ffb9291396cc2'],
+  ['volatile','0x8e6a9fcd1d638cc760ffba397605fe3355de76d2',11002,'9b51923b1a3d0854177d2aec17ce34d443abf46831b5331ffc5f428204bd7dad','0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0'],
+  ['cl','0x9cb220581b91b0c83223012fe69688b92ad07a76',9547,'900dd0737867952f7a419bf2ce1f03f9d91399c8dfe14302714c2013ee18ff98','0x6c09090837ace0aefe6bfa24a3bc772d13a9775b7e3109c9fece534a0ce053a6']
+ ].map(([factoryRole,address,bytes,sha256,keccak256],i)=>({factoryRole,address,bytes,sha256,keccak256,priorReceiptId:4+i,receiptJournalId:3+i,priorRuntimeFingerprintMatched:true,sourceBytecodeEquivalence:false}));
+ const sorted=[1,10,50,100,150,200,250];
+ const lookups=tokens.slice(0,2).flatMap(t=>tokens.slice(2).flatMap(ref=>factories.flatMap(f=>(f.factoryRole==='cl'?sorted:[null]).map(tickSpacing=>{
+  const pairId=t.tokenId+'/'+ref.tokenId;return {slotId:pairId+'|'+f.factoryRole+(tickSpacing===null?'':':'+tickSpacing),pairId,tokenId:t.tokenId,tokenAddress:t.address,referenceTokenId:ref.tokenId,referenceTokenAddress:ref.address,factoryRole:f.factoryRole,factoryAddress:f.address,tickSpacing};
+ })))).map((r,i)=>({...r,status:[0,1,18].includes(i)?'nonzero_factory_lookup_observed':'zero_address_observed',poolAddress:[0,1,18].includes(i)?'0x'+(i+10).toString(16).padStart(40,'0'):null,receiptJournalId:15+i,poolRuntimeVerified:false,registryMembershipVerified:false}));
+ const perToken=tokens.slice(0,2).map((t,i)=>({tokenId:t.tokenId,address:t.address,plannedSlots:18,nonzeroLookupRows:2-i,zeroAddressRows:16+i}));
+ return {asOfUtc:'2026-12-31T09:26:00.000Z',status:'observed_registry_only',blockNumber:'77557033',blockHash:'0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e',originReads:51,originReadCap:51,failureReason:null,sourceType:'historical_aero_address_qualified_registry',canonicalRecheckMatched:true,plannedSlots:36,rawRetainedLookupSlots:36,reconciledSlots:36,nonzeroLookupRows:3,zeroAddressRows:33,perToken,lookups,tokens,factories,enabledSpacings:{original:[250,1,10,50,100,150,200],sorted,count:7,receiptJournalId:14},poolRuntimeVerified:false,tokenBehaviorVerified:false,sourceBytecodeEquivalence:false,registryMembershipVerified:false,feeContextVerified:false,providerCompletenessVerified:false,currentVerified:false,candidateEligible:false,executable:false};
+}
+test('address-qualified Aero registry synthetic complete DOM shows distinct token IDs, all scoped slots and exact evidence',async()=>{
+ const old=await progressFixture(),x=aeroAddressRegistryFixture(),p={...old,aeroTokenRegistryObservation:x},{$,root}=v4RenderHarness();
+ validateResearchProgress(p);renderResearchProgress(p,root);
+ assert.equal($('aero-token-registry-research').hidden,false);assert.equal($('recent-research').hidden,false);
+ assert.match($('aero-token-registry-summary').textContent,/3 \/ 36 nonzero lookup slots · 33 zero address/);
+ assert.match($('aero-token-registry-reads').textContent,/51 \/ 51 origin reads · 36 \/ 36 raw lookup responses retained · final header matched/);
+ assert.equal($('aero-token-registry-hash').textContent,x.blockHash);
+ const list=$('aero-token-registry-rows').children;assert.equal(list.length,14);
+ assert.match(list[0].children[0].textContent,/New AERO \(source-identified\) · 8 observed decimals/);
+ assert.equal(list[0].children[1].textContent,x.tokens[0].address);
+ assert.equal(list[1].children[1].textContent,x.tokens[1].address);
+ assert.match(list[4].children[0].textContent,/Basic stable factory · prior fingerprint matched/);
+ assert.match(list[7].children[2].textContent,/Returned order: 250, 1, 10, 50, 100, 150, 200/);
+ assert.match(list[8].children[0].textContent,/New AERO · 2 \/ 18 nonzero · 16 zero/);
+ assert.match(list[9].children[1].textContent,new RegExp(x.lookups[0].poolAddress+' · journal #15'));
+ assert.match(list[9].children[3].textContent,/CL spacing 1 · zero address returned · journal #17/);
+ assert.ok([9,10,12,13].every(i=>list[i].children.length===10));
+ assert.match(list[11].children[0].textContent,/Legacy AERO · 1 \/ 18 nonzero · 17 zero/);
+ assert.match($('aero-token-registry-limits').textContent,/same modern factories, not the old deployment/);
+ assert.match($('aero-token-registry-limits').textContent,/not independently verified pool membership, code, liquidity, depth, activity, quote, fee context or executable opportunity/);
+ const allZero=structuredClone(x);allZero.nonzeroLookupRows=0;allZero.zeroAddressRows=36;
+ allZero.perToken=allZero.perToken.map(r=>({...r,nonzeroLookupRows:0,zeroAddressRows:18}));
+ allZero.lookups=allZero.lookups.map(r=>({...r,poolAddress:null,status:'zero_address_observed'}));
+ renderResearchProgress({...old,aeroTokenRegistryObservation:allZero},root);
+ assert.match($('aero-token-registry-summary').textContent,/0 \/ 36 nonzero lookup slots · 36 zero address/);
+ assert.match($('aero-token-registry-rows').children[9].children[1].textContent,/zero address returned/);
+ $('aero-token-registry-details').open=true;const without={...old};delete without.aeroTokenRegistryObservation;
+ renderResearchProgress(without,root);
+ assert.equal($('aero-token-registry-research').hidden,true);assert.equal($('aero-token-registry-details').open,false);assert.equal($('aero-token-registry-rows').children.length,0);assert.equal($('aero-token-registry-hash').textContent,'');
+});
+test('address-qualified Aero registry synthetic partial withholds rows, precision and all outcomes even with all lookups retained',async()=>{
+ const old=await progressFixture(),x=aeroAddressRegistryFixture(),{$,root}=v4RenderHarness();
+ const nullable=['nonzeroLookupRows','zeroAddressRows','perToken','lookups','tokens','factories','enabledSpacings'];
+ Object.assign(x,{status:'partial_or_unavailable',canonicalRecheckMatched:false,reconciledSlots:0,failureReason:'header_identity_mismatch',...Object.fromEntries(nullable.map(k=>[k,null]))});
+ const p={...old,aeroTokenRegistryObservation:x};validateResearchProgress(p);renderResearchProgress(p,root);
+ assert.match($('aero-token-registry-summary').textContent,/lookup outcomes withheld/);
+ assert.match($('aero-token-registry-reads').textContent,/36 \/ 36 raw lookup responses retained · final header not reconciled/);
+ assert.match($('aero-token-registry-tokens').textContent,/unknown \(not zero\)/);
+ assert.equal($('aero-token-registry-rows').children.length,0);
+ for(const k of nullable){assert.throws(()=>validateResearchProgress({...old,aeroTokenRegistryObservation:{...x,[k]:aeroAddressRegistryFixture()[k]}}));}
+ for(const m of [{failureReason:null},{canonicalRecheckMatched:true},{reconciledSlots:36},{originReads:5},{rawRetainedLookupSlots:37}])assert.throws(()=>validateResearchProgress({...old,aeroTokenRegistryObservation:{...x,...m}}));
+ validateResearchProgress({...old,aeroTokenRegistryObservation:{...x,originReads:1,rawRetainedLookupSlots:0,failureReason:'wrong_chain'}});
+});
+test('address-qualified Aero registry rejects token/address aliasing, slot and receipt tampering, unsupported promotions',async()=>{
+ const old=await progressFixture(),x=aeroAddressRegistryFixture();
+ for(const m of [{blockNumber:'77557034'},{blockHash:'0x'+'ff'.repeat(32)},{sourceType:'live_registry'},{originReads:50},{originReadCap:52},{plannedSlots:37},{reconciledSlots:35},{rawRetainedLookupSlots:35},{nonzeroLookupRows:4},{zeroAddressRows:32},{poolRuntimeVerified:true},{tokenBehaviorVerified:true},{feeContextVerified:true},{sourceBytecodeEquivalence:true},{registryMembershipVerified:true},{providerCompletenessVerified:true},{currentVerified:true},{candidateEligible:true},{executable:true}])assert.throws(()=>validateResearchProgress({...old,aeroTokenRegistryObservation:{...x,...m}}));
+ for(const [group,index,m] of [
+  ['tokens',0,{address:x.tokens[1].address}],['tokens',0,{expectedDecimals:18}],['tokens',2,{decimals:18}],['tokens',1,{tokenSymbolVerified:true}],['tokens',0,{runtime:{bytes:0,sha256:'ab'.repeat(32),keccak256:'0x'+'cd'.repeat(32)}}],
+  ['factories',0,{sha256:'aa'.repeat(32)}],['factories',1,{priorReceiptId:4}],['factories',2,{priorRuntimeFingerprintMatched:false}],
+  ['lookups',0,{tokenId:'legacy_aero'}],['lookups',0,{poolAddress:x.lookups[1].poolAddress}],['lookups',0,{poolAddress:x.tokens[2].address}],['lookups',0,{poolAddress:'0x'+'0'.repeat(40)}],['lookups',0,{receiptJournalId:16}],['lookups',0,{poolAddress:null}],['lookups',2,{tickSpacing:10}],['lookups',2,{poolAddress:'0x'+'a'.repeat(40)}],['perToken',0,{nonzeroLookupRows:1,zeroAddressRows:17}]
+ ]){const bad=structuredClone(x);Object.assign(bad[group][index],m);assert.throws(()=>validateResearchProgress({...old,aeroTokenRegistryObservation:bad}));}
+ const bad=structuredClone(x);bad.enabledSpacings.original[0]=1;assert.throws(()=>validateResearchProgress({...old,aeroTokenRegistryObservation:bad}));
+});
