@@ -358,3 +358,43 @@ current source and guard semantics. The spot-only event terminal
 research and active-bitmap-bound intake are intentionally distinct;
 joining them requires a reviewed exact-source observation contract
 without fabricated state. See V3_SCREENING_PIPELINE.md.
+
+### Versioned spot-only evidence intake
+
+The fixed historical spot-only V3 research adapter reconstructs 12 exact
+raw slot0 getter receipts from independently replayed historical sources and
+regenerates all 304 previously sealed conditional route bounds, without
+accepting bitmap or liquidity fields. It does not widen the fixed scope.
+Its prepared per-pool closure binds expected head, pool and metadata/state/
+slot0 receipt digests. The separate pure arithmetic API accepts caller
+attestation, so its syntactically valid inputs are not a provenance proof:
+an independent mutation test demonstrates a fabricated same-head price
+with valid ABI/digest is still conditional and never eligible. Only
+independently replayed pinned archives can establish actual historical
+observations. The complete source module remains outside all five existing
+runtime boundary closures. Never use caller-supplied attestation in admission.
+
+Historical spot aggregate planning separates exact getter bytes from full
+liquidity and explicitly marks decoded-only fields unverified. The older
+actual same-head stable-pool aggregate independently matched 48 of 48
+selected spot getter bytes across three heads, but did not independently
+re-observe each pool runtime; the smaller proposed calls were not emitted.
+The cost ceiling experiment replays the original pinned source and applies
+the historical loan fee and explicitly assumed gas budget as scenario
+arithmetic. Generic gross ceiling evidence is not weakened by pretending
+an assumed budget is a measured cost floor. See V3_COST_CEILING_RESEARCH.md,
+V3_SPOT_ONLY_BOUND_V3.md, V3_SPOT_AGGREGATE_PLAN.md and the separate
+predeclared V3_TEMPORAL_CANDIDATE_POLICY.md.
+
+The separately sealed actual temporal aggregation uses 64 origin reads,
+264 exact-hash child getters, 45 runtime code checks and canonical header
+reconstruction across three previously determined chronological heads.
+Only the middle head has independently matched raw direct getter results
+(88/88). Two outer heads remain aggregate-only. The subsequent no-arguments
+pinned temporal screen independently replays exact child and runtime
+receipt associations and retains 912 conditional route-size results,
+821 nonpositive gross and 91 inconclusive. This is neither amount quoting
+nor production admission. A predeclared candidate-selection policy preserves
+the full denominator and requires independent direct historical quote
+evidence before any hypothetical net result. The observed 51.786-second
+capture is not competitive on live 200 ms block cadence.

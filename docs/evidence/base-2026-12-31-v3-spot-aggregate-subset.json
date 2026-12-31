@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "status": "prior_full_aggregate_spot_subset_byte_matched",
+  "source": "existing_28_call_stable_two_pool_aggregate_not_new_spot_capture",
+  "aggregateRawSHA256": "6362084717c789b57b009dc5d0b427ef1bf3370eb9d14c41dc06978ea523cca2",
+  "aggregateJournalSHA256": "60c80848f15da190827c359dfc3118a0d176f69aba2e78c761c26731e2f18518",
+  "directRawSHA256": "a7517f2e2277513bb5c51da663a6864dcd0072d6edf497e3805c9218e27fa886",
+  "planSHA256": "9ad353228e99f311c36faab00c2ae7e50ba6b89423793f35fed7af6ee13d5a76",
+  "priorFullAggregateObservedRequests": 13,
+  "priorFullAggregateMatchedSubcalls": 84,
+  "selectedSpotSubcallsPerHead": 16,
+  "selectedSpotRawMatches": 48,
+  "blocks": [
+    {
+      "head": {
+        "number": "77438098",
+        "hash": "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce",
+        "parentHash": "0x3e5dd25d06f074485af6e9f8355bcf3d0e7be16b1b641396d55eea4b557e7683",
+        "timestampSeconds": 1798677995
+      },
+      "rawMatchedSubcalls": 16,
+      "selectedSubcalls": [
+        {
+          "index": 0,
+          "aggregateSubcallIndex": 0,
+          "directJournalId": 3,
+          "directReceiptSHA256": "8739a9f2dd63c1a3b3e0c8046ca4d970a16d3004a3de9939b3215c8cb180292f",
+          "gasUsed": "5938"
+        },
+        {
+          "index": 1,
+          "aggregateSubcallIndex": 1,
+          "directJournalId": 4,
+          "directReceiptSHA256": "9feca9d8a7b95ee1fa87484690de9cb3ac0a4a3a70757cb5e39d3d4d498f87cb",
+          "gasUsed": "5929"
+        },
+        {
+          "index": 2,
+          "aggregateSubcallIndex": 2,
+          "directJournalId": 9,
+          "directReceiptSHA256": "a7ca323ae7f259e58f6feb0c98e067a59c323ddc5ba3785aa6019644f289bfdc",
+          "gasUsed": "12593"
+        },
+        {
+          "index": 3,
+          "aggregateSubcallIndex": 3,
+          "directJournalId": 10,
+          "directReceiptSHA256": "6818e7bb9b211702bc0313b2289eed675a3880e80101fed8cf562047fadd9ae8",
+          "gasUsed": "8263"
+        },
+        {
+          "index": 4,
+          "aggregateSubcallIndex": 5,
+          "directJournalId": 12,
+          "directReceiptSHA256": "824e44b72e19fb743a01150fc0910e754517c4f175ec834784f474d467098e2c",
+          "gasUsed": "3379"
+        },
+        {
+          "index": 5,
+          "aggregateSubcallIndex": 6,
+          "directJournalId": 13,
+          "directReceiptSHA256": "793836b6bd8f8304cf54140fb56bb8b3de26ccf584a5138e9308e219d3bd2832",
+          "gasUsed": "816"
+        },
+        {
+          "index": 6,
+          "aggregateSubcallIndex": 7,
+          "directJournalId": 14,
+          "directReceiptSHA256": "8fc2b04b8f0c8ed124e9665cecbcc89a29aac7f7a1996d4b3fd7f017df9fa68b",
+          "gasUsed": "858"
+        },
+        {
+          "index": 7,
+          "aggregateSubcallIndex": 8,
+          "directJournalId": 15,
+          "directReceiptSHA256": "c2a21de0f9fb2706820a2f9071a2399bd1ef9744f5441c1a7f6a2adcb6b1a814",
+          "gasUsed": "800"
+        },
+        {
+          "index": 8,
+          "aggregateSubcallIndex": 9,
+          "directJournalId": 16,
+          "directReceiptSHA256": "1c308a193a6ac51726503c5505491ad47a1981b2a34cca7969661b9fb2ac7509",
+          "gasUsed": "829"
+        },
+        {
+          "index": 9,
+          "aggregateSubcallIndex": 10,
+          "directJournalId": 17,
+          "directReceiptSHA256": "68f7a89a5a0a8d1f3716b65ec07aed250ddec49a63bbb736c17d2480dff97201",
+          "gasUsed": "5457"
+        },
+        {
+          "index": 10,
+          "aggregateSubcallIndex": 17,
+          "directJournalId": 24,
+          "directReceiptSHA256": "9e9763e25b2fb0f5de1224fc9e4e2e2dcf85e5008c14bcdf41b112383b9f7b0d",
+          "gasUsed": "3316"
+        },
+        {
+          "index": 11,
+          "aggregateSubcallIndex": 18,
+          "directJournalId": 25,
+          "directReceiptSHA256": "2da3a16ce736f3d2fcaee0ab6c8763a564daaf6e3c9da58fa6dfa841c9be1a4a",
+          "gasUsed": "818"
+        },
+        {
+          "index": 12,
+          "aggregateSubcallIndex": 19,
+          "directJournalId": 26,
+          "directReceiptSHA256": "306822de272ab15f908f05415aa5b31f75eb27cc8ce6dd9e967d078697f8ce3a",
+          "gasUsed": "860"
+        },
+        {
+          "index": 13,
+          "aggregateSubcallIndex": 20,
+          "directJournalId": 27,
+          "directReceiptSHA256": "b2f38aa577218104739e84d3c971779c6d4f73a0c750be232cb28c3b31479c47",
+          "gasUsed": "803"
+        },
+        {
+          "index": 14,
+          "aggregateSubcallIndex": 21,
+          "directJournalId": 28,
+          "directReceiptSHA256": "fcde22edf6b1ccfb7e7a20c5711e9a1447e211e0567af82b494f1fe99ca2cba0",
+          "gasUsed": "831"
+        },
+        {
+          "index": 15,
+          "aggregateSubcallIndex": 22,
+          "directJournalId": 29,
+          "directReceiptSHA256": "ba3b23f56dd35585a50fb359f3690fd03e2f8bca95727b57182697be82bf4a86",
+          "gasUsed": "3299"
+        }
+      ],
+      "spot": [
+        {
+          "chainId": 8453,
+          "poolId": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+          "venue": "pancakeswap-v3",
+          "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "token1": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+          "feePips": 100,
+          "tickSpacing": 1,
+          "sqrtPriceX96": "79227979405261478610396717555",
+          "tick": -1,
+          "block": {
+            "number": "77438098",
+            "hash": "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce",
+            "parentHash": "0x3e5dd25d06f074485af6e9f8355bcf3d0e7be16b1b641396d55eea4b557e7683",
+            "timestampSeconds": 1798677995
+          },
+          "precision": [
+            6,
+            6
+          ],
+          "registeredPool": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+          "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+          "sourceType": "historical_aggregate_spot_subset_exact_direct_bytes",
+          "metadataReceiptSHA256": "a7517f2e2277513bb5c51da663a6864dcd0072d6edf497e3805c9218e27fa886",
+          "directSlotReceiptSHA256": "68f7a89a5a0a8d1f3716b65ec07aed250ddec49a63bbb736c17d2480dff97201",
+          "aggregateReceiptSHA256": "bcaa17a4c74efd01e8a166a5768e26e66de755c220ca852e682fff3090cdf03f",
+          "observedDirectPoolRuntimeHash": "0xeedaccfb2e600d54faf338e87f57b210ec6e5274ff3684b68a092f31be66802b",
+          "observedAggregateRuntimeHash": "0xaa2f42ac8eed7b6fce9828f68d29f3734387c3508e9a71fa83068cdff475cee8",
+          "independentDirectRawBytesMatched": true,
+          "callerAttested": false,
+          "currentVerified": false,
+          "executable": false
+        },
+        {
+          "chainId": 8453,
+          "poolId": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+          "venue": "uniswap-v3",
+          "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "token1": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+          "feePips": 100,
+          "tickSpacing": 1,
+          "sqrtPriceX96": "79224493719006771838881017935",
+          "tick": -1,
+          "block": {
+            "number": "77438098",
+            "hash": "0x9b2619141dd1fc32e198079733468cf48e629421d178d86532da11cee9c970ce",
+            "parentHash": "0x3e5dd25d06f074485af6e9f8355bcf3d0e7be16b1b641396d55eea4b557e7683",
+            "timestampSeconds": 1798677995
+          },
+          "precision": [
+            6,
+            6
+          ],
+          "registeredPool": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+          "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "sourceType": "historical_aggregate_spot_subset_exact_direct_bytes",
+          "metadataReceiptSHA256": "a7517f2e2277513bb5c51da663a6864dcd0072d6edf497e3805c9218e27fa886",
+          "directSlotReceiptSHA256": "ba3b23f56dd35585a50fb359f3690fd03e2f8bca95727b57182697be82bf4a86",
+          "aggregateReceiptSHA256": "bcaa17a4c74efd01e8a166a5768e26e66de755c220ca852e682fff3090cdf03f",
+          "observedDirectPoolRuntimeHash": "0x59b0d9a7008300846bbb24dde0b1ae4ddceceb4be3f31b2dbbaa5e60378cad40",
+          "observedAggregateRuntimeHash": "0xaa2f42ac8eed7b6fce9828f68d29f3734387c3508e9a71fa83068cdff475cee8",
+          "independentDirectRawBytesMatched": true,
+          "callerAttested": false,
+          "currentVerified": false,
+          "executable": false
+        }
+      ]
+    },
+    {
+      "head": {
+        "number": "77438101",
+        "hash": "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0",
+        "parentHash": "0xf1358a320f3ba46be235d09a771d62a23207c74996a9a992b856a9fc7bd505eb",
+        "timestampSeconds": 1798677995
+      },
+      "rawMatchedSubcalls": 16,
+      "selectedSubcalls": [
+        {
+          "index": 0,
+          "aggregateSubcallIndex": 0,
+          "directJournalId": 37,
+          "directReceiptSHA256": "1d5d33b83fd01539c3afa9013910c59e62332b361370c429ab8df07b2e8c9c16",
+          "gasUsed": "5938"
+        },
+        {
+          "index": 1,
+          "aggregateSubcallIndex": 1,
+          "directJournalId": 38,
+          "directReceiptSHA256": "8412c03c3ca92171425f380639833fcd53e512127f4b98b707039d09621ad257",
+          "gasUsed": "5929"
+        },
+        {
+          "index": 2,
+          "aggregateSubcallIndex": 2,
+          "directJournalId": 43,
+          "directReceiptSHA256": "1a824f5774c730a0fade6d14637b49dc9925ed48a393564a60bf1689fafee822",
+          "gasUsed": "12593"
+        },
+        {
+          "index": 3,
+          "aggregateSubcallIndex": 3,
+          "directJournalId": 44,
+          "directReceiptSHA256": "a24b464cd8a3d0a0cf94f2645ef147830d55d945b76496a9b1f7949be3884ea6",
+          "gasUsed": "8263"
+        },
+        {
+          "index": 4,
+          "aggregateSubcallIndex": 5,
+          "directJournalId": 46,
+          "directReceiptSHA256": "2d3d938df80d60c79d7b3bdb5b3a52e2763b2569c0610dacbfdb572984a07ede",
+          "gasUsed": "3379"
+        },
+        {
+          "index": 5,
+          "aggregateSubcallIndex": 6,
+          "directJournalId": 47,
+          "directReceiptSHA256": "e42722f357a2efb173fdccc9b9b5a078df2a194573dfdfe0d4009b41cf64a19b",
+          "gasUsed": "816"
+        },
+        {
+          "index": 6,
+          "aggregateSubcallIndex": 7,
+          "directJournalId": 48,
+          "directReceiptSHA256": "5104214151f01493b232d1160bbe8842fbe44d6c470632b63dba8c29dc096b58",
+          "gasUsed": "858"
+        },
+        {
+          "index": 7,
+          "aggregateSubcallIndex": 8,
+          "directJournalId": 49,
+          "directReceiptSHA256": "574e0eefb00e0e9de110279a8a97eb55ff689602f70da53018fc0af0ee7e67e9",
+          "gasUsed": "800"
+        },
+        {
+          "index": 8,
+          "aggregateSubcallIndex": 9,
+          "directJournalId": 50,
+          "directReceiptSHA256": "ee1de1c8b8180a0d2cf03c92042eb613b891ea4338bef6ec2ccb8ce602cf12cd",
+          "gasUsed": "829"
+        },
+        {
+          "index": 9,
+          "aggregateSubcallIndex": 10,
+          "directJournalId": 51,
+          "directReceiptSHA256": "a43b2ec2ece7bf60da76606834e29d080fb15fd4d10f5a29f0cfe8fd96056c54",
+          "gasUsed": "5457"
+        },
+        {
+          "index": 10,
+          "aggregateSubcallIndex": 17,
+          "directJournalId": 58,
+          "directReceiptSHA256": "7fb2939b8132b9da746e664d529ae6263d881a08d69e0439079a0db2343e1af3",
+          "gasUsed": "3316"
+        },
+        {
+          "index": 11,
+          "aggregateSubcallIndex": 18,
+          "directJournalId": 59,
+          "directReceiptSHA256": "a5525d2f47655e7ab0d1ac11e6d620b2adada6f6b9022ecf9af22070c92336c4",
+          "gasUsed": "818"
+        },
+        {
+          "index": 12,
+          "aggregateSubcallIndex": 19,
+          "directJournalId": 60,
+          "directReceiptSHA256": "dbf31b5c300c0a5056247b9e0592b142ce93964a9010780ae5acbdaa36bfea15",
+          "gasUsed": "860"
+        },
+        {
+          "index": 13,
+          "aggregateSubcallIndex": 20,
+          "directJournalId": 61,
+          "directReceiptSHA256": "63c8f43a5695fbd1a1337be252177ca301439b9b9dca161a013ddc73cdee4470",
+          "gasUsed": "803"
+        },
+        {
+          "index": 14,
+          "aggregateSubcallIndex": 21,
+          "directJournalId": 62,
+          "directReceiptSHA256": "7a33baf0e32eea51601f2b8867e66b1b9f55c13bb329f130c14f52ba30f0eab0",
+          "gasUsed": "831"
+        },
+        {
+          "index": 15,
+          "aggregateSubcallIndex": 22,
+          "directJournalId": 63,
+          "directReceiptSHA256": "12431a4fbeb5be200043230bf45ddc7e64b7236b4da0701fa387413c10139a39",
+          "gasUsed": "3299"
+        }
+      ],
+      "spot": [
+        {
+          "chainId": 8453,
+          "poolId": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+          "venue": "pancakeswap-v3",
+          "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "token1": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+          "feePips": 100,
+          "tickSpacing": 1,
+          "sqrtPriceX96": "79227979405261478610396717555",
+          "tick": -1,
+          "block": {
+            "number": "77438101",
+            "hash": "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0",
+            "parentHash": "0xf1358a320f3ba46be235d09a771d62a23207c74996a9a992b856a9fc7bd505eb",
+            "timestampSeconds": 1798677995
+          },
+          "precision": [
+            6,
+            6
+          ],
+          "registeredPool": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+          "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+          "sourceType": "historical_aggregate_spot_subset_exact_direct_bytes",
+          "metadataReceiptSHA256": "a7517f2e2277513bb5c51da663a6864dcd0072d6edf497e3805c9218e27fa886",
+          "directSlotReceiptSHA256": "a43b2ec2ece7bf60da76606834e29d080fb15fd4d10f5a29f0cfe8fd96056c54",
+          "aggregateReceiptSHA256": "ecba7c5f8c4e7eaeeda949e28f1e056517d8ba337f5121ac914eb155432cf6bf",
+          "observedDirectPoolRuntimeHash": "0xeedaccfb2e600d54faf338e87f57b210ec6e5274ff3684b68a092f31be66802b",
+          "observedAggregateRuntimeHash": "0xaa2f42ac8eed7b6fce9828f68d29f3734387c3508e9a71fa83068cdff475cee8",
+          "independentDirectRawBytesMatched": true,
+          "callerAttested": false,
+          "currentVerified": false,
+          "executable": false
+        },
+        {
+          "chainId": 8453,
+          "poolId": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+          "venue": "uniswap-v3",
+          "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "token1": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+          "feePips": 100,
+          "tickSpacing": 1,
+          "sqrtPriceX96": "79224493719006771838881017935",
+          "tick": -1,
+          "block": {
+            "number": "77438101",
+            "hash": "0x03489813da125abb70cdbd4ab4627bd025110b15170335dc71f674a99c68c8d0",
+            "parentHash": "0xf1358a320f3ba46be235d09a771d62a23207c74996a9a992b856a9fc7bd505eb",
+            "timestampSeconds": 1798677995
+          },
+          "precision": [
+            6,
+            6
+          ],
+          "registeredPool": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+          "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "sourceType": "historical_aggregate_spot_subset_exact_direct_bytes",
+          "metadataReceiptSHA256": "a7517f2e2277513bb5c51da663a6864dcd0072d6edf497e3805c9218e27fa886",
+          "directSlotReceiptSHA256": "12431a4fbeb5be200043230bf45ddc7e64b7236b4da0701fa387413c10139a39",
+          "aggregateReceiptSHA256": "ecba7c5f8c4e7eaeeda949e28f1e056517d8ba337f5121ac914eb155432cf6bf",
+          "observedDirectPoolRuntimeHash": "0x59b0d9a7008300846bbb24dde0b1ae4ddceceb4be3f31b2dbbaa5e60378cad40",
+          "observedAggregateRuntimeHash": "0xaa2f42ac8eed7b6fce9828f68d29f3734387c3508e9a71fa83068cdff475cee8",
+          "independentDirectRawBytesMatched": true,
+          "callerAttested": false,
+          "currentVerified": false,
+          "executable": false
+        }
+      ]
+    },
+    {
+      "head": {
+        "number": "77438104",
+        "hash": "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516",
+        "parentHash": "0xc32c3b0c3562633c3d770f0d8e2f2ce931a64ae14618c9b27f7879512a0bd679",
+        "timestampSeconds": 1798677996
+      },
+      "rawMatchedSubcalls": 16,
+      "selectedSubcalls": [
+        {
+          "index": 0,
+          "aggregateSubcallIndex": 0,
+          "directJournalId": 71,
+          "directReceiptSHA256": "7364ee9d54823bb1fd40c7c7256eda127b92d089b4b7cfeca9303e1b39f4b1d4",
+          "gasUsed": "5938"
+        },
+        {
+          "index": 1,
+          "aggregateSubcallIndex": 1,
+          "directJournalId": 72,
+          "directReceiptSHA256": "4ed71cc1cd31e19b0e5c6e17c40859f00f6bab1942c8b915ee9f60d24f8b40c3",
+          "gasUsed": "5929"
+        },
+        {
+          "index": 2,
+          "aggregateSubcallIndex": 2,
+          "directJournalId": 77,
+          "directReceiptSHA256": "1781251b68e371481773e911d4ba87cc3c90ea0b98fdd661d32fe36cd02c112e",
+          "gasUsed": "12593"
+        },
+        {
+          "index": 3,
+          "aggregateSubcallIndex": 3,
+          "directJournalId": 78,
+          "directReceiptSHA256": "ef81bf7276587f8983a7a168e2ef144ff59f6706c5f65abc1d2cac5f8f17460c",
+          "gasUsed": "8263"
+        },
+        {
+          "index": 4,
+          "aggregateSubcallIndex": 5,
+          "directJournalId": 80,
+          "directReceiptSHA256": "a436a02c2dda26108728e670bfdf283cfe372839aeaac27799ba9b7135391654",
+          "gasUsed": "3379"
+        },
+        {
+          "index": 5,
+          "aggregateSubcallIndex": 6,
+          "directJournalId": 81,
+          "directReceiptSHA256": "37e73abce1c504c0357c744d7e4999f1125ad6a4b852bea378f262d07750fd08",
+          "gasUsed": "816"
+        },
+        {
+          "index": 6,
+          "aggregateSubcallIndex": 7,
+          "directJournalId": 82,
+          "directReceiptSHA256": "3f467ced97e013086fc3ae47c75ee04ca72ee47a76dfc4a2d9252a216dfe3441",
+          "gasUsed": "858"
+        },
+        {
+          "index": 7,
+          "aggregateSubcallIndex": 8,
+          "directJournalId": 83,
+          "directReceiptSHA256": "f2fce2df215187ea2c23c63c6e2dd38c3021ccb4545d867d18eddbdfab1beb96",
+          "gasUsed": "800"
+        },
+        {
+          "index": 8,
+          "aggregateSubcallIndex": 9,
+          "directJournalId": 84,
+          "directReceiptSHA256": "22c94a48ec4bb4ef09e35a4ee011a4858818b452c8090b6b04d92b9ac8dde107",
+          "gasUsed": "829"
+        },
+        {
+          "index": 9,
+          "aggregateSubcallIndex": 10,
+          "directJournalId": 85,
+          "directReceiptSHA256": "271c8f79bf200a634488481c8c01644fa4ff1b53f4159f12a5f10bd6bd4eb4aa",
+          "gasUsed": "5457"
+        },
+        {
+          "index": 10,
+          "aggregateSubcallIndex": 17,
+          "directJournalId": 92,
+          "directReceiptSHA256": "99a0dd978195a3ec232984d6d5ef172e5f9d75bdad6e4c76d2d2ce9c81a9f8ab",
+          "gasUsed": "3316"
+        },
+        {
+          "index": 11,
+          "aggregateSubcallIndex": 18,
+          "directJournalId": 93,
+          "directReceiptSHA256": "c28d223830931d821cc76e10d78a6e465a1dd4ec62afac99e602f6bacdcbd320",
+          "gasUsed": "818"
+        },
+        {
+          "index": 12,
+          "aggregateSubcallIndex": 19,
+          "directJournalId": 94,
+          "directReceiptSHA256": "5904ee2f18d75cda1506826e6413c1ceda06a80e1d10e946e9e67a503141613e",
+          "gasUsed": "860"
+        },
+        {
+          "index": 13,
+          "aggregateSubcallIndex": 20,
+          "directJournalId": 95,
+          "directReceiptSHA256": "fd00fcc6c1763faa3a266df3453b004ab08ca4e37787b036cd8f95815ec98452",
+          "gasUsed": "803"
+        },
+        {
+          "index": 14,
+          "aggregateSubcallIndex": 21,
+          "directJournalId": 96,
+          "directReceiptSHA256": "5e840a945cc4e199d3de58d51b45c55498566b8fabf448e96d9139556518f620",
+          "gasUsed": "831"
+        },
+        {
+          "index": 15,
+          "aggregateSubcallIndex": 22,
+          "directJournalId": 97,
+          "directReceiptSHA256": "26a8f18b0c5fdda9479990b37d322362c470ebb6c1da228397e80858ffed064a",
+          "gasUsed": "3299"
+        }
+      ],
+      "spot": [
+        {
+          "chainId": 8453,
+          "poolId": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+          "venue": "pancakeswap-v3",
+          "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "token1": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+          "feePips": 100,
+          "tickSpacing": 1,
+          "sqrtPriceX96": "79227979405261478610396717555",
+          "tick": -1,
+          "block": {
+            "number": "77438104",
+            "hash": "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516",
+            "parentHash": "0xc32c3b0c3562633c3d770f0d8e2f2ce931a64ae14618c9b27f7879512a0bd679",
+            "timestampSeconds": 1798677996
+          },
+          "precision": [
+            6,
+            6
+          ],
+          "registeredPool": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+          "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+          "sourceType": "historical_aggregate_spot_subset_exact_direct_bytes",
+          "metadataReceiptSHA256": "a7517f2e2277513bb5c51da663a6864dcd0072d6edf497e3805c9218e27fa886",
+          "directSlotReceiptSHA256": "271c8f79bf200a634488481c8c01644fa4ff1b53f4159f12a5f10bd6bd4eb4aa",
+          "aggregateReceiptSHA256": "e233683d0fa3450cf001a22d78d0c0c7d9f0cfa50ba1fa0afa5057d00c615872",
+          "observedDirectPoolRuntimeHash": "0xeedaccfb2e600d54faf338e87f57b210ec6e5274ff3684b68a092f31be66802b",
+          "observedAggregateRuntimeHash": "0xaa2f42ac8eed7b6fce9828f68d29f3734387c3508e9a71fa83068cdff475cee8",
+          "independentDirectRawBytesMatched": true,
+          "callerAttested": false,
+          "currentVerified": false,
+          "executable": false
+        },
+        {
+          "chainId": 8453,
+          "poolId": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+          "venue": "uniswap-v3",
+          "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "token1": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+          "feePips": 100,
+          "tickSpacing": 1,
+          "sqrtPriceX96": "79224493719006771838881017935",
+          "tick": -1,
+          "block": {
+            "number": "77438104",
+            "hash": "0x8772b107dddb6188e9b33ca10969e9887014828846690cafcb1b76c729fd7516",
+            "parentHash": "0xc32c3b0c3562633c3d770f0d8e2f2ce931a64ae14618c9b27f7879512a0bd679",
+            "timestampSeconds": 1798677996
+          },
+          "precision": [
+            6,
+            6
+          ],
+          "registeredPool": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+          "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "sourceType": "historical_aggregate_spot_subset_exact_direct_bytes",
+          "metadataReceiptSHA256": "a7517f2e2277513bb5c51da663a6864dcd0072d6edf497e3805c9218e27fa886",
+          "directSlotReceiptSHA256": "26a8f18b0c5fdda9479990b37d322362c470ebb6c1da228397e80858ffed064a",
+          "aggregateReceiptSHA256": "e233683d0fa3450cf001a22d78d0c0c7d9f0cfa50ba1fa0afa5057d00c615872",
+          "observedDirectPoolRuntimeHash": "0x59b0d9a7008300846bbb24dde0b1ae4ddceceb4be3f31b2dbbaa5e60378cad40",
+          "observedAggregateRuntimeHash": "0xaa2f42ac8eed7b6fce9828f68d29f3734387c3508e9a71fa83068cdff475cee8",
+          "independentDirectRawBytesMatched": true,
+          "callerAttested": false,
+          "currentVerified": false,
+          "executable": false
+        }
+      ]
+    }
+  ],
+  "proposedSpotPlanOriginReads": 19,
+  "proposedSpotSubsetExecuted": false,
+  "providerCompletenessProven": false,
+  "sourceBytecodeEquivalence": false,
+  "independentAggregatePoolRuntimeObserved": false,
+  "currentVerified": false,
+  "executable": false
+}

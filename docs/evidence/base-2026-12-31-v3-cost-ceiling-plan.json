@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Retrospective conditional scenario analysis of all fixed 304 route-size rows; not a holdout, prediction, executable quote or launch gate.",
+  "sourceSpotBoundRawSHA256": "f390520b8612b640d00d2ab90bddb2c25b7a338efc9a4c13641f887b458be892",
+  "sourceDirectRawSHA256": "ba5ad17787147ade9d86b7a183c503d8d233d939ff0de9f440ba214c03c21ab5",
+  "expectedRows": 304,
+  "scenarios": [
+    {"id": "gross_zero_cost_counterfactual", "loanFeeBasisPoints": "0", "assumedGasReserveUsdcUnits": "0"},
+    {"id": "aave_reference_fee_only", "loanFeeBasisPoints": "5", "assumedGasReserveUsdcUnits": "0"},
+    {"id": "aave_reference_fee_and_assumed_budget", "loanFeeBasisPoints": "5", "assumedGasReserveUsdcUnits": "50000"},
+    {"id": "zero_loan_fee_assumed_budget", "loanFeeBasisPoints": "0", "assumedGasReserveUsdcUnits": "50000"}
+  ],
+  "rules": "Use the same historical Aave reference and assumed budget already present in the independently verified direct quote archive; scenarios with zero fee are counterfactual, not another lender or a measured cost. All sizes have identical half-up and ceiling premium. Exact integer subtraction of the scenario costs. Preserve every unavailable row. Nonpositive conditional scenario ceiling cannot guarantee actual loss under different costs or market state. Positive ceiling is inconclusive."
+}

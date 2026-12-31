@@ -663,3 +663,59 @@ test('screened pipeline summary retains earlier benchmark and labels distinct wo
  assert.equal($('screened-pipeline-research').hidden,true);assert.equal($('recent-research').hidden,true);assert.equal($('screened-pipeline-median').textContent,'');
  renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('screened-pipeline-research').hidden,true);assert.equal($('research-progress').hidden,true);
 });
+
+const temporalSpotFixture=()=>({
+ asOfUtc:'2026-12-31T04:23:06.958Z',sourceStatus:'observed',historicalHeads:3,originReads:64,validatedGetters:264,poolHeadObservations:36,middleIndependentMatches:88,aggregateOnlyHeads:2,elapsedMs:51786,requiredPaceMs:520,minObservedPaceMs:525,conditionalRows:912,nonpositiveCeilings:821,inconclusiveCeilings:91,withheldCeilings:0,
+ heads:[{blockNumber:'77457375',conditionalRows:304,nonpositiveCeilings:271,inconclusiveCeilings:33,independentMatches:0},{blockNumber:'77474371',conditionalRows:304,nonpositiveCeilings:266,inconclusiveCeilings:38,independentMatches:88},{blockNumber:'77486951',conditionalRows:304,nonpositiveCeilings:284,inconclusiveCeilings:20,independentMatches:0}],newDirectQuoteCallsInSpotCohort:0,currentVerified:false,executable:false
+});
+const costCeilingFixture=()=>({
+ asOfUtc:'2026-12-31T04:24:00Z',historicalBlocks:1,plannedRows:304,feeOnlyNonpositiveRows:266,feeOnlyInconclusiveRows:38,feeAndAssumedBudgetNonpositiveRows:285,feeAndAssumedBudgetInconclusiveRows:19,directUnavailableRows:16,loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',currentVerified:false,executable:false
+});
+const priorTemporalFixture=async()=>({...await priorCrossFamilyFixture(),crossFamilyResearch:crossFamilyResearchFixture(),searchEfficiencyResearch:searchEfficiencyFixture(),eurcResearch:eurcResearchFixture(),screenedPipelineResearch:screenedPipelineFixture()});
+test('temporal spot and conditional cost screen validate scope, separate middle getter proof, and preserve prior observations',async()=>{
+ const older=await priorTemporalFixture(),p={...older,temporalSpotResearch:temporalSpotFixture(),costCeilingResearch:costCeilingFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ assert.equal(validateResearchProgress({...older,temporalSpotResearch:p.temporalSpotResearch}).temporalSpotResearch.newDirectQuoteCallsInSpotCohort,0);
+ const original=await readOperationsReview();assert.equal(validateOperationsReview({...original,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(buildRows({...original,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.holdout.quotedRows,144);assert.equal(p.twelvePoolResearch.quotedRows,288);assert.equal(p.eurcResearch.quotedRows,24);
+ const temporalMutations=[
+  x=>x.asOfUtc='invalid',x=>x.sourceStatus='synthetic',x=>x.historicalHeads=4,x=>x.originReads=0,x=>x.validatedGetters--,x=>x.poolHeadObservations--,x=>x.middleIndependentMatches--,x=>x.aggregateOnlyHeads=0,x=>x.elapsedMs=0,x=>x.minObservedPaceMs=519,
+  x=>x.conditionalRows++,x=>x.nonpositiveCeilings++,x=>x.inconclusiveCeilings--,x=>x.withheldCeilings=1,x=>x.heads.pop(),x=>x.heads[0].independentMatches=88,x=>x.heads[1].independentMatches=0,x=>x.heads[2].independentMatches=88,x=>x.heads[2].blockNumber=x.heads[1].blockNumber,x=>x.heads[0].conditionalRows++,x=>x.heads[1].inconclusiveCeilings++,x=>x.newDirectQuoteCallsInSpotCohort=1,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ for(const mutate of temporalMutations){const x=structuredClone(p);mutate(x.temporalSpotResearch);assert.throws(()=>validateResearchProgress(x));}
+ const costMutations=[
+  x=>x.asOfUtc='2026-12-31T04:23:00Z',x=>x.historicalBlocks=2,x=>x.plannedRows++,x=>x.feeOnlyNonpositiveRows++,x=>x.feeOnlyInconclusiveRows--,x=>x.feeAndAssumedBudgetNonpositiveRows++,x=>x.feeAndAssumedBudgetInconclusiveRows--,x=>x.directUnavailableRows=305,x=>x.loanFeeBps=10001,x=>x.assumedGasReserveUsdcUnits='0',x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ for(const mutate of costMutations){const x=structuredClone(p);mutate(x.costCeilingResearch);assert.throws(()=>validateResearchProgress(x));}
+ const missing=structuredClone(p);delete missing.temporalSpotResearch;assert.throws(()=>validateResearchProgress(missing));
+ assert.throws(()=>validateResearchProgress({...p,temporalSpotResearch:null}));
+ assert.throws(()=>validateResearchProgress({...p,costCeilingResearch:null}));
+});
+test('temporal section renders real observations separately, middle-only parity, zero new quote calls and assumption-sensitive cost ceiling',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older=await priorTemporalFixture(),p={...older,temporalSpotResearch:temporalSpotFixture(),costCeilingResearch:costCeilingFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('recent-research').hidden,false);assert.equal($('temporal-spot-research').hidden,false);assert.equal($('temporal-cost-research').hidden,false);assert.equal($('screened-pipeline-research').hidden,false);
+ assert.match($('temporal-spot-date').textContent,/04:23:06 UTC/);assert.match($('temporal-cost-date').textContent,/04:24:00 UTC/);
+ assert.equal($('temporal-spot-summary').textContent,'912 conditional rows · 821 nonpositive gross ceilings · 91 inconclusive');
+ assert.equal($('temporal-spot-getters').textContent,'3 historical heads · 36 pool/head observations · 264 validated getter results');
+ assert.equal($('temporal-spot-origin').textContent,'64 actual origin reads in 51.786 s · minimum pace 525 ms ≥ 520 ms required');
+ assert.match($('temporal-spot-direct').textContent,/88 \/ 88 independently compared raw getter results matched at middle head ONLY · 2 aggregate-only outer heads · 0 new direct quote calls in spot cohort/);
+ assert.equal($('temporal-spot-earlier').textContent,'Block 77457375 · 271 nonpositive / 33 inconclusive');
+ assert.equal($('temporal-spot-middle').textContent,'Block 77474371 · 266 nonpositive / 38 inconclusive');
+ assert.equal($('temporal-spot-later').textContent,'Block 77486951 · 284 nonpositive / 20 inconclusive');
+ assert.match($('temporal-cost-gross').textContent,/266 nonpositive \/ 38 inconclusive/);
+ assert.match($('temporal-cost-estimate').textContent,/285 nonpositive \/ 19 inconclusive only under fee \+ assumed budget/);
+ assert.match($('temporal-cost-assumptions').textContent,/304 retained rows, including 16 unavailable direct rows. Historical fee reference 5 bps · assumed 0.05 USDC gas budget; not measured execution cost/);
+ assert.match(html,/Outer heads are aggregate-only, not direct getter or exact quote comparisons/);
+ assert.match(html,/Conditional only; no measured gas/);
+ renderResearchProgress({...older,temporalSpotResearch:p.temporalSpotResearch},root);assert.equal($('temporal-spot-research').hidden,false);assert.equal($('temporal-cost-research').hidden,true);
+ renderResearchProgress(older,root);assert.equal($('temporal-spot-research').hidden,true);assert.equal($('screened-pipeline-research').hidden,false);
+ for(const [id,node] of ids)if((id.startsWith('temporal-spot-')||id.startsWith('temporal-cost-'))&&!id.endsWith('-research')&&!id.endsWith('-title'))assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);assert.throws(()=>renderResearchProgress({...p,temporalSpotResearch:{...p.temporalSpotResearch,newDirectQuoteCallsInSpotCohort:1}},root));
+ assert.equal($('temporal-spot-research').hidden,true);assert.equal($('temporal-cost-research').hidden,true);assert.equal($('temporal-spot-summary').textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);
+});

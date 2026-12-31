@@ -43,3 +43,28 @@ test('two transport failures fail closed, ordinary quote reversion is not a rate
  for(let i=0;i<4;i++)await assert.rejects(read('eth_call',callParams));
  assert.equal(n,3);assert.equal(stats().circuit,'repeated_transport_failure');
 });
+
+test('pacing survives a synchronous delay before transport enters its own request start',async()=>{
+ const times=[];let n=0;
+ const {read,stats}=createBoundedReads({maxRpc:10,parallelism:2,paceMs:20,rpc:async()=>{
+  if(++n===1){const end=performance.now()+35;while(performance.now()<end){}}
+  times.push(performance.now());await delay(45);return n;
+ }});
+ await Promise.all([read('eth_call',callParams),read('eth_call',callParams)]);
+ assert.equal(stats().started,2);assert.equal(times.length,2);
+ assert.ok(times[1]-times[0]>=20,'observed invocation spacing compressed after synchronous stall');
+});
+
+test('synchronous reentrant reservation waits for the transport entry to return',async()=>{
+ let read,second,n=0;const times=[];
+ ({read}=createBoundedReads({maxRpc:10,parallelism:2,paceMs:20,rpc:async()=>{
+  if(++n===1){
+   const end=performance.now()+35;while(performance.now()<end){}
+   second=read('eth_call',callParams);
+   assert.equal(n,1,'reentrant reservation started inside previous invocation');
+  }
+  times.push(performance.now());await delay(45);
+ }}));
+ await read('eth_call',callParams);await second;
+ assert.equal(n,2);assert.ok(times[1]-times[0]>=20);
+});

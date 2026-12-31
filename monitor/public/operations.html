@@ -112,6 +112,30 @@
                     <p class="progress-copy" id="eurc-costs"></p>
                     <p class="progress-copy">Unavailable routes are not zero returns. No current prices or execution results; keep this sample separate from prior counts.</p>
                 </section>
+                <section id="temporal-spot-research" aria-labelledby="temporal-spot-title" hidden>
+                    <div class="eyebrow">SEPARATE THREE-HEAD HISTORICAL SCREEN</div>
+                    <h3 id="temporal-spot-title">Temporal spot coverage and conditional bounds</h3>
+                    <p class="recent-date" id="temporal-spot-date"></p>
+                    <strong class="v3-highlight" id="temporal-spot-summary">—</strong>
+                    <p class="progress-copy" id="temporal-spot-getters"></p>
+                    <p class="progress-copy" id="temporal-spot-origin"></p>
+                    <p class="progress-copy" id="temporal-spot-direct"></p>
+                    <dl class="progress-results compact">
+                        <div><dt>Earlier head</dt><dd id="temporal-spot-earlier">—</dd></div>
+                        <div><dt>Middle head</dt><dd id="temporal-spot-middle">—</dd></div>
+                        <div><dt>Later head</dt><dd id="temporal-spot-later">—</dd></div>
+                    </dl>
+                    <p class="progress-copy">Outer heads are aggregate-only, not direct getter or exact quote comparisons. Conditional rows are not observed trade returns.</p>
+                    <section class="screened-pipeline" id="temporal-cost-research" aria-labelledby="temporal-cost-title" hidden>
+                        <div class="eyebrow">ASSUMPTION-SENSITIVE COST SCREEN</div>
+                        <h4 id="temporal-cost-title">Middle-head gross / fee-only vs cost ceiling</h4>
+                        <p class="recent-date" id="temporal-cost-date"></p>
+                        <strong class="v3-highlight" id="temporal-cost-gross">—</strong>
+                        <p class="progress-copy" id="temporal-cost-estimate"></p>
+                        <p class="progress-copy" id="temporal-cost-assumptions"></p>
+                        <p class="progress-copy">Conditional only; no measured gas, current execution eligibility or realized profit.</p>
+                    </section>
+                </section>
             </div>
             <div class="progress-content">
                 <div class="progress-study">

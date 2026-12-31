@@ -18,7 +18,7 @@ function allowed(method,params,final){
 export function createBoundedReads({rpc,maxRpc,paceMs,parallelism=1}){
  if(typeof rpc!=='function'||!Number.isInteger(maxRpc)||maxRpc<3||maxRpc>280||
   !Number.isInteger(paceMs)||paceMs<0||paceMs>5000||!Number.isInteger(parallelism)||parallelism<1||parallelism>2)throw Error('Invalid bounded read configuration');
- let calls=0,started=0,active=0,peak=0,exhausted=false,finals=0,transportFailures=0,circuit=null,lastStart=-Infinity,lastFinish=-Infinity,timer=null;
+ let calls=0,started=0,active=0,peak=0,exhausted=false,finals=0,transportFailures=0,circuit=null,lastStart=-Infinity,lastFinish=-Infinity,timer=null,invoking=false;
  const queue=[];
  function stop(reason){
   circuit=reason;
@@ -35,7 +35,7 @@ export function createBoundedReads({rpc,maxRpc,paceMs,parallelism=1}){
   }
  }
  function pump(){
-  if(circuit||timer!==null||active>=parallelism||queue.length===0)return;
+  if(circuit||timer!==null||invoking||active>=parallelism||queue.length===0)return;
   // Serial mode retains the previous post-completion delay. Parallel mode
   // spaces every request start globally, not separately per worker.
   const remaining=(parallelism===1?lastFinish:lastStart)+paceMs-performance.now();
@@ -44,11 +44,16 @@ export function createBoundedReads({rpc,maxRpc,paceMs,parallelism=1}){
   const finish=()=>{active--;lastFinish=performance.now();pump();};
   const success=value=>{finish();job.resolve(value);};
   const failure=error=>{observeError(error);finish();job.reject(error);};
-  // Record immediately before actual invocation rather than before another
-  // microtask. A busy event loop must not compress network start spacing.
+  // Conservatively anchor pacing AFTER the synchronous transport entry.
+  // A process can be preempted or a transport can do synchronous work between
+  // a timestamp taken before invocation and its actual request start. The
+  // post-entry timestamp prevents the next request from catching up through
+  // that stall. A synchronous reentrant reservation must also wait.
   let pending;
-  try{lastStart=performance.now();pending=rpc(job.method,job.params);}
-  catch(error){failure(error);return;}
+  invoking=true;
+  try{pending=rpc(job.method,job.params);}
+  catch(error){lastStart=performance.now();invoking=false;failure(error);return;}
+  lastStart=performance.now();invoking=false;
   Promise.resolve(pending).then(success,failure);
   pump();
  }

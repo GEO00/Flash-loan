@@ -245,3 +245,37 @@ test('screened pipeline is a separately timed arm, not equal full graph outputs 
  assert.equal(review.executable,false);
  assert.equal(review.metrics.realizedProfit,null);
 });
+test('temporal spot cohort preserves aggregate-only endpoints and independently raw-matched middle observations',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.temporalSpotResearch,{asOfUtc:'2026-12-31T04:23:06.958Z',historicalHeads:3,originReads:64,validatedGetters:264,poolHeadObservations:36,
+  middleIndependentMatches:88,aggregateOnlyHeads:2,elapsedMs:51786,requiredPaceMs:520,minObservedPaceMs:525,conditionalRows:912,nonpositiveCeilings:821,inconclusiveCeilings:91,withheldCeilings:0,
+  heads:[{blockNumber:'77457375',conditionalRows:304,nonpositiveCeilings:271,inconclusiveCeilings:33,independentMatches:0},
+   {blockNumber:'77474371',conditionalRows:304,nonpositiveCeilings:266,inconclusiveCeilings:38,independentMatches:88},
+   {blockNumber:'77486951',conditionalRows:304,nonpositiveCeilings:284,inconclusiveCeilings:20,independentMatches:0}],
+  newDirectQuoteCallsInSpotCohort:0,sourceStatus:'observed',currentVerified:false,executable:false});
+ assert.equal(r.twelvePoolResearch.quotedRows,288);
+ assert.equal(r.twelvePoolLocalResearch.exactRows,204);
+ assert.equal(r.searchEfficiencyResearch.boundNonpositiveRows,266);
+ assert.equal(r.screenedPipelineResearch.asOfUtc,'2026-12-31T03:54:00Z');
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.equal(r.testCounts.total,408);
+ assert.match(r.notice,/aggregate getters only outside the independently raw-matched middle head/);
+ assert.match(r.notice,/912 ceilings are conditional bounds, not new direct quotes or live coverage/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
+test('historical cost scenarios preserve assumed reserve and fee-only denominators',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.costCeilingResearch,{asOfUtc:'2026-12-31T04:24:00Z',historicalBlocks:1,plannedRows:304,feeOnlyNonpositiveRows:266,feeOnlyInconclusiveRows:38,
+  feeAndAssumedBudgetNonpositiveRows:285,feeAndAssumedBudgetInconclusiveRows:19,directUnavailableRows:16,loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',currentVerified:false,executable:false});
+ assert.equal(r.temporalSpotResearch.conditionalRows,912);
+ assert.equal(r.searchEfficiencyResearch.boundNonpositiveRows,266);
+ assert.equal(r.twelvePoolResearch.quotedRows,288);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/added assumed reserve cannot establish actual gas or guaranteed losses/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});

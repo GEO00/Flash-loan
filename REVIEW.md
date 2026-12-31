@@ -1460,3 +1460,62 @@ files, five runtime boundaries, existing Hardhat compile. **671
 automated checks passed** (586 monitor, 69 local EVM, 16 legacy; zero
 failures/skips). No runtime promotion, profitable candidate, funds,
 wallet, signing, broadcast, trade or actual realized return.
+
+### Spot-only temporal validation checkpoint
+
+A versioned exact historical slot0-only contract reproduced all 304 prior
+conditional bound rows from 12 independently replayed raw slot0 records, with
+zero bitmap/liquidity inputs. Direct receipt exact head binding was mutation
+tested. As independently demonstrated, a pure caller-attested record can
+contain self-consistent fabricated price and receipt digests; it provides
+conditional arithmetic only, never actual provenance. Pinned archive readers
+reconcile exact sources, and no research API enters the active runtime.
+
+A separate replay of the older actual stable-pool aggregate identified 48/48
+independently matching spot getter results at three historical heads, without
+claiming newly performed smaller calls or independently refreshed pool code.
+The predeclared three-head 12-pool temporal acquisition then completed all
+64 origin reads, including 12 bounded exact-hash aggregate calls, 45 runtime
+code observations, six reconstructed canonical header checks, and one chain
+check. All 264 selected getters and 36 pool-head spot observations validated.
+At block 77,474,371, 88/88 raw aggregate child responses exactly matched
+independent earlier direct getter bytes. At blocks 77,457,375 and 77,486,951
+the observations are aggregate-only, not independently corroborated state.
+Total 51.786 seconds with 525 ms minimum observed post-response pacing;
+this is actual historical acquisition time, not live-head readiness.
+
+The sealed temporal proof retains all 912 conditional route-size ceilings:
+821 nonpositive gross, 91 positive/inconclusive, zero withheld. By head:
+271/33, 266/38, 284/20. Middle 304-row results match the original frozen
+bounds exactly. No direct quotes were performed by this spot cohort;
+the 53 inconclusive rows at the two new heads are not profitable candidates.
+The original fixed 304-row cost study retains 266 nonpositive ceilings
+both gross and with the historical 5 bps fee-only scenario, and 285 under
+the explicitly assumed additional $0.05 gas reserve (19 still inconclusive).
+This assumption is not a measured gas cost floor. See the independently
+replayable V3_COST_CEILING_RESEARCH.md, V3_SPOT_ONLY_BOUND_V3.md,
+V3_SPOT_AGGREGATE_PLAN.md, V3_TEMPORAL_SPOT_AGGREGATE_RESEARCH.md,
+V3_TEMPORAL_SPOT_BOUND_V1.md and predeclared V3_TEMPORAL_CANDIDATE_POLICY.md.
+No current observation, confirmed profit, emitted transaction, or live
+runtime promotion is asserted.
+
+Integrated verification caught a pre-existing parallel scheduler timing defect:
+the first complete run had 605/606 monitor tests passing, with the existing
+global pacing assertion failing under concurrent CPU load. A deterministic
+synthetic transport stalled synchronously for 35 ms after the scheduler's
+pre-entry timestamp; it reproduced approximately 0.69 ms actual observed
+invocation separation versus the configured 20 ms. The narrow correction
+anchors the parallel delay conservatively after synchronous transport entry
+returns, guarding synchronous reentrant reservations as well. No request cap,
+circuit behavior, authorized method, transport retry behavior, or serial
+post-completion pacing was relaxed. The two new deterministic regressions and
+all 13 bounded-read/provider-limit tests passed after the fix. This verifies
+software scheduling only, not a fresh provider latency improvement.
+
+The rerun after pacing correction and temporal/cost dashboard projection:
+269 monitor source/test syntax files, five reviewed runtime dependency
+closures, existing Hardhat compile; **697 checks passed** (612 monitor,
+69 isolated EVM, 16 legacy; zero failures or skips). The dashboard
+projection verifies the sealed archive scope and per-head source distinctions
+and independently recalculates all 912 ceilings. The 49 focused data/API/UI
+checks passed. No change to the archival 408-test label.
