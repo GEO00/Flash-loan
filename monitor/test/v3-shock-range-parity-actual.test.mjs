@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {buildDeclaration,replayEvidence} from '../v3-shock-range-parity.mjs';
+const dir=new URL('../../docs/evidence/',import.meta.url),prefix='base-2026-12-31-v3-shock-range-parity-',sha=b=>createHash('sha256').update(b).digest('hex');
+function readPinned(name,gzip,raw,size){const p=readFileSync(new URL(prefix+name,dir));assert.equal(sha(p),gzip);const b=gunzipSync(p,{maxOutputLength:size});assert.equal(b.length,size);assert.equal(sha(b),raw);return b;}
+test('actual sealed range and independent journal replay all 570 heads/7980 cells/551 logs',async()=>{const rb=readPinned('result.json.gz','f4124055f5820f9e10d36e3c7f4f313c0fbf1e15ac5f904959505409f39204c7','9bf2cda087443508b79c31371d69c0ce615c6e39ef7dc6f3ef706858b57df362',3239502),jb=readPinned('journal.jsonl.gz','d5bc415d75a4109213563761df359a1948f745f56ffa945cbedee379d3f10513','68a548f0279bc09003abff2f0d07a1d7f9cf4f8f9e09125096798ac79967a025',611388),a=JSON.parse(rb),j=jb.toString().trimEnd().split('\n').map(JSON.parse),d=await buildDeclaration();
+ assert.equal(rb.toString(),JSON.stringify(a,null,2)+'\n');assert.equal(jb.toString(),j.map(r=>JSON.stringify(r)+'\n').join(''));assert.equal(sha(Buffer.from(JSON.stringify(d,null,2)+'\n')),'0502cd1a25578e1405e57954ef5ecebbf2b5eaf06a8efeb7d1ec0c98d9bf750b');assert.equal(a.sourceType,'actual_historical_range_vs_archived_wss');await replayEvidence(a,d,j);
+ assert.equal(a.status,'observed_returned_log_identity_parity');assert.equal(a.requests,62);assert.equal(a.canonicalEndpointsMatched,true);assert.equal(a.failure,null);assert.deepEqual(a.coverage,{plannedBlocks:570,plannedPoolBlockCells:7980,validRangeResponseBlocks:570,comparedBlocks:570,comparedPoolBlockCells:7980,withheldBlocks:0,archivedWssLogs:551,rangeReturnedLogs:551,matchingLogs:551,wssOnly:0,rangeOnly:0,conflicts:0,matchingEmptyBlocks:341,differentBlocks:0});assert.equal(a.blocks.flatMap(b=>b.cells).filter(c=>c.rangeCount>0).length,399);assert.equal(a.blocks.flatMap(b=>b.cells).filter(c=>c.status==='both_returned_empty_not_state_proof').length,7581);
+ assert.equal(a.originMethodCUProxy,3500);assert.equal(j.filter(r=>r.role==='range').length,57);assert.equal(Date.parse(a.finishedAt)-Date.parse(a.startedAt),51506);assert.equal(Math.min(...j.slice(1).map((r,i)=>Date.parse(r.startedAt)-Date.parse(j[i].finishedAt))),527);for(const k of ['providerCompletenessProven','headerConsensusIndependentlyVerified','currentVerified','transactionBoundaryStateVerified','candidateEligible','executable'])assert.equal(a[k],false);
+});

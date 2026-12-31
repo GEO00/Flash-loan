@@ -14,7 +14,7 @@ export const RUNTIME_BOUNDARIES=Object.freeze({
  'watch.mjs':Object.freeze([...scanner,'history.mjs','watch.mjs']),
  'candidate-gate.mjs':Object.freeze(candidate),
  'triangle-candidate-gate.mjs':Object.freeze(triangle),
- 'server.mjs':Object.freeze([...triangle,'bounded-reads.mjs','canonical-head-sample.mjs','event-quote-freshness.mjs','event-route-envelope.mjs','history.mjs','operations-research-progress.mjs','operations-review.mjs','route-archive-envelope.mjs','route-evidence-review.mjs','route-evidence.mjs','server.mjs','size-holdout.mjs','triangle-analysis.mjs','triangle-review.mjs','triangle-six-family-analysis.mjs'])
+ 'server.mjs':Object.freeze([...triangle,'bounded-reads.mjs','canonical-head-sample.mjs','event-quote-freshness.mjs','event-route-envelope.mjs','history.mjs','operations-research-progress.mjs','operations-review.mjs','paper-monitor-budget.mjs','route-archive-envelope.mjs','route-evidence-review.mjs','route-evidence.mjs','server.mjs','size-holdout.mjs','triangle-analysis.mjs','triangle-review.mjs','triangle-six-family-analysis.mjs'])
 });
 const forbiddenExternal=new Set(['node:child_process','child_process','node:vm','vm']);
 const reviewedExternal=new Set(['ethers','https-proxy-agent','node:crypto','node:fs','node:fs/promises','node:http','node:path','node:perf_hooks','node:url','node:util','node:zlib','ws']);

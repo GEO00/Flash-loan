@@ -223,10 +223,50 @@ function validateAeroCbBtcResearch(x,b){
  const fee=BigInt(x.loanFeeBps),reserve=BigInt(x.assumedGasReserveUsdcUnits);
  if(BigInt(x.bestTenAfterFeeUsdcUnits)!==BigInt(x.bestTenGrossUsdcUnits)-10000000n*fee/10000n||BigInt(x.bestTenAfterReserveUsdcUnits)!==BigInt(x.bestTenAfterFeeUsdcUnits)-reserve||BigInt(x.bestThousandAfterFeeUsdcUnits)!==BigInt(x.bestThousandGrossUsdcUnits)-1000000000n*fee/10000n||BigInt(x.bestThousandAfterReserveUsdcUnits)!==BigInt(x.bestThousandAfterFeeUsdcUnits)-reserve)throw Error('Invalid Aero cbBTC cost calculation');
 }
+// Selected historical receipt identities and emitted transfer claims are consistency evidence, not trie or balance proofs.
+function validateShockReceiptResearch(x,e){
+ const counts=['originReads','elapsedMs','minObservedPaceMs','plannedReceipts','matchedReceipts','returnedLogs','transferEvents','swapEvents','matchingTransferClaims','supplementalMatches','reportedTransactionPositions'];
+ if(!exactKeys(x,['asOfUtc',...counts,'blocks','transactionRootProven','receiptRootProven','providerCompletenessProven','transactionBoundaryStateVerified','balanceChangesIndependentlyVerified','currentVerified','executable'])||!utc(x.asOfUtc)||!e||Date.parse(x.asOfUtc)<=Date.parse(e.asOfUtc)||!countFields(x,counts)||
+ !positiveInteger(x.originReads)||!positiveDuration(x.elapsedMs)||x.minObservedPaceMs<e.requiredPaceMs||x.plannedReceipts!==e.scopedLogs||x.matchedReceipts!==x.plannedReceipts||x.originReads!==1+4*e.originalTriggers+x.plannedReceipts||
+ x.returnedLogs!==x.transferEvents+x.swapEvents||x.swapEvents!==x.matchedReceipts||x.transferEvents!==2*x.matchedReceipts||x.matchingTransferClaims!==x.matchedReceipts||x.supplementalMatches!==x.matchedReceipts||
+ !Array.isArray(x.blocks)||x.blocks.length!==e.anchors.length||!x.blocks.every((b,i)=>exactKeys(b,['blockNumber','reportedTransactions','checkedReceipts','matchingHeaderLists'])&&countFields(b,['reportedTransactions','checkedReceipts','matchingHeaderLists'])&&b.blockNumber===e.anchors[i].blockNumber&&b.checkedReceipts===e.anchors[i].exactLogCount&&b.checkedReceipts<=b.reportedTransactions&&b.matchingHeaderLists===4)||
+ sum(x.blocks.map(b=>b.reportedTransactions))!==x.reportedTransactionPositions||sum(x.blocks.map(b=>b.checkedReceipts))!==x.matchedReceipts||
+ !['transactionRootProven','receiptRootProven','providerCompletenessProven','transactionBoundaryStateVerified','balanceChangesIndependentlyVerified','currentVerified','executable'].every(k=>x[k]===false))throw Error('Invalid historical shock receipt consistency evidence');
+}
+// Archived raw payload plus explicit published-rate budget models; actual account quota remains unknown.
+function validatePaperBudgetResearch(x){
+ const ints=['distinctWssSessions','totalKnownWssBytes','estimatedTotalCentiCu','continuous30DayCu','freeMonthlyCu','sampledWssMinutesPerDay','sampledWssStudyCu','sampledWssWithReserveCu','sharedReserveCu','maxBlocksPerRange','nominalBlockMs'];
+ const r=x?.archivedShockRangeComparison,rc=['observedHeads','observedContiguousBlocks','plannedLogCalls','plannedHeaderReads','plannedChainReads','plannedOriginReads','estimatedCu','wssEstimatedCentiCu','actualRetrospectiveReads'];
+ const sc=['intervalSeconds','nominalBlocksPerInterval','plannedRangesPerInterval','continuousStudyCu','continuousWithReserveCu','sampledStudyCu','sampledWithReserveCu'];
+ if(!exactKeys(x,['asOfUtc',...ints,'shockPayloadCuPerSecond','actualAccountUsageCu','actualRemainingQuotaCu','retrospectiveScenarios','archivedShockRangeComparison','coverageVerified','currentVerified','executable'])||!utc(x.asOfUtc)||!ints.every(k=>number(x[k]))||
+ x.distinctWssSessions!==3||!positiveInteger(x.totalKnownWssBytes)||x.estimatedTotalCentiCu!==4*x.totalKnownWssBytes+4000*x.distinctWssSessions||typeof x.shockPayloadCuPerSecond!=='number'||!Number.isFinite(x.shockPayloadCuPerSecond)||x.shockPayloadCuPerSecond<=0||Math.abs(x.continuous30DayCu-x.shockPayloadCuPerSecond*2592000)>13000||x.freeMonthlyCu!==30000000||
+ x.actualAccountUsageCu!==null||x.actualRemainingQuotaCu!==null||x.sampledWssMinutesPerDay!==15||x.sampledWssStudyCu<=0||x.sharedReserveCu<=0||x.sampledWssWithReserveCu!==x.sampledWssStudyCu+x.sharedReserveCu||x.maxBlocksPerRange!==10||x.nominalBlockMs!==200||
+ !Array.isArray(x.retrospectiveScenarios)||x.retrospectiveScenarios.length!==3||!x.retrospectiveScenarios.every((s,i)=>exactKeys(s,sc)&&sc.every(k=>number(s[k]))&&s.intervalSeconds===[30,60,300][i]&&s.nominalBlocksPerInterval===s.intervalSeconds*1000/x.nominalBlockMs&&s.plannedRangesPerInterval===Math.ceil(s.nominalBlocksPerInterval/x.maxBlocksPerRange)&&s.continuousStudyCu===Math.ceil(2592000000/x.nominalBlockMs/x.maxBlocksPerRange)*100+300000&&s.sampledStudyCu===Math.ceil(x.sampledWssMinutesPerDay*60000*30/x.nominalBlockMs/x.maxBlocksPerRange)*100+300000&&s.continuousWithReserveCu===s.continuousStudyCu+x.sharedReserveCu&&s.sampledWithReserveCu===s.sampledStudyCu+x.sharedReserveCu)||
+ !exactKeys(r,[...rc,'coverageVerified','currentVerified','executable'])||!rc.every(k=>number(r[k]))||!positiveInteger(r.observedHeads)||r.observedContiguousBlocks!==r.observedHeads||r.plannedLogCalls!==Math.ceil(r.observedContiguousBlocks/x.maxBlocksPerRange)||r.plannedHeaderReads!==4||r.plannedChainReads!==1||r.plannedOriginReads!==r.plannedLogCalls+r.plannedHeaderReads+r.plannedChainReads||r.estimatedCu!==60*r.plannedLogCalls+20*r.plannedHeaderReads||!positiveInteger(r.wssEstimatedCentiCu)||r.actualRetrospectiveReads!==0||
+ ![x,r].every(v=>['coverageVerified','currentVerified','executable'].every(k=>v[k]===false)))throw Error('Invalid archived paper budget model');
+}
+// Root reconstruction is a later independent scope; sampled receipt claims remain separately qualified.
+function validateShockReceiptRootResearch(x,r){
+ const counts=['originReads','readCap','elapsedMs','minObservedPaceMs','completeBlocks','verifiedReceiptCount','verifiedLogCount','depositCount','verifiedScopedLogCount','matchingSampledReceipts'];
+ const bc=['verifiedReceiptCount','verifiedLogCount','depositCount','verifiedScopedLogCount'];
+ if(!exactKeys(x,['asOfUtc',...counts,'blocks','receiptContentsCommitted','transactionBodyRootVerified','fullStateVerified','intermediateStateVerified','providerCompletenessProven','currentVerified','executable'])||!utc(x.asOfUtc)||!r||Date.parse(x.asOfUtc)<=Date.parse(r.asOfUtc)||!countFields(x,counts)||
+ x.originReads!==x.readCap||x.originReads!==1+3*x.completeBlocks||!positiveDuration(x.elapsedMs)||x.minObservedPaceMs<520||x.completeBlocks!==r.blocks.length||x.verifiedReceiptCount!==r.reportedTransactionPositions||x.verifiedScopedLogCount!==r.swapEvents||x.matchingSampledReceipts!==r.matchedReceipts||x.receiptContentsCommitted!==true||
+ !Array.isArray(x.blocks)||x.blocks.length!==x.completeBlocks||!x.blocks.every((b,i)=>exactKeys(b,['blockNumber',...bc])&&countFields(b,bc)&&b.blockNumber===r.blocks[i].blockNumber&&b.verifiedReceiptCount===r.blocks[i].reportedTransactions&&b.verifiedScopedLogCount===r.blocks[i].checkedReceipts&&b.depositCount<=b.verifiedReceiptCount&&b.verifiedLogCount>=b.verifiedScopedLogCount)||
+ !bc.every(k=>sum(x.blocks.map(b=>b[k]))===x[k])||!['transactionBodyRootVerified','fullStateVerified','intermediateStateVerified','providerCompletenessProven','currentVerified','executable'].every(k=>x[k]===false))throw Error('Invalid full historical receipt root evidence');
+}
+// Actual historical range comparison is separate from the earlier zero-read budget model.
+function validateShockRangeParityResearch(x,b,s){
+ const counts=['originReads','readCap','elapsedMs','minObservedPaceMs','rangeCalls','maxBlocksPerRange','scopedPools','comparedBlocks','comparedPoolBlockCells','withheldBlocks','archivedWssLogs','rangeReturnedLogs','matchingLogs','wssOnly','rangeOnly','conflicts','matchingEmptyBlocks','methodCuEstimate','wssEstimatedCentiCu'];
+ const plan=b?.archivedShockRangeComparison;
+ if(!exactKeys(x,['asOfUtc',...counts,'canonicalEndpointsMatched','providerCompletenessProven','headerConsensusIndependentlyVerified','transactionBoundaryStateVerified','currentVerified','executable'])||!utc(x.asOfUtc)||!plan||!s||Date.parse(x.asOfUtc)<=Date.parse(b.asOfUtc)||!counts.every(k=>number(x[k]))||
+ x.originReads!==x.readCap||x.originReads!==plan.plannedOriginReads||!positiveDuration(x.elapsedMs)||x.minObservedPaceMs<520||x.rangeCalls!==plan.plannedLogCalls||x.maxBlocksPerRange!==b.maxBlocksPerRange||x.scopedPools!==14||x.comparedBlocks!==plan.observedContiguousBlocks||x.comparedBlocks!==s.heads||x.comparedPoolBlockCells!==x.comparedBlocks*x.scopedPools||x.withheldBlocks!==0||
+ x.archivedWssLogs!==s.scopeLogs||x.rangeReturnedLogs!==x.archivedWssLogs||x.matchingLogs!==x.archivedWssLogs||x.wssOnly!==0||x.rangeOnly!==0||x.conflicts!==0||x.matchingEmptyBlocks>x.comparedBlocks||
+ x.methodCuEstimate!==plan.estimatedCu||x.wssEstimatedCentiCu!==plan.wssEstimatedCentiCu||x.canonicalEndpointsMatched!==true||!['providerCompletenessProven','headerConsensusIndependentlyVerified','transactionBoundaryStateVerified','currentVerified','executable'].every(k=>x[k]===false))throw Error('Invalid actual historical range parity evidence');
+}
 // An independently pinned, completed read-only study, never an execution result.
 // The optional lane is validated separately so older archives remain usable.
 export function validateResearchProgress(p){
- if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[]),...(p&&Object.hasOwn(p,'wethEventResearch')?['wethEventResearch']:[]),...(p&&Object.hasOwn(p,'dualStreamResearch')?['dualStreamResearch']:[]),...(p&&Object.hasOwn(p,'fourPoolV2Research')?['fourPoolV2Research']:[]),...(p&&Object.hasOwn(p,'twelvePoolResearch')?['twelvePoolResearch']:[]),...(p&&Object.hasOwn(p,'twelvePoolLocalResearch')?['twelvePoolLocalResearch']:[]),...(p&&Object.hasOwn(p,'crossFamilyResearch')?['crossFamilyResearch']:[]),...(p&&Object.hasOwn(p,'searchEfficiencyResearch')?['searchEfficiencyResearch']:[]),...(p&&Object.hasOwn(p,'eurcResearch')?['eurcResearch']:[]),...(p&&Object.hasOwn(p,'screenedPipelineResearch')?['screenedPipelineResearch']:[]),...(p&&Object.hasOwn(p,'temporalSpotResearch')?['temporalSpotResearch']:[]),...(p&&Object.hasOwn(p,'costCeilingResearch')?['costCeilingResearch']:[]),...(p&&Object.hasOwn(p,'temporalDirectResearch')?['temporalDirectResearch']:[]),...(p&&Object.hasOwn(p,'aeroRegistryResearch')?['aeroRegistryResearch']:[]),...(p&&Object.hasOwn(p,'directEvidenceLedgerResearch')?['directEvidenceLedgerResearch']:[]),...(p&&Object.hasOwn(p,'aeroBasicIdentityResearch')?['aeroBasicIdentityResearch']:[]),...(p&&Object.hasOwn(p,'shockStreamResearch')?['shockStreamResearch']:[]),...(p&&Object.hasOwn(p,'shockExactResearch')?['shockExactResearch']:[]),...(p&&Object.hasOwn(p,'shockDirectResearch')?['shockDirectResearch']:[]),...(p&&Object.hasOwn(p,'aeroCbBtcResearch')?['aeroCbBtcResearch']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
+ if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[]),...(p&&Object.hasOwn(p,'wethEventResearch')?['wethEventResearch']:[]),...(p&&Object.hasOwn(p,'dualStreamResearch')?['dualStreamResearch']:[]),...(p&&Object.hasOwn(p,'fourPoolV2Research')?['fourPoolV2Research']:[]),...(p&&Object.hasOwn(p,'twelvePoolResearch')?['twelvePoolResearch']:[]),...(p&&Object.hasOwn(p,'twelvePoolLocalResearch')?['twelvePoolLocalResearch']:[]),...(p&&Object.hasOwn(p,'crossFamilyResearch')?['crossFamilyResearch']:[]),...(p&&Object.hasOwn(p,'searchEfficiencyResearch')?['searchEfficiencyResearch']:[]),...(p&&Object.hasOwn(p,'eurcResearch')?['eurcResearch']:[]),...(p&&Object.hasOwn(p,'screenedPipelineResearch')?['screenedPipelineResearch']:[]),...(p&&Object.hasOwn(p,'temporalSpotResearch')?['temporalSpotResearch']:[]),...(p&&Object.hasOwn(p,'costCeilingResearch')?['costCeilingResearch']:[]),...(p&&Object.hasOwn(p,'temporalDirectResearch')?['temporalDirectResearch']:[]),...(p&&Object.hasOwn(p,'aeroRegistryResearch')?['aeroRegistryResearch']:[]),...(p&&Object.hasOwn(p,'directEvidenceLedgerResearch')?['directEvidenceLedgerResearch']:[]),...(p&&Object.hasOwn(p,'aeroBasicIdentityResearch')?['aeroBasicIdentityResearch']:[]),...(p&&Object.hasOwn(p,'shockStreamResearch')?['shockStreamResearch']:[]),...(p&&Object.hasOwn(p,'shockExactResearch')?['shockExactResearch']:[]),...(p&&Object.hasOwn(p,'shockDirectResearch')?['shockDirectResearch']:[]),...(p&&Object.hasOwn(p,'aeroCbBtcResearch')?['aeroCbBtcResearch']:[]),...(p&&Object.hasOwn(p,'shockReceiptResearch')?['shockReceiptResearch']:[]),...(p&&Object.hasOwn(p,'paperBudgetResearch')?['paperBudgetResearch']:[]),...(p&&Object.hasOwn(p,'shockReceiptRootResearch')?['shockReceiptRootResearch']:[]),...(p&&Object.hasOwn(p,'shockRangeParityResearch')?['shockRangeParityResearch']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
  const t=p.testCounts;
  if(!exactKeys(t,['total','monitor','localEvm','legacy','sourceTree'])||!['total','monitor','localEvm','legacy'].every(k=>number(t[k]))||!positiveInteger(t.total)||t.monitor+t.localEvm+t.legacy!==t.total||typeof t.sourceTree!=='string'||!/^[0-9a-f]{40}$/.test(t.sourceTree))throw Error('Invalid research progress test checkpoint');
  const h=p.holdout;
@@ -261,6 +301,10 @@ export function validateResearchProgress(p){
  if(Object.hasOwn(p,'shockExactResearch'))validateShockExactResearch(p.shockExactResearch,p.shockStreamResearch);
  if(Object.hasOwn(p,'shockDirectResearch'))validateShockDirectResearch(p.shockDirectResearch,p.shockExactResearch);
  if(Object.hasOwn(p,'aeroCbBtcResearch'))validateAeroCbBtcResearch(p.aeroCbBtcResearch,p.aeroBasicIdentityResearch);
+ if(Object.hasOwn(p,'shockReceiptResearch'))validateShockReceiptResearch(p.shockReceiptResearch,p.shockExactResearch);
+ if(Object.hasOwn(p,'paperBudgetResearch'))validatePaperBudgetResearch(p.paperBudgetResearch);
+ if(Object.hasOwn(p,'shockReceiptRootResearch'))validateShockReceiptRootResearch(p.shockReceiptRootResearch,p.shockReceiptResearch);
+ if(Object.hasOwn(p,'shockRangeParityResearch'))validateShockRangeParityResearch(p.shockRangeParityResearch,p.paperBudgetResearch,p.shockStreamResearch);
  return p;
 }
 export function validateOperationsReview(d){
@@ -376,7 +420,11 @@ export function renderResearchProgress(progress,root=document){
  const shockExactIds=['shock-exact-date','shock-exact-summary','shock-exact-reads','shock-exact-first','shock-exact-second'];
  const shockQuoteIds=['shock-quote-date','shock-quote-summary','shock-quote-changes','shock-quote-reads','shock-quote-first-ten','shock-quote-first-thousand','shock-quote-second-ten','shock-quote-second-thousand','shock-quote-improvements','shock-quote-costs'];
  const aeroCbBtcIds=['aero-cbbtc-date','aero-cbbtc-summary','aero-cbbtc-reads','aero-cbbtc-contexts','aero-cbbtc-parity','aero-cbbtc-ten','aero-cbbtc-thousand','aero-cbbtc-costs'];
- const clearRecent=()=>{$('recent-research').hidden=true;$('aero-cbbtc-research').hidden=true;$('efficiency-research').hidden=true;$('eurc-research').hidden=true;$('screened-pipeline-research').hidden=true;$('temporal-spot-research').hidden=true;$('temporal-cost-research').hidden=true;$('temporal-direct-research').hidden=true;$('aero-registry-research').hidden=true;$('evidence-ledger-research').hidden=true;$('aero-stageb-research').hidden=true;$('shock-stream-research').hidden=true;$('shock-exact-research').hidden=true;$('shock-quote-research').hidden=true;for(const id of [...efficiencyIds,...eurcIds,...pipelineIds,...temporalSpotIds,...temporalCostIds,...temporalDirectIds,...aeroRegistryIds,...ledgerIds,...aeroBasicIds,...shockIds,...shockExactIds,...shockQuoteIds,...aeroCbBtcIds])put(id,'');};
+ const shockReceiptIds=['shock-receipt-date','shock-receipt-summary','shock-receipt-reads','shock-receipt-logs','shock-receipt-transfer','shock-receipt-supplement','shock-receipt-first','shock-receipt-second','shock-receipt-position'];
+ const budgetIds=['paper-budget-date','paper-budget-payload','paper-budget-estimate','paper-budget-rate','paper-budget-continuous','paper-budget-free','paper-budget-actual','paper-budget-sampled','paper-budget-range','paper-budget-shock-backfill'];
+ const receiptRootIds=['receipt-root-date','receipt-root-summary','receipt-root-reads','receipt-root-scoped','receipt-root-first','receipt-root-second'];
+ const rangeArchiveIds=['range-archive-date','range-archive-summary','range-archive-reads','range-archive-matches','range-archive-costs'];
+ const clearRecent=()=>{$('recent-research').hidden=true;$('range-archive-research').hidden=true;$('receipt-root-research').hidden=true;$('paper-budget-research').hidden=true;$('paper-budget-scenarios').replaceChildren();$('paper-budget-retrospective').open=false;$('shock-receipt-research').hidden=true;$('aero-cbbtc-research').hidden=true;$('efficiency-research').hidden=true;$('eurc-research').hidden=true;$('screened-pipeline-research').hidden=true;$('temporal-spot-research').hidden=true;$('temporal-cost-research').hidden=true;$('temporal-direct-research').hidden=true;$('aero-registry-research').hidden=true;$('evidence-ledger-research').hidden=true;$('aero-stageb-research').hidden=true;$('shock-stream-research').hidden=true;$('shock-exact-research').hidden=true;$('shock-quote-research').hidden=true;for(const id of [...efficiencyIds,...eurcIds,...pipelineIds,...temporalSpotIds,...temporalCostIds,...temporalDirectIds,...aeroRegistryIds,...ledgerIds,...aeroBasicIds,...shockIds,...shockExactIds,...shockQuoteIds,...aeroCbBtcIds,...shockReceiptIds,...budgetIds,...receiptRootIds,...rangeArchiveIds])put(id,'');};
  if(progress===undefined){
   clearEventQuote();clearV3();clearWeth();clearDual();clearFourPool();clearTwelve();clearTwelveLocal();clearCrossFamily();clearRecent();
   section.hidden=true;$('holdout-samples').replaceChildren();
@@ -694,7 +742,59 @@ export function renderResearchProgress(progress,root=document){
   put('aero-cbbtc-costs','All gross and cost estimates negative: '+x.grossPositive+' gross-positive, '+x.feePositive+' after historical fee, '+x.assumedReservePositive+' after assumed reserve. Aave reference '+x.loanFeeBps+' bps · assumed '+money(x.assumedGasReserveUsdcUnits)+' gas reserve, not measured.');
   $('aero-cbbtc-research').hidden=false;
  }
- $('recent-research').hidden=!p.searchEfficiencyResearch&&!p.eurcResearch&&!p.temporalSpotResearch&&!p.aeroRegistryResearch&&!p.directEvidenceLedgerResearch&&!p.shockStreamResearch;
+ if(p.shockReceiptResearch){
+  const x=p.shockReceiptResearch;
+  put('shock-receipt-date','Observed archive finish · '+applyDate(x.asOfUtc));
+  put('shock-receipt-summary',x.matchedReceipts+' / '+x.plannedReceipts+' selected receipt identities matched');
+  put('shock-receipt-reads',x.originReads+' origin reads · '+(x.elapsedMs/1000).toFixed(3)+' s · minimum observed pace '+x.minObservedPaceMs+' ms');
+  put('shock-receipt-logs',x.returnedLogs+' returned · '+x.transferEvents+' Transfer / '+x.swapEvents+' Swap');
+  put('shock-receipt-transfer',x.matchingTransferClaims+' / '+x.matchedReceipts+' two-token emitted claim matches');
+  put('shock-receipt-supplement',x.supplementalMatches+' / '+x.matchedReceipts+' bloom / index consistency matches');
+  for(const [i,name] of ['first','second'].entries()){
+   const b=x.blocks[i];put('shock-receipt-'+name,'Block '+b.blockNumber+' · '+b.checkedReceipts+' checked of '+b.reportedTransactions+' reported positions · '+b.matchingHeaderLists+' agreeing header lists');
+  }
+  put('shock-receipt-position',x.matchedReceipts+' selected receipts out of '+x.reportedTransactionPositions+' provider-reported transaction positions; this is not a full-block coverage or completeness estimate.');
+  $('shock-receipt-research').hidden=false;
+ }
+ if(p.paperBudgetResearch){
+  const x=p.paperBudgetResearch,r=x.archivedShockRangeComparison,cu=v=>v.toLocaleString('en-US')+' CU',centi=v=>(v/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' CU';
+  put('paper-budget-date','Derived archive checkpoint · '+applyDate(x.asOfUtc));
+  put('paper-budget-payload',x.totalKnownWssBytes.toLocaleString('en-US')+' observed notification bytes');
+  put('paper-budget-estimate',x.distinctWssSessions+' distinct archived WSS sessions · '+centi(x.estimatedTotalCentiCu)+' modeled usage including control calls');
+  put('paper-budget-rate',x.shockPayloadCuPerSecond.toFixed(2)+' CU/s modeled');
+  put('paper-budget-continuous',cu(x.continuous30DayCu)+' if sampled traffic persisted');
+  put('paper-budget-free',cu(x.freeMonthlyCu)+' published allowance, not confirmed remaining');
+  put('paper-budget-actual','Unknown · not accessed');
+  put('paper-budget-sampled',x.sampledWssMinutesPerDay+' min/day · '+cu(x.sampledWssStudyCu)+' study + '+cu(x.sharedReserveCu)+' reserve = '+cu(x.sampledWssWithReserveCu));
+  put('paper-budget-range',x.maxBlocksPerRange+' blocks maximum per free Base getLogs range; nominal '+x.nominalBlockMs+' ms blocks. At 60 s: '+x.retrospectiveScenarios[1].plannedRangesPerInterval+' capped ranges, not one request. Estimated continuous and 15-minute/day sampled costs include modeled verification.');
+  const list=$('paper-budget-scenarios');
+  for(const v of x.retrospectiveScenarios){
+   const row=make('div');row.append(make('dt',v.intervalSeconds+' s · '+v.nominalBlocksPerInterval+' nominal blocks / '+v.plannedRangesPerInterval+' capped ranges'),make('dd',cu(v.continuousStudyCu)+' continuous / '+cu(v.continuousWithReserveCu)+' with reserve; '+cu(v.sampledStudyCu)+' sampled / '+cu(v.sampledWithReserveCu)+' with reserve'));list.append(row);
+  }
+  put('paper-budget-shock-backfill','Archival comparison for '+r.observedHeads+' observed contiguous heads: '+r.plannedLogCalls+' log calls + '+r.plannedHeaderReads+' header reads + '+r.plannedChainReads+' chain read = '+r.plannedOriginReads+' modeled origin reads, '+cu(r.estimatedCu)+' vs '+centi(r.wssEstimatedCentiCu)+' modeled WSS. '+r.actualRetrospectiveReads+' retrospective reads actually made; coverage unverified in this earlier planning checkpoint. See any later actual range study separately.');
+  $('paper-budget-research').hidden=false;
+ }
+ if(p.shockReceiptRootResearch){
+  const x=p.shockReceiptRootResearch;
+  put('receipt-root-date','Observed archive finish · '+applyDate(x.asOfUtc));
+  put('receipt-root-summary',x.completeBlocks+' exact receipt roots matched · '+x.verifiedReceiptCount+' committed receipt contents');
+  put('receipt-root-reads',x.originReads+' / '+x.readCap+' origin reads · '+(x.elapsedMs/1000).toFixed(3)+' s · min pace '+x.minObservedPaceMs+' ms');
+  put('receipt-root-scoped',x.verifiedLogCount+' receipt logs · '+x.depositCount+' deposit receipts · '+x.verifiedScopedLogCount+' scoped logs · '+x.matchingSampledReceipts+' earlier sampled identities matched. Contents committed against the two observed historical headers.');
+  for(const [i,name] of ['first','second'].entries()){
+   const b=x.blocks[i];put('receipt-root-'+name,'Block '+b.blockNumber+' · '+b.verifiedReceiptCount+' receipts · '+b.verifiedLogCount+' logs · '+b.depositCount+' deposits · '+b.verifiedScopedLogCount+' scoped');
+  }
+  $('receipt-root-research').hidden=false;
+ }
+ if(p.shockRangeParityResearch){
+  const x=p.shockRangeParityResearch,cu=v=>v.toLocaleString('en-US')+' CU';
+  put('range-archive-date','Observed archive finish · '+applyDate(x.asOfUtc));
+  put('range-archive-summary',x.matchingLogs+' / '+x.archivedWssLogs+' archived WSS logs matched by actual range queries');
+  put('range-archive-reads',x.originReads+' / '+x.readCap+' actual origin reads · '+x.rangeCalls+' ranges at max '+x.maxBlocksPerRange+' blocks · '+(x.elapsedMs/1000).toFixed(3)+' s · min pace '+x.minObservedPaceMs+' ms');
+  put('range-archive-matches',x.comparedBlocks+' / '+x.comparedBlocks+' compared blocks · '+x.scopedPools+' pools · '+x.comparedPoolBlockCells.toLocaleString('en-US')+' pool/block cells · '+x.matchingEmptyBlocks+' both-empty blocks · '+x.wssOnly+' WSS-only, '+x.rangeOnly+' range-only, '+x.conflicts+' conflicts, '+x.withheldBlocks+' withheld. Canonical endpoints matched.');
+  put('range-archive-costs',cu(x.methodCuEstimate)+' modeled method cost vs '+(x.wssEstimatedCentiCu/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' CU modeled WSS byte + controls ('+(x.wssEstimatedCentiCu/100/x.methodCuEstimate).toFixed(1)+'× ratio). Actual provider billing and independent completeness, consensus or transaction-boundary state not established.');
+  $('range-archive-research').hidden=false;
+ }
+ $('recent-research').hidden=!p.searchEfficiencyResearch&&!p.eurcResearch&&!p.temporalSpotResearch&&!p.aeroRegistryResearch&&!p.directEvidenceLedgerResearch&&!p.shockStreamResearch&&!p.paperBudgetResearch;
  put('progress-tests',String(t.total));put('progress-test-detail',t.monitor+' monitor · '+t.localEvm+' local EVM · '+t.legacy+' legacy. Tree '+t.sourceTree.slice(0,8)+'. Tests are not a security audit.');
  put('progress-notice',p.notice);section.hidden=false;
 }

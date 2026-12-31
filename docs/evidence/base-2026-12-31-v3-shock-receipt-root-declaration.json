@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent fixed receipt content root verification only. No parent/intermediate state reconstruction, transactions or quotes.",
+  "sourceType": "planned_historical_receipt_commitment_check",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "pins": {
+    "stream": {
+      "name": "stream-result.json.gz",
+      "packed": "9b1645f4d579440614d7c0fc5f64c198ccd9f660b61e718bd8c590a92ff0191c",
+      "raw": "a6fef8b8750ec31044fb9a896368bbf6a222d1f015f726f27e275b0fcd77c020",
+      "rawBytes": 4298230
+    },
+    "exact": {
+      "name": "exact-result.json.gz",
+      "packed": "31aba052e774c0220e326185c6f6a977858f20365c017fe0c230f043604d12c1",
+      "raw": "67b2e02fe7fa628348e7b796c9d72e19eaa148b5613d9ed4b10764ad9cc7f7b7",
+      "rawBytes": 243012
+    },
+    "exactJournal": {
+      "name": "exact-journal.jsonl.gz",
+      "packed": "fece7582597a6ce1931e4cb845e41d543ec5f85be4e250b98ac99342bfe61b83",
+      "raw": "a0ff6584fbd1002eb440494579628a4f6d954cf74fd4dbc2edc6e8a737e38afd",
+      "rawBytes": 88640
+    }
+  },
+  "exactDeclarationSHA256": "5dbe765a4f6fc416eb49d56515edce9334401e1025983c6affba3cd89a22548a",
+  "scopeAddresses": [
+    "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+    "0xd0b53d9277642d899df5c87a3966a349a798f224",
+    "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+    "0xb775272e537cc670c65dc852908ad47015244eaf",
+    "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+    "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+    "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+    "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+    "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef",
+    "0x7279c08a36333e12c3fc81747963264c100d66fb",
+    "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+    "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a",
+    "0x06959273e9a65433de71f5a452d529544e07ddd0",
+    "0x29ed55b18af0add137952cb3e29fb77b32fce426"
+  ],
+  "anchors": [
+    {
+      "head": {
+        "number": "77511951",
+        "hash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+        "parentHash": "0xcfa88da95bea822d381a70ae469c774617915e5898cfc4930eb07881a7b31d5c",
+        "timestampSeconds": 1798692765
+      },
+      "expectedReceiptCount": 210,
+      "receiptsRoot": "0x25f8b41f1da74b70d2d583b7f14a4758009392a31579eb7b92c0aecf5488fb36",
+      "expectedGasUsed": "0x17c8b14",
+      "expectedLogsBloom": "0x14492c8651080c5a80492150820c2522602b0038c094307241262143051102613c2c519258fa8122090ac25170325c5d0419c9157d76206c03494682a925318c472130a24940062ad52004181914e6ac00a10d410c4d502220000172e440154326a398892a9400e00e4d4e004c4628a02302516f100502408202d29220290d00d98018d400527081c00e0b0271298c010200de540cacb82c621e8404ab0028020e48d030d255640482e0c1288090a40278972c4304b18088871b7608f1a422864c3081ce05fd12f50065c396e3a80620c09f81f03e4c230058020172120c60ae30312c27a42e04027d6ba72e501cd784a0902e04128242209a8a3a0204031200",
+      "priorScopedLogCount": 3,
+      "priorScopedLogReceiptSHA256": "290bba76f6a91406d386ea7f9530f2f53263228e90c507feb01509b9e842070b",
+      "transactionHashListSHA256": "c254fece95cad988d469bab18497eae66172c42fc6dacc607d73ded3a4039349",
+      "transactionBodyRootVerified": false
+    },
+    {
+      "head": {
+        "number": "77511964",
+        "hash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+        "parentHash": "0x1965ecf3a89e72889983732c4d5d0cd6a6001ed7effb965ceffaf91e1cd330e1",
+        "timestampSeconds": 1798692768
+      },
+      "expectedReceiptCount": 167,
+      "receiptsRoot": "0xff816d0ac1b0e55ae9dd741bd219f49b0259bab7733f40e6bfbcc1417504cd00",
+      "expectedGasUsed": "0x15366f8",
+      "expectedLogsBloom": "0x0172250510008c4088b1207122884526501b0027628477380067614101010050342e4013306281322a8ae2d100139c3e060808047e942844a2292681a96d11c44760208180c0241ad506052cea18ed2460c241018cff102634004062b6493442218100013a9f0160020a470064a2482ca542514f340d0e80a209c29a20390c58540405d50f425ec0ec090682302802571080d1e88c7c1827201e8114210680108bc8040cd23176060240a0880080a582e0910842096185a882935a087280e0804936a32a01ab04e51841d6050228048af48880f276444702408b033a3078e0ac50112c05b50e100471470702d5008782ad802540c20e003088823c02443a0209",
+      "priorScopedLogCount": 5,
+      "priorScopedLogReceiptSHA256": "dfcba45218e12110fa4a544e7bf5359be30975c940265aef9a46ad315f0045e6",
+      "transactionHashListSHA256": "a49b3ca13c9f0d8a71d2ba81a0b9c3044c963ee81a6d185e1c399c73d116a9d2",
+      "transactionBodyRootVerified": false
+    }
+  ],
+  "rows": [
+    {
+      "method": "eth_chainId",
+      "params": [],
+      "role": "chain",
+      "id": 1
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd0f",
+        false
+      ],
+      "role": "pre_header",
+      "eventHash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+      "id": 2
+    },
+    {
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8"
+      ],
+      "role": "receipts",
+      "eventHash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+      "id": 3
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd0f",
+        false
+      ],
+      "role": "post_header",
+      "eventHash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+      "id": 4
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd1c",
+        false
+      ],
+      "role": "pre_header",
+      "eventHash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+      "id": 5
+    },
+    {
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371"
+      ],
+      "role": "receipts",
+      "eventHash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+      "id": 6
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd1c",
+        false
+      ],
+      "role": "post_header",
+      "eventHash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+      "id": 7
+    }
+  ],
+  "bounds": {
+    "maxOriginReads": 7,
+    "maxDecodedResponseBytes": 4194304,
+    "maxArchiveBytes": 33554432,
+    "maxReceiptsPerBlock": 210,
+    "maxLogsPerBlock": 4096,
+    "paceMs": 525,
+    "minimumObservedPaceMs": 520,
+    "timeoutMs": 20000,
+    "estimatedBillableCU": 120,
+    "receiptMethodBillableCU": 20,
+    "receiptMethodThroughputCU": 500,
+    "freeCUPSBaseline": 300,
+    "throughputWindowSeconds": 10
+  },
+  "sourceSHA256": {
+    "planner": "df443acf037489cf291702c6bc17a5e443dd663e1c07e773b3fc2babb6736b14",
+    "verifier": "8cd958dfba2bf14538415557c5e88e6da205873d6dc6b3a11a795846b7f957db",
+    "header": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5"
+  },
+  "fixtureSHA256": {
+    "test/fixtures/base-official-receipt-root-vectors.json": "be3b2fa6d6fa65c75fe9d39ce2db45c303f0e6644e3534c35f22c6ff0c679d95",
+    "test/fixtures/ethereum-official-trie-vectors.json": "fd11d8ab0ef3cd273d1b91928e23f286f34a36528b4c9b79e90696f924047b00"
+  },
+  "networkAuthorized": false,
+  "receiptContentsCommitted": false,
+  "transactionBodyRootVerified": false,
+  "fullStateVerified": false,
+  "intermediateStateVerified": false,
+  "currentVerified": false,
+  "executable": false
+}

@@ -421,3 +421,54 @@ test('Aero cbBTC conditional view chains retain observed fee contexts but no con
  assert.equal(review.executable,false);
  assert.equal(review.metrics.realizedProfit,null);
 });
+test('paper budget dashboard uses actual archived bytes and free Base ten-block limits without account or coverage claims',async()=>{
+ const r=await readResearchProgress(),b=r.paperBudgetResearch;
+ assert.deepEqual(b,{asOfUtc:'2026-12-31T05:20:00Z',distinctWssSessions:3,totalKnownWssBytes:1716280,estimatedTotalCentiCu:6877120,shockPayloadCuPerSecond:569.29,
+  continuous30DayCu:1475600717,freeMonthlyCu:30000000,actualAccountUsageCu:null,actualRemainingQuotaCu:null,sampledWssMinutesPerDay:15,sampledWssStudyCu:20703600,sampledWssWithReserveCu:26703600,
+  sharedReserveCu:6000000,maxBlocksPerRange:10,nominalBlockMs:200,retrospectiveScenarios:[30,60,300].map((i)=>({intervalSeconds:i,nominalBlocksPerInterval:i*5,plannedRangesPerInterval:i/2,
+   continuousStudyCu:129900000,continuousWithReserveCu:135900000,sampledStudyCu:1650000,sampledWithReserveCu:7650000})),
+  archivedShockRangeComparison:{observedHeads:570,observedContiguousBlocks:570,plannedLogCalls:57,plannedHeaderReads:4,plannedChainReads:1,plannedOriginReads:62,
+   estimatedCu:3500,wssEstimatedCentiCu:6669252,actualRetrospectiveReads:0,coverageVerified:false,currentVerified:false,executable:false},coverageVerified:false,currentVerified:false,executable:false});
+ assert.equal(r.testCounts.total,408);assert.equal(r.holdout.quotedRows,144);assert.equal(r.directEvidenceLedgerResearch.distinctStructuralKeys,1066);
+ assert.match(r.notice,/actual account quota remains unknown/);
+});
+test('sampled receipt identity, transfer and supplemental bloom/index evidence do not prove roots or complete position coverage',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.shockReceiptResearch,{asOfUtc:'2026-12-31T05:17:14.045Z',originReads:17,elapsedMs:14817,minObservedPaceMs:526,
+  plannedReceipts:8,matchedReceipts:8,returnedLogs:24,transferEvents:16,swapEvents:8,matchingTransferClaims:8,supplementalMatches:8,reportedTransactionPositions:377,
+  blocks:[{blockNumber:'77511951',reportedTransactions:210,checkedReceipts:3,matchingHeaderLists:4},{blockNumber:'77511964',reportedTransactions:167,checkedReceipts:5,matchingHeaderLists:4}],
+  transactionRootProven:false,receiptRootProven:false,providerCompletenessProven:false,transactionBoundaryStateVerified:false,balanceChangesIndependentlyVerified:false,currentVerified:false,executable:false});
+ assert.equal(r.shockExactResearch.scopedLogs,8);assert.equal(r.shockDirectResearch.quotedRows,48);assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);assert.equal(review.metrics.realizedProfit,null);assert.equal(review.executable,false);
+ assert.match(r.notice,/not independent balance, transaction-root, receipt-root or provider completeness proof/);
+ assert.doesNotMatch(JSON.stringify(r.shockReceiptResearch),/0x[a-f0-9]{40}|https?:|journal|raw/);
+});
+test('complete receipt contents commit against two exact historical headers, not transaction bodies or state',async()=>{
+ const r=await readResearchProgress();
+ assert.deepEqual(r.shockReceiptRootResearch,{asOfUtc:'2026-12-31T05:24:21.866Z',originReads:7,readCap:7,elapsedMs:8273,minObservedPaceMs:527,
+  completeBlocks:2,verifiedReceiptCount:377,verifiedLogCount:964,depositCount:4,verifiedScopedLogCount:8,matchingSampledReceipts:8,
+  blocks:[{blockNumber:'77511951',verifiedReceiptCount:210,verifiedLogCount:454,depositCount:2,verifiedScopedLogCount:3},{blockNumber:'77511964',verifiedReceiptCount:167,verifiedLogCount:510,depositCount:2,verifiedScopedLogCount:5}],
+  receiptContentsCommitted:true,transactionBodyRootVerified:false,fullStateVerified:false,intermediateStateVerified:false,providerCompletenessProven:false,currentVerified:false,executable:false});
+ assert.equal(r.shockReceiptResearch.receiptRootProven,false);assert.equal(r.shockReceiptResearch.matchedReceipts,8);assert.equal(r.shockDirectResearch.quotedRows,48);assert.equal(r.testCounts.total,408);
+ assert.match(r.notice,/receipt-root proofs concern committed receipt contents/);assert.doesNotMatch(JSON.stringify(r.shockReceiptRootResearch),/0x[a-f0-9]{40}|https?:|journal/);
+});
+test('actual ten-block historical range reads match archived returned WSS logs and cells without provider completeness or billing claims',async()=>{
+ const r=await readResearchProgress();
+ assert.deepEqual(r.shockRangeParityResearch,{asOfUtc:'2026-12-31T05:25:30.513Z',originReads:62,readCap:62,elapsedMs:51506,minObservedPaceMs:527,
+  rangeCalls:57,maxBlocksPerRange:10,scopedPools:14,comparedBlocks:570,comparedPoolBlockCells:7980,withheldBlocks:0,archivedWssLogs:551,rangeReturnedLogs:551,
+  matchingLogs:551,wssOnly:0,rangeOnly:0,conflicts:0,matchingEmptyBlocks:341,methodCuEstimate:3500,wssEstimatedCentiCu:6669252,
+  canonicalEndpointsMatched:true,providerCompletenessProven:false,headerConsensusIndependentlyVerified:false,transactionBoundaryStateVerified:false,currentVerified:false,executable:false});
+ assert.equal(r.paperBudgetResearch.archivedShockRangeComparison.actualRetrospectiveReads,0);
+ assert.equal(r.shockReceiptRootResearch.completeBlocks,2);assert.equal(r.shockStreamResearch.heads,570);assert.equal(r.shockStreamResearch.scopeLogs,551);
+ assert.equal(r.holdout.quotedRows,144);assert.equal(r.directEvidenceLedgerResearch.distinctStructuralKeys,1066);assert.equal(r.testCounts.total,408);
+ assert.match(r.notice,/later distinct actual range comparison/);assert.doesNotMatch(JSON.stringify(r.shockRangeParityResearch),/0x[a-f0-9]{40}|https?:|journal/);
+});
+
+test('actual serialized operations-review archive satisfies the browser contract, including bounded notice',async()=>{
+ const {validateOperationsReview}=await import('../public/operations.js');
+ const a=JSON.parse(JSON.stringify(await readOperationsReview()));
+ assert.ok(a.researchProgress.notice.length<5000);
+ assert.doesNotThrow(()=>validateOperationsReview(a));
+ assert.equal(a.researchProgress.shockRangeParityResearch.matchingLogs,551);
+ assert.equal(a.researchProgress.shockReceiptRootResearch.verifiedReceiptCount,377);
+});

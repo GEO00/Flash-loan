@@ -3,6 +3,7 @@
 import {open} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
+import {BUDGET_RESEARCH_SOURCES,BILLING_ASSUMPTIONS,projectPaperBudget,compareRetrospectiveRanges,compareArchivedShockRangeCosts,DEFAULT_PAPER_POLICY} from './paper-monitor-budget.mjs';
 
 const LIMIT=4*1024*1024;
 const DECLARATION_SHA='1901e8a4cdd7055985ea94caccb3e3cedfca371e2e9529a9b942aee479acca06';
@@ -86,7 +87,19 @@ export const RESEARCH_ARCHIVES=Object.freeze([
  {name:'base-2026-12-31-aero-cbbtc-cross-venue-plan.json',sha:'767ec0414b570c49faed3f50217b4c7f8a7ab2e07f4ccfa38b9e22aabc68ea36'},
  {name:'base-2026-12-31-aero-cbbtc-cross-venue-manifest.json',sha:'3783355a615f15176e1e6f9fbe7af56aec1bdc8c9037f0968382e355f4837635'},
  {name:'base-2026-12-31-aero-cbbtc-cross-venue-result.json.gz',sha:'131cf8e4bb24c1086b694c8788f41d92bc30547e3043cc47396ead59f7c12b12',rawSha:'17559c1382cb05329239ba9c32f5dbaaf9227881036829a3c9b6440487547990'},
- {name:'base-2026-12-31-aero-cbbtc-cross-venue-journal.jsonl.gz',sha:'57e3d83a31588e8e413569a9b133b368c7152e934a9127af6cfdce504c6e4b7c',rawSha:'e7a0a058a768ce52dfbcff8abeaa12b61c0bfbb49b6171119ccb22593f1e862f',jsonl:true}
+ {name:'base-2026-12-31-aero-cbbtc-cross-venue-journal.jsonl.gz',sha:'57e3d83a31588e8e413569a9b133b368c7152e934a9127af6cfdce504c6e4b7c',rawSha:'e7a0a058a768ce52dfbcff8abeaa12b61c0bfbb49b6171119ccb22593f1e862f',jsonl:true},
+ {name:'base-2026-12-31-cross-family-temporal-stream-result.json.gz',sha:'709a3275666f7573f057cd498277535992eee194554babea7b94688a5c4e3637',rawSha:'70b271b9fac99ab3060847394cc94f01a69b24ab62934feef178acda1beb74f6'},
+ {name:'base-2026-12-31-v3-shock-transaction-receipts-declaration.json',sha:'68a1f6d6bc027489be23d7975ac3806fc6f03081186ea5bb13799758cee70978'},
+ {name:'base-2026-12-31-v3-shock-transaction-receipts-result.json.gz',sha:'3f0716ca1317ed9321f8ce379ea05d8192e571e7acaa93984b3468520111c147',rawSha:'57a4d6c2aa6646750e6fe0e551145fb81311433570a8204355196906367678a6'},
+ {name:'base-2026-12-31-v3-shock-transaction-receipts-journal.jsonl.gz',sha:'1255e915bf0813e8795ea6195346a5597b48c73042c7a817778430f3cf31e2e1',rawSha:'2b93fec0f6f6e58797f127fb03ba30dd3191fa1ab549c76e507456edd118acd4',jsonl:true},
+ {name:'base-2026-12-31-v3-shock-receipt-supplement.json',sha:'157190cbeffc0750ddb6608e5df96783a55a441075e00ad678ce65bb0a7523c4'},
+ {name:'base-2026-12-31-v3-shock-receipt-root-declaration.json',sha:'39b57d28992728cc74af2352ea18a445f5639693e4bafed7d4fd9ac24ca0df04'},
+ {name:'base-2026-12-31-v3-shock-receipt-root-runner-manifest.json',sha:'013e70b1e83b596840e7dfd6d153717c99ce187a3e555466aab754270263c21e'},
+ {name:'base-2026-12-31-v3-shock-receipt-root-result.json.gz',sha:'1b50ab80ca96d740fdbf7dbd52143a5b9e57d9b296962853807cf5329437218d',rawSha:'7647ec0fb387f9557460fd4944dd2961c30a655f79b45e2d83fc550f9f3bb21b'},
+ {name:'base-2026-12-31-v3-shock-receipt-root-journal.jsonl.gz',sha:'b0d4808140be32e55827e5d2843f05fcb9996aedcbdff4bb78c0063ca31a3fcb',rawSha:'2ded427feedcb0b719fa5791ac91d2d16eee84e7f264c87692317a88bc113c80',jsonl:true},
+ {name:'base-2026-12-31-v3-shock-range-parity-declaration.json',sha:'0502cd1a25578e1405e57954ef5ecebbf2b5eaf06a8efeb7d1ec0c98d9bf750b'},
+ {name:'base-2026-12-31-v3-shock-range-parity-result.json.gz',sha:'f4124055f5820f9e10d36e3c7f4f313c0fbf1e15ac5f904959505409f39204c7',rawSha:'9bf2cda087443508b79c31371d69c0ce615c6e39ef7dc6f3ef706858b57df362'},
+ {name:'base-2026-12-31-v3-shock-range-parity-journal.jsonl.gz',sha:'d5bc415d75a4109213563761df359a1948f745f56ffa945cbedee379d3f10513',rawSha:'68a548f0279bc09003abff2f0d07a1d7f9cf4f8f9e09125096798ac79967a025',jsonl:true}
 ].map(Object.freeze));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const requireEvidence=(ok)=>{if(!ok)throw Error('Research progress evidence invalid or unavailable');};
@@ -1846,7 +1859,7 @@ function projectAeroCbBtc(p,d,a,journal,stageB){
 // supports offline integrity tests without changing files or weakening pinning.
 export function projectResearchProgress(bytes){
  requireEvidence(Array.isArray(bytes)&&bytes.length===RESEARCH_ARCHIVES.length);
- const [declaration,first,second,third,heads,events,eventQuote,benchmark,state,sizeHoldout,aggregate,liveLocal,wethEvent,wethPreflight,wethState,wethReconciliation,wethBloom,wethQuoter,wethComparison,dualStream,dualExact,dualAgreement,dualPaceDeclaration,dualPreflight,dualState,dualReconciliation,dualBenchmark,dualBroader,dualParity,fee500Declaration,fee500Preflight,fee500State,fee500Reconciliation,fourPoolV2Parity,twelveDeclaration,twelveResult,multipoolPreDeclaration,multipoolStateDeclaration,multipoolPreflight,multipoolState,multipoolReconciliation,twelveLocal,crossDeclaration,crossResult,preparedDeclaration,preparedBenchmark,spotBound,eurcDeclaration,eurcResult,screenedDeclaration,screenedResult,temporalSpotDeclaration,temporalSpotResult,temporalSpotBound,costPlan,costResult,temporalDirectManifest,temporalDirectResult,temporalDirectJournal,aeroDeclaration,aeroResult,aeroJournal,ledgerPlan,ledgerResult,crossTemporal,aeroBasicManifest,aeroBasicResult,aeroBasicJournal,shockDeclaration,shockStream,shockExactDeclaration,shockExactResult,shockExactJournal,shockDirectManifest,shockDirectResult,shockDirectJournal,cbBtcPlan,cbBtcManifest,cbBtcResult,cbBtcJournal]=RESEARCH_ARCHIVES.map((s,i)=>parseArchive(bytes[i],s));
+ const [declaration,first,second,third,heads,events,eventQuote,benchmark,state,sizeHoldout,aggregate,liveLocal,wethEvent,wethPreflight,wethState,wethReconciliation,wethBloom,wethQuoter,wethComparison,dualStream,dualExact,dualAgreement,dualPaceDeclaration,dualPreflight,dualState,dualReconciliation,dualBenchmark,dualBroader,dualParity,fee500Declaration,fee500Preflight,fee500State,fee500Reconciliation,fourPoolV2Parity,twelveDeclaration,twelveResult,multipoolPreDeclaration,multipoolStateDeclaration,multipoolPreflight,multipoolState,multipoolReconciliation,twelveLocal,crossDeclaration,crossResult,preparedDeclaration,preparedBenchmark,spotBound,eurcDeclaration,eurcResult,screenedDeclaration,screenedResult,temporalSpotDeclaration,temporalSpotResult,temporalSpotBound,costPlan,costResult,temporalDirectManifest,temporalDirectResult,temporalDirectJournal,aeroDeclaration,aeroResult,aeroJournal,ledgerPlan,ledgerResult,crossTemporal,aeroBasicManifest,aeroBasicResult,aeroBasicJournal,shockDeclaration,shockStream,shockExactDeclaration,shockExactResult,shockExactJournal,shockDirectManifest,shockDirectResult,shockDirectJournal,cbBtcPlan,cbBtcManifest,cbBtcResult,cbBtcJournal,crossStreamBudget,receiptDeclaration,receiptResult,receiptJournal,receiptSupplement,rootDeclaration,rootManifest,rootResult,rootJournal,rangeDeclaration,rangeResult,rangeJournal]=RESEARCH_ARCHIVES.map((s,i)=>parseArchive(bytes[i],s));
  return {
   asOfUtc:'2026-12-31T01:51:00Z',
   testCounts:{total:408,monitor:323,localEvm:69,legacy:16,sourceTree:'2568a15aa1610ee358624bed538d8547a3ef2b97'},
@@ -1866,9 +1879,170 @@ export function projectResearchProgress(bytes){
   aeroBasicIdentityResearch:projectAeroBasicIdentity(aeroBasicManifest,aeroBasicResult,aeroBasicJournal,aeroResult),shockStreamResearch:projectShockStream(shockDeclaration,shockStream),shockExactResearch:projectShockExact(shockExactDeclaration,shockExactResult,shockExactJournal,shockStream),
   shockDirectResearch:projectShockDirect(shockDirectManifest,shockDirectResult,shockDirectJournal,shockExactResult),
   aeroCbBtcResearch:projectAeroCbBtc(cbBtcPlan,cbBtcManifest,cbBtcResult,cbBtcJournal,aeroBasicResult),
-  notice:'Fixed historical research only; the three-block holdout denominator is separate from the original 104 triangle observations. Aave loan fees are observed at sampled blocks; the gas reserve is assumed, not measured. Zero-fee results are counterfactual. Head-stream timing is a bounded receipt cadence observation, not network latency, finality, quote freshness or a live feed. Filtered log reads are not proof of completeness. All three bounded event-triggered exact quotes were already superseded by observed heads at completion. V3 arithmetic timings reuse historical snapshots, the eight size/direction paths include one earlier control at the same block, aggregate getters are not a source-bytecode-equivalence proof, and the six bounded live local rows have no current-quoter comparison and were superseded at completion. These are separate evidence lanes, not additive market counts. The separate WETH event/state/quote cohort retains the strict preflight timing exception (499 ms versus 500 ms); numeric agreement does not qualify acquisition. Bloom exclusions and avoided reads are counterfactual only, not proof of completeness or actual savings. WETH quotes are historical and gross-only, without current verification, net profit or execution. The separate dual-stream cohort compares same-provider observations, not independent consensus or completeness; receipt offsets use one local clock, not network latency. Loaded projection timing is CPU-only, and broader historical quotes include 20 non-100-pip rows not locally compared. The Aave capacity and premium are historical references, not available funding now; the gas reserve remains assumed. The subsequent four-pool V2 candidate matches frozen direct quotes at the same single historical block, not new market observations, current state, or trading eligibility. The separate twelve-pool cohort expands the same historical block, reuses prior same-hash quote seeds, and retains clipped routes as unavailable. It is direct-quote evidence only, not local model parity or present loan capacity. The later twelve-pool local comparison retains unknown-bitmap abstentions rather than extrapolating and compares the same frozen historical routes, not additional market observations. The separate five-pool cross-family lane has historical direct view observations; its five unique new Aero fee/amount/context matches are not combined route parity, source equivalence or verified current loan availability. The prepared graph benchmark measures loaded CPU only; marginal gross ceilings are conditional and positive ceilings are inconclusive, not attainable returns or measured RPC savings. EURC partial coverage retains contract reverts as unavailable, not numeric zero or proof of no market opportunity. The separate screened-pipeline benchmark does less work than the full graph: 266 conditional declines and 38 inconclusive rows remain null. Its individually matched outputs are per arm, not equality of full and screened numeric outputs; unique local amount calculations are not origin RPC savings. The three-anchor spot cohort observes aggregate getters only outside the independently raw-matched middle head; its 912 ceilings are conditional bounds, not new direct quotes or live coverage. The historical cost ceiling subtracts only selected scenario assumptions; the added assumed reserve cannot establish actual gas or guaranteed losses. The later temporal direct follow-up retains the earlier middle archive unchanged and quotes only conditionally inconclusive paths at the two other historical heads. Conditional exclusions were not quoted and are not proven losses. New-head loan availability and actual execution gas remain unknown. The Aero discovery observes factory lookups only, not pool runtime approval, price, liquidity or quotes. The six-archive ledger counts structural route/head/size keys; overlap agreement is not equivalence of observation contexts or a market-wide hit rate. Aero Basic identity and token reserves are historical observations, with default fees and raw overrides not effective fees. Shock stream signed native-USDC flow is not a profit measure; the later exact trigger reconciliation does not establish provider completeness, current data, price or opportunity. Shock parent/event direct pair changes are observed differences, not proof the trigger caused a price change. All direct comparisons remain historical; neither actual funding nor actual execution gas was verified. The separate Aero cbBTC lane compares conditional non-atomic view chains, not consumed input, swaps or effective execution fees. It is not added to the earlier structural direct ledger. No live scanning, execution or realized profit; test counts describe the earlier verified 408-test checkpoint only.'
+  paperBudgetResearch:projectBudgetDashboard(bytes),shockReceiptResearch:projectReceiptDashboard(receiptDeclaration,receiptResult,receiptJournal,receiptSupplement,shockDeclaration,shockExactResult),
+  shockReceiptRootResearch:projectReceiptRootDashboard(rootDeclaration,rootManifest,rootResult,rootJournal,receiptResult,shockExactResult),
+  shockRangeParityResearch:projectRangeParityDashboard(rangeDeclaration,rangeResult,rangeJournal,shockStream,bytes),
+  notice:'Fixed historical research only. Holdout is separate from the original 104 triangle observations; gas reserve is assumed, loan fees are historical references, not available funding now, and zero-fee results are counterfactual. Head receipt cadence is not network latency, finality, quote freshness or a live feed; filtered reads are not proof of completeness. Three event-triggered direct quotes were superseded. Eight size/direction paths include one earlier control at the same block; six live local rows have no current-quoter comparison and were superseded. Separate lanes are not additive market counts. WETH cohort 499 ms versus 500 ms timing exception: numeric agreement does not qualify acquisition; bloom exclusions are counterfactual only, not proof of completeness or actual savings; quotes historical and gross-only. Dual-stream receipt offsets use one local clock, not network latency. Loaded projection timing is CPU-only; 20 non-100-pip rows not locally compared. Four-pool parity uses the same single historical block, not new market observations. Twelve-pool cohort retains clipped routes as unavailable; direct-quote evidence only, not local model parity or present loan capacity. Local replay retains unknown-bitmap abstentions rather than extrapolating. The five unique new Aero fee/amount/context matches are not combined route parity or source equivalence. Prepared marginal gross ceilings are conditional and positive ceilings are inconclusive, not attainable returns or measured RPC savings. EURC retains contract reverts as unavailable, not numeric zero. Screened 266 conditional declines and 38 inconclusive rows remain null; match per arm, not equality of full and screened numeric outputs; unique local amount calculations are not origin RPC savings. Temporal spot observes aggregate getters only outside the independently raw-matched middle head; 912 ceilings are conditional bounds, not new direct quotes or live coverage. The added assumed reserve cannot establish actual gas or guaranteed losses. Conditional exclusions were not quoted and are not proven losses. New-head loan availability and actual execution gas remain unknown. Aero discovery: factory lookups only, not pool runtime approval, price, liquidity or quotes. Structural ledger overlap agreement is not equivalence of observation contexts or a market-wide hit rate. Aero Basic default fees and raw overrides not effective fees. Shock signed native-USDC flow is not a profit measure; exact trigger reconciliation does not establish provider completeness, current data, price or opportunity. Parent/event changes are observed differences, not proof the trigger caused a price change. New Aero cbBTC conditional non-atomic view chains, not consumed input, swaps or effective execution fees; not added to the earlier structural direct ledger. Sampled receipt event claims and reported index/bloom are not independent balance, transaction-root, receipt-root or provider completeness proof. The separate receipt-root proofs concern committed receipt contents, not transaction bodies or intermediate state. Budget estimates use published method/byte rates; actual account quota remains unknown. Range scenarios authorize no reads; the later distinct actual range comparison matches returned archived logs, not provider completeness, bills, current state or trade eligibility. No live scanning, actual execution or realized profit; checks describe the earlier verified 408-test checkpoint only.'
  };
 }
 export async function readResearchProgress(){
  return projectResearchProgress(await Promise.all(RESEARCH_ARCHIVES.map(readArchive)));
+}
+
+function projectBudgetDashboard(bytes){
+ const selected=BUDGET_RESEARCH_SOURCES.map(s=>{
+  const i=RESEARCH_ARCHIVES.findIndex(p=>p.name==='base-2026-12-31-'+s.file&&p.sha===s.sha256&&(p.rawSha??p.sha)===s.rawSHA256);
+  requireEvidence(i>=0);return bytes[i];
+ });
+ const a=projectPaperBudget(selected);
+ // Both planners refer to a hypothetical fully available published allowance,
+ // never an actual account. Only the sanitized scenario values are returned.
+ const r=compareRetrospectiveRanges({confirmedRemainingCu:BILLING_ASSUMPTIONS.freeMonthlyCu,daysRemaining:30});
+ requireEvidence(a.actualAccountUsageCu===null&&a.actualRemainingQuotaCu===null&&r.networkAllowed===false&&r.actualRetrospectiveReads===null);
+ return {asOfUtc:'2026-12-31T05:20:00Z',distinctWssSessions:a.wss.length,totalKnownWssBytes:a.totalKnownWssBytes,
+  estimatedTotalCentiCu:a.totalKnownWssEstimateCentiCu,shockPayloadCuPerSecond:Number(a.forecast.shockPayloadCuPerSecond.toFixed(2)),
+  continuous30DayCu:a.forecast.continuous30DayCu,freeMonthlyCu:BILLING_ASSUMPTIONS.freeMonthlyCu,actualAccountUsageCu:null,actualRemainingQuotaCu:null,
+  sampledWssMinutesPerDay:DEFAULT_PAPER_POLICY.windowsPerDay*DEFAULT_PAPER_POLICY.windowSeconds/60,sampledWssStudyCu:r.wssPlannedCu,sampledWssWithReserveCu:r.wssRequiredRemainingCu,
+  sharedReserveCu:DEFAULT_PAPER_POLICY.sharedReserveCu,maxBlocksPerRange:r.policy.maxBlocksPerRange,nominalBlockMs:r.policy.nominalBlockMs,
+  retrospectiveScenarios:r.scenarios.map(({continuous:c,sampled:s})=>({intervalSeconds:c.intervalSeconds,nominalBlocksPerInterval:c.nominalBlocksPerInterval,plannedRangesPerInterval:c.plannedRangesPerInterval,continuousStudyCu:c.plannedCu,continuousWithReserveCu:c.requiredRemainingCu,sampledStudyCu:s.plannedCu,sampledWithReserveCu:s.requiredRemainingCu})),
+  archivedShockRangeComparison:compareArchivedShockRangeCosts(a),
+  coverageVerified:false,currentVerified:false,executable:false};
+}
+
+function projectReceiptDashboard(d,a,journal,s,stream,exact){
+ const eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y),safe=x=>x.currentVerified===false&&x.executable===false,notProof=x=>x.receiptRootProven===false&&x.providerCompletenessProven===false,
+   pin=n=>RESEARCH_ARCHIVES.find(p=>p.name==='base-2026-12-31-v3-shock-'+n);
+ requireEvidence(a.sourceType==='actual_historical_provider_receipt_identity'&&a.status==='observed_receipt_identity_only'&&a.failure===null&&safe(a)&&notProof(a)&&
+  a.transactionBoundaryStateVerified===false&&a.declarationSHA256===pin('transaction-receipts-declaration.json').sha&&a.journalSHA256===pin('transaction-receipts-journal.jsonl.gz').rawSha&&eq(a.journal,journal)&&
+  s.originalReceiptStatus===a.status&&safe(s)&&notProof(s)&&s.transactionRootProven===false&&s.sourceSHA256.receiptsRaw===pin('transaction-receipts-result.json.gz').rawSha&&
+  s.sourceSHA256.journalRaw===a.journalSHA256&&s.sourceSHA256.exactJournalRaw===pin('exact-journal.jsonl.gz').rawSha&&a.requests===journal.length&&d.requests.length===journal.length&&
+  journal.every((r,i)=>r.id===i+1&&r.method===d.requests[i].method&&r.role===d.requests[i].role&&eq(r.params,d.requests[i].params)&&Object.hasOwn(r,'result')&&!r.error));
+ const gaps=journal.slice(1).map((r,i)=>Date.parse(r.startedAt)-Date.parse(journal[i].finishedAt));
+ requireEvidence(gaps.every(g=>g>=520)&&a.startedAt===journal[0].startedAt&&Date.parse(a.finishedAt)>=Date.parse(journal.at(-1).finishedAt));
+ const signed=w=>BigInt.asIntN(256,BigInt('0x'+w)),transferTopic='0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef',
+  topicAddr=x=>{requireEvidence(/^0x0{24}[a-f0-9]{40}$/.test(x));return '0x'+x.slice(-40);};
+ const rows=journal.filter(r=>r.role==='receipt'),seen=new Set(),blocks=[];let transferEvents=0,swapEvents=0,returnedLogs=0,matchingTransferClaims=0,supplementalMatches=0;
+ for(const b of d.blocks){
+  const bs=s.blocks.find(x=>x.anchorIndex===b.anchorIndex),head=b.head;
+  const headers=[...journal,...exact.journal].filter(r=>['event_pre','event_post'].includes(r.role)&&r.result?.hash===head.hash);
+  requireEvidence(bs&&safe(bs)&&notProof(bs)&&bs.transactionRootProven===false&&eq(bs.head,head)&&headers.length===4&&headers.every(r=>eq(r.result.transactions,headers[0].result.transactions)));
+  const h=headers[0].result,reportedTransactions=h.transactions.length;
+  requireEvidence(bs.reportedTransactionCount===reportedTransactions&&bs.matchingHeaderHashLists===headers.length);
+  let checkedReceipts=0;
+  for(const t of b.transactions){
+   const r=rows.find(x=>x.result.transactionHash===t.hash),sr=s.rows.find(x=>x.transactionHash===t.hash&&x.anchorIndex===b.anchorIndex),ar=a.transactions.find(x=>x.transactionHash===t.hash&&x.anchorIndex===b.anchorIndex);
+   requireEvidence(r&&sr&&ar&&!seen.has(t.hash)&&ar.status==='historical_provider_receipt_identity_matched'&&ar.observation.journalId===r.id&&ar.observation.receiptBloomMatched===true);
+   seen.add(t.hash);const v=r.result;requireEvidence(v.status==='0x1'&&v.blockHash===head.hash&&BigInt(v.transactionIndex)===BigInt(t.index)&&h.transactions[Number(t.index)]===t.hash&&
+    sr.status==='provider_reported_membership_and_bloom_consistent'&&sr.receiptBloomMatched===true&&sr.receiptBloomSubsetOfHeader===true&&sr.reportedTransactionIndexHashMatched===true&&
+    safe(sr)&&notProof(sr)&&sr.transactionRootProven===false&&(BigInt(v.logsBloom)&~BigInt(h.logsBloom))===0n&&v.logs.length===3&&t.expectedScopedLogs.length===1);
+   supplementalMatches++;checkedReceipts++;returnedLogs+=v.logs.length;
+   const [out,input,swap]=v.logs,e=t.expectedScopedLogs[0],pool=stream.pools.find(p=>p.poolId===swap.address);
+   requireEvidence(pool&&swap.address===e.address&&swap.data===e.data&&eq(swap.topics,e.topics)&&BigInt(swap.logIndex)===BigInt(e.logIndex)&&
+    v.logs.every(l=>l.transactionHash===v.transactionHash&&l.transactionIndex===v.transactionIndex&&l.blockHash===v.blockHash&&l.blockNumber===v.blockNumber&&l.removed===false)&&
+    BigInt(out.logIndex)+1n===BigInt(input.logIndex)&&BigInt(input.logIndex)+1n===BigInt(swap.logIndex));
+   const words=swap.data.slice(2).match(/.{64}/g),amounts=words.slice(0,2).map(signed),tokens=[pool.token0,pool.token1];
+   requireEvidence((amounts[0]>0n&&amounts[1]<0n)||(amounts[1]>0n&&amounts[0]<0n));
+   const i=amounts[0]>0n?0:1,o=1-i;
+   requireEvidence([out,input].every(l=>l.topics.length===3&&l.topics[0]===transferTopic&&/^0x[a-f0-9]{64}$/.test(l.data))&&
+    out.address===tokens[o]&&input.address===tokens[i]&&topicAddr(out.topics[1])===pool.poolId&&topicAddr(input.topics[2])===pool.poolId&&topicAddr(out.topics[2])===topicAddr(swap.topics[2])&&
+    topicAddr(out.topics[2])!==pool.poolId&&topicAddr(input.topics[1])!==pool.poolId&&BigInt(out.data)===-amounts[o]&&BigInt(input.data)===amounts[i]);
+   transferEvents+=2;swapEvents++;matchingTransferClaims++;
+  }
+  requireEvidence(bs.checksMatched===checkedReceipts&&bs.observedScopedTransactions===checkedReceipts);
+  blocks.push({blockNumber:head.number,reportedTransactions,checkedReceipts,matchingHeaderLists:headers.length});
+ }
+ requireEvidence(seen.size===rows.length&&seen.size===a.coverage.matched&&seen.size===a.coverage.planned&&d.plannedTransactions===seen.size&&
+  s.coverage.plannedRows===seen.size&&s.coverage.retainedRows===seen.size&&s.coverage.matched===supplementalMatches&&s.coverage.mismatch===0&&s.coverage.withheld===0);
+ return {asOfUtc:a.finishedAt,originReads:a.requests,elapsedMs:Date.parse(a.finishedAt)-Date.parse(a.startedAt),minObservedPaceMs:Math.min(...gaps),
+  plannedReceipts:a.coverage.planned,matchedReceipts:seen.size,returnedLogs,transferEvents,swapEvents,matchingTransferClaims,supplementalMatches,
+  reportedTransactionPositions:blocks.reduce((n,b)=>n+b.reportedTransactions,0),blocks,transactionRootProven:false,receiptRootProven:false,providerCompletenessProven:false,transactionBoundaryStateVerified:false,balanceChangesIndependentlyVerified:false,currentVerified:false,executable:false};
+}
+
+// Project the separately verified committed receipt proofs, not a new trie
+// implementation. Match their sealed source headers, rows and prior samples.
+function projectReceiptRootDashboard(d,m,a,journal,sampled,exact){
+ const eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y),pin=n=>RESEARCH_ARCHIVES.find(p=>p.name==='base-2026-12-31-v3-shock-receipt-root-'+n),
+  safe=x=>x.transactionBodyRootVerified===false&&x.fullStateVerified===false&&x.intermediateStateVerified===false&&x.currentVerified===false&&x.executable===false;
+ requireEvidence(m.planSHA256===pin('declaration.json').sha&&a.manifestSHA256===pin('runner-manifest.json').sha&&a.journalSHA256===pin('journal.jsonl.gz').rawSha&&eq(a.journal,journal)&&
+  a.status==='observed'&&a.sourceType==='actual_historical_receipt_commitment_check'&&a.failure===null&&a.receiptContentsCommitted===true&&safe(a)&&a.providerCompletenessProven===false&&
+  a.requests===a.plannedReads&&a.requests===journal.length&&m.rows.length===journal.length&&a.requests===m.bounds.maxOriginReads&&journal.every((r,i)=>r.id===i+1&&r.method===m.rows[i].method&&r.role===m.rows[i].role&&eq(r.params,m.rows[i].params)&&!r.error&&Object.hasOwn(r,'result')));
+ const gaps=journal.slice(1).map((r,i)=>Date.parse(r.startedAt)-Date.parse(journal[i].finishedAt));
+ requireEvidence(gaps.every(g=>g>=m.bounds.minimumObservedPaceMs)&&a.startedAt===journal[0].startedAt&&Date.parse(a.finishedAt)>=Date.parse(journal.at(-1).finishedAt));
+ const blocks=[],seen=new Set(),receiptRows=[];
+ for(const b of a.blocks){
+  const da=d.anchors.find(x=>x.head.hash===b.head.hash),p=b.receiptProof,
+   matching=journal.filter(r=>r.eventHash===b.head.hash),headers=matching.filter(r=>['pre_header','post_header'].includes(r.role)),
+   rr=matching.find(r=>r.role==='receipts'),oldHeaders=exact.journal.filter(r=>['event_pre','event_post'].includes(r.role)&&r.result?.hash===b.head.hash),
+   oldLogs=exact.journal.find(r=>r.role==='event_logs'&&r.eventHash===b.head.hash)?.result;
+  requireEvidence(da&&p&&safe(p)&&safe(b)&&p.providerCompletenessProven===false&&b.providerCompletenessProven===false&&p.receiptContentsCommitted===true&&b.receiptContentsCommitted===true&&
+   b.status==='receipt_root_and_scoped_content_matched'&&p.status===b.status&&b.canonicalRecheckMatched===true&&eq(da.head,b.head)&&!seen.has(b.head.hash)&&
+   headers.length===2&&oldHeaders.length===2&&rr&&Array.isArray(rr.result)&&Array.isArray(oldLogs)&&rr.result.length===b.expectedReceiptCount&&
+   [...headers,...oldHeaders].every(r=>r.result.hash===b.head.hash&&r.result.receiptsRoot===p.computedReceiptRoot&&r.result.receiptsRoot===da.receiptsRoot&&eq(r.result.transactions,headers[0].result.transactions)));
+  seen.add(b.head.hash);
+  const txs=headers[0].result.transactions,receipts=rr.result;
+  requireEvidence(receipts.length===txs.length&&receipts.length===p.verifiedReceiptCount&&receipts.length===da.expectedReceiptCount&&receipts.every((r,i)=>r.transactionHash===txs[i]&&BigInt(r.transactionIndex)===BigInt(i)&&r.blockHash===b.head.hash&&Array.isArray(r.logs)));
+  receiptRows.push(...receipts);
+  const logs=receipts.flatMap(r=>r.logs),scoped=logs.filter(l=>d.scopeAddresses.includes(l.address)),deposits=receipts.filter(r=>r.type==='0x7e');
+  const key=l=>JSON.stringify([l.address,l.blockHash,l.blockNumber,l.transactionHash,l.transactionIndex,l.logIndex,l.topics,l.data,l.removed]);
+  requireEvidence(logs.length===p.verifiedLogCount&&deposits.length===p.depositCount&&scoped.length===p.verifiedScopedLogCount&&scoped.length===b.priorScopedLogCount&&
+   scoped.length===oldLogs.length&&eq(scoped.map(key),oldLogs.map(key)));
+  blocks.push({blockNumber:b.head.number,verifiedReceiptCount:receipts.length,verifiedLogCount:logs.length,depositCount:deposits.length,verifiedScopedLogCount:scoped.length});
+ }
+ const sum=k=>blocks.reduce((n,b)=>n+b[k],0),sampledReceipts=sampled.journal.filter(r=>r.role==='receipt').map(r=>r.result);
+ const matchingSampledReceipts=sampledReceipts.filter(r=>receiptRows.some(x=>x.transactionHash===r.transactionHash&&eq(x,r))).length;
+ requireEvidence(matchingSampledReceipts===sampledReceipts.length&&matchingSampledReceipts===sampled.coverage.matched&&blocks.length===a.completeBlocks&&sum('verifiedReceiptCount')===a.receiptCount&&sum('verifiedScopedLogCount')===a.scopedLogCount);
+ return {asOfUtc:a.finishedAt,originReads:a.requests,readCap:m.bounds.maxOriginReads,elapsedMs:Date.parse(a.finishedAt)-Date.parse(a.startedAt),minObservedPaceMs:Math.min(...gaps),
+  completeBlocks:blocks.length,verifiedReceiptCount:sum('verifiedReceiptCount'),verifiedLogCount:sum('verifiedLogCount'),depositCount:sum('depositCount'),verifiedScopedLogCount:sum('verifiedScopedLogCount'),
+  matchingSampledReceipts,blocks,receiptContentsCommitted:true,transactionBodyRootVerified:false,fullStateVerified:false,intermediateStateVerified:false,providerCompletenessProven:false,currentVerified:false,executable:false};
+}
+
+function projectRangeParityDashboard(d,a,journal,stream,bytes){
+ const eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y),pin=n=>RESEARCH_ARCHIVES.find(p=>p.name==='base-2026-12-31-v3-shock-'+n),
+  safe=x=>x.providerCompletenessProven===false&&x.headerConsensusIndependentlyVerified===false&&x.currentVerified===false&&x.transactionBoundaryStateVerified===false&&x.executable===false;
+ requireEvidence(safe(d)&&safe(a)&&a.sourceType==='actual_historical_range_vs_archived_wss'&&a.status==='observed_returned_log_identity_parity'&&a.failure===null&&
+  a.declarationSHA256===pin('range-parity-declaration.json').sha&&a.journalSHA256===pin('range-parity-journal.jsonl.gz').rawSha&&eq(a.journal,journal)&&
+  d.sourceSeals.streamGzip===pin('stream-result.json.gz').sha&&d.sourceSeals.streamRaw===pin('stream-result.json.gz').rawSha&&a.requests===journal.length&&a.requests===d.bounds.maximumReads&&
+  d.requests.length===journal.length&&journal.every((r,i)=>r.id===i+1&&r.method===d.requests[i].method&&r.role===d.requests[i].role&&eq(r.params,d.requests[i].params)&&!r.error&&Object.hasOwn(r,'result')));
+ const gaps=journal.slice(1).map((r,i)=>Date.parse(r.startedAt)-Date.parse(journal[i].finishedAt));
+ requireEvidence(gaps.every(g=>g>=d.bounds.minimumObservedPaceMs)&&a.startedAt===journal[0].startedAt&&Date.parse(a.finishedAt)>=Date.parse(journal.at(-1).finishedAt));
+ const notifications=stream.journal.map(r=>JSON.parse(r.raw)).filter(r=>r.method==='eth_subscription').map(r=>r.params.result),
+  heads=notifications.filter(r=>Object.hasOwn(r,'parentHash')).map(h=>({number:String(BigInt(h.number)),hash:h.hash,parentHash:h.parentHash,timestampSeconds:Number(BigInt(h.timestamp))})),
+  wssLogs=notifications.filter(r=>Object.hasOwn(r,'logIndex')),scope=new Set(d.addresses),declaredHeads=d.ranges.flatMap(r=>r.heads);
+ requireEvidence(eq(heads,declaredHeads)&&scope.size===d.addresses.length&&heads.slice(1).every((h,i)=>BigInt(h.number)===BigInt(heads[i].number)+1n&&h.parentHash===heads[i].hash)&&
+  eq(heads[0],d.first)&&eq(heads.at(-1),d.last)&&a.canonicalEndpointsMatched===true);
+ const endpoints=journal.filter(r=>r.method==='eth_getBlockByNumber');
+ requireEvidence(endpoints.length===4&&endpoints.every(r=>{const h=r.role.startsWith('first')?d.first:d.last;return r.result.hash===h.hash&&BigInt(r.result.number)===BigInt(h.number)&&r.result.parentHash===h.parentHash;}));
+ const ranges=journal.filter(r=>r.role==='range'),rangeLogs=[];
+ requireEvidence(ranges.length===d.ranges.length&&ranges.length===d.bounds.ranges&&d.bounds.rangeBlocks===10);
+ for(const [i,r] of ranges.entries()){
+  const spec=d.ranges[i],params=r.params[0],hs=new Map(spec.heads.map(h=>[h.hash,h.number]));
+  requireEvidence(r.method==='eth_getLogs'&&r.rangeIndex===i&&spec.heads.length<=d.bounds.rangeBlocks&&spec.heads.length===Number(BigInt(spec.toBlock)-BigInt(spec.fromBlock)+1n)&&
+   BigInt(params.fromBlock)===BigInt(spec.fromBlock)&&BigInt(params.toBlock)===BigInt(spec.toBlock)&&eq(params.address,d.addresses)&&Array.isArray(r.result)&&
+   r.result.every(l=>scope.has(l.address)&&hs.get(l.blockHash)===String(BigInt(l.blockNumber))&&l.removed===false));
+  rangeLogs.push(...r.result);
+ }
+ const logKey=l=>JSON.stringify([l.blockHash,String(BigInt(l.blockNumber)),l.transactionHash,String(BigInt(l.transactionIndex)),String(BigInt(l.logIndex)),l.address,l.topics,l.data,l.removed]),
+  wssKeys=wssLogs.map(logKey),rangeKeys=rangeLogs.map(logKey),uniqueWss=new Set(wssKeys),uniqueRange=new Set(rangeKeys);
+ requireEvidence(uniqueWss.size===wssKeys.length&&uniqueRange.size===rangeKeys.length&&eq([...uniqueWss].sort(),[...uniqueRange].sort()));
+ let matchingEmptyBlocks=0,comparedPoolBlockCells=0,matchingLogs=0;
+ requireEvidence(a.blocks.length===heads.length);
+ for(const [i,b] of a.blocks.entries()){
+  const h=heads[i],w=wssLogs.filter(l=>l.blockHash===h.hash),r=rangeLogs.filter(l=>l.blockHash===h.hash);
+  requireEvidence(eq(b.head,h)&&b.streamCount===w.length&&b.rangeCount===r.length&&b.matched===w.length&&eq(b.missing,[])&&eq(b.additional,[])&&eq(b.conflicts,[])&&
+   b.cells.length===scope.size&&eq(b.cells.map(c=>c.address),d.addresses));
+  for(const c of b.cells){
+   requireEvidence(c.streamCount===w.filter(l=>l.address===c.address).length&&c.rangeCount===r.filter(l=>l.address===c.address).length&&c.conflicts===0&&c.missing===0&&c.additional===0);comparedPoolBlockCells++;
+  }
+  if(w.length===0)matchingEmptyBlocks++;matchingLogs+=w.length;
+ }
+ const c=a.coverage,methodCuEstimate=ranges.length*BILLING_ASSUMPTIONS.methodCu.eth_getLogs+endpoints.length*BILLING_ASSUMPTIONS.methodCu.eth_getBlockByNumber,
+  b=projectBudgetDashboard(bytes).archivedShockRangeComparison;
+ requireEvidence(c.plannedBlocks===heads.length&&c.comparedBlocks===heads.length&&c.validRangeResponseBlocks===heads.length&&c.plannedPoolBlockCells===comparedPoolBlockCells&&
+  c.comparedPoolBlockCells===comparedPoolBlockCells&&c.withheldBlocks===0&&c.archivedWssLogs===wssLogs.length&&c.rangeReturnedLogs===rangeLogs.length&&c.matchingLogs===matchingLogs&&
+  c.wssOnly===0&&c.rangeOnly===0&&c.conflicts===0&&c.matchingEmptyBlocks===matchingEmptyBlocks&&c.differentBlocks===0&&
+  methodCuEstimate===a.originMethodCUProxy&&methodCuEstimate===d.costProxy.fullMethodCU&&methodCuEstimate===b.estimatedCu&&d.costProxy.wssNotificationCUHundredths+d.costProxy.wssControlCU*100===b.wssEstimatedCentiCu);
+ return {asOfUtc:a.finishedAt,originReads:a.requests,readCap:d.bounds.maximumReads,elapsedMs:Date.parse(a.finishedAt)-Date.parse(a.startedAt),minObservedPaceMs:Math.min(...gaps),
+  rangeCalls:ranges.length,maxBlocksPerRange:d.bounds.rangeBlocks,scopedPools:scope.size,comparedBlocks:heads.length,comparedPoolBlockCells,withheldBlocks:c.withheldBlocks,
+  archivedWssLogs:wssLogs.length,rangeReturnedLogs:rangeLogs.length,matchingLogs,wssOnly:c.wssOnly,rangeOnly:c.rangeOnly,conflicts:c.conflicts,matchingEmptyBlocks,methodCuEstimate,wssEstimatedCentiCu:b.wssEstimatedCentiCu,
+  canonicalEndpointsMatched:true,providerCompletenessProven:false,headerConsensusIndependentlyVerified:false,transactionBoundaryStateVerified:false,currentVerified:false,executable:false};
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "chainId": 8453,
+  "deploymentSource": {
+    "url": "https://github.com/curvefi/docs/blob/80d8b21b9c097c86d214cbbe4b0f24d40dbfd410/static/deployments.json",
+    "commit": "80d8b21b9c097c86d214cbbe4b0f24d40dbfd410",
+    "gitBlobSha1": "747e28d51aee02072dcd62845db23ada468bf3b5",
+    "path": "base.amm.stableswap",
+    "addresses": {
+      "factory": "0xd2002373543ce3527023c75e7518c274a51ce712",
+      "views": "0xa54f3c1dfa5f7dbf2564829d14b3b74a65d26ae2",
+      "math": "0xe265fc390e9129b7e337da23cd42e00c34da2ce3",
+      "plainImplementation": "0xf3a6aa40cf048a3960e9664847e9a7be025a390a",
+      "metaImplementation": "0x635742dcc8313dcf8c904206037d962c042eafbd"
+    }
+  },
+  "factorySource": {
+    "url": "https://github.com/curvefi/stableswap-ng/blob/3332cd44656ec64b3c048885e1dd71955254b262/contracts/main/CurveStableSwapFactoryNG.vy",
+    "commit": "3332cd44656ec64b3c048885e1dd71955254b262",
+    "gitBlobSha1": "23c55dd549f6815dfd3aa5930397b470259a64a7",
+    "sourceSignatures": [
+      "views_implementation: public(address)",
+      "math_implementation: public(address)",
+      "def find_pool_for_coins(_from: address, _to: address, i: uint256 = 0) -> address:"
+    ],
+    "selectedABI": [
+      "function views_implementation() view returns(address)",
+      "function math_implementation() view returns(address)",
+      "function find_pool_for_coins(address,address,uint256) view returns(address)"
+    ],
+    "pairKeySymmetric": true,
+    "runtimeBytecodeEquivalent": false
+  },
+  "scope": "Official publication and pinned source signatures only; no deployed runtime equivalence established."
+}

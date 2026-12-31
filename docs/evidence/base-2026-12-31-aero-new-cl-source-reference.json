@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Public verifier metadata transforms and selected pinned official source-byte matches independently compared with exact Stage B historical runtime; no new chain/effective fee/quote or source equivalence",
+  "head": {
+    "number": "77486951",
+    "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+    "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+    "timestampSeconds": 1798687765
+  },
+  "stageBDeclarationSHA256": "3b71bba1ce5dfdbb71bc58ed3d64c9dee91b4a107e3ab74db427eb62320222d6",
+  "stageBResultGzipSHA256": "230f189e248f6b090df42e7732bcdfb43d673e382217bcea5ee464bd2faf191f",
+  "records": [
+    {
+      "role": "implementation",
+      "address": "0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8?fields=runtimeBytecode,compilation,metadata",
+      "rawResponseSHA256": "3d531af23b890e17bcc39921b6d83568d854351b30e69d99ebc06ca310e90d36",
+      "rawResponseBytes": 227663,
+      "matchId": "56667219",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": "match",
+      "fullyQualifiedName": "contracts/core/CLPool.sol:CLPool",
+      "compilerVersion": "0.7.6+commit.7338295f",
+      "verifierStoredRuntimeKeccak256": "0x041172c7cbffc45627f9dd52727a0124cd6eeb2b5830ab392df54f71a6948693",
+      "runtimeBytes": 24315,
+      "stageBReceiptId": 6,
+      "transformedRuntimeEqualsVerifierStored": true,
+      "verifierStoredRuntimeEqualsActualStageBRaw": true,
+      "transformationCount": 17,
+      "transformationKinds": {
+        "library": 16,
+        "immutable": 0,
+        "cborAuxdata": 1
+      },
+      "linkedLibraries": {
+        "contracts/core/libraries/CLPoolNonSwapPath.sol:CLPoolNonSwapPath": "0x1ad7a8703ebff81c0d753190938f228672ec7e42"
+      },
+      "immutableValues": {},
+      "officialRepo": "metadex-slipstream-public",
+      "officialCommit": "f99f2095918cab69eafeffa2c3d0a8762de737b7",
+      "selectedSources": [
+        {
+          "metadataPath": "contracts/core/CLPool.sol",
+          "officialPath": "contracts/core/CLPool.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/CLPool.sol",
+          "sourceSHA256": "f557066247e8fe493671f030a986833d5fb5c07f3bc7a7d3f8da9771e3e91b48",
+          "sourceKeccak256": "0x21952d180e6b072173e06e54a21f832b0417b4cb26e6e63c19c2b7a16e716405",
+          "metadataKeccak256": "0x21952d180e6b072173e06e54a21f832b0417b4cb26e6e63c19c2b7a16e716405",
+          "sourceBytes": 32774,
+          "license": "GPL-2.0-or-later",
+          "matched": true
+        },
+        {
+          "metadataPath": "contracts/core/libraries/CLPoolNonSwapPath.sol",
+          "officialPath": "contracts/core/libraries/CLPoolNonSwapPath.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/libraries/CLPoolNonSwapPath.sol",
+          "sourceSHA256": "84e5f1cd1a71d86a2a214bbbaf52bfd521cfc327038aeee2f51f4d957e82c023",
+          "sourceKeccak256": "0x91239f1f6f96adbc3ee4ac8c0b226792f48ba2348dd02573b0f7bb38b30ae8b9",
+          "metadataKeccak256": "0x91239f1f6f96adbc3ee4ac8c0b226792f48ba2348dd02573b0f7bb38b30ae8b9",
+          "sourceBytes": 24823,
+          "license": "GPL-2.0-or-later",
+          "matched": true
+        },
+        {
+          "metadataPath": "contracts/core/libraries/hook/SwapHookLib.sol",
+          "officialPath": "contracts/core/libraries/hook/SwapHookLib.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/libraries/hook/SwapHookLib.sol",
+          "sourceSHA256": "a6ddd84485967e0040b81f14b69dae5052ffd9c3c40e135583fca5ee6dc3a032",
+          "sourceKeccak256": "0xaf64fcb60d4db67048c1cfad33faa1534e0836b215bae2f059bb11793c9c718f",
+          "metadataKeccak256": "0xaf64fcb60d4db67048c1cfad33faa1534e0836b215bae2f059bb11793c9c718f",
+          "sourceBytes": 9320,
+          "license": "GPL-2.0-or-later",
+          "matched": true
+        },
+        {
+          "metadataPath": "contracts/core/interfaces/hook/ISwapHook.sol",
+          "officialPath": "contracts/core/interfaces/hook/ISwapHook.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/interfaces/hook/ISwapHook.sol",
+          "sourceSHA256": "561c6ad7e52a8d914dc850844bc089f2ba5c80fe5981b4b40460eef12c791690",
+          "sourceKeccak256": "0xc74295f27ce01f19a09eb6f16f99eac4af519e2d0393a544e9f3b1a34520e8a3",
+          "metadataKeccak256": "0xc74295f27ce01f19a09eb6f16f99eac4af519e2d0393a544e9f3b1a34520e8a3",
+          "sourceBytes": 6117,
+          "license": "MIT",
+          "matched": true
+        },
+        {
+          "metadataPath": "contracts/core/interfaces/pool/ICLPoolState.sol",
+          "officialPath": "contracts/core/interfaces/pool/ICLPoolState.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/interfaces/pool/ICLPoolState.sol",
+          "sourceSHA256": "fa43371e36a46ab14c23fbdab623d5521224a60041ac9cc919ae8d1af26ca507",
+          "sourceKeccak256": "0x673671315af9174aa03f8c992a710deef960b6433b5cd5e981071f6240e14147",
+          "metadataKeccak256": "0x673671315af9174aa03f8c992a710deef960b6433b5cd5e981071f6240e14147",
+          "sourceBytes": 9628,
+          "license": "GPL-2.0-or-later",
+          "matched": true
+        },
+        {
+          "metadataPath": "contracts/core/libraries/SwapMath.sol",
+          "officialPath": "contracts/core/libraries/SwapMath.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/libraries/SwapMath.sol",
+          "sourceSHA256": "ca0bfa9872063ad5a23794fab2ed6d475d259659e568edd6b7a61b7456e10834",
+          "sourceKeccak256": "0x7744e7ba8ff04df7e96c073873c15b44c805f4092690bf788dd8c77e4d8b3377",
+          "metadataKeccak256": "0x7744e7ba8ff04df7e96c073873c15b44c805f4092690bf788dd8c77e4d8b3377",
+          "sourceBytes": 4104,
+          "license": "GPL-2.0-or-later",
+          "matched": true
+        },
+        {
+          "metadataPath": "contracts/core/libraries/TickMath.sol",
+          "officialPath": "contracts/core/libraries/TickMath.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/libraries/TickMath.sol",
+          "sourceSHA256": "b0594a886d4b5f41871a7695e040c0723a7a0919d0a8119898e5a35a41bf98c6",
+          "sourceKeccak256": "0x0ed939ab05e4119fee43b50d7736259844f7e2c8cc76ff898fb2219d147c9353",
+          "metadataKeccak256": "0x0ed939ab05e4119fee43b50d7736259844f7e2c8cc76ff898fb2219d147c9353",
+          "sourceBytes": 7852,
+          "license": "GPL-2.0-or-later",
+          "matched": true
+        }
+      ],
+      "sourceFileTotal": 41,
+      "sourceFilesMatched": 7,
+      "sourceFilesNotCompared": 34,
+      "independentCompilerRebuild": false,
+      "sourceBytecodeEquivalence": false
+    },
+    {
+      "role": "hook",
+      "address": "0xc0ed888afe87ed1acf01d9f19bb850159e3ce434",
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0xc0ed888afe87ed1acf01d9f19bb850159e3ce434?fields=runtimeBytecode,compilation,metadata",
+      "rawResponseSHA256": "4f31e132ec97fbc69787724b9b5152bd279f17833f0a4563167f2040a6e98b96",
+      "rawResponseBytes": 144926,
+      "matchId": "56641930",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": "match",
+      "fullyQualifiedName": "node_modules/metadex/V3/src/hooks/dynamic/DynamicSwapFeeHook.sol:DynamicSwapFeeHook",
+      "compilerVersion": "0.8.36+commit.8a079791",
+      "verifierStoredRuntimeKeccak256": "0x198b45ce022f423a9852526890d236531333e97861078501357e1c72f0eeecbd",
+      "runtimeBytes": 15623,
+      "stageBReceiptId": 7,
+      "transformedRuntimeEqualsVerifierStored": true,
+      "verifierStoredRuntimeEqualsActualStageBRaw": true,
+      "transformationCount": 32,
+      "transformationKinds": {
+        "library": 0,
+        "immutable": 31,
+        "cborAuxdata": 1
+      },
+      "linkedLibraries": {},
+      "immutableValues": {
+        "88": "0x0000000000000000000000009cb220581b91b0c83223012fe69688b92ad07a76"
+      },
+      "officialRepo": "metadex-public",
+      "officialCommit": "2ce1816b20948c26a2eec52419c9eccac3857136",
+      "selectedSources": [
+        {
+          "metadataPath": "node_modules/metadex/V3/src/hooks/dynamic/DynamicSwapFeeHook.sol",
+          "officialPath": "V3/src/hooks/dynamic/DynamicSwapFeeHook.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/hooks/dynamic/DynamicSwapFeeHook.sol",
+          "sourceSHA256": "97ff4bc4e5fba60018b940b5900d7b05579bb58494ac7a420a720aa620b745ed",
+          "sourceKeccak256": "0x55ef7f9925d21a89aaf200fa11481bd77b5c9d7d9dec8c1afc122b0a5b8f4c31",
+          "metadataKeccak256": "0x55ef7f9925d21a89aaf200fa11481bd77b5c9d7d9dec8c1afc122b0a5b8f4c31",
+          "sourceBytes": 28523,
+          "license": "LicenseRef-Dromos-Restricted-Use-1.0",
+          "matched": true
+        },
+        {
+          "metadataPath": "node_modules/metadex/V3/src/hooks/dynamic/libraries/TransientMevTaxLib.sol",
+          "officialPath": "V3/src/hooks/dynamic/libraries/TransientMevTaxLib.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/hooks/dynamic/libraries/TransientMevTaxLib.sol",
+          "sourceSHA256": "f71e70c3c5dadc70e64d59fe6e5224b986ea6b20d5c7ec6d8d3da54c14d43cc7",
+          "sourceKeccak256": "0x12a552640f3700f87bf87488006bfc76460e815ba4d1416ec0554964fbdc6e63",
+          "metadataKeccak256": "0x12a552640f3700f87bf87488006bfc76460e815ba4d1416ec0554964fbdc6e63",
+          "sourceBytes": 2547,
+          "license": "LicenseRef-Dromos-Restricted-Use-1.0",
+          "matched": true
+        },
+        {
+          "metadataPath": "node_modules/metadex/V3/src/interfaces/fees/IDiscountRegistry.sol",
+          "officialPath": "V3/src/interfaces/fees/IDiscountRegistry.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/fees/IDiscountRegistry.sol",
+          "sourceSHA256": "1f254393fca75346cd45b9cb39aa85d31fc0ceef543089fadc8a2d7ecb979f86",
+          "sourceKeccak256": "0x7f18f339da6ac1b65939d89538c2151c17c5a9dda5cb6f697522fb91ac2e283f",
+          "metadataKeccak256": "0x7f18f339da6ac1b65939d89538c2151c17c5a9dda5cb6f697522fb91ac2e283f",
+          "sourceBytes": 6909,
+          "license": "MIT",
+          "matched": true
+        },
+        {
+          "metadataPath": "node_modules/metadex/V3/src/interfaces/hooks/ISwapHook.sol",
+          "officialPath": "V3/src/interfaces/hooks/ISwapHook.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/hooks/ISwapHook.sol",
+          "sourceSHA256": "b4904fb9d2f6ed4a0c50dedc9eacfd10b943d52c3e0a914bc9c8e684385efc16",
+          "sourceKeccak256": "0x1364b22b801b25b5cc9b74a9a21d117cedebb7338d7b863ae876c301aa0b1bb2",
+          "metadataKeccak256": "0x1364b22b801b25b5cc9b74a9a21d117cedebb7338d7b863ae876c301aa0b1bb2",
+          "sourceBytes": 6096,
+          "license": "MIT",
+          "matched": true
+        },
+        {
+          "metadataPath": "node_modules/metadex/V3/src/interfaces/hooks/dynamic/IDynamicSwapFeeHook.sol",
+          "officialPath": "V3/src/interfaces/hooks/dynamic/IDynamicSwapFeeHook.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/hooks/dynamic/IDynamicSwapFeeHook.sol",
+          "sourceSHA256": "b31896130b4f5758b0f940de4a2164b60fa8594aa69487106a481a92c56986f4",
+          "sourceKeccak256": "0x240a41d550369351792812f799e0793e19fb833beab941736cfd46813b8a7217",
+          "metadataKeccak256": "0x240a41d550369351792812f799e0793e19fb833beab941736cfd46813b8a7217",
+          "sourceBytes": 13988,
+          "license": "MIT",
+          "matched": true
+        }
+      ],
+      "sourceFileTotal": 15,
+      "sourceFilesMatched": 5,
+      "sourceFilesNotCompared": 10,
+      "independentCompilerRebuild": false,
+      "sourceBytecodeEquivalence": false
+    },
+    {
+      "role": "discount",
+      "address": "0xaa48aaef655fb7cd7acc04717f66022a4771a345",
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0xaa48aaef655fb7cd7acc04717f66022a4771a345?fields=runtimeBytecode,compilation,metadata",
+      "rawResponseSHA256": "a1b2e9ef5522ffa2d29a1c2b2f7b8991643c1537365a2a1ec09adb099ba49567",
+      "rawResponseBytes": 44177,
+      "matchId": "56639418",
+      "match": "match",
+      "runtimeMatch": "match",
+      "creationMatch": "match",
+      "fullyQualifiedName": "V3/src/fees/DiscountRegistry.sol:DiscountRegistry",
+      "compilerVersion": "0.8.36+commit.8a079791",
+      "verifierStoredRuntimeKeccak256": "0x0b972ebfbde67027f54fe4cef10c5c1ec2a2ada1b1f1c532a5b73fd6f0f3b1cf",
+      "runtimeBytes": 4225,
+      "stageBReceiptId": 8,
+      "transformedRuntimeEqualsVerifierStored": true,
+      "verifierStoredRuntimeEqualsActualStageBRaw": true,
+      "transformationCount": 1,
+      "transformationKinds": {
+        "library": 0,
+        "immutable": 0,
+        "cborAuxdata": 1
+      },
+      "linkedLibraries": {},
+      "immutableValues": {},
+      "officialRepo": "metadex-public",
+      "officialCommit": "2ce1816b20948c26a2eec52419c9eccac3857136",
+      "selectedSources": [
+        {
+          "metadataPath": "V3/src/fees/DiscountRegistry.sol",
+          "officialPath": "V3/src/fees/DiscountRegistry.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/fees/DiscountRegistry.sol",
+          "sourceSHA256": "cd3c68eb2f137a90d4a33677dc7660d9e6b200875fd60013da058aee6d8ca556",
+          "sourceKeccak256": "0xe8ec544a26fc8f9880de44919178f75a6339eebddca471860c0d8aed7f4fabcf",
+          "metadataKeccak256": "0xe8ec544a26fc8f9880de44919178f75a6339eebddca471860c0d8aed7f4fabcf",
+          "sourceBytes": 5872,
+          "license": "LicenseRef-Dromos-Restricted-Use-1.0",
+          "matched": true
+        },
+        {
+          "metadataPath": "V3/src/interfaces/fees/IDiscountRegistry.sol",
+          "officialPath": "V3/src/interfaces/fees/IDiscountRegistry.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/fees/IDiscountRegistry.sol",
+          "sourceSHA256": "1f254393fca75346cd45b9cb39aa85d31fc0ceef543089fadc8a2d7ecb979f86",
+          "sourceKeccak256": "0x7f18f339da6ac1b65939d89538c2151c17c5a9dda5cb6f697522fb91ac2e283f",
+          "metadataKeccak256": "0x7f18f339da6ac1b65939d89538c2151c17c5a9dda5cb6f697522fb91ac2e283f",
+          "sourceBytes": 6909,
+          "license": "MIT",
+          "matched": true
+        }
+      ],
+      "sourceFileTotal": 13,
+      "sourceFilesMatched": 2,
+      "sourceFilesNotCompared": 11,
+      "independentCompilerRebuild": false,
+      "sourceBytecodeEquivalence": false
+    }
+  ],
+  "dependencyBlockers": [
+    "external CLPoolNonSwapPath linked address runtime not observed or verified in this scope",
+    "published hook uses mutable dynamic fee/block cache/transient/discount and external MEV module; linked state and tape config unobserved",
+    "general CL post-hook fee path; published matched hook has no post-swap charge but can record tape and has gas/transient side effects",
+    "unknown WETH spacing100 hook not queried or invoked",
+    "full compiler and all source dependency closure unverified",
+    "returned Metaquoter exact-input tuple lacks consumed input or amount remaining"
+  ],
+  "sourceBytecodeEquivalence": false,
+  "independentCompilerRebuild": false,
+  "effectiveFeeVerified": false,
+  "actualConsumedInputVerified": false,
+  "quoteAttempted": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

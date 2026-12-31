@@ -69,6 +69,37 @@
         <section class="panel progress-panel" id="research-progress" aria-labelledby="progress-title" hidden>
             <div class="section-head"><div><div class="eyebrow">ENGINEERING EVIDENCE</div><h2 id="progress-title">Research progress</h2><p id="progress-as-of"></p></div><span class="tag tag-soft">ARCHIVED</span></div>
             <div class="recent-research" id="recent-research" aria-label="Latest research findings" hidden>
+                <section id="paper-budget-research" aria-labelledby="paper-budget-title" hidden>
+                    <div class="eyebrow">OBSERVED TRAFFIC · MODELED COST</div>
+                    <h3 id="paper-budget-title">Paper observation budget</h3>
+                    <p class="recent-date" id="paper-budget-date"></p>
+                    <strong class="v3-highlight" id="paper-budget-payload">—</strong>
+                    <p class="progress-copy" id="paper-budget-estimate"></p>
+                    <dl class="progress-results compact">
+                        <div><dt>Observed shock payload estimate</dt><dd id="paper-budget-rate">—</dd></div>
+                        <div><dt>Continuous 30-day projection</dt><dd id="paper-budget-continuous">—</dd></div>
+                        <div><dt>Published free monthly allowance</dt><dd id="paper-budget-free">—</dd></div>
+                        <div><dt>Actual account usage and quota</dt><dd id="paper-budget-actual">—</dd></div>
+                        <div><dt>Sampled WSS paper study</dt><dd id="paper-budget-sampled">—</dd></div>
+                    </dl>
+                    <p class="progress-copy" id="paper-budget-range"></p>
+                    <details class="progress-details" id="paper-budget-retrospective">
+                        <summary>Retrospective cadence scenarios (not live)</summary>
+                        <dl class="progress-results compact" id="paper-budget-scenarios"></dl>
+                    </details>
+                    <p class="progress-copy" id="paper-budget-shock-backfill"></p>
+                    <p class="progress-copy">CU estimates use observed notification bytes and published rates, not provider billing. No confirmed remaining quota, coverage, live monitoring or profitability.</p>
+                    <section class="screened-pipeline" id="range-archive-research" aria-labelledby="range-archive-title" hidden>
+                        <div class="eyebrow">LATER ACTUAL RANGE OBSERVATION</div>
+                        <h4 id="range-archive-title">Historical range queries vs archived WSS</h4>
+                        <p class="recent-date" id="range-archive-date"></p>
+                        <strong class="v3-highlight" id="range-archive-summary">—</strong>
+                        <p class="progress-copy" id="range-archive-reads"></p>
+                        <p class="progress-copy" id="range-archive-matches"></p>
+                        <p class="progress-copy" id="range-archive-costs"></p>
+                        <p class="progress-copy">Observed archive comparison only. Provider-reported consistency is not independent completeness or live monitoring; modeled CU is not actual billing, remaining quota, or profitability.</p>
+                    </section>
+                </section>
                 <section id="efficiency-research" aria-labelledby="efficiency-title" hidden>
                     <div class="eyebrow">OFFLINE SEARCH COMPARISON</div>
                     <h3 id="efficiency-title">Faster arithmetic, unchanged results</h3>
@@ -256,6 +287,35 @@
                         <p class="progress-copy" id="shock-quote-improvements"></p>
                         <p class="progress-copy" id="shock-quote-costs"></p>
                         <p class="progress-copy">Parent to event historical comparisons are not causal proof or a current signal. An improvement can still be a loss. No measured execution cost, live trade or realized profit.</p>
+                    </section>
+                    <section class="screened-pipeline" id="shock-receipt-research" aria-labelledby="shock-receipt-title" hidden>
+                        <div class="eyebrow">LATER HISTORICAL RECEIPT CONSISTENCY</div>
+                        <h4 id="shock-receipt-title">Selected receipts and emitted transfer claims</h4>
+                        <p class="recent-date" id="shock-receipt-date"></p>
+                        <strong class="v3-highlight" id="shock-receipt-summary">—</strong>
+                        <p class="progress-copy" id="shock-receipt-reads"></p>
+                        <dl class="progress-results compact">
+                            <div><dt>Receipt logs</dt><dd id="shock-receipt-logs">—</dd></div>
+                            <div><dt>Emitted transfer claims matched</dt><dd id="shock-receipt-transfer">—</dd></div>
+                            <div><dt>Supplemental consistency matches</dt><dd id="shock-receipt-supplement">—</dd></div>
+                            <div><dt>First event block</dt><dd id="shock-receipt-first">—</dd></div>
+                            <div><dt>Second event block</dt><dd id="shock-receipt-second">—</dd></div>
+                        </dl>
+                        <p class="progress-copy" id="shock-receipt-position"></p>
+                        <p class="progress-copy">Selected provider-reported receipts only. Transaction and receipt trie roots, provider completeness, transaction-boundary state and actual balance changes are not independently verified. No trade or profit proof.</p>
+                    </section>
+                    <section class="screened-pipeline" id="receipt-root-research" aria-labelledby="receipt-root-title" hidden>
+                        <div class="eyebrow">LATER FULL RECEIPT ROOT RECONSTRUCTION</div>
+                        <h4 id="receipt-root-title">Exact historical receipt trie consistency</h4>
+                        <p class="recent-date" id="receipt-root-date"></p>
+                        <strong class="v3-highlight" id="receipt-root-summary">—</strong>
+                        <p class="progress-copy" id="receipt-root-reads"></p>
+                        <p class="progress-copy" id="receipt-root-scoped"></p>
+                        <dl class="progress-results compact">
+                            <div><dt>First event block</dt><dd id="receipt-root-first">—</dd></div>
+                            <div><dt>Second event block</dt><dd id="receipt-root-second">—</dd></div>
+                        </dl>
+                        <p class="progress-copy">Receipt-root agreement at these exact observed headers is distinct from the earlier sampled receipt checks. It does not prove transaction bodies or their trie, transaction-boundary state, independent balances, current eligibility or profit.</p>
                     </section>
                 </section>
             </div>

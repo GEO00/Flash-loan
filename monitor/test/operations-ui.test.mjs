@@ -971,3 +971,148 @@ test('later mixed Aero/V3 cbBTC quote lane separates conditional view chains, sc
  assert.equal($('aero-cbbtc-research').hidden,true);assert.equal($('aero-cbbtc-summary').textContent,'');
  renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);
 });
+
+const shockReceiptFixture=()=>({
+ asOfUtc:'2026-12-31T05:17:14.045Z',originReads:17,elapsedMs:14817,minObservedPaceMs:526,plannedReceipts:8,matchedReceipts:8,returnedLogs:24,transferEvents:16,swapEvents:8,matchingTransferClaims:8,supplementalMatches:8,reportedTransactionPositions:377,blocks:[{blockNumber:'77511951',reportedTransactions:210,checkedReceipts:3,matchingHeaderLists:4},{blockNumber:'77511964',reportedTransactions:167,checkedReceipts:5,matchingHeaderLists:4}],transactionRootProven:false,receiptRootProven:false,providerCompletenessProven:false,transactionBoundaryStateVerified:false,balanceChangesIndependentlyVerified:false,currentVerified:false,executable:false
+});
+const priorReceiptFixture=async()=>({...await priorAeroCbBtcFixture(),aeroCbBtcResearch:aeroCbBtcFixture()});
+test('selected receipt identity and emitted claim lane rejects changed scope and unproved root, completeness or balance claims',async()=>{
+ const older=await priorReceiptFixture(),p={...older,shockReceiptResearch:shockReceiptFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ const original=await readOperationsReview();assert.equal(validateOperationsReview({...original,researchProgress:p}).counts.quotedPathSizeObservations,104);assert.equal(buildRows({...original,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.shockDirectResearch.quotedRows,48);assert.equal(p.directEvidenceLedgerResearch.directNumericKeys,457);
+ const mutations=[
+  x=>x.asOfUtc='2026-12-31T04:57:00Z',x=>x.originReads--,x=>x.elapsedMs=0,x=>x.minObservedPaceMs=519,x=>x.plannedReceipts++,x=>x.matchedReceipts--,x=>x.returnedLogs--,x=>x.transferEvents--,x=>x.swapEvents--,x=>x.matchingTransferClaims--,x=>x.supplementalMatches--,x=>x.reportedTransactionPositions--,x=>x.blocks.pop(),x=>x.blocks[0].blockNumber='77511950',x=>x.blocks[1].checkedReceipts--,x=>x.blocks[1].matchingHeaderLists--,x=>x.transactionRootProven=true,x=>x.receiptRootProven=true,x=>x.providerCompletenessProven=true,x=>x.transactionBoundaryStateVerified=true,x=>x.balanceChangesIndependentlyVerified=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.shockReceiptResearch);assert.throws(()=>validateResearchProgress(x));}
+ const missing=structuredClone(p);delete missing.shockExactResearch;assert.throws(()=>validateResearchProgress(missing));assert.throws(()=>validateResearchProgress({...p,shockReceiptResearch:null}));
+});
+test('receipt lane displays provider-selected receipts and emitted claims without turning reported lists into full block proof',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older=await priorReceiptFixture(),p={...older,shockReceiptResearch:shockReceiptFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('shock-receipt-research').hidden,false);assert.equal($('shock-quote-research').hidden,false);
+ assert.match($('shock-receipt-date').textContent,/05:17:14 UTC/);assert.match($('shock-quote-date').textContent,/05:02:31 UTC/);
+ assert.equal($('shock-receipt-summary').textContent,'8 / 8 selected receipt identities matched');
+ assert.equal($('shock-receipt-reads').textContent,'17 origin reads · 14.817 s · minimum observed pace 526 ms');
+ assert.equal($('shock-receipt-logs').textContent,'24 returned · 16 Transfer / 8 Swap');
+ assert.equal($('shock-receipt-transfer').textContent,'8 / 8 two-token emitted claim matches');
+ assert.equal($('shock-receipt-supplement').textContent,'8 / 8 bloom / index consistency matches');
+ assert.equal($('shock-receipt-first').textContent,'Block 77511951 · 3 checked of 210 reported positions · 4 agreeing header lists');
+ assert.equal($('shock-receipt-second').textContent,'Block 77511964 · 5 checked of 167 reported positions · 4 agreeing header lists');
+ assert.match($('shock-receipt-position').textContent,/8 selected receipts out of 377 provider-reported transaction positions; this is not a full-block coverage or completeness estimate/);
+ assert.match(html,/Transaction and receipt trie roots, provider completeness, transaction-boundary state and actual balance changes are not independently verified/);
+ renderResearchProgress(older,root);assert.equal($('shock-receipt-research').hidden,true);assert.equal($('shock-quote-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('shock-receipt-')&&!id.endsWith('-research')&&!id.endsWith('-title'))assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);assert.throws(()=>renderResearchProgress({...p,shockReceiptResearch:{...p.shockReceiptResearch,receiptRootProven:true}},root));
+ assert.equal($('shock-receipt-research').hidden,true);assert.equal($('shock-receipt-summary').textContent,'');
+});
+
+const paperBudgetFixture=()=>({
+ asOfUtc:'2026-12-31T05:20:00Z',distinctWssSessions:3,totalKnownWssBytes:1716280,estimatedTotalCentiCu:6877120,shockPayloadCuPerSecond:569.29,continuous30DayCu:1475600717,freeMonthlyCu:30000000,actualAccountUsageCu:null,actualRemainingQuotaCu:null,sampledWssMinutesPerDay:15,sampledWssStudyCu:20703600,sampledWssWithReserveCu:26703600,sharedReserveCu:6000000,maxBlocksPerRange:10,nominalBlockMs:200,retrospectiveScenarios:[30,60,300].map(intervalSeconds=>({intervalSeconds,nominalBlocksPerInterval:5*intervalSeconds,plannedRangesPerInterval:intervalSeconds/2,continuousStudyCu:129900000,continuousWithReserveCu:135900000,sampledStudyCu:1650000,sampledWithReserveCu:7650000})),archivedShockRangeComparison:{observedHeads:570,observedContiguousBlocks:570,plannedLogCalls:57,plannedHeaderReads:4,plannedChainReads:1,plannedOriginReads:62,estimatedCu:3500,wssEstimatedCentiCu:6669252,actualRetrospectiveReads:0,coverageVerified:false,currentVerified:false,executable:false},coverageVerified:false,currentVerified:false,executable:false
+});
+test('paper budget separates observed bytes from published-rate estimates, unknown quota, and bounded 10-block retrospective ranges',async()=>{
+ const older={...await priorReceiptFixture(),shockReceiptResearch:shockReceiptFixture()},p={...older,paperBudgetResearch:paperBudgetFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ const original=await readOperationsReview();assert.equal(validateOperationsReview({...original,researchProgress:p}).counts.quotedPathSizeObservations,104);assert.equal(buildRows({...original,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.directEvidenceLedgerResearch.directNumericKeys,457);assert.equal(p.shockReceiptResearch.matchedReceipts,8);
+ const mutations=[
+  x=>x.asOfUtc='invalid',x=>x.distinctWssSessions=4,x=>x.totalKnownWssBytes++,x=>x.estimatedTotalCentiCu++,x=>x.shockPayloadCuPerSecond='569.29',x=>x.continuous30DayCu=100,x=>x.freeMonthlyCu=31000000,x=>x.actualAccountUsageCu=0,x=>x.actualRemainingQuotaCu=30000000,x=>x.sampledWssMinutesPerDay=30,x=>x.sampledWssWithReserveCu--,x=>x.sharedReserveCu=0,x=>x.maxBlocksPerRange=300,x=>x.nominalBlockMs=1000,x=>x.retrospectiveScenarios.pop(),x=>x.retrospectiveScenarios[1].plannedRangesPerInterval=1,x=>x.retrospectiveScenarios[0].continuousStudyCu=100,x=>x.retrospectiveScenarios[2].sampledWithReserveCu--,x=>x.archivedShockRangeComparison.plannedLogCalls=1,x=>x.archivedShockRangeComparison.plannedOriginReads--,x=>x.archivedShockRangeComparison.estimatedCu--,x=>x.archivedShockRangeComparison.actualRetrospectiveReads=62,x=>x.archivedShockRangeComparison.coverageVerified=true,x=>x.coverageVerified=true,x=>x.currentVerified=true,x=>x.executable=true
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.paperBudgetResearch);assert.throws(()=>validateResearchProgress(x));}
+ assert.throws(()=>validateResearchProgress({...p,paperBudgetResearch:null}));
+});
+test('budget display identifies range cap, unconfirmed quota, expensive continuous scenarios and zero actual retrospective reads',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older={...await priorReceiptFixture(),shockReceiptResearch:shockReceiptFixture()},p={...older,paperBudgetResearch:paperBudgetFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('paper-budget-research').hidden,false);assert.equal($('shock-receipt-research').hidden,false);
+ assert.match($('paper-budget-date').textContent,/05:20:00 UTC/);
+ assert.equal($('paper-budget-payload').textContent,'1,716,280 observed notification bytes');
+ assert.equal($('paper-budget-estimate').textContent,'3 distinct archived WSS sessions · 68,771.20 CU modeled usage including control calls');
+ assert.equal($('paper-budget-rate').textContent,'569.29 CU/s modeled');
+ assert.equal($('paper-budget-continuous').textContent,'1,475,600,717 CU if sampled traffic persisted');
+ assert.match($('paper-budget-free').textContent,/30,000,000 CU published allowance, not confirmed remaining/);
+ assert.equal($('paper-budget-actual').textContent,'Unknown · not accessed');
+ assert.equal($('paper-budget-sampled').textContent,'15 min/day · 20,703,600 CU study + 6,000,000 CU reserve = 26,703,600 CU');
+ assert.match($('paper-budget-range').textContent,/10 blocks maximum per free Base getLogs range; nominal 200 ms blocks/);
+ assert.equal($('paper-budget-scenarios').children.length,3);
+ assert.equal($('paper-budget-scenarios').children[1].children[0].textContent,'60 s · 300 nominal blocks / 30 capped ranges');
+ assert.match($('paper-budget-scenarios').children[1].children[1].textContent,/129,900,000 CU continuous \/ 135,900,000 CU with reserve; 1,650,000 CU sampled \/ 7,650,000 CU with reserve/);
+ assert.match($('paper-budget-shock-backfill').textContent,/570 observed contiguous heads: 57 log calls \+ 4 header reads \+ 1 chain read = 62 modeled origin reads, 3,500 CU vs 66,692.52 CU modeled WSS. 0 retrospective reads actually made; coverage unverified/);
+ assert.match(html,/CU estimates use observed notification bytes and published rates, not provider billing/);
+ renderResearchProgress(older,root);assert.equal($('paper-budget-research').hidden,true);assert.equal($('shock-receipt-research').hidden,false);assert.equal($('paper-budget-scenarios').children.length,0);
+ renderResearchProgress(p,root);assert.throws(()=>renderResearchProgress({...p,paperBudgetResearch:{...p.paperBudgetResearch,actualRemainingQuotaCu:30000000}},root));
+ assert.equal($('paper-budget-research').hidden,true);assert.equal($('paper-budget-payload').textContent,'');
+});
+
+const shockReceiptRootFixture=()=>({
+ asOfUtc:'2026-12-31T05:24:21.866Z',originReads:7,readCap:7,elapsedMs:8273,minObservedPaceMs:527,completeBlocks:2,verifiedReceiptCount:377,verifiedLogCount:964,depositCount:4,verifiedScopedLogCount:8,matchingSampledReceipts:8,blocks:[{blockNumber:'77511951',verifiedReceiptCount:210,verifiedLogCount:454,depositCount:2,verifiedScopedLogCount:3},{blockNumber:'77511964',verifiedReceiptCount:167,verifiedLogCount:510,depositCount:2,verifiedScopedLogCount:5}],receiptContentsCommitted:true,transactionBodyRootVerified:false,fullStateVerified:false,intermediateStateVerified:false,providerCompletenessProven:false,currentVerified:false,executable:false
+});
+const priorReceiptRootFixture=async()=>({...await priorReceiptFixture(),shockReceiptResearch:shockReceiptFixture(),paperBudgetResearch:paperBudgetFixture()});
+test('later complete historical receipt reconstruction validates two original blocks without upgrading transaction body or state proof',async()=>{
+ const older=await priorReceiptRootFixture(),p={...older,shockReceiptRootResearch:shockReceiptRootFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ const original=await readOperationsReview();assert.equal(validateOperationsReview({...original,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(p.shockReceiptResearch.matchedReceipts,8);assert.equal(p.shockReceiptResearch.receiptRootProven,false);
+ const mutations=[x=>x.asOfUtc='2026-12-31T05:17:00Z',x=>x.originReads--,x=>x.readCap++,x=>x.elapsedMs=0,x=>x.minObservedPaceMs=519,x=>x.completeBlocks=1,x=>x.verifiedReceiptCount--,x=>x.verifiedLogCount++,x=>x.depositCount++,x=>x.verifiedScopedLogCount--,x=>x.matchingSampledReceipts--,x=>x.blocks.pop(),x=>x.blocks[0].blockNumber='77511950',x=>x.blocks[1].verifiedReceiptCount++,x=>x.blocks[0].verifiedScopedLogCount--,x=>x.blocks[1].verifiedLogCount--,x=>x.receiptContentsCommitted=false,x=>x.transactionBodyRootVerified=true,x=>x.fullStateVerified=true,x=>x.intermediateStateVerified=true,x=>x.providerCompletenessProven=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.shockReceiptRootResearch);assert.throws(()=>validateResearchProgress(x));}
+ const missing=structuredClone(p);delete missing.shockReceiptResearch;assert.throws(()=>validateResearchProgress(missing));
+});
+test('receipt root display confirms committed contents against two observed headers while preserving sampled receipt limitations',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older=await priorReceiptRootFixture(),p={...older,shockReceiptRootResearch:shockReceiptRootFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('receipt-root-research').hidden,false);assert.equal($('shock-receipt-research').hidden,false);assert.equal($('paper-budget-research').hidden,false);
+ assert.match($('receipt-root-date').textContent,/05:24:21 UTC/);
+ assert.equal($('receipt-root-summary').textContent,'2 exact receipt roots matched · 377 committed receipt contents');
+ assert.equal($('receipt-root-reads').textContent,'7 / 7 origin reads · 8.273 s · min pace 527 ms');
+ assert.match($('receipt-root-scoped').textContent,/964 receipt logs · 4 deposit receipts · 8 scoped logs · 8 earlier sampled identities matched. Contents committed against the two observed historical headers/);
+ assert.equal($('receipt-root-first').textContent,'Block 77511951 · 210 receipts · 454 logs · 2 deposits · 3 scoped');
+ assert.equal($('receipt-root-second').textContent,'Block 77511964 · 167 receipts · 510 logs · 2 deposits · 5 scoped');
+ assert.equal($('shock-receipt-summary').textContent,'8 / 8 selected receipt identities matched');
+ assert.match(html,/does not prove transaction bodies or their trie, transaction-boundary state, independent balances, current eligibility or profit/);
+ renderResearchProgress(older,root);assert.equal($('receipt-root-research').hidden,true);assert.equal($('shock-receipt-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('receipt-root-')&&!id.endsWith('-research')&&!id.endsWith('-title'))assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);assert.throws(()=>renderResearchProgress({...p,shockReceiptRootResearch:{...p.shockReceiptRootResearch,transactionBodyRootVerified:true}},root));
+ assert.equal($('receipt-root-research').hidden,true);assert.equal($('receipt-root-summary').textContent,'');
+});
+
+const shockRangeParityFixture=()=>({
+ asOfUtc:'2026-12-31T05:25:30.513Z',originReads:62,readCap:62,elapsedMs:51506,minObservedPaceMs:527,rangeCalls:57,maxBlocksPerRange:10,scopedPools:14,comparedBlocks:570,comparedPoolBlockCells:7980,withheldBlocks:0,archivedWssLogs:551,rangeReturnedLogs:551,matchingLogs:551,wssOnly:0,rangeOnly:0,conflicts:0,matchingEmptyBlocks:341,methodCuEstimate:3500,wssEstimatedCentiCu:6669252,canonicalEndpointsMatched:true,providerCompletenessProven:false,headerConsensusIndependentlyVerified:false,transactionBoundaryStateVerified:false,currentVerified:false,executable:false
+});
+test('actual range parity preserves archived budget counterfactual and WSS scopes and rejects billing/completeness promotion',async()=>{
+ const older={...await priorReceiptRootFixture(),shockReceiptRootResearch:shockReceiptRootFixture()},p={...older,shockRangeParityResearch:shockRangeParityFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ const original=await readOperationsReview();assert.equal(validateOperationsReview({...original,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(p.paperBudgetResearch.archivedShockRangeComparison.actualRetrospectiveReads,0);assert.equal(p.shockStreamResearch.scopeLogs,551);
+ const mutations=[x=>x.asOfUtc='2026-12-31T05:20:00Z',x=>x.originReads--,x=>x.readCap++,x=>x.elapsedMs=0,x=>x.minObservedPaceMs=519,x=>x.rangeCalls=1,x=>x.maxBlocksPerRange=300,x=>x.scopedPools--,x=>x.comparedBlocks--,x=>x.comparedPoolBlockCells--,x=>x.withheldBlocks=1,x=>x.archivedWssLogs--,x=>x.rangeReturnedLogs--,x=>x.matchingLogs--,x=>x.wssOnly=1,x=>x.rangeOnly=1,x=>x.conflicts=1,x=>x.matchingEmptyBlocks=571,x=>x.methodCuEstimate--,x=>x.wssEstimatedCentiCu--,x=>x.canonicalEndpointsMatched=false,x=>x.providerCompletenessProven=true,x=>x.headerConsensusIndependentlyVerified=true,x=>x.transactionBoundaryStateVerified=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.billing='measured'];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.shockRangeParityResearch);assert.throws(()=>validateResearchProgress(x));}
+ const missing=structuredClone(p);delete missing.paperBudgetResearch;assert.throws(()=>validateResearchProgress(missing));
+});
+test('actual range comparison shows matching provider returns separately from old theoretical plan, cost model and current state',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older={...await priorReceiptRootFixture(),shockReceiptRootResearch:shockReceiptRootFixture()},p={...older,shockRangeParityResearch:shockRangeParityFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('range-archive-research').hidden,false);assert.equal($('paper-budget-research').hidden,false);
+ assert.match($('range-archive-date').textContent,/05:25:30 UTC/);
+ assert.equal($('range-archive-summary').textContent,'551 / 551 archived WSS logs matched by actual range queries');
+ assert.equal($('range-archive-reads').textContent,'62 / 62 actual origin reads · 57 ranges at max 10 blocks · 51.506 s · min pace 527 ms');
+ assert.equal($('range-archive-matches').textContent,'570 / 570 compared blocks · 14 pools · 7,980 pool/block cells · 341 both-empty blocks · 0 WSS-only, 0 range-only, 0 conflicts, 0 withheld. Canonical endpoints matched.');
+ assert.match($('range-archive-costs').textContent,/3,500 CU modeled method cost vs 66,692.52 CU modeled WSS byte \+ controls \(19.1× ratio\). Actual provider billing and independent completeness/);
+ assert.match($('paper-budget-shock-backfill').textContent,/0 retrospective reads actually made; coverage unverified in this earlier planning checkpoint/);
+ assert.match(html,/Provider-reported consistency is not independent completeness or live monitoring/);
+ renderResearchProgress(older,root);assert.equal($('range-archive-research').hidden,true);assert.equal($('paper-budget-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('range-archive-')&&!id.endsWith('-research')&&!id.endsWith('-title'))assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);assert.throws(()=>renderResearchProgress({...p,shockRangeParityResearch:{...p.shockRangeParityResearch,providerCompletenessProven:true}},root));
+ assert.equal($('range-archive-research').hidden,true);assert.equal($('range-archive-summary').textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);
+});

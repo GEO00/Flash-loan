@@ -1,0 +1,3142 @@
+{
+  "schemaVersion": 1,
+  "profileId": "aero-new-cl-qualification-v1",
+  "purpose": "Historical CL identity, common six-field slot0 and configuration only; no pricing, hook invocation or execution",
+  "head": {
+    "number": "77486951",
+    "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+    "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+    "timestampSeconds": 1798687765
+  },
+  "chainId": 8453,
+  "source": {
+    "researchSHA256": "432ed480aae074f21b439891c5e23fa722c66806938d8caaf7d87d3e89c08490",
+    "stageAResultGzipSHA256": "8a919f487dc6021e474d449011286cf03232308dd6cd288de5104af37ea11a62",
+    "stageAResultRawSHA256": "c0c6e7da9eebda4656e9bdd7c1164251be80842a4aa40ace0eebf8bab16dfaf7",
+    "stageADeclarationSHA256": "447d232d0c391cd94f3d572a3364a7b0af59b2f5e1a89403c88d020b40d5f733",
+    "stageASourceSHA256": "b9a682e2be350be3e2aa552ba81e19d2353d22a164f75064a702f5eb9ed8a850",
+    "officialRevision": "f99f2095918cab69eafeffa2c3d0a8762de737b7",
+    "officialABIFacts": [
+      {
+        "file": "contracts/core/interfaces/ICLFactory.sol",
+        "checkedLines": "101-112,118-138,151-153,162-185,194-197",
+        "facts": [
+          "poolImplementation() -> address",
+          "factoryRegistry() -> address",
+          "swapFeeManager() -> address",
+          "defaultSwapHook() -> address",
+          "poolSwapHook(address) -> address",
+          "getPoolSwapHook(address) -> address",
+          "discountRegistry() -> address",
+          "tickSpacingToFee(int24) -> uint24",
+          "getPool(address,address,int24) -> address",
+          "isPool(address) -> bool"
+        ],
+        "url": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/interfaces/ICLFactory.sol",
+        "factualSummarySHA256": "84199a20e2bd5eb54c0e3100ebe2150aeb422b5179dd2e72de5d6d8241e7b44e",
+        "rawSourceHashVerified": false,
+        "sourceBytecodeEquivalence": false
+      },
+      {
+        "file": "contracts/core/interfaces/pool/ICLPoolConstants.sol",
+        "checkedLines": "9,12,16,27,33,41,45,49",
+        "facts": [
+          "factory() -> address",
+          "token0() -> address",
+          "token1() -> address",
+          "factoryRegistry() -> address",
+          "tickSpacing() -> int24",
+          "SWAP_FEE_CEIL() -> uint256",
+          "DENOMINATOR() -> uint256",
+          "POOL_TYPE() -> bytes32"
+        ],
+        "url": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/interfaces/pool/ICLPoolConstants.sol",
+        "factualSummarySHA256": "c271f5aef1eebbcabf2437ed058e5ae6a67a69441b3d712c06196deaa9fe40a6",
+        "rawSourceHashVerified": false,
+        "sourceBytecodeEquivalence": false
+      },
+      {
+        "file": "contracts/core/interfaces/pool/ICLPoolState.sol",
+        "checkedLines": "9-29,78-81",
+        "facts": [
+          "slot0() -> uint160,int24,uint16,uint16,uint16,bool",
+          "liquidity() -> uint128",
+          "tick boundary can differ from mathematical tick"
+        ],
+        "url": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/interfaces/pool/ICLPoolState.sol",
+        "factualSummarySHA256": "5d07cc251f7dca7e3dc7e7648a9bc3fbb7bc5537efdee2574dc3e60275063c13",
+        "rawSourceHashVerified": false,
+        "sourceBytecodeEquivalence": false
+      },
+      {
+        "file": "contracts/periphery/interfaces/IV3FactoryRegistry.sol",
+        "checkedLines": "16,24",
+        "facts": [
+          "isTargetFactoryApproved(address) -> bool",
+          "targetToFactory(address) -> address"
+        ],
+        "url": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/periphery/interfaces/IV3FactoryRegistry.sol",
+        "factualSummarySHA256": "88849c395676a162905ae5e7adeba3939c4595000070f59cef7a6f2739e70080",
+        "rawSourceHashVerified": false,
+        "sourceBytecodeEquivalence": false
+      },
+      {
+        "file": "contracts/core/CLFactory.sol",
+        "checkedLines": "105-106,195-197,255-263",
+        "facts": [
+          "deterministic standard proxy clone",
+          "zero raw override inherits default",
+          "spacing >0 and <16384; default fee >0 and <=100000 pips"
+        ],
+        "url": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/CLFactory.sol",
+        "factualSummarySHA256": "0603b6e4573e8a4e463e4a13abf7a7360e84726b7b903b1a101d502ec08e9cc3",
+        "rawSourceHashVerified": false,
+        "sourceBytecodeEquivalence": false
+      },
+      {
+        "file": "contracts/core/CLPool.sol",
+        "checkedLines": "49-64,108-112",
+        "facts": [
+          "six slot0 fields",
+          "fee cap 100000",
+          "denominator 1000000",
+          "bytes32 CL"
+        ],
+        "url": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/CLPool.sol",
+        "factualSummarySHA256": "02ffef25401040d31001e592a924cb46670d83332c4bc14432174270a8c48e2a",
+        "rawSourceHashVerified": false,
+        "sourceBytecodeEquivalence": false
+      }
+    ],
+    "sourceHashes": {
+      "engine": "8f83b78a9108f0b48aff59f41b695d0e10745c51986bca8c7196cff4f631f35a",
+      "runner": "0cb29e6d440662bfa4997c9a108bdfcee6969f2711d750e77db1aa8901c492f5",
+      "header": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5",
+      "tickPriceScreen": "8c4136f8d4f3071f138c0e4dfb2d0af82b1b9b7ec5c4c28593e00b6bc6e7c15b"
+    },
+    "rawOfficialSourceHashVerified": false,
+    "sourceBytecodeEquivalence": false
+  },
+  "contracts": {
+    "factory": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+    "registry": "0x7b2a2c12dc5ea2a31455952a05031c3e4bb28f3e",
+    "metaquoter": "0x1ddfec5058180c207f55bb77d95acdd0d8227868",
+    "implementation": "0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+    "publishedHook": "0xc0ed888afe87ed1acf01d9f19bb850159e3ce434",
+    "publishedDiscountRegistry": "0xaa48aaef655fb7cd7acc04717f66022a4771a345"
+  },
+  "tokens": [
+    {
+      "symbol": "USDC",
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "decimals": 6
+    },
+    {
+      "symbol": "EURC",
+      "address": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "decimals": 6
+    },
+    {
+      "symbol": "USDbC",
+      "address": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+      "decimals": 6
+    },
+    {
+      "symbol": "WETH",
+      "address": "0x4200000000000000000000000000000000000006",
+      "decimals": 18
+    },
+    {
+      "symbol": "cbBTC",
+      "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "decimals": 8
+    }
+  ],
+  "knownRuntimeHashes": {
+    "factory": "0x6c09090837ace0aefe6bfa24a3bc772d13a9775b7e3109c9fece534a0ce053a6",
+    "registry": "0xcd0b88f96b36edf4d58c6b41119653e25d12bf52d1ea1cd7f636eab29cdb0bd1",
+    "metaquoter": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0"
+  },
+  "slots": [
+    {
+      "slotId": "USDC/EURC|1",
+      "pair": "USDC/EURC",
+      "tickSpacing": 1,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+      "stageAReceiptId": 16,
+      "stageAReceiptSHA256": "46c7e82a958cd30c9680650d286c3b09b55b6342ed02cf2460b3dadf5cd92c4e",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/EURC|10",
+      "pair": "USDC/EURC",
+      "tickSpacing": 10,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": "0x664395946fadc4e243fd3a83972bf2b015c72140",
+      "stageAReceiptId": 17,
+      "stageAReceiptSHA256": "73ddd4bd4ef70b4cb1a1eb8d29acb21e489c5b030a808c5a3f0e6e1390678271",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/EURC|50",
+      "pair": "USDC/EURC",
+      "tickSpacing": 50,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": "0xdc65a7a69e1d647b12e87de6c1c7a84db80c0703",
+      "stageAReceiptId": 18,
+      "stageAReceiptSHA256": "c1cecb00e30c38862fc4a1de9990d0cfac077a0ac9c3218dedabadb07e8d9c27",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/EURC|100",
+      "pair": "USDC/EURC",
+      "tickSpacing": 100,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 19,
+      "stageAReceiptSHA256": "0e59dc18820694085e17be27831e4d7014e0b53f9f2f2a8c2007c42460d5602f",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/EURC|150",
+      "pair": "USDC/EURC",
+      "tickSpacing": 150,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 20,
+      "stageAReceiptSHA256": "fa6e4d25f208b3fbbb0dbe7377efc9fdd072b51a1660dcdf8c9b405067e8ecb8",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/EURC|200",
+      "pair": "USDC/EURC",
+      "tickSpacing": 200,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 21,
+      "stageAReceiptSHA256": "ee7612fda5f292ab38b63fa088f24237e8a0eea8cf2738128dc57654e61ef6af",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/EURC|250",
+      "pair": "USDC/EURC",
+      "tickSpacing": 250,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 22,
+      "stageAReceiptSHA256": "c1cc89041ccadf670d7604768c7242c62a14fd37a8c9f6ecaa4ccf43204d1522",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/USDbC|1",
+      "pair": "USDC/USDbC",
+      "tickSpacing": 1,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+      "stageAReceiptId": 25,
+      "stageAReceiptSHA256": "a4e0089a929068545fc97a88068d97bdcf984b463fc046135c735214ed3da049",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/USDbC|10",
+      "pair": "USDC/USDbC",
+      "tickSpacing": 10,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 26,
+      "stageAReceiptSHA256": "935323a250583396ab669d04aed7e83417bdbfab6282bcf0c834e5cf2e489bbd",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/USDbC|50",
+      "pair": "USDC/USDbC",
+      "tickSpacing": 50,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 27,
+      "stageAReceiptSHA256": "d4fa48ee221f8a6e6713a0865c0e21b21df28768026498f1277c11e749124ad3",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/USDbC|100",
+      "pair": "USDC/USDbC",
+      "tickSpacing": 100,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 28,
+      "stageAReceiptSHA256": "5135d90d570c5b6f2a40b301271470c2dde5a4d337ffecbeb09e32fb4e03f2b5",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/USDbC|150",
+      "pair": "USDC/USDbC",
+      "tickSpacing": 150,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 29,
+      "stageAReceiptSHA256": "8172168613ea46961536c4977af5c3cd212044e8b372a4ec63f23fad1b83f097",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/USDbC|200",
+      "pair": "USDC/USDbC",
+      "tickSpacing": 200,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 30,
+      "stageAReceiptSHA256": "6a6dbb2b2e047b84d65457469fd142ccbfca94d372e007aa406eba991915e785",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/USDbC|250",
+      "pair": "USDC/USDbC",
+      "tickSpacing": 250,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 31,
+      "stageAReceiptSHA256": "d8d9138786962556ecccd66c695f3137b52bfa18aade3d506f96bd86d697fdd6",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "EURC/USDbC|1",
+      "pair": "EURC/USDbC",
+      "tickSpacing": 1,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 34,
+      "stageAReceiptSHA256": "1312bce57476272ca2e0b45ccfa64c89765be842b65fcc4134cc0d1fe81f276b",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "EURC/USDbC|10",
+      "pair": "EURC/USDbC",
+      "tickSpacing": 10,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 35,
+      "stageAReceiptSHA256": "853dafad5a4c194642a9cb0c033f02c70c745250f03840df61586390fbfeb1e4",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "EURC/USDbC|50",
+      "pair": "EURC/USDbC",
+      "tickSpacing": 50,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 36,
+      "stageAReceiptSHA256": "dababbf544a5227751572f02d3f8714b83f18a476df8fabdd75b4c1b88e0583b",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "EURC/USDbC|100",
+      "pair": "EURC/USDbC",
+      "tickSpacing": 100,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 37,
+      "stageAReceiptSHA256": "86621ee5dd218caf5bfef7fc261bf74076f492fac46daa119334b7bd14f29cf1",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "EURC/USDbC|150",
+      "pair": "EURC/USDbC",
+      "tickSpacing": 150,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 38,
+      "stageAReceiptSHA256": "990c81055628506ca6181f32326179da808702a495d79081fcd9365404175a53",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "EURC/USDbC|200",
+      "pair": "EURC/USDbC",
+      "tickSpacing": 200,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 39,
+      "stageAReceiptSHA256": "72cd40df649302966fb37c03065acc02919db759f884012b371fda74c2dd238b",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "EURC/USDbC|250",
+      "pair": "EURC/USDbC",
+      "tickSpacing": 250,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 40,
+      "stageAReceiptSHA256": "6c4050e04e5d545ae8de618dc37fa7f7a7151eca5955e6b8c1faedb2395f9420",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/WETH|1",
+      "pair": "USDC/WETH",
+      "tickSpacing": 1,
+      "tokenAddresses": [
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": "0x20023ded8b82e1e7157734c730121a831ef08447",
+      "stageAReceiptId": 43,
+      "stageAReceiptSHA256": "4a76d48d52880040e569b97cb9b6746535352f05543a07acc248cc70936e9503",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/WETH|10",
+      "pair": "USDC/WETH",
+      "tickSpacing": 10,
+      "tokenAddresses": [
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 44,
+      "stageAReceiptSHA256": "06f6388f5af242ab6ad235b1a0fe49805a209648861312a7ab26e90bb68a8c88",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/WETH|50",
+      "pair": "USDC/WETH",
+      "tickSpacing": 50,
+      "tokenAddresses": [
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": "0x4a7af46bc8abc00048c6c7920a1488daf568366c",
+      "stageAReceiptId": 45,
+      "stageAReceiptSHA256": "f6281064bec2cffed67f25e9b89d79f704ac729a19a3111cef110b9b03249344",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/WETH|100",
+      "pair": "USDC/WETH",
+      "tickSpacing": 100,
+      "tokenAddresses": [
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": "0x2a430bebd2082d8e05d56d64dede8944279bbc24",
+      "stageAReceiptId": 46,
+      "stageAReceiptSHA256": "5359042b296fb497c4f304ce525536f0fb01243639fa410e5e43b4e92f4ea14a",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/WETH|150",
+      "pair": "USDC/WETH",
+      "tickSpacing": 150,
+      "tokenAddresses": [
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 47,
+      "stageAReceiptSHA256": "ae09331818427acf3a6307113cd70b290840a886eb337ee1b053e03c726c57f6",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/WETH|200",
+      "pair": "USDC/WETH",
+      "tickSpacing": 200,
+      "tokenAddresses": [
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 48,
+      "stageAReceiptSHA256": "e6fb4d6a71be19403797609ead0c4355eab672d874355a8578d2ca6a15e8ed0d",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/WETH|250",
+      "pair": "USDC/WETH",
+      "tickSpacing": 250,
+      "tokenAddresses": [
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 49,
+      "stageAReceiptSHA256": "451008cf4b2737787fbac9beec8390bda95b7b830dc0a67e0bd5c453a11fd2ae",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/cbBTC|1",
+      "pair": "USDC/cbBTC",
+      "tickSpacing": 1,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 52,
+      "stageAReceiptSHA256": "0c6e1ee05faeb1440cd9f98fa9fec9a829d36e2a3f644ee13ccc23c2e07c921c",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/cbBTC|10",
+      "pair": "USDC/cbBTC",
+      "tickSpacing": 10,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 53,
+      "stageAReceiptSHA256": "6aebe8d7b0ed404dd17b216adb577b229e35e367ed9f6d92b51a7e2285296470",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/cbBTC|50",
+      "pair": "USDC/cbBTC",
+      "tickSpacing": 50,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      ],
+      "poolAddress": "0x42609aa1e58c5dd7e5a012dc74118fff975f0eac",
+      "stageAReceiptId": 54,
+      "stageAReceiptSHA256": "f4586a4608e969a28e82b4e8946c0f1ca9462f9e73adc99f5d982b304195d635",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/cbBTC|100",
+      "pair": "USDC/cbBTC",
+      "tickSpacing": 100,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      ],
+      "poolAddress": "0x784e539f15ca2d19449a6311c5dab6cf37d8f1ba",
+      "stageAReceiptId": 55,
+      "stageAReceiptSHA256": "251a42db9e96c2658e5fd9319c207832728a42167c0b51455a1134910f165bec",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/cbBTC|150",
+      "pair": "USDC/cbBTC",
+      "tickSpacing": 150,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 56,
+      "stageAReceiptSHA256": "e09eb803fd4eb3992265cd15ec69a518a0d174bce8bb59ae5d5f4999f292b126",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/cbBTC|200",
+      "pair": "USDC/cbBTC",
+      "tickSpacing": 200,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      ],
+      "poolAddress": null,
+      "stageAReceiptId": 57,
+      "stageAReceiptSHA256": "228d6f86c5e3034737fecda9e8465d35da70776761453dcd59121b16a2fba6de",
+      "stageAStatus": "zero_address_observed"
+    },
+    {
+      "slotId": "USDC/cbBTC|250",
+      "pair": "USDC/cbBTC",
+      "tickSpacing": 250,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      ],
+      "poolAddress": "0x70b7d1015c1c88abaa621d884fd5abdcb62f7c1a",
+      "stageAReceiptId": 58,
+      "stageAReceiptSHA256": "7c8f11e7db9ce91f22632554e429854e9dddfeafa948f712c7202dce7e27ca63",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    }
+  ],
+  "selectedSlots": [
+    {
+      "slotId": "USDC/EURC|1",
+      "pair": "USDC/EURC",
+      "tickSpacing": 1,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+      "stageAReceiptId": 16,
+      "stageAReceiptSHA256": "46c7e82a958cd30c9680650d286c3b09b55b6342ed02cf2460b3dadf5cd92c4e",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/EURC|10",
+      "pair": "USDC/EURC",
+      "tickSpacing": 10,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": "0x664395946fadc4e243fd3a83972bf2b015c72140",
+      "stageAReceiptId": 17,
+      "stageAReceiptSHA256": "73ddd4bd4ef70b4cb1a1eb8d29acb21e489c5b030a808c5a3f0e6e1390678271",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/EURC|50",
+      "pair": "USDC/EURC",
+      "tickSpacing": 50,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": "0xdc65a7a69e1d647b12e87de6c1c7a84db80c0703",
+      "stageAReceiptId": 18,
+      "stageAReceiptSHA256": "c1cecb00e30c38862fc4a1de9990d0cfac077a0ac9c3218dedabadb07e8d9c27",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/USDbC|1",
+      "pair": "USDC/USDbC",
+      "tickSpacing": 1,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "poolAddress": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+      "stageAReceiptId": 25,
+      "stageAReceiptSHA256": "a4e0089a929068545fc97a88068d97bdcf984b463fc046135c735214ed3da049",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/WETH|1",
+      "pair": "USDC/WETH",
+      "tickSpacing": 1,
+      "tokenAddresses": [
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": "0x20023ded8b82e1e7157734c730121a831ef08447",
+      "stageAReceiptId": 43,
+      "stageAReceiptSHA256": "4a76d48d52880040e569b97cb9b6746535352f05543a07acc248cc70936e9503",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/WETH|50",
+      "pair": "USDC/WETH",
+      "tickSpacing": 50,
+      "tokenAddresses": [
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": "0x4a7af46bc8abc00048c6c7920a1488daf568366c",
+      "stageAReceiptId": 45,
+      "stageAReceiptSHA256": "f6281064bec2cffed67f25e9b89d79f704ac729a19a3111cef110b9b03249344",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/WETH|100",
+      "pair": "USDC/WETH",
+      "tickSpacing": 100,
+      "tokenAddresses": [
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "poolAddress": "0x2a430bebd2082d8e05d56d64dede8944279bbc24",
+      "stageAReceiptId": 46,
+      "stageAReceiptSHA256": "5359042b296fb497c4f304ce525536f0fb01243639fa410e5e43b4e92f4ea14a",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/cbBTC|50",
+      "pair": "USDC/cbBTC",
+      "tickSpacing": 50,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      ],
+      "poolAddress": "0x42609aa1e58c5dd7e5a012dc74118fff975f0eac",
+      "stageAReceiptId": 54,
+      "stageAReceiptSHA256": "f4586a4608e969a28e82b4e8946c0f1ca9462f9e73adc99f5d982b304195d635",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/cbBTC|100",
+      "pair": "USDC/cbBTC",
+      "tickSpacing": 100,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      ],
+      "poolAddress": "0x784e539f15ca2d19449a6311c5dab6cf37d8f1ba",
+      "stageAReceiptId": 55,
+      "stageAReceiptSHA256": "251a42db9e96c2658e5fd9319c207832728a42167c0b51455a1134910f165bec",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    },
+    {
+      "slotId": "USDC/cbBTC|250",
+      "pair": "USDC/cbBTC",
+      "tickSpacing": 250,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      ],
+      "poolAddress": "0x70b7d1015c1c88abaa621d884fd5abdcb62f7c1a",
+      "stageAReceiptId": 58,
+      "stageAReceiptSHA256": "7c8f11e7db9ce91f22632554e429854e9dddfeafa948f712c7202dce7e27ca63",
+      "stageAStatus": "nonzero_factory_lookup_observed"
+    }
+  ],
+  "selectedSpacings": [
+    1,
+    10,
+    50,
+    100,
+    150,
+    200,
+    250
+  ],
+  "coverage": {
+    "stageACLSlots": 35,
+    "stageAZeroSlots": 25,
+    "stageANonzeroSlots": 10,
+    "plannedPoolRows": 10,
+    "sharedReads": 28,
+    "poolReads": 160
+  },
+  "requests": [
+    {
+      "method": "eth_chainId",
+      "params": [],
+      "role": "chain"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49e5b67",
+        false
+      ],
+      "role": "pre_header"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "runtime",
+      "contractRole": "factory",
+      "expectedKeccak256": "0x6c09090837ace0aefe6bfa24a3bc772d13a9775b7e3109c9fece534a0ce053a6"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "runtime",
+      "contractRole": "registry",
+      "expectedKeccak256": "0xcd0b88f96b36edf4d58c6b41119653e25d12bf52d1ea1cd7f636eab29cdb0bd1"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "runtime",
+      "contractRole": "metaquoter",
+      "expectedKeccak256": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x1642634C8CB1C9f1B84c9a1a08534F8c3F4E89f8",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "runtime",
+      "contractRole": "implementation",
+      "expectedKeccak256": null
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xC0ed888AfE87ed1AcF01D9f19bB850159e3ce434",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "runtime",
+      "contractRole": "publishedHook",
+      "expectedKeccak256": null
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xaA48AAef655FB7CD7Acc04717f66022a4771a345",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "runtime",
+      "contractRole": "publishedDiscountRegistry",
+      "expectedKeccak256": null
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "data": "0x313ce567"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "decimals",
+      "role": "precision",
+      "token": "USDC"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x60a3E35Cc302bFA44Cb288Bc5a4F316Fdb1adb42",
+          "data": "0x313ce567"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "decimals",
+      "role": "precision",
+      "token": "EURC"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA",
+          "data": "0x313ce567"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "decimals",
+      "role": "precision",
+      "token": "USDbC"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4200000000000000000000000000000000000006",
+          "data": "0x313ce567"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "decimals",
+      "role": "precision",
+      "token": "WETH"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+          "data": "0x313ce567"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "decimals",
+      "role": "precision",
+      "token": "cbBTC"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+          "data": "0x3bf0c9fb"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factoryRegistry",
+      "role": "metaquoter_registry"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xcefa7799"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "poolImplementation",
+      "role": "poolImplementation"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x3bf0c9fb"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factoryRegistry",
+      "role": "factoryRegistry"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xbc61849d"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "defaultSwapHook",
+      "role": "defaultSwapHook"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xb46c70b2"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "discountRegistry",
+      "role": "discountRegistry"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xd574afa9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "swapFeeManager",
+      "role": "swapFeeManager"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xca7339b60000000000000000000000009cb220581b91b0c83223012fe69688b92ad07a76"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "isTargetFactoryApproved",
+      "role": "registry_factory_approval"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x380dc1c20000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacingToFee",
+      "role": "spacing_default_fee",
+      "spacing": 1
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x380dc1c2000000000000000000000000000000000000000000000000000000000000000a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacingToFee",
+      "role": "spacing_default_fee",
+      "spacing": 10
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x380dc1c20000000000000000000000000000000000000000000000000000000000000032"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacingToFee",
+      "role": "spacing_default_fee",
+      "spacing": 50
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x380dc1c20000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacingToFee",
+      "role": "spacing_default_fee",
+      "spacing": 100
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x380dc1c20000000000000000000000000000000000000000000000000000000000000096"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacingToFee",
+      "role": "spacing_default_fee",
+      "spacing": 150
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x380dc1c200000000000000000000000000000000000000000000000000000000000000c8"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacingToFee",
+      "role": "spacing_default_fee",
+      "spacing": 200
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x380dc1c200000000000000000000000000000000000000000000000000000000000000fa"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacingToFee",
+      "role": "spacing_default_fee",
+      "spacing": 250
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x28af8d0b00000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb42000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPool",
+      "role": "pair_lookup",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x5b16ebb70000000000000000000000006eaec4f69c92bd16a4b018ceb6fe7a446a113598"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "isPool",
+      "role": "factory_membership",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xe3152b4c0000000000000000000000006eaec4f69c92bd16a4b018ceb6fe7a446a113598"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "targetToFactory",
+      "role": "registry_membership",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x6eaEc4F69c92BD16a4B018Ceb6FE7A446A113598",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "pool_code",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x6eaEc4F69c92BD16a4B018Ceb6FE7A446A113598",
+          "data": "0xc45a0155"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factory",
+      "role": "factory",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x6eaEc4F69c92BD16a4B018Ceb6FE7A446A113598",
+          "data": "0x3bf0c9fb"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factoryRegistry",
+      "role": "factoryRegistry",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x6eaEc4F69c92BD16a4B018Ceb6FE7A446A113598",
+          "data": "0x0dfe1681"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token0",
+      "role": "token0",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x6eaEc4F69c92BD16a4B018Ceb6FE7A446A113598",
+          "data": "0xd21220a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token1",
+      "role": "token1",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x6eaEc4F69c92BD16a4B018Ceb6FE7A446A113598",
+          "data": "0xd0c93a7c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacing",
+      "role": "tickSpacing",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x6eaEc4F69c92BD16a4B018Ceb6FE7A446A113598",
+          "data": "0x648da859"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "POOL_TYPE",
+      "role": "POOL_TYPE",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x6eaEc4F69c92BD16a4B018Ceb6FE7A446A113598",
+          "data": "0x3850c7bd"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "slot0",
+      "role": "slot0",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x6eaEc4F69c92BD16a4B018Ceb6FE7A446A113598",
+          "data": "0x1a686502"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "liquidity",
+      "role": "liquidity",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xa30e83710000000000000000000000006eaec4f69c92bd16a4b018ceb6fe7a446a113598"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "poolSwapHook",
+      "role": "raw_hook_override",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xd8f752990000000000000000000000006eaec4f69c92bd16a4b018ceb6fe7a446a113598"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPoolSwapHook",
+      "role": "resolved_hook",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x6eaEc4F69c92BD16a4B018Ceb6FE7A446A113598",
+          "data": "0xf1e663a9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "SWAP_FEE_CEIL",
+      "role": "SWAP_FEE_CEIL",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x6eaEc4F69c92BD16a4B018Ceb6FE7A446A113598",
+          "data": "0x918f8674"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "DENOMINATOR",
+      "role": "DENOMINATOR",
+      "slotId": "USDC/EURC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x28af8d0b00000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb42000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000000000000000000000a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPool",
+      "role": "pair_lookup",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x5b16ebb7000000000000000000000000664395946fadc4e243fd3a83972bf2b015c72140"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "isPool",
+      "role": "factory_membership",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xe3152b4c000000000000000000000000664395946fadc4e243fd3a83972bf2b015c72140"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "targetToFactory",
+      "role": "registry_membership",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x664395946FAdC4E243fd3a83972Bf2b015c72140",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "pool_code",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x664395946FAdC4E243fd3a83972Bf2b015c72140",
+          "data": "0xc45a0155"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factory",
+      "role": "factory",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x664395946FAdC4E243fd3a83972Bf2b015c72140",
+          "data": "0x3bf0c9fb"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factoryRegistry",
+      "role": "factoryRegistry",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x664395946FAdC4E243fd3a83972Bf2b015c72140",
+          "data": "0x0dfe1681"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token0",
+      "role": "token0",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x664395946FAdC4E243fd3a83972Bf2b015c72140",
+          "data": "0xd21220a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token1",
+      "role": "token1",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x664395946FAdC4E243fd3a83972Bf2b015c72140",
+          "data": "0xd0c93a7c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacing",
+      "role": "tickSpacing",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x664395946FAdC4E243fd3a83972Bf2b015c72140",
+          "data": "0x648da859"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "POOL_TYPE",
+      "role": "POOL_TYPE",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x664395946FAdC4E243fd3a83972Bf2b015c72140",
+          "data": "0x3850c7bd"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "slot0",
+      "role": "slot0",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x664395946FAdC4E243fd3a83972Bf2b015c72140",
+          "data": "0x1a686502"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "liquidity",
+      "role": "liquidity",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xa30e8371000000000000000000000000664395946fadc4e243fd3a83972bf2b015c72140"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "poolSwapHook",
+      "role": "raw_hook_override",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xd8f75299000000000000000000000000664395946fadc4e243fd3a83972bf2b015c72140"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPoolSwapHook",
+      "role": "resolved_hook",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x664395946FAdC4E243fd3a83972Bf2b015c72140",
+          "data": "0xf1e663a9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "SWAP_FEE_CEIL",
+      "role": "SWAP_FEE_CEIL",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x664395946FAdC4E243fd3a83972Bf2b015c72140",
+          "data": "0x918f8674"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "DENOMINATOR",
+      "role": "DENOMINATOR",
+      "slotId": "USDC/EURC|10"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x28af8d0b00000000000000000000000060a3e35cc302bfa44cb288bc5a4f316fdb1adb42000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000000000032"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPool",
+      "role": "pair_lookup",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x5b16ebb7000000000000000000000000dc65a7a69e1d647b12e87de6c1c7a84db80c0703"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "isPool",
+      "role": "factory_membership",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xe3152b4c000000000000000000000000dc65a7a69e1d647b12e87de6c1c7a84db80c0703"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "targetToFactory",
+      "role": "registry_membership",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xdc65a7a69E1d647b12E87de6C1C7a84Db80C0703",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "pool_code",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xdc65a7a69E1d647b12E87de6C1C7a84Db80C0703",
+          "data": "0xc45a0155"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factory",
+      "role": "factory",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xdc65a7a69E1d647b12E87de6C1C7a84Db80C0703",
+          "data": "0x3bf0c9fb"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factoryRegistry",
+      "role": "factoryRegistry",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xdc65a7a69E1d647b12E87de6C1C7a84Db80C0703",
+          "data": "0x0dfe1681"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token0",
+      "role": "token0",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xdc65a7a69E1d647b12E87de6C1C7a84Db80C0703",
+          "data": "0xd21220a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token1",
+      "role": "token1",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xdc65a7a69E1d647b12E87de6C1C7a84Db80C0703",
+          "data": "0xd0c93a7c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacing",
+      "role": "tickSpacing",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xdc65a7a69E1d647b12E87de6C1C7a84Db80C0703",
+          "data": "0x648da859"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "POOL_TYPE",
+      "role": "POOL_TYPE",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xdc65a7a69E1d647b12E87de6C1C7a84Db80C0703",
+          "data": "0x3850c7bd"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "slot0",
+      "role": "slot0",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xdc65a7a69E1d647b12E87de6C1C7a84Db80C0703",
+          "data": "0x1a686502"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "liquidity",
+      "role": "liquidity",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xa30e8371000000000000000000000000dc65a7a69e1d647b12e87de6c1c7a84db80c0703"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "poolSwapHook",
+      "role": "raw_hook_override",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xd8f75299000000000000000000000000dc65a7a69e1d647b12e87de6c1c7a84db80c0703"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPoolSwapHook",
+      "role": "resolved_hook",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xdc65a7a69E1d647b12E87de6C1C7a84Db80C0703",
+          "data": "0xf1e663a9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "SWAP_FEE_CEIL",
+      "role": "SWAP_FEE_CEIL",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xdc65a7a69E1d647b12E87de6C1C7a84Db80C0703",
+          "data": "0x918f8674"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "DENOMINATOR",
+      "role": "DENOMINATOR",
+      "slotId": "USDC/EURC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x28af8d0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000d9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPool",
+      "role": "pair_lookup",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x5b16ebb7000000000000000000000000f2ada40abcaa2f5054cef81f9e5be4e13f48344d"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "isPool",
+      "role": "factory_membership",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xe3152b4c000000000000000000000000f2ada40abcaa2f5054cef81f9e5be4e13f48344d"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "targetToFactory",
+      "role": "registry_membership",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xf2ADA40abCaa2f5054CEf81f9e5BE4e13f48344d",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "pool_code",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf2ADA40abCaa2f5054CEf81f9e5BE4e13f48344d",
+          "data": "0xc45a0155"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factory",
+      "role": "factory",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf2ADA40abCaa2f5054CEf81f9e5BE4e13f48344d",
+          "data": "0x3bf0c9fb"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factoryRegistry",
+      "role": "factoryRegistry",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf2ADA40abCaa2f5054CEf81f9e5BE4e13f48344d",
+          "data": "0x0dfe1681"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token0",
+      "role": "token0",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf2ADA40abCaa2f5054CEf81f9e5BE4e13f48344d",
+          "data": "0xd21220a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token1",
+      "role": "token1",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf2ADA40abCaa2f5054CEf81f9e5BE4e13f48344d",
+          "data": "0xd0c93a7c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacing",
+      "role": "tickSpacing",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf2ADA40abCaa2f5054CEf81f9e5BE4e13f48344d",
+          "data": "0x648da859"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "POOL_TYPE",
+      "role": "POOL_TYPE",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf2ADA40abCaa2f5054CEf81f9e5BE4e13f48344d",
+          "data": "0x3850c7bd"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "slot0",
+      "role": "slot0",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf2ADA40abCaa2f5054CEf81f9e5BE4e13f48344d",
+          "data": "0x1a686502"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "liquidity",
+      "role": "liquidity",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xa30e8371000000000000000000000000f2ada40abcaa2f5054cef81f9e5be4e13f48344d"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "poolSwapHook",
+      "role": "raw_hook_override",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xd8f75299000000000000000000000000f2ada40abcaa2f5054cef81f9e5be4e13f48344d"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPoolSwapHook",
+      "role": "resolved_hook",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf2ADA40abCaa2f5054CEf81f9e5BE4e13f48344d",
+          "data": "0xf1e663a9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "SWAP_FEE_CEIL",
+      "role": "SWAP_FEE_CEIL",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xf2ADA40abCaa2f5054CEf81f9e5BE4e13f48344d",
+          "data": "0x918f8674"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "DENOMINATOR",
+      "role": "DENOMINATOR",
+      "slotId": "USDC/USDbC|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x28af8d0b0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPool",
+      "role": "pair_lookup",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x5b16ebb700000000000000000000000020023ded8b82e1e7157734c730121a831ef08447"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "isPool",
+      "role": "factory_membership",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xe3152b4c00000000000000000000000020023ded8b82e1e7157734c730121a831ef08447"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "targetToFactory",
+      "role": "registry_membership",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x20023Ded8b82E1E7157734C730121A831EF08447",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "pool_code",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x20023Ded8b82E1E7157734C730121A831EF08447",
+          "data": "0xc45a0155"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factory",
+      "role": "factory",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x20023Ded8b82E1E7157734C730121A831EF08447",
+          "data": "0x3bf0c9fb"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factoryRegistry",
+      "role": "factoryRegistry",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x20023Ded8b82E1E7157734C730121A831EF08447",
+          "data": "0x0dfe1681"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token0",
+      "role": "token0",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x20023Ded8b82E1E7157734C730121A831EF08447",
+          "data": "0xd21220a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token1",
+      "role": "token1",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x20023Ded8b82E1E7157734C730121A831EF08447",
+          "data": "0xd0c93a7c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacing",
+      "role": "tickSpacing",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x20023Ded8b82E1E7157734C730121A831EF08447",
+          "data": "0x648da859"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "POOL_TYPE",
+      "role": "POOL_TYPE",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x20023Ded8b82E1E7157734C730121A831EF08447",
+          "data": "0x3850c7bd"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "slot0",
+      "role": "slot0",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x20023Ded8b82E1E7157734C730121A831EF08447",
+          "data": "0x1a686502"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "liquidity",
+      "role": "liquidity",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xa30e837100000000000000000000000020023ded8b82e1e7157734c730121a831ef08447"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "poolSwapHook",
+      "role": "raw_hook_override",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xd8f7529900000000000000000000000020023ded8b82e1e7157734c730121a831ef08447"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPoolSwapHook",
+      "role": "resolved_hook",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x20023Ded8b82E1E7157734C730121A831EF08447",
+          "data": "0xf1e663a9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "SWAP_FEE_CEIL",
+      "role": "SWAP_FEE_CEIL",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x20023Ded8b82E1E7157734C730121A831EF08447",
+          "data": "0x918f8674"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "DENOMINATOR",
+      "role": "DENOMINATOR",
+      "slotId": "USDC/WETH|1"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x28af8d0b0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000000000032"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPool",
+      "role": "pair_lookup",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x5b16ebb70000000000000000000000004a7af46bc8abc00048c6c7920a1488daf568366c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "isPool",
+      "role": "factory_membership",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xe3152b4c0000000000000000000000004a7af46bc8abc00048c6c7920a1488daf568366c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "targetToFactory",
+      "role": "registry_membership",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x4A7af46bC8aBc00048c6c7920a1488DAF568366c",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "pool_code",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4A7af46bC8aBc00048c6c7920a1488DAF568366c",
+          "data": "0xc45a0155"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factory",
+      "role": "factory",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4A7af46bC8aBc00048c6c7920a1488DAF568366c",
+          "data": "0x3bf0c9fb"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factoryRegistry",
+      "role": "factoryRegistry",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4A7af46bC8aBc00048c6c7920a1488DAF568366c",
+          "data": "0x0dfe1681"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token0",
+      "role": "token0",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4A7af46bC8aBc00048c6c7920a1488DAF568366c",
+          "data": "0xd21220a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token1",
+      "role": "token1",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4A7af46bC8aBc00048c6c7920a1488DAF568366c",
+          "data": "0xd0c93a7c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacing",
+      "role": "tickSpacing",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4A7af46bC8aBc00048c6c7920a1488DAF568366c",
+          "data": "0x648da859"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "POOL_TYPE",
+      "role": "POOL_TYPE",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4A7af46bC8aBc00048c6c7920a1488DAF568366c",
+          "data": "0x3850c7bd"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "slot0",
+      "role": "slot0",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4A7af46bC8aBc00048c6c7920a1488DAF568366c",
+          "data": "0x1a686502"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "liquidity",
+      "role": "liquidity",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xa30e83710000000000000000000000004a7af46bc8abc00048c6c7920a1488daf568366c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "poolSwapHook",
+      "role": "raw_hook_override",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xd8f752990000000000000000000000004a7af46bc8abc00048c6c7920a1488daf568366c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPoolSwapHook",
+      "role": "resolved_hook",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4A7af46bC8aBc00048c6c7920a1488DAF568366c",
+          "data": "0xf1e663a9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "SWAP_FEE_CEIL",
+      "role": "SWAP_FEE_CEIL",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4A7af46bC8aBc00048c6c7920a1488DAF568366c",
+          "data": "0x918f8674"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "DENOMINATOR",
+      "role": "DENOMINATOR",
+      "slotId": "USDC/WETH|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x28af8d0b0000000000000000000000004200000000000000000000000000000000000006000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPool",
+      "role": "pair_lookup",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x5b16ebb70000000000000000000000002a430bebd2082d8e05d56d64dede8944279bbc24"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "isPool",
+      "role": "factory_membership",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xe3152b4c0000000000000000000000002a430bebd2082d8e05d56d64dede8944279bbc24"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "targetToFactory",
+      "role": "registry_membership",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x2A430bEbD2082d8e05D56d64DEDE8944279bbC24",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "pool_code",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2A430bEbD2082d8e05D56d64DEDE8944279bbC24",
+          "data": "0xc45a0155"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factory",
+      "role": "factory",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2A430bEbD2082d8e05D56d64DEDE8944279bbC24",
+          "data": "0x3bf0c9fb"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factoryRegistry",
+      "role": "factoryRegistry",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2A430bEbD2082d8e05D56d64DEDE8944279bbC24",
+          "data": "0x0dfe1681"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token0",
+      "role": "token0",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2A430bEbD2082d8e05D56d64DEDE8944279bbC24",
+          "data": "0xd21220a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token1",
+      "role": "token1",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2A430bEbD2082d8e05D56d64DEDE8944279bbC24",
+          "data": "0xd0c93a7c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacing",
+      "role": "tickSpacing",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2A430bEbD2082d8e05D56d64DEDE8944279bbC24",
+          "data": "0x648da859"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "POOL_TYPE",
+      "role": "POOL_TYPE",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2A430bEbD2082d8e05D56d64DEDE8944279bbC24",
+          "data": "0x3850c7bd"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "slot0",
+      "role": "slot0",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2A430bEbD2082d8e05D56d64DEDE8944279bbC24",
+          "data": "0x1a686502"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "liquidity",
+      "role": "liquidity",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xa30e83710000000000000000000000002a430bebd2082d8e05d56d64dede8944279bbc24"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "poolSwapHook",
+      "role": "raw_hook_override",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xd8f752990000000000000000000000002a430bebd2082d8e05d56d64dede8944279bbc24"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPoolSwapHook",
+      "role": "resolved_hook",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2A430bEbD2082d8e05D56d64DEDE8944279bbC24",
+          "data": "0xf1e663a9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "SWAP_FEE_CEIL",
+      "role": "SWAP_FEE_CEIL",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2A430bEbD2082d8e05D56d64DEDE8944279bbC24",
+          "data": "0x918f8674"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "DENOMINATOR",
+      "role": "DENOMINATOR",
+      "slotId": "USDC/WETH|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x28af8d0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf0000000000000000000000000000000000000000000000000000000000000032"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPool",
+      "role": "pair_lookup",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x5b16ebb700000000000000000000000042609aa1e58c5dd7e5a012dc74118fff975f0eac"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "isPool",
+      "role": "factory_membership",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xe3152b4c00000000000000000000000042609aa1e58c5dd7e5a012dc74118fff975f0eac"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "targetToFactory",
+      "role": "registry_membership",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x42609aA1E58C5dD7E5a012DC74118fFf975F0Eac",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "pool_code",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x42609aA1E58C5dD7E5a012DC74118fFf975F0Eac",
+          "data": "0xc45a0155"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factory",
+      "role": "factory",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x42609aA1E58C5dD7E5a012DC74118fFf975F0Eac",
+          "data": "0x3bf0c9fb"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factoryRegistry",
+      "role": "factoryRegistry",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x42609aA1E58C5dD7E5a012DC74118fFf975F0Eac",
+          "data": "0x0dfe1681"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token0",
+      "role": "token0",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x42609aA1E58C5dD7E5a012DC74118fFf975F0Eac",
+          "data": "0xd21220a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token1",
+      "role": "token1",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x42609aA1E58C5dD7E5a012DC74118fFf975F0Eac",
+          "data": "0xd0c93a7c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacing",
+      "role": "tickSpacing",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x42609aA1E58C5dD7E5a012DC74118fFf975F0Eac",
+          "data": "0x648da859"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "POOL_TYPE",
+      "role": "POOL_TYPE",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x42609aA1E58C5dD7E5a012DC74118fFf975F0Eac",
+          "data": "0x3850c7bd"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "slot0",
+      "role": "slot0",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x42609aA1E58C5dD7E5a012DC74118fFf975F0Eac",
+          "data": "0x1a686502"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "liquidity",
+      "role": "liquidity",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xa30e837100000000000000000000000042609aa1e58c5dd7e5a012dc74118fff975f0eac"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "poolSwapHook",
+      "role": "raw_hook_override",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xd8f7529900000000000000000000000042609aa1e58c5dd7e5a012dc74118fff975f0eac"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPoolSwapHook",
+      "role": "resolved_hook",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x42609aA1E58C5dD7E5a012DC74118fFf975F0Eac",
+          "data": "0xf1e663a9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "SWAP_FEE_CEIL",
+      "role": "SWAP_FEE_CEIL",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x42609aA1E58C5dD7E5a012DC74118fFf975F0Eac",
+          "data": "0x918f8674"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "DENOMINATOR",
+      "role": "DENOMINATOR",
+      "slotId": "USDC/cbBTC|50"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x28af8d0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf0000000000000000000000000000000000000000000000000000000000000064"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPool",
+      "role": "pair_lookup",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x5b16ebb7000000000000000000000000784e539f15ca2d19449a6311c5dab6cf37d8f1ba"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "isPool",
+      "role": "factory_membership",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xe3152b4c000000000000000000000000784e539f15ca2d19449a6311c5dab6cf37d8f1ba"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "targetToFactory",
+      "role": "registry_membership",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x784E539F15Ca2D19449a6311c5dAb6cF37d8f1ba",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "pool_code",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x784E539F15Ca2D19449a6311c5dAb6cF37d8f1ba",
+          "data": "0xc45a0155"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factory",
+      "role": "factory",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x784E539F15Ca2D19449a6311c5dAb6cF37d8f1ba",
+          "data": "0x3bf0c9fb"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factoryRegistry",
+      "role": "factoryRegistry",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x784E539F15Ca2D19449a6311c5dAb6cF37d8f1ba",
+          "data": "0x0dfe1681"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token0",
+      "role": "token0",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x784E539F15Ca2D19449a6311c5dAb6cF37d8f1ba",
+          "data": "0xd21220a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token1",
+      "role": "token1",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x784E539F15Ca2D19449a6311c5dAb6cF37d8f1ba",
+          "data": "0xd0c93a7c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacing",
+      "role": "tickSpacing",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x784E539F15Ca2D19449a6311c5dAb6cF37d8f1ba",
+          "data": "0x648da859"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "POOL_TYPE",
+      "role": "POOL_TYPE",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x784E539F15Ca2D19449a6311c5dAb6cF37d8f1ba",
+          "data": "0x3850c7bd"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "slot0",
+      "role": "slot0",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x784E539F15Ca2D19449a6311c5dAb6cF37d8f1ba",
+          "data": "0x1a686502"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "liquidity",
+      "role": "liquidity",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xa30e8371000000000000000000000000784e539f15ca2d19449a6311c5dab6cf37d8f1ba"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "poolSwapHook",
+      "role": "raw_hook_override",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xd8f75299000000000000000000000000784e539f15ca2d19449a6311c5dab6cf37d8f1ba"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPoolSwapHook",
+      "role": "resolved_hook",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x784E539F15Ca2D19449a6311c5dAb6cF37d8f1ba",
+          "data": "0xf1e663a9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "SWAP_FEE_CEIL",
+      "role": "SWAP_FEE_CEIL",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x784E539F15Ca2D19449a6311c5dAb6cF37d8f1ba",
+          "data": "0x918f8674"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "DENOMINATOR",
+      "role": "DENOMINATOR",
+      "slotId": "USDC/cbBTC|100"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x28af8d0b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf00000000000000000000000000000000000000000000000000000000000000fa"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPool",
+      "role": "pair_lookup",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0x5b16ebb700000000000000000000000070b7d1015c1c88abaa621d884fd5abdcb62f7c1a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "isPool",
+      "role": "factory_membership",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "data": "0xe3152b4c00000000000000000000000070b7d1015c1c88abaa621d884fd5abdcb62f7c1a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "targetToFactory",
+      "role": "registry_membership",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x70b7d1015C1C88abaa621d884FD5AbdCb62F7C1A",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "pool_code",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x70b7d1015C1C88abaa621d884FD5AbdCb62F7C1A",
+          "data": "0xc45a0155"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factory",
+      "role": "factory",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x70b7d1015C1C88abaa621d884FD5AbdCb62F7C1A",
+          "data": "0x3bf0c9fb"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "factoryRegistry",
+      "role": "factoryRegistry",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x70b7d1015C1C88abaa621d884FD5AbdCb62F7C1A",
+          "data": "0x0dfe1681"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token0",
+      "role": "token0",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x70b7d1015C1C88abaa621d884FD5AbdCb62F7C1A",
+          "data": "0xd21220a7"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "token1",
+      "role": "token1",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x70b7d1015C1C88abaa621d884FD5AbdCb62F7C1A",
+          "data": "0xd0c93a7c"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "tickSpacing",
+      "role": "tickSpacing",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x70b7d1015C1C88abaa621d884FD5AbdCb62F7C1A",
+          "data": "0x648da859"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "POOL_TYPE",
+      "role": "POOL_TYPE",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x70b7d1015C1C88abaa621d884FD5AbdCb62F7C1A",
+          "data": "0x3850c7bd"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "slot0",
+      "role": "slot0",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x70b7d1015C1C88abaa621d884FD5AbdCb62F7C1A",
+          "data": "0x1a686502"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "liquidity",
+      "role": "liquidity",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xa30e837100000000000000000000000070b7d1015c1c88abaa621d884fd5abdcb62f7c1a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "poolSwapHook",
+      "role": "raw_hook_override",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "data": "0xd8f7529900000000000000000000000070b7d1015c1c88abaa621d884fd5abdcb62f7c1a"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "getPoolSwapHook",
+      "role": "resolved_hook",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x70b7d1015C1C88abaa621d884FD5AbdCb62F7C1A",
+          "data": "0xf1e663a9"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "SWAP_FEE_CEIL",
+      "role": "SWAP_FEE_CEIL",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x70b7d1015C1C88abaa621d884FD5AbdCb62F7C1A",
+          "data": "0x918f8674"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "fn": "DENOMINATOR",
+      "role": "DENOMINATOR",
+      "slotId": "USDC/cbBTC|250"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49e5b67",
+        false
+      ],
+      "role": "post_header"
+    }
+  ],
+  "maxOriginReads": 188,
+  "paceMs": 525,
+  "minimumObservedPaceMs": 520,
+  "maxResponseBytes": 600000,
+  "timeoutMs": 12000,
+  "provider": "alchemy_base_mainnet_api_key",
+  "quoteAttempted": false,
+  "hookInvoked": false,
+  "effectiveFeeVerified": false,
+  "sourceBytecodeEquivalence": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

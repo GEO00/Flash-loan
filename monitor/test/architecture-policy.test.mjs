@@ -5,7 +5,11 @@ function mutate(file,addition){return auditRuntimeBoundaries({read:p=>read(p)+(p
 test('actual runtime entrypoint literal dependency closure is reviewed; experimental local graph not reachable',()=>{
  const a=auditRuntimeBoundaries();
  assert.equal(a.status,'within_reviewed_static_boundaries');assert.deepEqual(a.violations,[]);
- assert.equal(a.rows.length,5);assert.deepEqual(a.rows.map(r=>r.observedModules),[2,4,2,13,28]);
+ assert.equal(a.rows.length,5);assert.deepEqual(a.rows.map(r=>r.observedModules),[2,4,2,13,29]);
+ // Only the pure archive budget projector may reach the server; the
+ // persistent reservation ledger and origin collectors stay unreachable.
+ assert.deepEqual(a.rows.filter(r=>r.modules.includes('paper-monitor-budget.mjs')).map(r=>r.entrypoint),['server.mjs']);
+ assert.ok(a.rows.every(r=>r.modules.every(p=>p!=='paper-budget-ledger.mjs'&&!p.includes('receipt-root-runner')&&!p.includes('shock-range-parity')&&!p.includes('cl-qualification-runner')&&!p.includes('curve-ng-registry-discovery'))));
  assert.ok(a.rows.every(r=>r.modules.every(p=>!p.includes('local-quote-v2')&&!p.includes('route-search-v2')&&!p.includes('four-pool-v2'))));
  assert.equal(a.executable,false);
 });

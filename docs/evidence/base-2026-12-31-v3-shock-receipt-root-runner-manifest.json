@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "fixed_historical_receipt_commitment_research",
+  "purpose": "Two exact prior event blocks; receipt contents only. Never an intermediate or full state proof.",
+  "planSHA256": "39b57d28992728cc74af2352ea18a445f5639693e4bafed7d4fd9ac24ca0df04",
+  "plannerSHA256": "df443acf037489cf291702c6bc17a5e443dd663e1c07e773b3fc2babb6736b14",
+  "verifierSHA256": "8cd958dfba2bf14538415557c5e88e6da205873d6dc6b3a11a795846b7f957db",
+  "runnerSHA256": "8688dd72fb42712782307cd2b9a0e8a275d20b22254e8d3f4f03871f67aa4be1",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "rows": [
+    {
+      "method": "eth_chainId",
+      "params": [],
+      "role": "chain",
+      "id": 1
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd0f",
+        false
+      ],
+      "role": "pre_header",
+      "eventHash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+      "id": 2
+    },
+    {
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8"
+      ],
+      "role": "receipts",
+      "eventHash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+      "id": 3
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd0f",
+        false
+      ],
+      "role": "post_header",
+      "eventHash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+      "id": 4
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd1c",
+        false
+      ],
+      "role": "pre_header",
+      "eventHash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+      "id": 5
+    },
+    {
+      "method": "eth_getBlockReceipts",
+      "params": [
+        "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371"
+      ],
+      "role": "receipts",
+      "eventHash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+      "id": 6
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49ebd1c",
+        false
+      ],
+      "role": "post_header",
+      "eventHash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+      "id": 7
+    }
+  ],
+  "bounds": {
+    "maxOriginReads": 7,
+    "maxDecodedResponseBytes": 4194304,
+    "maxArchiveBytes": 33554432,
+    "paceMs": 525,
+    "minimumObservedPaceMs": 520,
+    "timeoutMs": 20000
+  },
+  "scopedLogCounts": [
+    3,
+    5
+  ],
+  "expectedReceiptCounts": [
+    210,
+    167
+  ],
+  "networkAuthorized": false,
+  "transactionBodyRootVerified": false,
+  "fullStateVerified": false,
+  "intermediateStateVerified": false,
+  "currentVerified": false,
+  "executable": false
+}

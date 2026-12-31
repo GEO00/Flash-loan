@@ -126,3 +126,68 @@ The source contains no actual network or provider calls.
 Run `node --test monitor/test/paper-monitor-budget.test.mjs`. Four focused tests
 passed, including byte/digest integrity failures, method weighting, no
 network authorization and quota input validation.
+
+## Lower-cost alternative: bounded retrospective cohort on free Base
+
+Official [Alchemy eth_getLogs documentation](https://www.alchemy.com/docs/chains/ethereum/ethereum-api-endpoints/eth-get-logs)
+lists a ten-block maximum request span on Base free tier. A prior abstract
+one-call-per-interval estimate does **not** apply. At nominal 200ms blocks,
+predeclared 30/60/300-second buckets contain 150/300/1500 blocks, requiring
+15/30/150 ten-block calls, respectively. Each chunk budgets one 60 CU
+eth_getLogs and two 20 CU boundary header reads, plus a separate 10k CU/day
+verification allowance. No automatic split/retry or supplementary calls.
+
+| Retrieval bucket | Ten-block chunks/bucket | Continuous 30d CU | Sampled 15min/day 30d CU | Sampled plus 6M shared reserve |
+| --- | ---: | ---: | ---: | ---: |
+| 30 seconds | 15 | 129,900,000 | 1,650,000 | 7,650,000 |
+| 60 seconds | 30 | 129,900,000 | 1,650,000 | 7,650,000 |
+| 300 seconds | 150 | 129,900,000 | 1,650,000 | 7,650,000 |
+| Sampled WSS | — | 1.476B extrapolated notification CU only | 20,703,600 | 26,703,600 |
+
+Continuous range study does not fit hypothetical 30M free allocation.
+All sampled lanes have equal nominal block-coverage allowance; the bucket
+size does not save calls under the same cap. Any actual bucket has a fixed
+predeclared call cap; excess blocks, timeout, provider error, capped result
+or unavailable history are explicit gaps. Provisional per-chunk response
+caps are 2MiB and 5,000 logs; no automatic splits or retries. The budget
+does not establish the provider accepted the filter or actual retrieval
+completeness. All estimates are conditional, not billed usage.
+
+The original sealed shock WSS capture contains 570 contiguous heads (569
+parent hash-linked transitions). As a separate cheaper counterfactual,
+57 ten-block log calls plus 4 boundary headers and 1 chain check span the
+same observed count: 62 origin calls, 3,500 estimated CU, versus 66,692.52
+estimated WSS CU (notification bytes plus controls). **No such retrospective
+calls took place**; this is not observed equivalent data, completeness or
+actual savings. It does not include the more conservative per-chunk two
+header allowance used for the 30-day scenario.
+
+Before future collection with separately approved quota and permission:
+
+- Freeze filter, block range, expected finalized/safe policy and provenance
+  before acquisition. Derive each numerical start from the previous
+  accepted cursor plus one; never infer covered blocks from wall-clock
+  time. Explicitly record intervals which were skipped, incomplete or
+  unavailable rather than moving the accepted cursor over them.
+- Store bounds and header hashes, raw result bytes, returned log
+  block/hash/transaction/index/address/topic identities, request/reception
+  times and failure states. Check bounds, ordering, duplicate/conflicting
+  identities and canonical linkage. Two boundary headers alone do not
+  prove all ancestry; independent checks debit the verification allowance.
+- Validate the last committed boundary on restart. On mismatch, mark the
+  affected range provisional/invalidated, record gaps, retain append-only
+  revisions, and do not silently publish coverage. A zero-result batch
+  is not proof of no events. Completeness remains unverified.
+- Retrospective event order or block-end state is not transaction-boundary
+  state. Other transactions, omitted events, state changes without logs,
+  and ordering ambiguity matter. Exact historical state/quote verification
+  is separately required; a delayed range cannot be current evidence.
+
+Recommendation: validate a small separately authorized 60-second
+retrospective bucket of 30 predeclared ten-block chunks first, with actual
+billing reconciliation and canonical gap checks. Do not attempt a
+continuous study on the free tier. Compare the sampled retrospective
+method versus sampled WSS only after observing both; preserve their
+different denominators. The planner uses three logical five-minute
+slots/day, with no actual time windows or scheduler. These are pure
+scenarios. Six focused tests pass; no provider reads.

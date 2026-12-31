@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import {declarationBytes,replayEvidence} from '../curve-ng-registry-discovery.mjs';
+const dir=new URL('../../docs/evidence/',import.meta.url);
+const p='base-2026-12-31-curve-ng-registry-discovery-';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const pin=(n,h,r)=>{const b=readFileSync(new URL(p+n,dir));assert.equal(sha(b),h);const raw=gunzipSync(b,{maxOutputLength:1024*1024});assert.equal(sha(raw),r);return raw;};
+test('actual pinned Curve registry inventory preserves eight nonzero slots without claiming pool identity or quotes',async()=>{
+ const a=JSON.parse(pin('result.json.gz','585463739966a0e4aa3ca872f728174761bbad4cd6d4943a04bbf26ebd72eec8','fb32752b92267ab08b14e7fab7cfa20831c6f4bd0ab0ad22c389c4468b82987d'));
+ const j=pin('journal.jsonl.gz','f3a0d37aaebc163f0ceeb9e0eb0596b0420be20d67bc7668883295217c50c4ba','30d74de03dfc1a172be0f76d2bf8886ba3302204a20adbd67225bc41f1bc304e').toString().trimEnd().split('\n').map(JSON.parse);
+ assert.equal(sha(declarationBytes()),'647b958c76e3b9860ed39a0c3f88adc9490b6fcad78e541de626caf6ad524788');
+ assert.equal(a.status,'observed_registry_only');assert.equal(a.sourceType,'historical_exact_hash_registry_discovery');
+ assert.equal(a.requests,21);assert.equal(a.canonicalRecheckMatched,true);
+ assert.deepEqual(a.counts,{plannedSlots:8,nonzeroSlots:8,zeroSlots:0,unknownSlots:0,notAttemptedSlots:0,uniqueNonzeroAddresses:8,samePairDuplicateSlots:0,crossPairDuplicateSlots:0});
+ assert.equal(a.runtimes.length,5);assert.ok(a.runtimes.every(r=>r.priorFingerprintMatched===null&&r.sourceBytecodeEquivalent===false));
+ assert.equal(a.pointers.length,2);assert.equal(a.precisions.length,3);
+ assert.equal(Date.parse(a.finishedAt)-Date.parse(a.startedAt),17304);
+ assert.equal(Math.min(...j.slice(1).map((r,i)=>Date.parse(r.startedAt)-Date.parse(j[i].finishedAt))),525);
+ for(const k of ['registryMembershipVerified','poolRuntimeVerified','sourceBytecodeEquivalence','quoteAttempted','currentVerified','executable'])assert.equal(a[k],false);
+ await replayEvidence(a,j);
+});

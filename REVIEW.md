@@ -1721,3 +1721,81 @@ The offline planner explicitly rejects unknown or insufficient confirmed
 quota, protects a reserve, and does not enable monitoring even when the
 hypothetical budget fits. No provider request or paid plan is triggered.
 See [PAPER_MONITOR_BUDGET_RESEARCH.md](docs/PAPER_MONITOR_BUDGET_RESEARCH.md).
+
+### Bounded additional venue identity and receipt-commitment evidence
+
+At the same fixed registry anchor, 188/188 dedicated read-only CL identity
+calls verified ten returned clone/registry/configuration rows, including three
+zero in-range-liquidity observations (not full depth) and one unknown
+resolved hook explicitly not queried or invoked. Spacing defaults and
+fee ceiling are configuration, not effective swap fees. Source
+equivalence and input consumption remain unverified; no CL quote.
+Separately, 21/21 Curve StableSwap-NG registry reads yielded eight distinct
+nonzero indexed lookup addresses (four each for native USDC/USDbC and
+USDC/EURC); these are not yet qualified pools or an exhaustive registry.
+See [AERO_NEW_CL_QUALIFICATION_COLLECTOR.md](docs/AERO_NEW_CL_QUALIFICATION_COLLECTOR.md)
+and [CURVE_NG_REGISTRY_DISCOVERY_RESEARCH.md](docs/CURVE_NG_REGISTRY_DISCOVERY_RESEARCH.md).
+
+An independent receipt-trie implementation matched official Ethereum
+trie fixtures and official Base typed deposit/receipt-root vectors.
+The fixed follow-up used 7/7 historical calls and validated 377 receipts
+and 964 logs against the two original reconstructed header receipt roots,
+including all eight earlier scoped event logs. All eight independently
+sampled full receipt records agree exactly; transaction-body root, full
+and intermediate state, current state, and price/profit are not proven.
+See [V3_TRANSACTION_BOUNDARY_FEASIBILITY.md](docs/V3_TRANSACTION_BOUNDARY_FEASIBILITY.md).
+
+The revised budget planner incorporates the documented Base free-tier
+ten-block maximum per eth_getLogs request: at nominal 200 ms block cadence
+the illustrative continuously chunked history plan exceeds the free
+quota even before actual market verification. Its sampled alternative
+remains explicitly hypothetical. The new local SQLite reservation/debit
+ledger (Node 22.13+ with node:sqlite required for that optional module,
+Node 24 tested) commits conservatively reserved quota, rejects conflicting
+IDs/overlapping windows, survives process exit and retains unknown or
+overrun budgets; no real capture, scheduling, provider billing claim,
+auto-refund or paid upgrade is enabled.
+
+### Actual range-vs-stream historical comparison
+
+The same complete recorded chronology (570 consecutive archived headers,
+14 fixed addresses, 7,980 pool-block cells) was recollected through the
+documented free-tier ten-block range limit: 57 fixed eth_getLogs calls,
+four endpoint header rechecks and one chain check, no retries. In 51.506
+seconds, all 62 requests completed; all 551 WSS scoped events matched
+returned normalized identities, zero missing/additional/conflicting
+observations, 341 both-returned-empty blocks (not no state change).
+Method-weighted documented estimate 3,500 CU vs 66,692.52 CU for the
+prior observed WSS payload and controls: about 19× lower for this exact
+historical sample, not provider billing, realtime monitoring, provider
+completeness, market-wide coverage, state or execution proof.
+See [BASE_SHOCK_RANGE_PARITY_RESEARCH.md](docs/BASE_SHOCK_RANGE_PARITY_RESEARCH.md).
+
+The subsequent published CL verifier reference study independently
+matched actual archived runtime bytes for three dependencies using
+documented library/immutable/auxdata replacements. Fourteen selected
+source-file metadata comparisons (13 unique files) matched, but no full
+independent compiler rebuild or dependency closure exists. The new
+linked library and mutable hook dependency state remain unobserved.
+No effective-fee or consumed-input confidence inferred. See
+[AERO_NEW_CL_SOURCE_REFERENCE.md](docs/AERO_NEW_CL_SOURCE_REFERENCE.md).
+
+Integrated corrected verification: 327 JavaScript source/test syntax checks
+and five reviewed runtime dependency boundaries; **846 automated tests
+passed** (761 monitor, 69 isolated EVM, 16 legacy; no failures or skips).
+The optional exact local public-verifier metadata test used retained temporary
+reference bytes, not a production dependency. The initial integration
+reproduced a real archive-to-UI boundary regression: the concatenated
+notice length 5,537 exceeded the existing 5,000-character contract; the
+browser correctly withheld the archive. Condensed the notice without
+widening validation, added an actual serialized API-to-browser-contract
+regression, and explicitly reviewed the single pure budget-projection
+dependency added to server (29 modules; collectors and persistent ledger
+remain unreachable). All four initial failing checks passed on the full
+corrected rerun. Owner-only dashboard version 11, actual desktop rendering
+and cadence disclosure inspected; projection SHA-256
+d6e5aec23470b5ebbb4cfe353347252eb11e3b35ef17ca6b7ffcc48bd0aadab9.
+Its 92 pinned research archives preserve the 408 historical test-count
+label, earlier denominators, and separate sampled vs actual result lanes.
+No measured bill, live coverage, real positive candidate, trade or funds
+movement; no mobile or independent security-review claim.

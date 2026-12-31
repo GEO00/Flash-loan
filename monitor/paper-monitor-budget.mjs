@@ -34,7 +34,7 @@ function wssPayload(a){
  const durationMs=a.captureDurationMs??a.durationMs;
  ensure(nat(durationMs)&&durationMs>0);
  const requests=new Map(),subscriptions=new Map(),notifications={heads:{count:0,bytes:0},logs:{count:0,bytes:0}};
- let controlCu=0;
+ let controlCu=0,previousHead=null,contiguousHeadTransitions=0;
  for(const r of a.journal){
   ensure(nat(r.elapsedMs)&&r.elapsedMs<=durationMs&&typeof r.raw==='string');
   const x=JSON.parse(r.raw);
@@ -46,6 +46,7 @@ function wssPayload(a){
    if(x.method==='eth_subscription'){
     const kind=subscriptions.get(x.params.subscription),m=notifications[kind];
     ensure(m);m.count++;m.bytes+=Buffer.byteLength(r.raw,'utf8');
+    if(kind==='heads'){const h=x.params.result;if(previousHead&&BigInt(h.number)===BigInt(previousHead.number)+1n&&h.parentHash===previousHead.hash)contiguousHeadTransitions++;previousHead=h;}
    }else{
     const req=requests.get(x.id);ensure(req&&!x.error);
     if(req.method==='eth_subscribe'){
@@ -57,7 +58,7 @@ function wssPayload(a){
  }
  ensure(subscriptions.size===2&&requests.size===5);
  const bytes=notifications.heads.bytes+notifications.logs.bytes,estimatedNotificationCentiCu=bytes*BILLING_ASSUMPTIONS.centiCuPerNotificationByte;
- return {startedAt:a.startedAt,durationMs,notifications,bytes,estimatedNotificationCentiCu,estimatedControlCentiCu:controlCu*100,estimatedTotalCentiCu:estimatedNotificationCentiCu+controlCu*100};
+ return {startedAt:a.startedAt,durationMs,notifications,contiguousHeadTransitions,bytes,estimatedNotificationCentiCu,estimatedControlCentiCu:controlCu*100,estimatedTotalCentiCu:estimatedNotificationCentiCu+controlCu*100};
 }
 function directProbe(a){
  ensure(a.executable===false&&Array.isArray(a.journal)&&a.journal.length===a.requests);
@@ -105,4 +106,40 @@ export function planPaperWindows({confirmedRemainingCu=null,daysRemaining=null}=
  return {status,authorizationRequired:true,networkAllowed:false,confirmedRemainingCu,daysRemaining,plannedWindows,perWindowCu,plannedCu,requiredRemainingCu,affordableWindows,
   sharedReserveCu:p.sharedReserveCu,windowSeconds:p.windowSeconds,maxReceivedBytesPerWindow:p.maxReceivedBytesPerWindow,httpCuPerWindow:p.httpCuPerWindow,
   continuousCoverage:false,notice:'Plan only. Require explicit quota confirmation and authorization; do not purchase, schedule, capture or assume gaps are observed.'};
+}
+
+// Alchemy Base free plan eth_getLogs is capped to ten blocks per call.
+// Nominal 200ms head cadence is a scenario assumption, not live coverage.
+export const RETROSPECTIVE_RANGE_POLICY=Object.freeze({intervalsSeconds:Object.freeze([30,60,300]),nominalBlockMs:200,maxBlocksPerRange:10,
+ maxResponseBytes:2097152,maxLogsPerRange:5000,headerReadsPerRange:2,verificationCuPerDay:10000,retriesPerRange:0,
+ rangeLimitSource:'https://www.alchemy.com/docs/chains/ethereum/ethereum-api-endpoints/eth-get-logs'});
+export function compareRetrospectiveRanges({confirmedRemainingCu=null,daysRemaining=null}={}){
+ const wss=planPaperWindows({confirmedRemainingCu,daysRemaining});
+ if(wss.status==='budget_unknown')return wss;
+ const p=RETROSPECTIVE_RANGE_POLICY,method=BILLING_ASSUMPTIONS.methodCu,minutesPerDay=DEFAULT_PAPER_POLICY.windowsPerDay*DEFAULT_PAPER_POLICY.windowSeconds/60;
+ const scenario=(intervalSeconds,secondsPerDay)=>{
+  const nominalBlocksPerInterval=Math.ceil(intervalSeconds*1000/p.nominalBlockMs),
+   plannedRangesPerInterval=Math.ceil(nominalBlocksPerInterval/p.maxBlocksPerRange),
+   intervalsPerDay=secondsPerDay/intervalSeconds,plannedRangeAttempts=daysRemaining*intervalsPerDay*plannedRangesPerInterval,
+   logCallsCu=plannedRangeAttempts*method.eth_getLogs,headerReadsCu=plannedRangeAttempts*p.headerReadsPerRange*method.eth_getBlockByNumber,
+   reservedVerificationCu=daysRemaining*p.verificationCuPerDay,plannedCu=logCallsCu+headerReadsCu+reservedVerificationCu,
+   requiredRemainingCu=plannedCu+DEFAULT_PAPER_POLICY.sharedReserveCu,
+   status=confirmedRemainingCu<=DEFAULT_PAPER_POLICY.sharedReserveCu?'budget_exhausted':
+    confirmedRemainingCu<requiredRemainingCu?'budget_insufficient_for_plan':'budget_estimate_fits_for_review';
+  return {intervalSeconds,nominalBlocksPerInterval,plannedRangesPerInterval,plannedRangeAttempts,logCallsCu,headerReadsCu,reservedVerificationCu,plannedCu,requiredRemainingCu,status};
+ };
+ const scenarios=p.intervalsSeconds.map(i=>({continuous:scenario(i,86400),sampled:scenario(i,60*minutesPerDay)}));
+ return {status:'scenario_comparison_only',confirmedRemainingCu,daysRemaining,authorizationRequired:true,networkAllowed:false,
+  wssPlannedCu:wss.plannedCu,wssRequiredRemainingCu:wss.requiredRemainingCu,scenarios,policy:p,sampledMinutesPerDay:minutesPerDay,
+  actualRetrospectiveReads:null,actualEvents:null,coverageVerified:false,currentVerified:false,executable:false,
+  notice:'Nominal-block-count fixed ten-block request allowances only. No provider reads or verified coverage; excess blocks or failures remain recorded gaps. No auto splitting/retries, transaction-boundary reconstruction or current-state inference.'};
+}
+export function compareArchivedShockRangeCosts(evidence){
+ const shock=evidence.wss[0],blocks=shock.notifications.heads.count;
+ ensure(shock.source==='shockStream'&&blocks===570&&shock.contiguousHeadTransitions===blocks-1);
+ const ranges=Math.ceil(blocks/RETROSPECTIVE_RANGE_POLICY.maxBlocksPerRange),headerReads=4,chainReads=1,
+   estimatedCu=ranges*BILLING_ASSUMPTIONS.methodCu.eth_getLogs+headerReads*BILLING_ASSUMPTIONS.methodCu.eth_getBlockByNumber;
+ return {observedHeads:blocks,observedContiguousBlocks:blocks,plannedLogCalls:ranges,plannedHeaderReads:headerReads,plannedChainReads:chainReads,
+  plannedOriginReads:ranges+headerReads+chainReads,estimatedCu,wssEstimatedCentiCu:shock.estimatedTotalCentiCu,
+  actualRetrospectiveReads:0,coverageVerified:false,currentVerified:false,executable:false};
 }
