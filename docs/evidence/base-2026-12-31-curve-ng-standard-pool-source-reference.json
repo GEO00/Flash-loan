@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Four fixed actual standard Curve USDC/USDbC installed runtime/source comparisons, immutable identity and blueprint prefix relationship. Public metadata only; no RPC, pool calls, pricing or source equivalence.",
+  "head": {
+    "number": "77486951",
+    "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+    "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+    "timestampSeconds": 1798687765
+  },
+  "stageAResultGzipSHA256": "585463739966a0e4aa3ca872f728174761bbad4cd6d4943a04bbf26ebd72eec8",
+  "stageB1ResultGzipSHA256": "91ee579525826058a44032e312f8ca59e22fae6cdc40ad74d0f556c310e042d0",
+  "stageB1JournalGzipSHA256": "f904ab18aa07d1529467b41ab97f6375861ff37aaa61b17a7004b200a6a383ae",
+  "officialSource": {
+    "url": "https://raw.githubusercontent.com/curvefi/stableswap-ng/3332cd44656ec64b3c048885e1dd71955254b262/contracts/main/CurveStableSwapNG.vy",
+    "sha256": "dfe8f8a4dda288c41c630ea4be9bb0e5d61244c50dfdeaf1981a098b55ee12ab",
+    "bytes": 62013,
+    "pragma": "shanghai"
+  },
+  "blueprint": {
+    "address": "0xf3a6aa40cf048a3960e9664847e9a7be025a390a",
+    "runtimeKeccak256": "0xb7283520ec579d21cbcb603d7da789bccc5a7b1f48fe858af4ffd7dde9b16bc0",
+    "bytes": 24540,
+    "stageAReceiptId": 6,
+    "eip5202Prefix": "0xfe7100",
+    "commonRuntimePrefixOffset": 2600,
+    "commonRuntimePrefixBytes": 21905,
+    "commonRuntimePrefixSHA256": "ebf4d8210a85f8e75d802f64a764a33cd3be523866dfb9b7aa0767029e64b790",
+    "identicalOccurrenceCount": 1,
+    "installedRuntimeBytes": 24049,
+    "immutableSuffixBytes": 2144,
+    "crossPoolDifferingBytePositions": 147,
+    "allDifferencesInsideImmutableSuffix": true,
+    "notIndependentlyCompiled": true
+  },
+  "records": [
+    {
+      "poolAddress": "0xd4e59bfd7bce4a5bc1ee12ea930c7495831d6aef",
+      "index": 0,
+      "stageB1ReceiptId": 13,
+      "stageB1RuntimeKeccak256": "0x8bd04c3c7f8f14d540e7dfcf1bee6908531151129ae7cd01736f304b38084392",
+      "runtimeBytes": 24049,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0xd4e59bfd7bce4a5bc1ee12ea930c7495831d6aef?fields=runtimeBytecode,compilation,metadata",
+      "verifierResponseSHA256": "9ad65d4484ea6505bf12762291f1a17823d38dbca31f4fe00d12bb7237601941",
+      "verifierResponseBytes": 144272,
+      "matchId": "37476361",
+      "runtimeMatch": "match",
+      "compilerVersion": "0.3.10+commit.91361694",
+      "metadataFieldNull": true,
+      "transformation": {
+        "type": "insert",
+        "reason": "immutable",
+        "offset": 21905,
+        "length": 2144,
+        "suffixSHA256": "40375cadfda9a2dd688dbd7bc2bd1eed8e8f4684fd825ef280003e3921c0f91f",
+        "instantiatedEqualsVerifierStored": true,
+        "verifierStoredEqualsStageB1Raw": true
+      },
+      "commonPrefixSHA256": "ebf4d8210a85f8e75d802f64a764a33cd3be523866dfb9b7aa0767029e64b790",
+      "blueprintPrefixOccurrenceOffset": 2600,
+      "immutable": {
+        "wordCount": 67,
+        "coinCount": "2",
+        "signedCoinCount": "2",
+        "factory": "0xd2002373543ce3527023c75e7518c274a51ce712",
+        "coins": [
+          "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+          "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        ],
+        "assetTypes": [
+          "0",
+          "0"
+        ],
+        "rebasingFlag": false,
+        "rateMultipliers": [
+          "1000000000000000000000000000000",
+          "1000000000000000000000000000000"
+        ],
+        "rateOracleWords": [
+          "0",
+          "0"
+        ],
+        "cachedChainId": "8453",
+        "scope": "candidate source declaration ordering and B1 independently observed identity match; not a complete immutable-layout or dynamic-state verification"
+      },
+      "verifiedSource": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0xd4e59bfd7bce4a5bc1ee12ea930c7495831d6aef?fields=sources",
+        "responseSHA256": "568ad7e9b63013f8a920662b704f901ff467f86be3a0293e2c5651f41ea9f57e",
+        "responseBytes": 64414,
+        "contentSHA256": "6265b9f8838509153971c374e01955eb552c1e47b33302e2585da3efee7c4b10",
+        "contentKeccak256": "0xc861fea34f6e8a4ea5f099015cb3887d6b70335ed023eedcb47a6d637c299a07",
+        "contentBytes": 62009,
+        "officialSourceDelta": "evm_pragma_paris_vs_shanghai_and_final_lf",
+        "officialExactByteMatch": false,
+        "selectedFacts": [
+          {
+            "signatureFact": "def _transfer_in(",
+            "verifiedLine": 358,
+            "officialLine": 358
+          },
+          {
+            "signatureFact": "def _stored_rates() -> DynArray[uint256, MAX_COINS]:",
+            "verifiedLine": 433,
+            "officialLine": 433
+          },
+          {
+            "signatureFact": "def _dynamic_fee(xpi: uint256, xpj: uint256, _fee: uint256) -> uint256:",
+            "verifiedLine": 887,
+            "officialLine": 887
+          },
+          {
+            "signatureFact": "def _exchange(",
+            "verifiedLine": 943,
+            "officialLine": 943
+          },
+          {
+            "signatureFact": "def get_dy(i: int128, j: int128, dx: uint256) -> uint256:",
+            "verifiedLine": 1702,
+            "officialLine": 1702
+          },
+          {
+            "signatureFact": "def stored_rates() -> DynArray[uint256, MAX_COINS]:",
+            "verifiedLine": 1805,
+            "officialLine": 1805
+          },
+          {
+            "signatureFact": "def dynamic_fee(i: int128, j: int128) -> uint256:",
+            "verifiedLine": 1811,
+            "officialLine": 1811
+          },
+          {
+            "signatureFact": "N_COINS: public(immutable(uint256))",
+            "verifiedLine": 157,
+            "officialLine": 157
+          },
+          {
+            "signatureFact": "factory: immutable(Factory)",
+            "verifiedLine": 161,
+            "officialLine": 161
+          },
+          {
+            "signatureFact": "coins: public(immutable(DynArray[address, MAX_COINS]))",
+            "verifiedLine": 162,
+            "officialLine": 162
+          },
+          {
+            "signatureFact": "asset_types: immutable(DynArray[uint8, MAX_COINS])",
+            "verifiedLine": 163,
+            "officialLine": 163
+          },
+          {
+            "signatureFact": "rate_multipliers: immutable(DynArray[uint256, MAX_COINS])",
+            "verifiedLine": 192,
+            "officialLine": 192
+          },
+          {
+            "signatureFact": "CACHED_CHAIN_ID: immutable(uint256)",
+            "verifiedLine": 230,
+            "officialLine": 230
+          }
+        ]
+      },
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false,
+      "effectiveFeeVerified": false,
+      "consumedInputVerified": false,
+      "quoteAttempted": false,
+      "executable": false
+    },
+    {
+      "poolAddress": "0x3a38e9b0b5cb034de01d5298fc2ed2d793c0c36f",
+      "index": 1,
+      "stageB1ReceiptId": 24,
+      "stageB1RuntimeKeccak256": "0xfa122ff3f91b0a8cac4e9b41065f61aa6a5f1e95e44af7460de3186978cbadd7",
+      "runtimeBytes": 24049,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0x3a38e9b0b5cb034de01d5298fc2ed2d793c0c36f?fields=runtimeBytecode,compilation,metadata",
+      "verifierResponseSHA256": "329d1b6dee9d72790d8a7f57e6d06db852332a4fe1615a29bcf33aea3f5a9113",
+      "verifierResponseBytes": 144272,
+      "matchId": "38375569",
+      "runtimeMatch": "match",
+      "compilerVersion": "0.3.10+commit.91361694",
+      "metadataFieldNull": true,
+      "transformation": {
+        "type": "insert",
+        "reason": "immutable",
+        "offset": 21905,
+        "length": 2144,
+        "suffixSHA256": "0161d4d2731cc6e6a3413022eddd270769b68030cffd6a906bf0fc0605b00eb9",
+        "instantiatedEqualsVerifierStored": true,
+        "verifierStoredEqualsStageB1Raw": true
+      },
+      "commonPrefixSHA256": "ebf4d8210a85f8e75d802f64a764a33cd3be523866dfb9b7aa0767029e64b790",
+      "blueprintPrefixOccurrenceOffset": 2600,
+      "immutable": {
+        "wordCount": 67,
+        "coinCount": "2",
+        "signedCoinCount": "2",
+        "factory": "0xd2002373543ce3527023c75e7518c274a51ce712",
+        "coins": [
+          "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+        ],
+        "assetTypes": [
+          "0",
+          "0"
+        ],
+        "rebasingFlag": false,
+        "rateMultipliers": [
+          "1000000000000000000000000000000",
+          "1000000000000000000000000000000"
+        ],
+        "rateOracleWords": [
+          "0",
+          "0"
+        ],
+        "cachedChainId": "8453",
+        "scope": "candidate source declaration ordering and B1 independently observed identity match; not a complete immutable-layout or dynamic-state verification"
+      },
+      "verifiedSource": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0x3a38e9b0b5cb034de01d5298fc2ed2d793c0c36f?fields=sources",
+        "responseSHA256": "4cddd361c72ad1dfa0e1756274fa01bdfedc0f5cf23de682578ea8da1a856e9d",
+        "responseBytes": 64414,
+        "contentSHA256": "6265b9f8838509153971c374e01955eb552c1e47b33302e2585da3efee7c4b10",
+        "contentKeccak256": "0xc861fea34f6e8a4ea5f099015cb3887d6b70335ed023eedcb47a6d637c299a07",
+        "contentBytes": 62009,
+        "officialSourceDelta": "evm_pragma_paris_vs_shanghai_and_final_lf",
+        "officialExactByteMatch": false,
+        "selectedFacts": [
+          {
+            "signatureFact": "def _transfer_in(",
+            "verifiedLine": 358,
+            "officialLine": 358
+          },
+          {
+            "signatureFact": "def _stored_rates() -> DynArray[uint256, MAX_COINS]:",
+            "verifiedLine": 433,
+            "officialLine": 433
+          },
+          {
+            "signatureFact": "def _dynamic_fee(xpi: uint256, xpj: uint256, _fee: uint256) -> uint256:",
+            "verifiedLine": 887,
+            "officialLine": 887
+          },
+          {
+            "signatureFact": "def _exchange(",
+            "verifiedLine": 943,
+            "officialLine": 943
+          },
+          {
+            "signatureFact": "def get_dy(i: int128, j: int128, dx: uint256) -> uint256:",
+            "verifiedLine": 1702,
+            "officialLine": 1702
+          },
+          {
+            "signatureFact": "def stored_rates() -> DynArray[uint256, MAX_COINS]:",
+            "verifiedLine": 1805,
+            "officialLine": 1805
+          },
+          {
+            "signatureFact": "def dynamic_fee(i: int128, j: int128) -> uint256:",
+            "verifiedLine": 1811,
+            "officialLine": 1811
+          },
+          {
+            "signatureFact": "N_COINS: public(immutable(uint256))",
+            "verifiedLine": 157,
+            "officialLine": 157
+          },
+          {
+            "signatureFact": "factory: immutable(Factory)",
+            "verifiedLine": 161,
+            "officialLine": 161
+          },
+          {
+            "signatureFact": "coins: public(immutable(DynArray[address, MAX_COINS]))",
+            "verifiedLine": 162,
+            "officialLine": 162
+          },
+          {
+            "signatureFact": "asset_types: immutable(DynArray[uint8, MAX_COINS])",
+            "verifiedLine": 163,
+            "officialLine": 163
+          },
+          {
+            "signatureFact": "rate_multipliers: immutable(DynArray[uint256, MAX_COINS])",
+            "verifiedLine": 192,
+            "officialLine": 192
+          },
+          {
+            "signatureFact": "CACHED_CHAIN_ID: immutable(uint256)",
+            "verifiedLine": 230,
+            "officialLine": 230
+          }
+        ]
+      },
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false,
+      "effectiveFeeVerified": false,
+      "consumedInputVerified": false,
+      "quoteAttempted": false,
+      "executable": false
+    },
+    {
+      "poolAddress": "0x1ab35116c3fa0b2f507d8c8c3261d42683c1e31e",
+      "index": 2,
+      "stageB1ReceiptId": 35,
+      "stageB1RuntimeKeccak256": "0x6303ebbd1bd8830dfc38fc318259017213fc021726053d96a0c35909f1cd223d",
+      "runtimeBytes": 24049,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0x1ab35116c3fa0b2f507d8c8c3261d42683c1e31e?fields=runtimeBytecode,compilation,metadata",
+      "verifierResponseSHA256": "ffb6e3a24cb0a4227cc1a9058759bee38fe7eddf3a33ab7d36aac42ca92d1437",
+      "verifierResponseBytes": 144272,
+      "matchId": "40273980",
+      "runtimeMatch": "match",
+      "compilerVersion": "0.3.10+commit.91361694",
+      "metadataFieldNull": true,
+      "transformation": {
+        "type": "insert",
+        "reason": "immutable",
+        "offset": 21905,
+        "length": 2144,
+        "suffixSHA256": "e8e18260a81a5d9c4f63d443882c65f73231a5e27791d72b0b5cda46f0d49d14",
+        "instantiatedEqualsVerifierStored": true,
+        "verifierStoredEqualsStageB1Raw": true
+      },
+      "commonPrefixSHA256": "ebf4d8210a85f8e75d802f64a764a33cd3be523866dfb9b7aa0767029e64b790",
+      "blueprintPrefixOccurrenceOffset": 2600,
+      "immutable": {
+        "wordCount": 67,
+        "coinCount": "2",
+        "signedCoinCount": "2",
+        "factory": "0xd2002373543ce3527023c75e7518c274a51ce712",
+        "coins": [
+          "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+          "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        ],
+        "assetTypes": [
+          "0",
+          "0"
+        ],
+        "rebasingFlag": false,
+        "rateMultipliers": [
+          "1000000000000000000000000000000",
+          "1000000000000000000000000000000"
+        ],
+        "rateOracleWords": [
+          "0",
+          "0"
+        ],
+        "cachedChainId": "8453",
+        "scope": "candidate source declaration ordering and B1 independently observed identity match; not a complete immutable-layout or dynamic-state verification"
+      },
+      "verifiedSource": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0x1ab35116c3fa0b2f507d8c8c3261d42683c1e31e?fields=sources",
+        "responseSHA256": "e2aa66f8ffb625226e1faa8928d2e10fa0d8dd2f825a0ea109b4408786fafea0",
+        "responseBytes": 64414,
+        "contentSHA256": "6265b9f8838509153971c374e01955eb552c1e47b33302e2585da3efee7c4b10",
+        "contentKeccak256": "0xc861fea34f6e8a4ea5f099015cb3887d6b70335ed023eedcb47a6d637c299a07",
+        "contentBytes": 62009,
+        "officialSourceDelta": "evm_pragma_paris_vs_shanghai_and_final_lf",
+        "officialExactByteMatch": false,
+        "selectedFacts": [
+          {
+            "signatureFact": "def _transfer_in(",
+            "verifiedLine": 358,
+            "officialLine": 358
+          },
+          {
+            "signatureFact": "def _stored_rates() -> DynArray[uint256, MAX_COINS]:",
+            "verifiedLine": 433,
+            "officialLine": 433
+          },
+          {
+            "signatureFact": "def _dynamic_fee(xpi: uint256, xpj: uint256, _fee: uint256) -> uint256:",
+            "verifiedLine": 887,
+            "officialLine": 887
+          },
+          {
+            "signatureFact": "def _exchange(",
+            "verifiedLine": 943,
+            "officialLine": 943
+          },
+          {
+            "signatureFact": "def get_dy(i: int128, j: int128, dx: uint256) -> uint256:",
+            "verifiedLine": 1702,
+            "officialLine": 1702
+          },
+          {
+            "signatureFact": "def stored_rates() -> DynArray[uint256, MAX_COINS]:",
+            "verifiedLine": 1805,
+            "officialLine": 1805
+          },
+          {
+            "signatureFact": "def dynamic_fee(i: int128, j: int128) -> uint256:",
+            "verifiedLine": 1811,
+            "officialLine": 1811
+          },
+          {
+            "signatureFact": "N_COINS: public(immutable(uint256))",
+            "verifiedLine": 157,
+            "officialLine": 157
+          },
+          {
+            "signatureFact": "factory: immutable(Factory)",
+            "verifiedLine": 161,
+            "officialLine": 161
+          },
+          {
+            "signatureFact": "coins: public(immutable(DynArray[address, MAX_COINS]))",
+            "verifiedLine": 162,
+            "officialLine": 162
+          },
+          {
+            "signatureFact": "asset_types: immutable(DynArray[uint8, MAX_COINS])",
+            "verifiedLine": 163,
+            "officialLine": 163
+          },
+          {
+            "signatureFact": "rate_multipliers: immutable(DynArray[uint256, MAX_COINS])",
+            "verifiedLine": 192,
+            "officialLine": 192
+          },
+          {
+            "signatureFact": "CACHED_CHAIN_ID: immutable(uint256)",
+            "verifiedLine": 230,
+            "officialLine": 230
+          }
+        ]
+      },
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false,
+      "effectiveFeeVerified": false,
+      "consumedInputVerified": false,
+      "quoteAttempted": false,
+      "executable": false
+    },
+    {
+      "poolAddress": "0xbc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a",
+      "index": 3,
+      "stageB1ReceiptId": 46,
+      "stageB1RuntimeKeccak256": "0x8c138738d5e93fbc15c8c37a0018dd4430cb82a022c8836502103fc5691fa16e",
+      "runtimeBytes": 24049,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0xbc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a?fields=runtimeBytecode,compilation,metadata",
+      "verifierResponseSHA256": "5c237595198044b01e99381b41ecd6c43c260e45671a48b92167641b2abf18e2",
+      "verifierResponseBytes": 144272,
+      "matchId": "36032905",
+      "runtimeMatch": "match",
+      "compilerVersion": "0.3.10+commit.91361694",
+      "metadataFieldNull": true,
+      "transformation": {
+        "type": "insert",
+        "reason": "immutable",
+        "offset": 21905,
+        "length": 2144,
+        "suffixSHA256": "a56789c9b897e2d8ee585ad4ee7458d79c8ab1caf0405d8cee3b7ffa525b25f5",
+        "instantiatedEqualsVerifierStored": true,
+        "verifierStoredEqualsStageB1Raw": true
+      },
+      "commonPrefixSHA256": "ebf4d8210a85f8e75d802f64a764a33cd3be523866dfb9b7aa0767029e64b790",
+      "blueprintPrefixOccurrenceOffset": 2600,
+      "immutable": {
+        "wordCount": 67,
+        "coinCount": "2",
+        "signedCoinCount": "2",
+        "factory": "0xd2002373543ce3527023c75e7518c274a51ce712",
+        "coins": [
+          "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+        ],
+        "assetTypes": [
+          "0",
+          "0"
+        ],
+        "rebasingFlag": false,
+        "rateMultipliers": [
+          "1000000000000000000000000000000",
+          "1000000000000000000000000000000"
+        ],
+        "rateOracleWords": [
+          "0",
+          "0"
+        ],
+        "cachedChainId": "8453",
+        "scope": "candidate source declaration ordering and B1 independently observed identity match; not a complete immutable-layout or dynamic-state verification"
+      },
+      "verifiedSource": {
+        "url": "https://sourcify.dev/server/v2/contract/8453/0xbc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a?fields=sources",
+        "responseSHA256": "40792f3bb1cfccf1e109cb75cced73037a64ef270634356877b5f62b067cfb96",
+        "responseBytes": 64414,
+        "contentSHA256": "6265b9f8838509153971c374e01955eb552c1e47b33302e2585da3efee7c4b10",
+        "contentKeccak256": "0xc861fea34f6e8a4ea5f099015cb3887d6b70335ed023eedcb47a6d637c299a07",
+        "contentBytes": 62009,
+        "officialSourceDelta": "evm_pragma_paris_vs_shanghai_and_final_lf",
+        "officialExactByteMatch": false,
+        "selectedFacts": [
+          {
+            "signatureFact": "def _transfer_in(",
+            "verifiedLine": 358,
+            "officialLine": 358
+          },
+          {
+            "signatureFact": "def _stored_rates() -> DynArray[uint256, MAX_COINS]:",
+            "verifiedLine": 433,
+            "officialLine": 433
+          },
+          {
+            "signatureFact": "def _dynamic_fee(xpi: uint256, xpj: uint256, _fee: uint256) -> uint256:",
+            "verifiedLine": 887,
+            "officialLine": 887
+          },
+          {
+            "signatureFact": "def _exchange(",
+            "verifiedLine": 943,
+            "officialLine": 943
+          },
+          {
+            "signatureFact": "def get_dy(i: int128, j: int128, dx: uint256) -> uint256:",
+            "verifiedLine": 1702,
+            "officialLine": 1702
+          },
+          {
+            "signatureFact": "def stored_rates() -> DynArray[uint256, MAX_COINS]:",
+            "verifiedLine": 1805,
+            "officialLine": 1805
+          },
+          {
+            "signatureFact": "def dynamic_fee(i: int128, j: int128) -> uint256:",
+            "verifiedLine": 1811,
+            "officialLine": 1811
+          },
+          {
+            "signatureFact": "N_COINS: public(immutable(uint256))",
+            "verifiedLine": 157,
+            "officialLine": 157
+          },
+          {
+            "signatureFact": "factory: immutable(Factory)",
+            "verifiedLine": 161,
+            "officialLine": 161
+          },
+          {
+            "signatureFact": "coins: public(immutable(DynArray[address, MAX_COINS]))",
+            "verifiedLine": 162,
+            "officialLine": 162
+          },
+          {
+            "signatureFact": "asset_types: immutable(DynArray[uint8, MAX_COINS])",
+            "verifiedLine": 163,
+            "officialLine": 163
+          },
+          {
+            "signatureFact": "rate_multipliers: immutable(DynArray[uint256, MAX_COINS])",
+            "verifiedLine": 192,
+            "officialLine": 192
+          },
+          {
+            "signatureFact": "CACHED_CHAIN_ID: immutable(uint256)",
+            "verifiedLine": 230,
+            "officialLine": 230
+          }
+        ]
+      },
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false,
+      "effectiveFeeVerified": false,
+      "consumedInputVerified": false,
+      "quoteAttempted": false,
+      "executable": false
+    }
+  ],
+  "registryPaginationSourceFacts": {
+    "sourceContentSHA256": "f41d170e51193c692f6d4408b8ce3f70435b32217efa9ed8cebc114de9660137",
+    "priorVerifiedFactoryMetadataMatchId": "58748181",
+    "indexArrayLength": "4294967296",
+    "privateMarketCounts": true,
+    "pairKey": "symmetric XOR token addresses (possible key collision)",
+    "appendOnlyAsObservedSource": true,
+    "metapoolKeysIncludeUnderlyingAndBaseLP": true,
+    "nextFixedIndices": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "mustReverifyMembershipAndAssetType": true,
+    "stopOnFirstZero": false,
+    "exhaustiveRegistryClaim": false
+  },
+  "coverage": {
+    "plannedPools": 4,
+    "verifierRawRuntimeMatches": 4,
+    "verifiedSourceFactMatches": 4,
+    "officialExactSourceByteMatches": 0,
+    "commonBlueprintRuntimePrefixMatches": 4
+  },
+  "sourceBytecodeEquivalence": false,
+  "independentCompilerRebuild": false,
+  "effectiveFeeVerified": false,
+  "consumedInputVerified": false,
+  "quoteAttempted": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

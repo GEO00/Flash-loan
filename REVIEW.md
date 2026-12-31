@@ -1840,3 +1840,74 @@ metadata reference tests used retained temporary reference bytes. No
 further dashboard publication was needed for this follow-up; the private
 historical dashboard remains version 11. A separate four-pool Curve
 reserve-only plan is the next evidence gate, not a quote authorization.
+
+### Curve standard-pool historical observations and resource triage
+
+B2 completed all 74 authorized read-only calls (57.100 seconds, minimum
+530 ms observed spacing), same header recheck and all eight original
+rows retained. Four USDC/USDbC standard registrations report tiny or
+zero balances, respectively in their recorded token order:
+[1015296,985245], [0,0], [103032,97007], [99965,108045] native
+six-decimal units. Pool/factory balances, fee parameters and all eight
+raw token holdings reconcile numerically with reported pool plus admin
+balances. Rates 10^30 for both tokens; raw configured fee 4,000,000,
+admin 5,000,000,000 and offpeg multiplier 20,000,000,000; A_precise
+10,000/10,000/20,000/20,000. These are observed raw configuration,
+not usable reserves or effective prices/fees. Four USDC/EURC rows
+remain withheld for nonstandard asset type.
+
+All 32 fixed historical direction/size/pool rows retained (16 numeric
+conditional raw-output holding bounds, 16 EURC withheld). Each numeric
+bound is below the nominal 10 or 1,000 input-token numerical quantity;
+this is not a cross-token valuation or a roundtrip loss proof. It
+supports deferring resource-intensive nominal quote requests for these
+dust/empty pools. No quote, actual consumed input, actual execution
+liquidity, or trading admission inferred. See
+[CURVE_NG_STAGE_B2_ACTUAL.md](docs/CURVE_NG_STAGE_B2_ACTUAL.md)
+and [CURVE_NG_HOLDING_CAP.md](docs/CURVE_NG_HOLDING_CAP.md).
+
+Public exact-address verifier data independently reconstructed all four
+installed standard Curve runtime bytes from their common 21,905-byte
+compiled prefix and 2,144-byte immutable suffix; prefix additionally
+matches the observed plain blueprint code at an explicit location.
+Ordered factory/token identities, rates and asset types align with B1.
+Verified source differs from the pinned official compiler target
+(Paris vs Shanghai) and final LF. No independent whole compiler build,
+source equivalence, actual consumed input or quote eligibility.
+The isolated two-coin Views arithmetic experiment is synthetic only:
+eight positive synthetic cases checked against independent rational
+root approximation and 17 unsupported inputs withheld. Pool get_dy
+delegates to Views; agreement between the two calls is shared-callee
+consistency, not independent deployed parity. No actual dust pool
+quote and no runtime gate integration.
+See [CURVE_NG_STANDARD_POOL_SOURCE_REFERENCE.md](docs/CURVE_NG_STANDARD_POOL_SOURCE_REFERENCE.md)
+and [CURVE_NG_TWO_COIN_VIEW_EXPERIMENT.md](docs/CURVE_NG_TWO_COIN_VIEW_EXPERIMENT.md).
+
+The bounded 41-read V3 historical endpoint cohort completed all calls
+(29.234 seconds, min 525 ms), including 32 getters, 16 pool/head values
+and four complete header rechecks. All four terminal Swap event
+triplets match independent end-state observations, and four silent
+pool parent/end triplets agree. These establish 24 field agreements,
+not an absence of unlogged interim changes, exact common transaction
+boundary state, carry-forward, quotes or eligibility; comparative
+common boundary rows remain zero.
+See [V3_SHOCK_SPOT_ENDPOINT_RESEARCH.md](docs/V3_SHOCK_SPOT_ENDPOINT_RESEARCH.md).
+
+The offline retrospective range cursor and quota reservation ledger adds
+durable single-writer reservation, no automatic retry/refund, explicit
+gap/reorg outcomes, exact <=10-block adjacent ranges, and separate
+caller-attested quota allocation after shared reserves. The actual
+570-block archive replay is tested offline with synthetic quota input.
+The account's actual quota remains unknown; the dashboard session
+redirected to sign-in, and no login attempt or account change was made.
+Neither ledger is wired to live provider capture or autonomous scheduling.
+See [RETROSPECTIVE_RANGE_LEDGER.md](docs/RETROSPECTIVE_RANGE_LEDGER.md).
+
+Integrated B2/endpoint/budget-ledger verification: **889 automated
+checks passed** (804 monitor, 69 isolated EVM, 16 legacy; zero
+failures/skips), 354 JS syntax source/test files and five runtime
+boundaries. Optional retained public verifier references reproduced
+actual metadata comparisons. The local quota ledgers, experimental
+nominal arithmetic and historical origin collectors remain unreachable
+from active runtime closures. No trade, quote through dust pools,
+source-equivalence or interim-state promotion.

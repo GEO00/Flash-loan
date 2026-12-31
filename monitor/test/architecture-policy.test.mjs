@@ -9,7 +9,7 @@ test('actual runtime entrypoint literal dependency closure is reviewed; experime
  // Only the pure archive budget projector may reach the server; the
  // persistent reservation ledger and origin collectors stay unreachable.
  assert.deepEqual(a.rows.filter(r=>r.modules.includes('paper-monitor-budget.mjs')).map(r=>r.entrypoint),['server.mjs']);
- assert.ok(a.rows.every(r=>r.modules.every(p=>p!=='paper-budget-ledger.mjs'&&!p.includes('receipt-root-runner')&&!p.includes('shock-range-parity')&&!p.includes('cl-qualification-runner')&&!p.includes('curve-ng-registry-discovery'))));
+ assert.ok(a.rows.every(r=>r.modules.every(p=>p!=='paper-budget-ledger.mjs'&&p!=='retrospective-range-ledger.mjs'&&!p.includes('curve-ng-two-coin-view-experiment')&&!p.includes('spot-endpoint-runner')&&!p.includes('stage-b2-runner')&&!p.includes('receipt-root-runner')&&!p.includes('shock-range-parity')&&!p.includes('cl-qualification-runner')&&!p.includes('curve-ng-registry-discovery'))));
  assert.ok(a.rows.every(r=>r.modules.every(p=>!p.includes('local-quote-v2')&&!p.includes('route-search-v2')&&!p.includes('four-pool-v2'))));
  assert.equal(a.executable,false);
 });

@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {readVerifiedEvidence} from '../curve-ng-stage-b2-runner.mjs';
+const p=new URL('../../docs/evidence/base-2026-12-31-curve-ng-stage-b2-',import.meta.url).href,source=f=>new URL(p+f),sha=b=>createHash('sha256').update(b).digest('hex');
+const r='a77a98f0d48e710433829d7630fece864bb120d50aaeb883962dc0c4ac77859a',j='007bea07eecf8f17822a6165be70537e1f3e5630e968b73f942ebcffaa7ed9d3';
+test('sealed actual B2 independently replays 74 observations and four withheld; no inferred liquidity',()=>{
+ const a=readVerifiedEvidence(source('result.json.gz'),r,source('journal.jsonl.gz'),j);
+ assert.equal(sha(gunzipSync(readFileSync(source('result.json.gz')))),'8365a41e814be989fdb2df1b31c3840f1b5aa4800f9bba32fbed4d3f45a4513a');
+ assert.equal(sha(gunzipSync(readFileSync(source('journal.jsonl.gz')))),'a94f0d03e34d611b2014f2abc48432e1a560abac219047362882c1a610d46c17');
+ assert.equal(a.status,'observed_reserve_configuration_only');assert.equal(a.sourceType,'historical_exact_hash_reserve_configuration_observation');assert.equal(a.requests,74);assert.equal(a.failure,null);assert.equal(a.canonicalRecheckMatched,true);
+ assert.equal(Date.parse(a.journal.at(-1).finishedAt)-Date.parse(a.journal[0].startedAt),57100);assert.equal(Math.min(...a.journal.slice(1).map((x,i)=>Date.parse(x.startedAt)-Date.parse(a.journal[i].finishedAt))),530);
+ assert.equal(a.rows.length,8);const o=a.rows.slice(0,4);assert.ok(o.every(x=>x.status==='reserve_configuration_getters_observed_requires_source_review'&&x.reasonCodes.length===0&&x.accounting.every(y=>y.classification==='observed_equal'&&y.usableLiquidityInferred===null)&&x.amplificationAssessment===null));
+ assert.deepEqual(o.map(x=>x.values['get_balances()']),[['1015296','985245'],['0','0'],['103032','97007'],['99965','108045']]);
+ assert.deepEqual(o.map(x=>x.values.factoryAdminBalances),[['0','1'],['0','0'],['0','0'],['0','0']]);
+ assert.deepEqual(o.map(x=>x.values['A_precise()']),['10000','10000','20000','20000']);
+ assert.ok(o.every(x=>x.values['fee()']==='4000000'&&x.values['admin_fee()']==='5000000000'&&x.values['offpeg_fee_multiplier()']==='20000000000'&&x.values['stored_rates()'].every(v=>v===(10n**30n).toString())));
+ assert.deepEqual(o.map(x=>x.zeroPoolBalanceObserved),[false,true,false,false]);
+ assert.ok(a.rows.slice(4).every(x=>x.status==='withheld_nonstandard_asset_type'&&Object.keys(x.values).length===0));
+ assert.ok(a.rows.every(x=>!x.reservesVerified&&!x.sourceBytecodeEquivalent&&!x.candidateEligible&&!x.executable));assert.ok(!a.quoteAttempted&&!a.currentVerified&&!a.executable);
+});
