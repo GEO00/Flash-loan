@@ -2351,3 +2351,8 @@ selection baseline than repeatedly sampling small marginal spreads.
 
 ### Published-case calibration (2026-12-31)
 See [actual receipt calibration](docs/PUBLISHED_BASE_CASES_ACTUAL.md): 45/45 actual historical reads, 11 published receipts, 18 focused tests; a matched example contains positive raw WETH transfer difference, not verified net profit. Ordinary quote admission remains blocked by historical identity/token behavior; live execution disabled.
+
+### Historical positive gross research (2026-12-31)
+See [published cases, fixed hookless V4 alternative and cost reference](docs/PUBLISHED_BASE_CASES_ACTUAL.md). Actual state43 + quote45 + oracle17 read cohorts, 36 nominal legs in 12 predeclared rows, 7 gross positive; best 680 micro-USDC below original receipt's 977 micro-USDC reference (not this route's cost), no actual all-in profit or executable candidate. Founder subsequently authorized independent isolated historical fork benchmark; no live execution.
+
+Combined staged-batch verification: 1,273 monitor tests passed, 4 optional skipped, 0 failed; 5 separate monitor checks, 69 local EVM tests, 16 legacy characterization checks, 9 Python checks passed (1,372 distinct passing checks). Source checker covered 518 monitor source/test files and 5 runtime dependency boundaries. The new founder-directed fork work is a separate next change set; these results do not verify that fork or production readiness.
