@@ -1143,3 +1143,21 @@ zero failures/skips. System-next action: incremental verified
 event delta and independent full-state reconciliation rather than
 weakening head checks. See `docs/QUOTE_LATENCY_DESIGN.md` for precise
 scope, measured stage timing and SHA-pinned evidence.
+
+### Additional delta and dashboard integration checkpoint
+
+A separate exact five-head, two-pool historical log cohort returned five
+empty arrays in 16 origin requests. Four pool checkpoint covered-field
+comparisons matched independent aggregate state. No actual nonempty
+transition, live freshness or profitability established. See
+`docs/QUOTE_LATENCY_DESIGN.md` for exact hashes, replay and limitations.
+
+The operations dashboard now displays the four separate V3 research lanes
+with explicit denominators and abstentions, not aggregated into market
+coverage or profit. Projection SHA09a3558ef8258f3f7444437a831321f7d5e80577ae910efd075dfe210c37ba71;
+as-of 01:51 UTC, includes the earlier frozen 408-test checkpoint, not
+the newer integrated result. Actual desktop browser render checked; no
+physical phone or mobile visual check claimed.
+
+Build and 495 tests passed (410 monitor, 69 local EVM, 16 legacy); zero
+failures or skips. All execution/admission controls remain closed.

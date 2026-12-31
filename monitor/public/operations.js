@@ -20,10 +20,24 @@ const utc=v=>{
  if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(v)||!Number.isFinite(Date.parse(v)))return false;
  return new Date(v).toISOString()===(v.includes('.')?v:v.slice(0,-1)+'.000Z');
 };
+const v3Keys=['localV3','sizeDirectionHoldout','aggregateState','liveLocal'];
+const positiveDuration=v=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=600000;
+const countFields=(obj,fields)=>fields.every(k=>number(obj[k])&&obj[k]<=1000000);
+function validateV3Research(p){
+ const l=p.localV3,h=p.sizeDirectionHoldout,a=p.aggregateState,v=p.liveLocal;
+ const lk=['parityLegs','parityMatched','stateReads','poolSnapshots','recordedPaths','medianUs','p95Us'];
+ if(!exactKeys(l,[...lk,'localOnly'])||!countFields(l,lk)||!positiveInteger(l.parityLegs)||l.parityMatched!==l.parityLegs||!positiveInteger(l.stateReads)||!positiveInteger(l.poolSnapshots)||l.poolSnapshots>l.stateReads||!positiveInteger(l.recordedPaths)||!positiveInteger(l.medianUs)||l.p95Us<l.medianUs||l.localOnly!==true)throw Error('Invalid local V3 parity evidence');
+ const hk=['actualPaths','priorControl','newPaths','localMatchedNew','abstainedNew','actualLegs','localExactLegs','localAbstainedLegs','mismatches','grossPositive'];
+ if(!exactKeys(h,[...hk,'sameBlockOnly'])||!countFields(h,hk)||!positiveInteger(h.actualPaths)||!positiveInteger(h.priorControl)||!positiveInteger(h.newPaths)||h.actualPaths!==h.priorControl+h.newPaths||h.newPaths!==h.localMatchedNew+h.abstainedNew||h.actualLegs!==2*h.actualPaths||h.actualLegs!==h.localExactLegs+h.localAbstainedLegs||h.mismatches!==0||h.grossPositive!==0||h.sameBlockOnly!==true)throw Error('Invalid size and direction holdout evidence');
+ const ak=['historicalBlocks','serialReads','aggregateReads','gettersMatched','gettersTotal'];
+ if(!exactKeys(a,[...ak,'perCallMs','sourceBytecodeEquivalence'])||!countFields(a,ak)||!positiveInteger(a.historicalBlocks)||!positiveInteger(a.serialReads)||a.serialReads!==l.stateReads||!positiveInteger(a.aggregateReads)||a.aggregateReads>=a.serialReads||!positiveInteger(a.gettersTotal)||a.gettersMatched!==a.gettersTotal||!Array.isArray(a.perCallMs)||a.perCallMs.length!==a.historicalBlocks||!a.perCallMs.every(positiveDuration)||a.sourceBytecodeEquivalence!==false)throw Error('Invalid aggregate state evidence');
+ const vk=['attempts','completed','dataReads','originRequests','quotedRows','supersededRows','sameHeadRows','positiveCandidates'];
+ if(!exactKeys(v,[...vk,'durationMs','localOnly','observedCurrentQuoter'])||!countFields(v,vk)||!positiveInteger(v.attempts)||!positiveInteger(v.completed)||v.completed>v.attempts||!positiveInteger(v.dataReads)||v.originRequests<v.dataReads||!positiveInteger(v.quotedRows)||v.supersededRows!==v.quotedRows||v.sameHeadRows!==0||v.positiveCandidates!==0||!Array.isArray(v.durationMs)||v.durationMs.length!==v.completed||!v.durationMs.every(x=>milliseconds(x)&&x>0)||v.localOnly!==true||v.observedCurrentQuoter!==false)throw Error('Invalid bounded local quote evidence');
+}
 // An independently pinned, completed read-only study, never an execution result.
 // The optional lane is validated separately so older archives remain usable.
 export function validateResearchProgress(p){
- if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
+ if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
  const t=p.testCounts;
  if(!exactKeys(t,['total','monitor','localEvm','legacy','sourceTree'])||!['total','monitor','localEvm','legacy'].every(k=>number(t[k]))||!positiveInteger(t.total)||t.monitor+t.localEvm+t.legacy!==t.total||typeof t.sourceTree!=='string'||!/^[0-9a-f]{40}$/.test(t.sourceTree))throw Error('Invalid research progress test checkpoint');
  const h=p.holdout;
@@ -38,6 +52,7 @@ export function validateResearchProgress(p){
   const q=p.eventQuote;
   if(!exactKeys(q,['attempts','completed','superseded','sameLatestObservedHead','durationMs','grossUsdcUnits','estimatedNetUsdcUnits','assumedGasReserveUsdcUnits','loanFeeBps','startedAt','finishedAt'])||!positiveInteger(q.attempts)||q.attempts>100||!positiveInteger(q.completed)||q.completed>q.attempts||q.superseded!==q.completed||q.sameLatestObservedHead!==0||!Array.isArray(q.durationMs)||q.durationMs.length!==q.completed||!q.durationMs.every(v=>milliseconds(v)&&v>0)||!integral(q.grossUsdcUnits)||BigInt(q.grossUsdcUnits)>0n||!integral(q.estimatedNetUsdcUnits)||!integral(q.assumedGasReserveUsdcUnits)||BigInt(q.assumedGasReserveUsdcUnits)<0n||!integral(q.loanFeeBps)||BigInt(q.loanFeeBps)<0n||BigInt(q.loanFeeBps)>10000n||BigInt(q.estimatedNetUsdcUnits)>BigInt(q.grossUsdcUnits)-BigInt(q.assumedGasReserveUsdcUnits)||!utc(q.startedAt)||!utc(q.finishedAt)||Date.parse(q.startedAt)>=Date.parse(q.finishedAt)||Date.parse(q.finishedAt)>Date.parse(p.asOfUtc))throw Error('Invalid bounded event-triggered quote evidence');
  }
+ if(v3Keys.some(k=>Object.hasOwn(p,k)))validateV3Research(p);
  return p;
 }
 export function validateOperationsReview(d){
@@ -126,8 +141,10 @@ export function renderResearchProgress(progress,root=document){
  const $=id=>root.getElementById(id),put=(id,v)=>{$(id).textContent=v;},section=$('research-progress');
  const make=(tag,text='')=>{const node=root.createElement(tag);node.textContent=text;return node;};
  const clearEventQuote=()=>{$('event-quote').hidden=true;for(const id of ['event-quote-superseded','event-quote-note','event-quote-same-head','event-quote-duration','event-quote-gross','event-quote-net','event-quote-costs','event-quote-window'])put(id,'');$('event-quote-net').className='';$('event-quote-gross').className='';};
+ const v3Ids=['v3-compute','v3-parity','v3-pools','v3-recorded','v3-holdout','v3-holdout-paths','v3-holdout-legs','v3-holdout-mismatch','v3-holdout-gross','v3-state-reads','v3-state-getters','v3-state-duration','v3-local-attempts','v3-local-requests','v3-local-rows','v3-local-duration','v3-local-positive'];
+ const clearV3=()=>{$('v3-research').hidden=true;for(const id of v3Ids)put(id,'');};
  if(progress===undefined){
-  clearEventQuote();
+  clearEventQuote();clearV3();
   section.hidden=true;$('holdout-samples').replaceChildren();
   for(const id of ['progress-as-of','holdout-coverage','holdout-note','holdout-gross','holdout-net-positive','holdout-zero-fee','holdout-best-net','holdout-cost-basis','head-cadence','head-p95','head-received','head-contiguous','head-gaps','head-note','head-window','event-note','event-old-quote','progress-tests','progress-test-detail','progress-notice'])put(id,'');
   $('holdout-best-net').className='';return;
@@ -162,6 +179,28 @@ export function renderResearchProgress(progress,root=document){
   put('event-quote-costs','Identical gross and net estimates in this completed sample. Recorded '+q.loanFeeBps+' bps loan fee · assumed '+money(q.assumedGasReserveUsdcUnits)+' gas reserve. No measured execution cost.');
   put('event-quote-window',applyDate(q.startedAt)+' – '+applyDate(q.finishedAt));
   $('event-quote').hidden=false;
+ }
+ clearV3();
+ if(p.localV3){
+  const l=p.localV3,h=p.sizeDirectionHoldout,a=p.aggregateState,v=p.liveLocal;
+  put('v3-compute',(l.medianUs/1000).toFixed(3)+' ms median · '+(l.p95Us/1000).toFixed(3)+' ms p95');
+  put('v3-parity',l.parityMatched+' / '+l.parityLegs+' exact legs');
+  put('v3-pools',l.stateReads+' reads · '+l.poolSnapshots+' pool snapshots');
+  put('v3-recorded',String(l.recordedPaths));
+  put('v3-holdout',h.actualPaths+' paths · '+h.priorControl+' prior control · '+h.newPaths+' new');
+  put('v3-holdout-paths',h.localMatchedNew+' matched · '+h.abstainedNew+' abstained');
+  put('v3-holdout-legs',h.localExactLegs+' exact · '+h.localAbstainedLegs+' abstained / '+h.actualLegs);
+  put('v3-holdout-mismatch',String(h.mismatches));
+  put('v3-holdout-gross',String(h.grossPositive));
+  put('v3-state-reads',a.serialReads+' serial → '+a.aggregateReads+' aggregate');
+  put('v3-state-getters',a.gettersMatched+' / '+a.gettersTotal+' across '+a.historicalBlocks+' blocks');
+  put('v3-state-duration',a.perCallMs.join(' / ')+' ms');
+  put('v3-local-attempts',v.completed+' / '+v.attempts);
+  put('v3-local-requests',v.dataReads+' data reads · '+v.originRequests+' origin requests');
+  put('v3-local-rows',v.supersededRows+' / '+v.quotedRows+' superseded · '+v.sameHeadRows+' same head');
+  put('v3-local-duration',v.durationMs.join(' / ')+' ms');
+  put('v3-local-positive',String(v.positiveCandidates));
+  $('v3-research').hidden=false;
  }
  put('progress-tests',String(t.total));put('progress-test-detail',t.monitor+' monitor · '+t.localEvm+' local EVM · '+t.legacy+' legacy. Tree '+t.sourceTree.slice(0,8)+'. Tests are not a security audit.');
  put('progress-notice',p.notice);section.hidden=false;

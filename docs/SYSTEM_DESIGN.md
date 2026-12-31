@@ -202,3 +202,14 @@ Current live admission remains closed. The next design stage is
 incremental canonical state delta and independent state reconciliation,
 not less rigorous freshness or a broader expensive scan. See
 `QUOTE_LATENCY_DESIGN.md` for all sample limitations and exact archives.
+
+### State synchronization research boundary
+
+The V3 delta projector consumes a verified-source envelope but outputs
+a prediction, not a current tradable state. A fixed five-block historical
+log cohort yielded five empty responses; replay matched covered fields at
+four independently acquired pool checkpoints. This validates only empty
+event reconciliation. Actual nonempty transition parity remains required;
+synthetic event tests do not satisfy that gate. Retain independent
+snapshot anchors and withhold on uncovered or unsupported transitions.
+Do not feed predicted amounts into the candidate gate.

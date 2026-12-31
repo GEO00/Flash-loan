@@ -114,6 +114,36 @@
                     </div>
                 </div>
             </div>
+            <section class="v3-research" id="v3-research" aria-labelledby="v3-title" hidden>
+                <div class="section-head"><div><div class="eyebrow">SEPARATE RESEARCH LANE</div><h3 id="v3-title">Local V3 arithmetic vs state acquisition</h3><p>Archived read-only experiments. Loaded-state computation is fast; obtaining and verifying current state remains the bottleneck.</p></div><span class="tag tag-soft">RESEARCH</span></div>
+                <div class="v3-grid">
+                    <div>
+                        <div class="eyebrow">LOCAL QUOTE COMPUTATION</div>
+                        <strong class="v3-highlight" id="v3-compute">—</strong>
+                        <p class="progress-copy">Two-leg calculations on already-loaded historical state; excludes RPC and execution.</p>
+                        <dl class="progress-results compact"><div><dt>Parity</dt><dd id="v3-parity">—</dd></div><div><dt>State evidence</dt><dd id="v3-pools">—</dd></div><div><dt>Recorded paths in source set</dt><dd id="v3-recorded">—</dd></div></dl>
+                    </div>
+                    <div>
+                        <div class="eyebrow">SAME-BLOCK SIZE / DIRECTION HOLDOUT</div>
+                        <strong class="v3-highlight" id="v3-holdout">—</strong>
+                        <dl class="progress-results compact"><div><dt>New paths</dt><dd id="v3-holdout-paths">—</dd></div><div><dt>Actual legs</dt><dd id="v3-holdout-legs">—</dd></div><div><dt>Mismatches among evaluated legs</dt><dd id="v3-holdout-mismatch">—</dd></div><div><dt>Gross positive paths</dt><dd id="v3-holdout-gross">—</dd></div></dl>
+                        <p class="progress-copy">Abstentions are not matches. No execution or return verified.</p>
+                    </div>
+                    <div>
+                        <div class="eyebrow">AGGREGATED HISTORICAL STATE</div>
+                        <strong class="v3-highlight" id="v3-state-reads">—</strong>
+                        <dl class="progress-results compact"><div><dt>Value parity</dt><dd id="v3-state-getters">—</dd></div><div><dt>Per-call duration</dt><dd id="v3-state-duration">—</dd></div></dl>
+                        <p class="progress-copy">Getter values matched; source-bytecode equivalence not established.</p>
+                    </div>
+                    <div>
+                        <div class="eyebrow">BOUNDED LOCAL QUOTES ON OBSERVED HEADS</div>
+                        <strong class="v3-highlight" id="v3-local-rows">—</strong>
+                        <dl class="progress-results compact"><div><dt>Completed / attempted</dt><dd id="v3-local-attempts">—</dd></div><div><dt>RPC observations</dt><dd id="v3-local-requests">—</dd></div><div><dt>Read + local quote duration</dt><dd id="v3-local-duration">—</dd></div><div><dt>Positive candidates</dt><dd id="v3-local-positive">—</dd></div></dl>
+                        <p class="progress-copy">No current on-chain quoter observation or same-head signal. No live trading.</p>
+                    </div>
+                </div>
+                <p class="progress-copy">These denominators are separate from the pinned-block paths, fixed historical holdout and earlier event-triggered exact quotes above. Do not add them together.</p>
+            </section>
             <p id="progress-notice" class="subnote progress-notice"></p>
         </section>
         <section class="panel" id="routes">

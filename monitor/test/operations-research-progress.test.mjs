@@ -9,7 +9,7 @@ const evidence=()=>Promise.all(RESEARCH_ARCHIVES.map(s=>readFile(new URL('../../
 test('separate holdout projection derives sample counts and exact all-cost economics from the three frozen archives',async()=>{
  const bytes=await evidence(),r=await readResearchProgress(),h=r.holdout;
  assert.deepEqual(r,projectResearchProgress(bytes));
- assert.equal(r.asOfUtc,'2026-12-31T00:47:00Z');
+ assert.equal(r.asOfUtc,'2026-12-31T01:51:00Z');
  assert.deepEqual(r.testCounts,{total:408,monitor:323,localEvm:69,legacy:16,sourceTree:'2568a15aa1610ee358624bed538d8547a3ef2b97'});
  assert.equal(r.testCounts.total,r.testCounts.monitor+r.testCounts.localEvm+r.testCounts.legacy);
  const samples=bytes.slice(1,4).map((b,i)=>JSON.parse(i?gunzipSync(b):b));
@@ -59,4 +59,21 @@ test('each pinned archive is mandatory; tampered, reordered, or omitted bytes fa
  }
  assert.throws(()=>projectResearchProgress(bytes.slice(1)),/Research progress evidence invalid or unavailable/);
  assert.throws(()=>projectResearchProgress([...bytes].reverse()),/Research progress evidence invalid or unavailable/);
+});
+test('V3 checkpoint projects the actual four distinct lanes and never inflates older denominators',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.localV3,{parityLegs:6,parityMatched:6,stateReads:103,poolSnapshots:6,recordedPaths:90,medianUs:234,p95Us:655,localOnly:true});
+ assert.deepEqual(r.sizeDirectionHoldout,{actualPaths:8,priorControl:1,newPaths:7,localMatchedNew:5,abstainedNew:2,actualLegs:16,localExactLegs:13,localAbstainedLegs:3,mismatches:0,grossPositive:0,sameBlockOnly:true});
+ assert.deepEqual(r.aggregateState,{historicalBlocks:3,serialReads:103,aggregateReads:13,gettersMatched:84,gettersTotal:84,perCallMs:[227.1,165.3,228],sourceBytecodeEquivalence:false});
+ assert.deepEqual(r.liveLocal,{attempts:3,completed:3,dataReads:9,originRequests:12,quotedRows:6,supersededRows:6,sameHeadRows:0,durationMs:[296,414,297],localOnly:true,observedCurrentQuoter:false,positiveCandidates:0});
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.equal(r.eventQuote.attempts,3);
+ assert.equal(r.testCounts.total,408);
+ assert.match(r.notice,/earlier verified 408-test checkpoint/);
+ assert.match(r.notice,/not additive market counts/);
+ assert.match(r.notice,/one earlier control at the same block/);
+ assert.match(r.notice,/no current-quoter comparison/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
 });

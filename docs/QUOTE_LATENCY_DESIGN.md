@@ -262,3 +262,32 @@ Nine actual data receipts replay through the fixed state decoder and
 local graph, preserving each exact decision; tamper cases rejected.
 The fixed live acquisition CLI refuses re-acquisition once the archive
 is retained. `npm run --silent v3:live-review` is offline.
+
+### Exact historical reconciliation of the first live-state cohort
+
+Predeclared exact block-hash log queries for five intervening canonical
+heads 77,457,371–375 scoped to the same two pool addresses. All five
+provider receipts contained empty arrays; 16/16 requests (chain check
+and three per block), 11.963 s conservatively paced, no retries. Header
+identity agreed before and after each read. Absence of returned logs
+does not prove complete logs or unchanged state.
+
+The pure amount-state delta projector supports the distinct V3 Swap
+layouts and bounded Mint/Burn effects, rejects uncovered or inconsistent
+state and unknown event types, and remains a prediction until
+independent same-hash reconciliation. Across five contiguous steps,
+the two available independently acquired checkpoints (77,457,372 and
+77,457,375) matched covered fields for both pools (4/4). At each
+checkpoint reset the anchor to actual state; intervening steps are
+unverified predictions. No nonempty event was observed; the changing
+state transition tests are synthetic, not actual market validation.
+Exact offline replay: `npm run --silent v3:delta-review`.
+
+Declaration SHA650ab2cc92a4bb9f2330ae1244464a89742979f3500b407e650a3ee441f249f1;
+result SHA8150854b3a0e1a3097a1df031d974d87adf6b71b7441350a1a81661f13404aaf;
+journal SHA11a72e9dd34ffdb7a05fe098032ffcb9e67072448cffe8fbcbcc52f3445e844d;
+reconciliation SHAb8325eed13580831cd72b8b38e5630a9f943b54545281d973f5f069b58452f9e.
+Next: predeclare a bounded actual nonempty event cohort with independent
+before/after pinned state, preserving reorg, source and freshness gates.
+Neither a faster predicted quote nor this empty-event cohort admits a
+candidate.

@@ -19,7 +19,8 @@
     "triangle": "node triangle-market.mjs",
     "routes:evidence": "node route-evidence-review.mjs",
     "v3:parity": "node v3-local-parity.mjs",
-    "v3:live-review": "node v3-live-state-trial-replay.mjs"
+    "v3:live-review": "node v3-live-state-trial-replay.mjs",
+    "v3:delta-review": "node v3-state-delta-replay.mjs"
   },
   "dependencies": {
     "ethers": "6.18.0",

@@ -213,3 +213,61 @@ test('optional event-trigger evidence rejects current trading claims and reports
  assert.equal($('event-quote').hidden,true);
  for(const id of ['event-quote-net','event-quote-superseded','event-quote-duration'])assert.equal($(id).textContent,'');
 });
+
+const v3ResearchFixture=()=>({
+ localV3:{parityLegs:6,parityMatched:6,stateReads:103,poolSnapshots:6,recordedPaths:90,medianUs:234,p95Us:655,localOnly:true},
+ sizeDirectionHoldout:{actualPaths:8,priorControl:1,newPaths:7,localMatchedNew:5,abstainedNew:2,actualLegs:16,localExactLegs:13,localAbstainedLegs:3,mismatches:0,grossPositive:0,sameBlockOnly:true},
+ aggregateState:{historicalBlocks:3,serialReads:103,aggregateReads:13,gettersMatched:84,gettersTotal:84,perCallMs:[227.1,165.3,228],sourceBytecodeEquivalence:false},
+ liveLocal:{attempts:3,completed:3,dataReads:9,originRequests:12,quotedRows:6,supersededRows:6,sameHeadRows:0,durationMs:[296,414,297],localOnly:true,observedCurrentQuoter:false,positiveCandidates:0}
+});
+test('V3 research is optional as one complete lane and malformed observations fail closed',async()=>{
+ const old=await progressFixture(),p={...old,...v3ResearchFixture()};
+ assert.equal(validateResearchProgress(old),old);
+ assert.equal(validateResearchProgress(p),p);
+ const d=await readOperationsReview();assert.equal(validateOperationsReview({...d,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(buildRows({...d,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.holdout.quotedRows,144);
+ for(const key of Object.keys(v3ResearchFixture())){
+  const partial=structuredClone(p);delete partial[key];assert.throws(()=>validateResearchProgress(partial));
+ }
+ const mutations=[
+  x=>x.localV3=null,x=>x.localV3.parityMatched--,x=>x.localV3.localOnly=false,x=>x.localV3.medianUs=0,x=>x.localV3.p95Us=200,
+  x=>x.sizeDirectionHoldout.newPaths++,x=>x.sizeDirectionHoldout.abstainedNew--,x=>x.sizeDirectionHoldout.localAbstainedLegs--,x=>x.sizeDirectionHoldout.mismatches=1,x=>x.sizeDirectionHoldout.grossPositive=1,x=>x.sizeDirectionHoldout.sameBlockOnly=false,
+  x=>x.aggregateState.serialReads=102,x=>x.aggregateState.aggregateReads=104,x=>x.aggregateState.gettersMatched--,x=>x.aggregateState.perCallMs.pop(),x=>x.aggregateState.perCallMs[0]='227.1',x=>x.aggregateState.perCallMs[0]=Infinity,x=>x.aggregateState.sourceBytecodeEquivalence=true,
+  x=>x.liveLocal.completed=4,x=>x.liveLocal.dataReads=13,x=>x.liveLocal.sameHeadRows=1,x=>x.liveLocal.supersededRows--,x=>x.liveLocal.durationMs.pop(),x=>x.liveLocal.durationMs[0]=-1,x=>x.liveLocal.observedCurrentQuoter=true,x=>x.liveLocal.positiveCandidates=1,x=>x.liveLocal.localOnly=false,x=>x.liveLocal.realizedProfit='1'
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x);assert.throws(()=>validateResearchProgress(x));}
+});
+test('V3 lane shows compute separately from acquisition and abstention, clears on older archive or unavailable state',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const old=await progressFixture(),p={...old,...v3ResearchFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('v3-research').hidden,false);
+ assert.equal($('holdout-coverage').textContent,'144 / 144');
+ assert.equal($('v3-compute').textContent,'0.234 ms median · 0.655 ms p95');
+ assert.equal($('v3-parity').textContent,'6 / 6 exact legs');
+ assert.equal($('v3-pools').textContent,'103 reads · 6 pool snapshots');
+ assert.equal($('v3-recorded').textContent,'90');
+ assert.equal($('v3-holdout').textContent,'8 paths · 1 prior control · 7 new');
+ assert.equal($('v3-holdout-paths').textContent,'5 matched · 2 abstained');
+ assert.equal($('v3-holdout-legs').textContent,'13 exact · 3 abstained / 16');
+ assert.equal($('v3-holdout-mismatch').textContent,'0');
+ assert.equal($('v3-holdout-gross').textContent,'0');
+ assert.equal($('v3-state-reads').textContent,'103 serial → 13 aggregate');
+ assert.equal($('v3-state-getters').textContent,'84 / 84 across 3 blocks');
+ assert.equal($('v3-state-duration').textContent,'227.1 / 165.3 / 228 ms');
+ assert.equal($('v3-local-attempts').textContent,'3 / 3');
+ assert.equal($('v3-local-requests').textContent,'9 data reads · 12 origin requests');
+ assert.equal($('v3-local-rows').textContent,'6 / 6 superseded · 0 same head');
+ assert.equal($('v3-local-duration').textContent,'296 / 414 / 297 ms');
+ assert.equal($('v3-local-positive').textContent,'0');
+ assert.match(html,/already-loaded historical state; excludes RPC and execution/);
+ assert.match(html,/No current on-chain quoter observation or same-head signal/);
+ assert.match(html,/Do not add them together/);
+ renderResearchProgress(old,root);assert.equal($('v3-research').hidden,true);
+ for(const [id,node] of ids)if(id.startsWith('v3-')&&id!=='v3-research'&&id!=='v3-title')assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);
+ assert.equal($('v3-research').hidden,true);assert.equal($('research-progress').hidden,true);assert.equal($('v3-local-rows').textContent,'');
+});

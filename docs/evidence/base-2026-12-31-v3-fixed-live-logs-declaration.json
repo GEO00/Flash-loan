@@ -1,0 +1,63 @@
+{
+  "purpose": "Exact-hash filtered historical pool log observation at fixed five intervening heads; raw provider observations only, no state inference",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "sourceGzipSHA256": "fb19b30f36f2998c425dbf38b54e5ff992603fde7d2872f636fee9c25e8dcf97",
+  "sourceRawSHA256": "9584db3ab2da19a609576d12efc469e84d9e8c4bae3618c2372ae1d6292077ea",
+  "anchor": {
+    "number": "77457370",
+    "hash": "0x7fc9274e98628d46eaa56966de6d0088a416c2b16337501e1c41ca44669e24b6",
+    "parentHash": "0x73045eaae924a3394cfaebb26d078d448f13ca7c65e49854cf52a55feeb47c63",
+    "timestampSeconds": 1798681849
+  },
+  "blocks": [
+    {
+      "number": "77457371",
+      "hash": "0x83b488236055edfcbe3a9ae97c6349bcb78d5a10265f81a41e94e054fbf9b66c",
+      "parentHash": "0x7fc9274e98628d46eaa56966de6d0088a416c2b16337501e1c41ca44669e24b6",
+      "timestampSeconds": 1798681849
+    },
+    {
+      "number": "77457372",
+      "hash": "0xa57392430c12928144a25959f1203396e29298f8fd91eb0407b4ea2b1525b760",
+      "parentHash": "0x83b488236055edfcbe3a9ae97c6349bcb78d5a10265f81a41e94e054fbf9b66c",
+      "timestampSeconds": 1798681850
+    },
+    {
+      "number": "77457373",
+      "hash": "0x99391b435d3be9ac450bb09ebb9a5444de1235beee1730e8d1ba6b2e1d7a0e49",
+      "parentHash": "0xa57392430c12928144a25959f1203396e29298f8fd91eb0407b4ea2b1525b760",
+      "timestampSeconds": 1798681850
+    },
+    {
+      "number": "77457374",
+      "hash": "0x551bbb044f5bf5efcabc5d6aa699c465e7656d3b5d2877e5ff41b421b0743bc1",
+      "parentHash": "0x99391b435d3be9ac450bb09ebb9a5444de1235beee1730e8d1ba6b2e1d7a0e49",
+      "timestampSeconds": 1798681850
+    },
+    {
+      "number": "77457375",
+      "hash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+      "parentHash": "0x551bbb044f5bf5efcabc5d6aa699c465e7656d3b5d2877e5ff41b421b0743bc1",
+      "timestampSeconds": 1798681850
+    }
+  ],
+  "followingArchivedHead": {
+    "number": "77457376",
+    "hash": "0x45cb076a4b87d6942808d7ce30027184875095366ac14863cc2b811bbbb4548d",
+    "parentHash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+    "timestampSeconds": 1798681850
+  },
+  "addresses": [
+    "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+    "0x06959273e9a65433de71f5a452d529544e07ddd0"
+  ],
+  "requestPlan": "Chain identity once; per fixed block exact number header match before, eth_getLogs filtered ONLY by exact blockHash and both known pool addresses (no topics/range), exact number header match after. No retries, fallback, replacement or unfiltered read. Serial >=500ms post completion. 16 max origin reads. Preserve raw results and validate ordering/scope only.",
+  "maxRequests": 16,
+  "paceMs": 500,
+  "maxLogsPerBlock": 256,
+  "maxLogDataBytes": 4096,
+  "maxResponseBytes": 600000,
+  "timeoutMs": 12000,
+  "limitations": "Empty result is an observed provider response, not an independent proof of complete logs or unchanged state. No event interpretation or quote validity inference. No wallet, deployment, transactions or funds."
+}

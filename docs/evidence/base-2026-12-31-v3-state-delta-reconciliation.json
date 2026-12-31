@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "status": "covered_historical_fields_reconciled",
+  "sourceLiveArchiveSHA256": "9584db3ab2da19a609576d12efc469e84d9e8c4bae3618c2372ae1d6292077ea",
+  "sourceLogDeclarationSHA256": "650ab2cc92a4bb9f2330ae1244464a89742979f3500b407e650a3ee441f249f1",
+  "anchorBlock": "77457370",
+  "finalBlock": "77457375",
+  "projectedBlocks": 5,
+  "observedLogCount": 0,
+  "matchedPools": 4,
+  "comparedPools": 4,
+  "steps": [
+    {
+      "head": {
+        "number": "77457371",
+        "hash": "0x83b488236055edfcbe3a9ae97c6349bcb78d5a10265f81a41e94e054fbf9b66c",
+        "parentHash": "0x7fc9274e98628d46eaa56966de6d0088a416c2b16337501e1c41ca44669e24b6",
+        "timestampSeconds": 1798681849
+      },
+      "observedLogCount": 0,
+      "receiptSHA256": "e7a618712f4f35fad3d4ef54308ed2748840c1e8d58e7b75c466cca99034ca2d",
+      "status": "predicted_requires_independent_snapshot_verification",
+      "reasonCodes": [
+        "provider_log_completeness_not_proven",
+        "requires_independent_snapshot_verification"
+      ],
+      "comparison": null,
+      "resetToIndependentlyObservedSnapshot": false,
+      "executable": false,
+      "currentVerified": false
+    },
+    {
+      "head": {
+        "number": "77457372",
+        "hash": "0xa57392430c12928144a25959f1203396e29298f8fd91eb0407b4ea2b1525b760",
+        "parentHash": "0x83b488236055edfcbe3a9ae97c6349bcb78d5a10265f81a41e94e054fbf9b66c",
+        "timestampSeconds": 1798681850
+      },
+      "observedLogCount": 0,
+      "receiptSHA256": "aa06d7278d002ff41bfa54c2d97ac44a80aa162d4122d354c9f018a0f8d2b49b",
+      "status": "predicted_requires_independent_snapshot_verification",
+      "reasonCodes": [
+        "provider_log_completeness_not_proven",
+        "requires_independent_snapshot_verification"
+      ],
+      "comparison": {
+        "status": "covered_amount_state_matches",
+        "rows": [
+          {
+            "poolAddress": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+            "matched": true,
+            "differingFields": []
+          },
+          {
+            "poolAddress": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+            "matched": true,
+            "differingFields": []
+          }
+        ],
+        "independentAcquisitionAttested": false,
+        "currentVerified": false,
+        "executable": false
+      },
+      "resetToIndependentlyObservedSnapshot": true,
+      "executable": false,
+      "currentVerified": false
+    },
+    {
+      "head": {
+        "number": "77457373",
+        "hash": "0x99391b435d3be9ac450bb09ebb9a5444de1235beee1730e8d1ba6b2e1d7a0e49",
+        "parentHash": "0xa57392430c12928144a25959f1203396e29298f8fd91eb0407b4ea2b1525b760",
+        "timestampSeconds": 1798681850
+      },
+      "observedLogCount": 0,
+      "receiptSHA256": "258c8532f80cc8e4864a157073edd1ffb185319ed237d14577f44266313fc9ab",
+      "status": "predicted_requires_independent_snapshot_verification",
+      "reasonCodes": [
+        "provider_log_completeness_not_proven",
+        "requires_independent_snapshot_verification"
+      ],
+      "comparison": null,
+      "resetToIndependentlyObservedSnapshot": false,
+      "executable": false,
+      "currentVerified": false
+    },
+    {
+      "head": {
+        "number": "77457374",
+        "hash": "0x551bbb044f5bf5efcabc5d6aa699c465e7656d3b5d2877e5ff41b421b0743bc1",
+        "parentHash": "0x99391b435d3be9ac450bb09ebb9a5444de1235beee1730e8d1ba6b2e1d7a0e49",
+        "timestampSeconds": 1798681850
+      },
+      "observedLogCount": 0,
+      "receiptSHA256": "b3d73ac959d54662cf30c2d0a9e3b68e5bc04799d6414d17525620c87b7c7f38",
+      "status": "predicted_requires_independent_snapshot_verification",
+      "reasonCodes": [
+        "provider_log_completeness_not_proven",
+        "requires_independent_snapshot_verification"
+      ],
+      "comparison": null,
+      "resetToIndependentlyObservedSnapshot": false,
+      "executable": false,
+      "currentVerified": false
+    },
+    {
+      "head": {
+        "number": "77457375",
+        "hash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+        "parentHash": "0x551bbb044f5bf5efcabc5d6aa699c465e7656d3b5d2877e5ff41b421b0743bc1",
+        "timestampSeconds": 1798681850
+      },
+      "observedLogCount": 0,
+      "receiptSHA256": "00cc1db99cc77827ce525d8251f28e24b6e1aa16fb92d1e700bf57079d57d401",
+      "status": "predicted_requires_independent_snapshot_verification",
+      "reasonCodes": [
+        "provider_log_completeness_not_proven",
+        "requires_independent_snapshot_verification"
+      ],
+      "comparison": {
+        "status": "covered_amount_state_matches",
+        "rows": [
+          {
+            "poolAddress": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+            "matched": true,
+            "differingFields": []
+          },
+          {
+            "poolAddress": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+            "matched": true,
+            "differingFields": []
+          }
+        ],
+        "independentAcquisitionAttested": false,
+        "currentVerified": false,
+        "executable": false
+      },
+      "resetToIndependentlyObservedSnapshot": true,
+      "executable": false,
+      "currentVerified": false
+    }
+  ],
+  "actualNonemptyEventTransitionsVerified": false,
+  "providerCompletenessProven": false,
+  "currentVerified": false,
+  "executable": false,
+  "notice": "Fixed exact-scoped provider log observations, all empty, reconciled covered amount-state fields against independently acquired historical block snapshots. No nonempty event transition was observed, no current state or complete-log proof, no profitability or executable decision."
+}
