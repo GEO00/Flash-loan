@@ -138,3 +138,35 @@ zero entries at this check. A separate fresh root install resolved ethers'
 ws to 8.23.4 and preserved all unrelated lock entries. Root/legacy audit still
 reports 78 vulnerability entries: 13 low, 16 moderate, 41 high, 8 critical.
 This is not a security certification; legacy production release stays blocked.
+
+### Versioned archive-to-gate boundary (first P1 integration)
+
+`monitor/route-evidence.mjs` is the internal v1 envelope for two- and
+three-leg route evidence: source archive digest and indexes, original mode,
+verified block and final observed head, ordered raw integer legs, exact
+descriptor/factory identity, deterministic registry scope digest, observed
+loan fee/reference, explicit gas reserve, loan availability (unknown when
+missing), and existing gate assessment. No local replay authorization is
+granted by the envelope. SHA-bound archive adapters independently validate
+the source and replay available raw receipts; the common helper cannot
+authenticate a caller-provided archive or pool registry by itself, and
+is not a public arbitrary-input endpoint. Stale live remains live-mode
+withheld; raw observed amounts can still be archived without showing a
+current estimated net. Source-local counts and original assessment mismatch
+flags are retained.
+
+The new local read-only `GET /api/route-evidence-review` and
+`npm run --silent routes:evidence` expose fixed projections only, no
+caller path, route, endpoint, signer, transaction or write. All three
+fixed holdout archives (144 rows) and four triangle archive lanes
+(59,22,21,32 raw quoted rows, including overlap) normalize through the
+existing gates without a positive assessment. The 22 archived/current
+assessment mismatches remain explicit. Three actual event attempts replay
+all 24 raw receipts through the same envelope, each live-mode withheld
+by newer observed head with no current estimated net. This is a verified
+offline interoperation layer, not a live dynamic event scanner or local
+replay admission. Next connect the real state acquisition/generation
+boundary and bounded dynamic search using the same evidence projection.
+See [quote latency design](QUOTE_LATENCY_DESIGN.md) for the measured
+bottleneck and reason to prefer exact local state research over an
+undocumented provider state override.

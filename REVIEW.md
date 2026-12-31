@@ -1060,3 +1060,25 @@ monitor tests also passed (not double-counted). Standalone registry audit
 reported zero entries; root registry audit still reports 78 entries
 including eight critical. No production security, profit, trade or public
 deployment claim.
+
+## Normalized route evidence v1 (2026-12-31 01:15–01:21 UTC)
+
+Seven SHA-pinned historical archives and the exact event quote archive
+now project through one read-only route evidence envelope. Keep all
+archive-local denominators and 22 known historical assessment mismatch
+flags; the original sources remain untouched. Three fixed size holdout
+archives replay 348 raw receipts, 144/144 quotes all negative. The
+separate triangle lanes contain 59, 22, 21 and 32 raw quoted rows,
+including repeated paths. Three event attempts replay 24 raw receipts
+and preserve original live mode, all withheld by `live_head_advanced`;
+raw gross -1,126 micro-USDC each, no current estimated net; lender
+availability and actual gas unknown. Both existing gates remain decision
+authorities; all envelopes have explicit blocked local replay admission.
+`npm run --silent routes:evidence` produces the fixed projection and
+`GET /api/route-evidence-review` exposes the same summary, no arbitrary
+paths, provider dispatch, execution or mutations. Failures return
+unavailable, not zero. Offline local API and exact source replay passed.
+Live event-to-dynamic-search integration remains incomplete. See
+`docs/SYSTEM_DESIGN.md` and `docs/QUOTE_LATENCY_DESIGN.md` for decisions.
+Build and 443 checks passed: 358 monitor, 69 local EVM, 16 legacy, no
+failures/skips. No new market opportunity from this integration step.

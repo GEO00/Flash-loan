@@ -1,6 +1,6 @@
 # Flash Loan — Base arbitrage research
 
-A working **read-only** Base market monitor and isolated local flash-loan settlement experiment. The original multi-protocol bot, dashboards, contracts and deployment scripts are retained for review. They are **not** a production-ready trading system. See [the system design and integration gates](docs/SYSTEM_DESIGN.md) for the active architecture and next milestones.
+A working **read-only** Base market monitor and isolated local flash-loan settlement experiment. The original multi-protocol bot, dashboards, contracts and deployment scripts are retained for review. They are **not** a production-ready trading system. See [the system design and integration gates](docs/SYSTEM_DESIGN.md) for the active architecture and next milestones. Inspect the fixed normalized route evidence with `npm run --silent routes:evidence`, or local `GET /api/route-evidence-review`; this replays archived evidence only and never initiates RPC or trading.
 
 ## Start the working application
 

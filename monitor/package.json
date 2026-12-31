@@ -16,7 +16,8 @@
     "explore": "node explore.mjs",
     "matrix": "node market-matrix.mjs",
     "campaign": "node campaign.mjs",
-    "triangle": "node triangle-market.mjs"
+    "triangle": "node triangle-market.mjs",
+    "routes:evidence": "node route-evidence-review.mjs"
   },
   "dependencies": {
     "ethers": "6.18.0",

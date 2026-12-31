@@ -5,6 +5,9 @@ import { scan, createRpc, parseAmount, parseFee } from './scanner.mjs';
 import { readHistory } from './history.mjs';
 import { readTriangleReview } from './triangle-review.mjs';
 import { readOperationsReview } from './operations-review.mjs';
+// Load the fixed archive adapters only when their review is requested.
+// Missing evidence must not prevent the independent scanner/history service.
+const readRouteEvidenceReview=async()=> (await import('./route-evidence-review.mjs')).readRouteEvidenceReview();
 
 const assets = new Map([
   ['/', ['index.html','text/html; charset=utf-8']],
@@ -16,7 +19,7 @@ const assets = new Map([
   ['/styles.css', ['styles.css','text/css; charset=utf-8']],
 ]);
 const port = Number(process.env.PORT || '3000');
-export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL, historyFn=readHistory, triangleReviewFn=readTriangleReview,operationsReviewFn=readOperationsReview,rpcFactory=createRpc}={}) {
+export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL, historyFn=readHistory, triangleReviewFn=readTriangleReview,operationsReviewFn=readOperationsReview,routeEvidenceReviewFn=readRouteEvidenceReview,rpcFactory=createRpc}={}) {
   let running=false, scanRpc=null;
   const server=createServer(async(req,res)=>{
     const send=(status,body,type='application/json; charset=utf-8')=>{
@@ -37,6 +40,12 @@ export function makeServer({scanFn=scan, endpoint=process.env.BASE_RPC_URL, hist
         if(url.search)return send(400,JSON.stringify({error:'Unexpected parameter'}));
         try{return send(200,JSON.stringify(await operationsReviewFn()));}
         catch{return send(503,JSON.stringify({error:'Historical operations review unavailable'}));}
+      }
+      if(url.pathname==='/api/route-evidence-review'){
+        if(req.headers['sec-fetch-site'] && !['same-origin','none'].includes(req.headers['sec-fetch-site']))return send(403,JSON.stringify({error:'Cross-origin access refused'}));
+        if(url.search)return send(400,JSON.stringify({error:'Unexpected parameter'}));
+        try{return send(200,JSON.stringify(await routeEvidenceReviewFn()));}
+        catch{return send(503,JSON.stringify({error:'Fixed route evidence review unavailable'}));}
       }
       if(url.pathname==='/api/triangle-review'){
         if(req.headers['sec-fetch-site'] && !['same-origin','none'].includes(req.headers['sec-fetch-site']))return send(403,JSON.stringify({error:'Cross-origin access refused'}));
