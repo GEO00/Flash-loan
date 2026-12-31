@@ -50,3 +50,8 @@ Completed verification: the full rerun after the fixture fix passed 1,376 monito
 
 ### Fixed non-cherry-picked historical receipt sample (separate follow-up)
 [Actual census and controls](BASE_FIXED_RECEIPT_CENSUS_CONTROLS_ACTUAL.md): 31/31 exact reads, first ten original WSS heads (not selected on profits), all 10 receipt-content roots/blooms/gas/order recomputed, 389 receipts and 1303 logs. All eight directional scoped swap shapes are in separate successful transactions; zero meet the frozen multi-pool candidate rule. 369 nondeposit denominator (311 success/58 revert), 50 successful scoped-canonical-zero controls and 42 reverted controls selected deterministically. This strengthens a reproducible negative sample but does not establish earlier pool identities, transaction body commitments, full-market recall, or zero profitable market opportunities.
+
+### Later transaction-level and historical fee-reference evidence
+
+- [Conditional original V4 pool-event reconstruction](BASE_TRANSACTION_POOL_EVENT_RECONSTRUCTION.md): 2/2 original hookless legs match actual emitted event tuples and terminal pool observations using parent state; both conditional inverse starting-price intervals are singletons matching parent. Exact transaction prestate and hooked leg remain unverified.
+- [Published flash-loan example08 actual fee reference](BASE_PUBLISHED_FLASH_FEE_REFERENCE_ACTUAL.md): historical receipt emits a 63,932 micro-USDC residual; nine additional real archive reads value execution plus L1 fee subset at 895 micro-USDC, leaving a 63,037 micro-USDC arithmetic difference. Operator/private cost, balance settlement, payer identity, feed freshness and signed quote access remain unknown; this is not our trade or an all-in profit claim.

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "profile": "published_flash_historical_oracle_reference_v1",
+  "purpose": "Convert published example08 receipt gas subset using the same exact historical block-end oracle ratio and compare against emitted residual. Not transaction-prestate or realized profit.",
+  "source": {
+    "receiptArchive": {
+      "prefix": "base-2026-12-31-published-arb-cases-",
+      "manifest": "2256111b4605a7bc4f2de2345f8dae805439b80b62d8e8c67fb74c387d9065c5",
+      "rg": "92ec626112d4e0bf31ff47bfc0c9d3b07393a8a23b8a6add88c321c76a32ee0c",
+      "rr": "e180f3b080dce8fd8bf0260346472eea5431a0a6eb72752b6c8e5bef8ab6e5eb",
+      "jg": "70f41a696d5898720cc6daf7c3a2f1f91cab80d7296f5fee482c2a74126daa94",
+      "jr": "21610df22ce8dee4ec5d30d916ce399b54d2dc5e8ad561037d04dfc594daef14"
+    },
+    "aaveOfficialAddressReference": {
+      "url": "https://github.com/aave-dao/aave-address-book/blob/main/src/AaveV3Base.sol",
+      "gitBlobSha1": "e8aee351d4ae391676c57a079ee5b5918c0db110",
+      "basis": "Official address-list source observed; historical getters must return these exact addresses, no target substitution."
+    },
+    "observerSHA256": "1f06e9d6fd34bc2e347a3915ea95a4a6624aa56d7f709f31d9d345790104a949",
+    "runnerSHA256": "667d4a3f9097d4b2f4c04b617dbee52f613a959359e27fa747cf184d8952ee5f",
+    "calibrationSHA256": "dfa8eec105bcf2ffaf94e707f2223af6738d5ef467798a2866bc8cbe3bc35dfa",
+    "costsSHA256": "9be9cf0a9257e8f2bd78011cd96433e619331b21d3042ddf9b83c3563e61a90c",
+    "historicalHeaderSHA256": "dfdaaef47df99f05ff20db0195fbbedb8013b74c56f39ab6584179c506e1171a"
+  },
+  "chainId": 8453,
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T22:52:00.000Z",
+  "endUtc": "2026-12-31T23:20:00.000Z",
+  "limits": {
+    "maxOriginReads": 9,
+    "paceMs": 1200,
+    "minPaceMs": 1190,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 180000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 12582912,
+    "maxJournalBytes": 6291456
+  },
+  "heads": {
+    "event": {
+      "number": "39834132",
+      "numberHex": "0x25fd214",
+      "hash": "0x428dd4b135e59dd3b662c821d5aff22a6d05bf828deb03700300ac793a317f40",
+      "parentHash": "0x4462a583adbbee82c069b46ffa1a1f8baf4eef1de9cff0eee6280d2de3c41de5",
+      "timestamp": "0x694a010b"
+    }
+  },
+  "addresses": {
+    "pool": "0xa238dd80c259a72e81d7e4664a9801593f98d1c5",
+    "provider": "0xe20fcbdbffc4dd138ce8b2e6fbb6cb49777ad64d",
+    "oracle": "0x2cc0fc26ed4563a5ce5e8bdcfe1a2878676ae156",
+    "weth": "0x4200000000000000000000000000000000000006",
+    "usdc": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+  },
+  "receiptReference": {
+    "transactionHash": "0x05d5aeccc0ecc11013b62481ea92f47213c200e9ec6bad0c72598d306be40526",
+    "receiptBlockHash": "0x428dd4b135e59dd3b662c821d5aff22a6d05bf828deb03700300ac793a317f40",
+    "receiptExecutionGasProductWei": "297522561728",
+    "receiptL1FeeWei": "980699811",
+    "receiptOperatorFeeWei": null,
+    "receiptGasSubsetWei": "298503261539",
+    "emittedResidualUsdcUnits": "63932",
+    "fundingTransferUsdcUnits": "500000000",
+    "repaymentTransferUsdcUnits": "500000000",
+    "interpretation": "Published example08 observed receipt execution plus L1 fee subset and transfer-layout residual only. Clipper signed/expiring quote lane unavailable; operator fee, private submissions, token balances, ownership and profit unverified."
+  },
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "event_pre",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x25fd214",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "address_provider",
+      "headRole": "event",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xa238dd80c259a72e81d7e4664a9801593f98d1c5",
+          "data": "0x0542975c"
+        },
+        "0x428dd4b135e59dd3b662c821d5aff22a6d05bf828deb03700300ac793a317f40"
+      ]
+    },
+    {
+      "id": 4,
+      "role": "price_oracle",
+      "headRole": "event",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe20fcbdbffc4dd138ce8b2e6fbb6cb49777ad64d",
+          "data": "0xfca513a8"
+        },
+        "0x428dd4b135e59dd3b662c821d5aff22a6d05bf828deb03700300ac793a317f40"
+      ]
+    },
+    {
+      "id": 5,
+      "role": "base_currency",
+      "headRole": "event",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2cc0fc26ed4563a5ce5e8bdcfe1a2878676ae156",
+          "data": "0xe19f4700"
+        },
+        "0x428dd4b135e59dd3b662c821d5aff22a6d05bf828deb03700300ac793a317f40"
+      ]
+    },
+    {
+      "id": 6,
+      "role": "currency_unit",
+      "headRole": "event",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2cc0fc26ed4563a5ce5e8bdcfe1a2878676ae156",
+          "data": "0x8c89b64f"
+        },
+        "0x428dd4b135e59dd3b662c821d5aff22a6d05bf828deb03700300ac793a317f40"
+      ]
+    },
+    {
+      "id": 7,
+      "role": "weth_price",
+      "headRole": "event",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2cc0fc26ed4563a5ce5e8bdcfe1a2878676ae156",
+          "data": "0xb3596f070000000000000000000000004200000000000000000000000000000000000006"
+        },
+        "0x428dd4b135e59dd3b662c821d5aff22a6d05bf828deb03700300ac793a317f40"
+      ]
+    },
+    {
+      "id": 8,
+      "role": "usdc_price",
+      "headRole": "event",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x2cc0fc26ed4563a5ce5e8bdcfe1a2878676ae156",
+          "data": "0xb3596f07000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        },
+        "0x428dd4b135e59dd3b662c821d5aff22a6d05bf828deb03700300ac793a317f40"
+      ]
+    },
+    {
+      "id": 9,
+      "role": "event_post",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x25fd214",
+        false
+      ]
+    }
+  ],
+  "policy": "No target substitution; strict positive same-unit USD prices; all oracle projections withheld absent final header. Historical gas subset only, operator and private submission unknown; signed Clipper quote lane not reproduced.",
+  "oracleSourceRuntimeVerified": false,
+  "feedFreshnessVerified": false,
+  "wethTokenBehaviorVerified": false,
+  "operatorFeeKnown": false,
+  "actualRouteGasVerified": false,
+  "costPayerAssociationVerified": false,
+  "privateSubmissionCostKnown": false,
+  "transactionPrestateVerified": false,
+  "clipperSignedQuoteReproduced": false,
+  "actualAllInCostVerified": false,
+  "settlementVerified": false,
+  "profitDetermined": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}
