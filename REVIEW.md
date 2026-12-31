@@ -1213,3 +1213,33 @@ Integrated build and 528 automated checks passed (443 monitor,
 the observed strict acquisition exception rather than count it as
 a qualifying trial. Current profitability, real-time admission and
 independent security audit remain outstanding.
+
+### Actual dual-stream event and independent strict state milestone
+
+One bounded simultaneous WETH pool-log and Base head subscription:
+six contiguous heads, 12 returned pool logs, all six reconstructed
+header hashes, both subscriptions unsubscribed, five controls,
+3.979 s (including connection/teardown). First matching events were
+2–5 ms after header receipt; all matched events 2–8 ms; four arrived
+during teardown. Historical exact-hash verification (19 actual
+origin reads, min 520 ms recorded) agrees on all 12 log payloads in
+all six blocks, same provider and no independent completeness proof.
+The bounded sequence coordinator replays the genuine notifications,
+keeps stream silence distinct from a receipt, consumes separately
+observed receipts and resyncs after disconnect.
+
+First nonempty selected block 77,474,371, all three actual ordered
+Swap logs projected against independently acquired before/after
+state; both pools match covered fields, zero differing fields,
+104 state reads, strict pacing passed. The prior separate WETH
+499 ms pacing exception remains unqualified.
+Loaded-state projection + four local amounts matches four local
+amounts derived from independently observed post-state; CPU-only
+median 5.337ms, p95 15.471ms, all four gross-negative local estimates.
+No actual direct quoter on this benchmark, no live freshness,
+consensus proof or execution. The pure profile contract reconstructs
+311 actual state reads across five immutable historical profiles.
+
+Build and 549 automated checks passed (464 monitor, 69 local EVM,
+16 legacy; zero failures/skips). No live quote admission, borrower
+availability, profitability or security audit.

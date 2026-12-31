@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "source": "same_provider_stream_vs_exact_hash_historical_log_reads",
+  "sampledBlocks": 6,
+  "expectedLogCount": 12,
+  "retainedStreamLogCount": 12,
+  "matchingLogCount": 12,
+  "exactObservedAgreementBlocks": 6,
+  "outsideScopeStreamLogCount": 0,
+  "rows": [
+    {
+      "head": {
+        "number": "77474370",
+        "hash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+        "parentHash": "0x9d5505697f535092b31b2e7d4302eb8c7f67c8c8a524c7168f88ed0a469fb256",
+        "timestampSeconds": 1798685249
+      },
+      "expectedCount": 0,
+      "streamCount": 0,
+      "matched": [],
+      "missing": [],
+      "mismatched": [],
+      "extras": [],
+      "duplicates": [],
+      "removed": [],
+      "exactObservedAgreement": true
+    },
+    {
+      "head": {
+        "number": "77474371",
+        "hash": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723",
+        "parentHash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+        "timestampSeconds": 1798685249
+      },
+      "expectedCount": 3,
+      "streamCount": 3,
+      "matched": [
+        {
+          "key": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723|30",
+          "logMinusHeadReceiptMs": 2
+        },
+        {
+          "key": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723|47",
+          "logMinusHeadReceiptMs": 2
+        },
+        {
+          "key": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723|196",
+          "logMinusHeadReceiptMs": 3
+        }
+      ],
+      "missing": [],
+      "mismatched": [],
+      "extras": [],
+      "duplicates": [],
+      "removed": [],
+      "exactObservedAgreement": true
+    },
+    {
+      "head": {
+        "number": "77474372",
+        "hash": "0x8c8329867135fb0138fb55718af01daf9554b3cd10597d3f79a57b273c027fb7",
+        "parentHash": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723",
+        "timestampSeconds": 1798685250
+      },
+      "expectedCount": 0,
+      "streamCount": 0,
+      "matched": [],
+      "missing": [],
+      "mismatched": [],
+      "extras": [],
+      "duplicates": [],
+      "removed": [],
+      "exactObservedAgreement": true
+    },
+    {
+      "head": {
+        "number": "77474373",
+        "hash": "0x51bab3b2bf7a58973f56268f173b82864da1c7dff9f53522a359793dbb5a4788",
+        "parentHash": "0x8c8329867135fb0138fb55718af01daf9554b3cd10597d3f79a57b273c027fb7",
+        "timestampSeconds": 1798685250
+      },
+      "expectedCount": 3,
+      "streamCount": 3,
+      "matched": [
+        {
+          "key": "0x51bab3b2bf7a58973f56268f173b82864da1c7dff9f53522a359793dbb5a4788|31",
+          "logMinusHeadReceiptMs": 2
+        },
+        {
+          "key": "0x51bab3b2bf7a58973f56268f173b82864da1c7dff9f53522a359793dbb5a4788|67",
+          "logMinusHeadReceiptMs": 3
+        },
+        {
+          "key": "0x51bab3b2bf7a58973f56268f173b82864da1c7dff9f53522a359793dbb5a4788|88",
+          "logMinusHeadReceiptMs": 3
+        }
+      ],
+      "missing": [],
+      "mismatched": [],
+      "extras": [],
+      "duplicates": [],
+      "removed": [],
+      "exactObservedAgreement": true
+    },
+    {
+      "head": {
+        "number": "77474374",
+        "hash": "0xef5ea8c40e6ba12edf3682a1417f296c196c0efebcf19091f03caf8525b13d0c",
+        "parentHash": "0x51bab3b2bf7a58973f56268f173b82864da1c7dff9f53522a359793dbb5a4788",
+        "timestampSeconds": 1798685250
+      },
+      "expectedCount": 2,
+      "streamCount": 2,
+      "matched": [
+        {
+          "key": "0xef5ea8c40e6ba12edf3682a1417f296c196c0efebcf19091f03caf8525b13d0c|133",
+          "logMinusHeadReceiptMs": 5
+        },
+        {
+          "key": "0xef5ea8c40e6ba12edf3682a1417f296c196c0efebcf19091f03caf8525b13d0c|174",
+          "logMinusHeadReceiptMs": 6
+        }
+      ],
+      "missing": [],
+      "mismatched": [],
+      "extras": [],
+      "duplicates": [],
+      "removed": [],
+      "exactObservedAgreement": true
+    },
+    {
+      "head": {
+        "number": "77474375",
+        "hash": "0x2249e01fb6eba2fdf4a9f411b3be8cedcb4f0f440b46c52e7b61987d1f2e6649",
+        "parentHash": "0xef5ea8c40e6ba12edf3682a1417f296c196c0efebcf19091f03caf8525b13d0c",
+        "timestampSeconds": 1798685250
+      },
+      "expectedCount": 4,
+      "streamCount": 4,
+      "matched": [
+        {
+          "key": "0x2249e01fb6eba2fdf4a9f411b3be8cedcb4f0f440b46c52e7b61987d1f2e6649|20",
+          "logMinusHeadReceiptMs": 5
+        },
+        {
+          "key": "0x2249e01fb6eba2fdf4a9f411b3be8cedcb4f0f440b46c52e7b61987d1f2e6649|175",
+          "logMinusHeadReceiptMs": 5
+        },
+        {
+          "key": "0x2249e01fb6eba2fdf4a9f411b3be8cedcb4f0f440b46c52e7b61987d1f2e6649|206",
+          "logMinusHeadReceiptMs": 7
+        },
+        {
+          "key": "0x2249e01fb6eba2fdf4a9f411b3be8cedcb4f0f440b46c52e7b61987d1f2e6649|305",
+          "logMinusHeadReceiptMs": 8
+        }
+      ],
+      "missing": [],
+      "mismatched": [],
+      "extras": [],
+      "duplicates": [],
+      "removed": [],
+      "exactObservedAgreement": true
+    }
+  ],
+  "providerCompletenessProven": false,
+  "currentVerified": false,
+  "executable": false,
+  "notice": "Observation agreement is not consensus/finality, completeness, current pool state, or a measured end-to-end quote. Receipt time differences use one local clock."
+}

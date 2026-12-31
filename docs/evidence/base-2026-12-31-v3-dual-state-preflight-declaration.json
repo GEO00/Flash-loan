@@ -1,0 +1,44 @@
+{
+  "purpose": "Dual subscription independent exact historical preflight state getters at first nonempty scoped transition; no execution",
+  "sourceArchive": "base-2026-12-31-v3-dual-exact-logs-result.json.gz",
+  "sourceArchiveSha256": "c43acfc8b2c63f01338ba47098314438cd9f8581d7ab72f27cca95b60b5318c6",
+  "sourceArchiveGzipSHA256": "25dbf74fad463a79c151ec0580be5cecc17c84b79afd29f220c36c2cf1b0daa6",
+  "sourceExactDeclarationSHA256": "abb322ac3adb80107c9b12e28b9f8c835af49753d1de24448b651c7ca900f1f1",
+  "sourceStreamRawSHA256": "8b41b35a0565fa413fdb64c4eee6e9f3079a5939e8c3f42253812994fac4b778",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "blocks": [
+    {
+      "number": "77474370",
+      "hash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+      "parentHash": "0x9d5505697f535092b31b2e7d4302eb8c7f67c8c8a524c7168f88ed0a469fb256",
+      "timestampSeconds": 1798685249
+    }
+  ],
+  "token0": "0x4200000000000000000000000000000000000006",
+  "token1": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "aave": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+  "fee": 100,
+  "pools": [
+    {
+      "venue": "pancakeswap-v3",
+      "pool": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "lens": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+      "bitmapWords": []
+    },
+    {
+      "venue": "uniswap-v3",
+      "pool": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+      "bitmapWords": []
+    }
+  ],
+  "maxReads": 27,
+  "paceMs": 500,
+  "acquisitionSleepMs": 520,
+  "maxResponseBytes": 600000,
+  "timeoutMs": 12000,
+  "executable": false
+}

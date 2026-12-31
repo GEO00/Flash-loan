@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Observe simultaneous head and exact pool log delivery on one dedicated read-only Base WSS connection",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "addresses": [
+    "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+    "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+  ],
+  "bounds": {
+    "durationMs": 30000,
+    "acquisitionMs": 27000,
+    "headLimit": 100,
+    "logLimit": 256,
+    "selectedHeads": 6,
+    "maxRequests": 5,
+    "maxPayload": 65536,
+    "maxArchiveBytes": 8388608
+  },
+  "selection": "First six contiguous newHeads after both subscription acknowledgements; stop on first continuity break. Retain all valid notifications including during teardown; no retry or fallback.",
+  "requests": [
+    "eth_chainId",
+    "eth_subscribe:newHeads",
+    "eth_subscribe:logs exact addresses",
+    "eth_unsubscribe:newHeads",
+    "eth_unsubscribe:logs"
+  ],
+  "sourceSHA256": {
+    "trial": "2034ee44464ac4a4733722a144fd0ee7b2bc27b4f06d5f2aa23e42662fa5e5cc",
+    "headerBloom": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5",
+    "headNormalization": "8eb779abae7025753cbba429df8d89dbf91920afc8e119801652a38e96352ff0"
+  },
+  "executable": false
+}

@@ -444,3 +444,91 @@ comparison SHAdfdb0805be3d3d76413b4cec26843fc04b37a2b9887847ee403c6380f5a530f3.
 Bounded gzip checked raw and compressed bytes, no duplicate large archive.
 Offline `npm run --silent v3:weth-review` reconstructs direct quotes and
 independent state, including the explicit pace exception.
+
+### Actual dual subscription vs exact-hash log reads
+
+Predeclared one bounded dedicated Base connection to subscribe to
+both canonical newHeads and the two exact WETH/native USDC 100-pip
+pool addresses. No retry or fallback, six contiguous selected heads
+after both acknowledgments, retain notifications during teardown.
+Actual: observed six heads 77,474,370–375, 12 scoped logs, both
+subscriptions acknowledged and unsubscribed, five control requests,
+3,979 ms total including connection startup. All six header hashes
+reconstructed; two scoped negative bloom blocks. No duplicates,
+removed logs, gaps or conflicts observed. Logs arrived 2–8 ms after
+their corresponding header *receipt* (same machine monotonic clock),
+not chain-to-client latency; four final-block logs arrived during
+unsubscribe teardown. A header or silence is not a complete log set.
+
+Separately froze all six selected hashes before reading historical
+logs, 19/19 actual origin reads, 13.799 s conservative pacing, minimum
+520 ms recorded. Exact header/hash rechecks and full address filters.
+All 12 returned logs agreed with the corresponding retained stream
+log identity and payload (address, block hash/number, tx hash/index,
+log index, removed, topics and data); all six blocks agreed, 0
+missing/extras/duplicates/mismatches. No independent provider
+completeness or consensus proof, no state parity or live quote
+claim. The observed first and last matching log receipts by block:
+371 +2/+3 ms, 373 +2/+3 ms, 374 +5/+6 ms, 375 +5/+8 ms.
+Two blocks had no actual returned logs. This result is meaningful
+for quickly waking a local state processor; neither last arrival
+nor bloom can authorize live trading.
+
+Dual stream declaration SHA c57f3baf2cd3b5df9d6c1e4eb88df26a4cd456fadafa98f72bc7c75998e9fd53,
+result SHA 8b41b35a0565fa413fdb64c4eee6e9f3079a5939e8c3f42253812994fac4b778.
+Exact log declaration SHA abb322ac3adb80107c9b12e28b9f8c835af49753d1de24448b651c7ca900f1f1,
+result raw SHA c43acfc8b2c63f01338ba47098314438cd9f8581d7ab72f27cca95b60b5318c6,
+journal raw SHA d519f0fa373719086ea3e08f91a994b3c7b03bca2e40528708a2f184bd07c168,
+comparison SHA baa2596c8b6da7932a291107479975e5393046cbba60fe1849cf733c35da4e19.
+Exact log raw archives compressed, exact raw/gzip SHA and size checked.
+Use `npm run --silent v3:dual-review` offline.
+
+The bounded head/log coordinator also replayed the genuine original
+five following heads and all twelve notifications using the first
+independently rechecked head as anchor: 5 pending observation rows,
+stream-only receipt counts remain null, then exact receipt reads
+recorded for all five, state comparison still pending. Disconnect
+clears observations and requires resync. No candidate/current state.
+Existing fixed historical WETH 16-block logs replayed under synthetic
+pre-/post-head ordering plus actual selected snapshot comparison.
+Further tested late/conflicting/duplicate/removed notifications, gap,
+unsupported bloom and caps. Conditional bloom exclusion is not a
+provider receipt or a claim of unchanged state.
+
+### Strict first nonempty dual-stream state replay and loaded CPU
+
+For the first nonempty selected dual-stream block 77,474,371, use
+its independently rechecked predecessor 77,474,370. Three actual
+ordered Swap events (one Pancake; two Uniswap) move the ticks from
+−202254→−202252 and −202255→−202253→−202252, respectively.
+The independent state cohort had 27 preflight plus 77 before/after
+origin reads, exact fixed profiles and all canonical rechecks. Freeze
+each pool's bitmap words −792,−791,−790 from the observed predecessor
+before the new state reads. Both phases strict min recorded 520 ms,
+no violations. Raw decoded getters and reviewed profile replay
+agree. Project all three ordered logs, match both independent covered
+pool snapshots (2/2, zero fields differ); coveredFieldsVerified true
+for this bounded *historical* cohort. Do not treat this as a live
+or consensus proof, provider completeness, or source equivalence.
+Preflight raw result SHA85d31bcdf74824bfb9a8cb44fc4481950a7fa4eedf81740173deb97652ffb578,
+state raw SHAe634727e3a5b96318e08f93e508e972f55f5deb79c2e72167aa670e1c5d59c97,
+reconciliation raw SHAdb40eabd44ee1e81f0c8d036444ddb0ea005f40dda490ae4490b88548bf48a29.
+The earlier separate WETH cohort's 499 ms exception stays retained.
+
+A new predeclared loaded-state CPU experiment uses the three exact
+historic logs and known pre-state, then calculates both orders at each
+of $10/$1,000 across the existing two 100-pip pools. Four local route
+rows from projection exactly equal four local route rows from the
+independent observed post-state. All four local estimates gross
+negative. Ten warmups, 60 timed repetitions, deterministic outputs
+each run; durations in µs min 3294, median 5337, p95 15471,
+max 66437. Source declaration SHA9b409ba7b7067e3ebbc17dd019e767ee38c05b1ea34a2ed3ca6ca15e7c02c41a,
+result SHAa82fc31d37312587a3c8f506fe1ccf2dc72101f4461ddf1cd7b2614aadb534a6
+(case-insensitive display). Offline replay
+`npm run --silent v3:dual-projection-review`. This measures local
+wall time with data already loaded, excludes network acquisition,
+context readiness, and all costs. Do not add 2–8 ms notification
+offset to the timing and claim a current candidate: stream logs
+can arrive late and have no independent completion signal. Direct
+quoter comparison is separate; no automatic inference of true prices
+from local post-state estimates.

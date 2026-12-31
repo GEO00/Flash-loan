@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Compare all six predeclared WETH dual-subscription heads with exact-hash address-filtered historical reads, no replacement and no additional quote or state calls.",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "streamRawSHA256": "8b41b35a0565fa413fdb64c4eee6e9f3079a5939e8c3f42253812994fac4b778",
+  "streamDeclarationSHA256": "c57f3baf2cd3b5df9d6c1e4eb88df26a4cd456fadafa98f72bc7c75998e9fd53",
+  "addresses": [
+    "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+    "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+  ],
+  "selection": "first_six_contiguous_heads_after_both_acks_no_replacement",
+  "maxRequests": 19,
+  "paceMs": 520,
+  "minRecordedGapMs": 500,
+  "maxResponseBytes": 600000,
+  "timeoutMs": 12000,
+  "blocks": [
+    {
+      "number": "77474370",
+      "hash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+      "parentHash": "0x9d5505697f535092b31b2e7d4302eb8c7f67c8c8a524c7168f88ed0a469fb256",
+      "timestampSeconds": 1798685249
+    },
+    {
+      "number": "77474371",
+      "hash": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723",
+      "parentHash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+      "timestampSeconds": 1798685249
+    },
+    {
+      "number": "77474372",
+      "hash": "0x8c8329867135fb0138fb55718af01daf9554b3cd10597d3f79a57b273c027fb7",
+      "parentHash": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723",
+      "timestampSeconds": 1798685250
+    },
+    {
+      "number": "77474373",
+      "hash": "0x51bab3b2bf7a58973f56268f173b82864da1c7dff9f53522a359793dbb5a4788",
+      "parentHash": "0x8c8329867135fb0138fb55718af01daf9554b3cd10597d3f79a57b273c027fb7",
+      "timestampSeconds": 1798685250
+    },
+    {
+      "number": "77474374",
+      "hash": "0xef5ea8c40e6ba12edf3682a1417f296c196c0efebcf19091f03caf8525b13d0c",
+      "parentHash": "0x51bab3b2bf7a58973f56268f173b82864da1c7dff9f53522a359793dbb5a4788",
+      "timestampSeconds": 1798685250
+    },
+    {
+      "number": "77474375",
+      "hash": "0x2249e01fb6eba2fdf4a9f411b3be8cedcb4f0f440b46c52e7b61987d1f2e6649",
+      "parentHash": "0xef5ea8c40e6ba12edf3682a1417f296c196c0efebcf19091f03caf8525b13d0c",
+      "timestampSeconds": 1798685250
+    }
+  ],
+  "currentVerified": false,
+  "executable": false
+}

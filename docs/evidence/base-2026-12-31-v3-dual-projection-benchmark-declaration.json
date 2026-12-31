@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Measure loaded-state CPU work for actual first nonempty WETH dual-stream block and exact historical log receipt; compare projected local amounts to independently acquired post-state local amounts. Not live latency or direct quoter parity.",
+  "stateReconciliationRawSHA256": "db40eabd44ee1e81f0c8d036444ddb0ea005f40dda490ae4490b88548bf48a29",
+  "exactLogResultRawSHA256": "c43acfc8b2c63f01338ba47098314438cd9f8581d7ab72f27cca95b60b5318c6",
+  "selectedBlock": "77474371",
+  "principalUsdcUnits": ["10000000", "1000000000"],
+  "maxHops": 2,
+  "maximumPaths": 4,
+  "maximumQuoteCalls": 8,
+  "warmups": 10,
+  "timedIterations": 60,
+  "measurement": "performance.now() monotonic local wall duration; exact receipt and before/after state already loaded. Projection, then four bounded local route-size estimates; no RPC.",
+  "currentVerified": false,
+  "executable": false
+}

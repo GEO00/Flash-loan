@@ -254,3 +254,32 @@ head + address-log stream on a separately declared active scope,
 with hash reconstruction and raw notification timing, explicit
 unknown/gap states, independent pre/post state/quote reconciliation,
 and no candidate promotion from a mere projected state.
+
+### Scoped live notifications and deterministic profile validation
+
+A dedicated WETH two-pool dual subscription returned 12 scoped logs
+across six contiguous selected heads; independently querying the same
+historical block hashes reproduced all 12 payloads across all six blocks
+(same provider, not consensus proof). Log receipt offsets 2–8 ms after
+matching header receipt show the local trigger can be timely in this
+sample, not end-to-end fresh state or execution. Four logs during the
+unsubscribe interval were retained. The bounded coordinator buffers
+out-of-order hints, treats exact duplicates idempotently, withholds
+receipt completeness until a separate exact lookup, and clears on
+reorg/gap/removal/transport loss/capacity failure. Use independent
+same-hash snapshots before covered-field state comparison. No use
+of stream-only data as admission. See `V3_STATE_PROFILE_V2.md` for
+a pure reviewed profile/schedule contract reconstructing 207 actual
+historical reads without duplicating arithmetic or pretending a
+caller-supplied registry is trusted; propagates strict upstream
+pacing failure. No new live trading dependency.
+
+The first nonempty block's three ordered live-received historical
+events also matched independently rechecked before/after covered fields
+for both pools under a new strict 520 ms preflight/state pacing cohort.
+Local projection plus four loaded-state route estimates took 5.337 ms
+median, 15.471 ms p95 across 60 repetitions; this is a CPU-only
+replay of exact historical receipts and not a live freshness
+measurement. Separate actual quoter checks and current loan/cost
+and final-head gates remain required. A general production state
+feed is not demonstrated.
