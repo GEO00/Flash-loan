@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "local_source_derived_runtime_hypothesis_only",
+  "compilerOfficialList": "https://binaries.soliditylang.org/linux-amd64/list.json",
+  "compilerOfficialBinary": "https://binaries.soliditylang.org/linux-amd64/solc-linux-amd64-v0.8.24+commit.e11b9ed9",
+  "compilerSHA256": "fb03a29a517452b9f12bcf459ef37d0a543765bb3bbc911e70a87d6a37c30d5f",
+  "compilerKeccak256": "0x5a127e73ef8c90f2df60ff2fe9dd79709da9e90d2d075cf05784c9a3efee2528",
+  "sourceMetadataLnKeccak": "0xc2dc6aca7e6fe55b21745ba9e029d76dd7c57f98e51e2f3173e4f1349c461b84",
+  "settings": {
+    "evmVersion": "cancun",
+    "optimizerEnabled": true,
+    "optimizerRuns": 200,
+    "viaIR": false,
+    "metadataBytecodeHash": "ipfs",
+    "onlyModifiedSetting": "outputSelection"
+  },
+  "sourceHashesVerified": 33,
+  "identicalRepeatedCompilerOutput": true,
+  "localRetainedHypothesisSHA256": "9f5b513c8f616162c6012746ff8ea08dc836a058bc470627eea1e04e244da719",
+  "hypothesis": {
+    "compiler": "0.8.24+commit.e11b9ed9.Linux.g++",
+    "library": "lib/liquidity-base/lib/float128/src/Ln.sol:Ln",
+    "libraryAddress": "0xa0e135f0ea5ca04b51926cce4d43ed82d2514260",
+    "zeroAddressTemplate": {
+      "bytes": 12398,
+      "sha256": "57df351ebc9265338742f8d9794ef240183d9524b46b50acab725abfe0d167d3",
+      "keccak256": "0x5476303c6817837fb77ef6ea348fda7829867caea3166d6bbd2f0ff28f06f58f"
+    },
+    "creation": {
+      "bytes": 12451,
+      "sha256": "7620060cdd6a21a027eb0123196c73d7ce176c2985379b2189c79502319af92e",
+      "keccak256": "0x53b6e0ebceae782dc0fc4800266e3a8495bfb7a8f2b86db65c1ca64479933774"
+    },
+    "hypotheticalAddressPatchedRuntime": {
+      "bytes": 12398,
+      "sha256": "1fea7c9d652145072cdcf8e47887f38a4c97e32b3ad2a6c8b3590affb0917495",
+      "keccak256": "0x80d4eb6d6b3107a4bcc9d39c1a787073716511ec915bfcf69300e136fab44bb9"
+    },
+    "hypotheticalAddressPatchedRuntimeWithoutCBOR": {
+      "bytes": 12345,
+      "sha256": "d5076c050706ff8dd671863ff8de0ac5c7063acc9a37c59569fcb5c49be554ca",
+      "keccak256": "0x9b9bb1974bfaf98b5c70b9645134243349f53e7aa91529f3b2b74ee4a18476f0"
+    },
+    "metadataTrailer": {
+      "bytes": 53,
+      "sha256": "a2cdfd6c2cd17c0cc376956bb77c2e9c0e04733a8d7cf07572b9c28dc0edb196",
+      "keccak256": "0x6a11f19c77165a163ae79c4be4b790c6380e53f70249653574d447771594d1ef"
+    },
+    "metadataTrailerHex": "a2646970667358221220afc58d113ac5eb33ae8e1441ce508d176aec2e1f562e75c549cf4b9fc65a63b864736f6c63430008180033",
+    "inputSha256": "19cc41a4dcb04b859d7406fe48ed31715c9c224228b10656e201d00410298e78",
+    "outputSha256": "01016092afdf9aac560cc3e65084951670fd8e742c469bfb4c76bea1c2ea4c1b",
+    "verifiedDeployedBytecode": false
+  },
+  "historicalRuntimeVerified": false,
+  "currentRuntimeVerified": false,
+  "candidateEligible": false,
+  "executable": false,
+  "limitations": "Independently reproduced exact locally compiled runtime hypothesis; separately deployed library compiler settings unverified. Metadata-stripped comparison weaker, exact historical runtime still required; no source redistribution or execution admission."
+}
