@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "profile": "v4_quoter_fixed_historical_identity_only_v1",
+  "purpose": "Verify two archived runtime fingerprints and the historical Quoter manager binding at the previous exact block. Six fixed identities only; no quote, registration verification, or route admission.",
+  "source": {
+    "prior": {
+      "prefix": "base-2026-12-31-v4-hookless-identity-",
+      "manifestSHA256": "67b11365bcd318d7241941fcad2ca499e21912ad10c04a90039224ddf3b72bf6",
+      "resultGzipSHA256": "ba952a3977931d2cdc773c96c1831c2402d05da79f59153f0fa87d0778e7bc9f",
+      "resultRawSHA256": "df6e647121b38f9237b3aa8d6ec837fb889a686684f2000b3a394b47ed16789a",
+      "journalGzipSHA256": "3d0e716d07be3fe65e4b326572ed41cc300d95fd6147a82b5f9e309651ea2819",
+      "journalRawSHA256": "0fb0b44718b066e1acb3c6fd7cebd93f2cdf70142f359f807bb0453d6f3722c5"
+    },
+    "quoterSourceReferenceSHA256": "cea8cbc03285b8505109617ce689cfcf42e48bba42444bf51336fc68317f25c5",
+    "managerSourceReferenceSHA256": "a281228f7fca43a2eb264baceaf7eba9756be2a77216904de4a3f4f89606f518",
+    "collectorSHA256": "55ed85894c0586455449b226338503d31bb9e95a3eb360cd1b223629d7324b71",
+    "runnerSHA256": "24b87d7474da9905d7c65a4520594a3c8b0c0c0320f982bdd76c7a94b062b494",
+    "priorCollectorSHA256": "96524ad164d6de77ab683ba4b0630d19c6cef9bebf3c70d95ca1d9b290c8da4c",
+    "headerSHA256": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5"
+  },
+  "chainId": 8453,
+  "anchor": {
+    "number": "77557043",
+    "hash": "0x8801b211284942d2ee062b248a0f1716bf39afa4d5279b0d5f75a69829e13fc1",
+    "parentHash": "0x8cea2179ec35101ed4f20f4ad970fcffbdc692f5f6e1984d0c57c036b05a7eaf",
+    "timestamp": "0x6b3602d8"
+  },
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T08:23:00.000Z",
+  "endUtc": "2026-12-31T08:30:00.000Z",
+  "limits": {
+    "maxOriginReads": 6,
+    "paceMs": 530,
+    "minPaceMs": 520,
+    "timeoutMs": 12000,
+    "maxResponseBytes": 1000000,
+    "maxElapsedMs": 120000,
+    "maxArchiveBytes": 4000000
+  },
+  "manager": "0x498581ff718922c3f8e6a244956af099b2652b2b",
+  "quoter": "0xe1a6c5803e3c44368b171bd680c7d32dfc92ca47",
+  "publicVerifierRuntime": {
+    "manager_code": {
+      "bytes": 24009,
+      "sha256": "b08ceda0478797f4a64fa9a089a97290411d71ce00131ccf599412210c191868",
+      "keccak256": "0x83b2af6e9f3158defc2811cbcb0db71ecf8b2ba2abea39c39e370ac5c6f43eb6"
+    },
+    "quoter_code": {
+      "bytes": 6118,
+      "sha256": "b71b01a939b032fb6e96942e99842c0f219da9fef5d5d6f9098272d187341367",
+      "keccak256": "0x0db83a28f61d9261b79cefd2217ab6fa26fe355a066ff609c9f606edc4bcf4f5"
+    }
+  },
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49f6d33",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "manager_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x498581ff718922c3f8e6a244956af099b2652b2b",
+        "0x8801b211284942d2ee062b248a0f1716bf39afa4d5279b0d5f75a69829e13fc1"
+      ]
+    },
+    {
+      "id": 4,
+      "role": "quoter_code",
+      "method": "eth_getCode",
+      "params": [
+        "0xe1a6c5803e3c44368b171bd680c7d32dfc92ca47",
+        "0x8801b211284942d2ee062b248a0f1716bf39afa4d5279b0d5f75a69829e13fc1"
+      ]
+    },
+    {
+      "id": 5,
+      "role": "manager_binding",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1a6c5803e3c44368b171bd680c7d32dfc92ca47",
+          "data": "0xdc4c90d3"
+        },
+        "0x8801b211284942d2ee062b248a0f1716bf39afa4d5279b0d5f75a69829e13fc1"
+      ]
+    },
+    {
+      "id": 6,
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49f6d33",
+        false
+      ]
+    }
+  ],
+  "quoteAttempted": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

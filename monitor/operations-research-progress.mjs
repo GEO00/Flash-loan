@@ -6,11 +6,19 @@ import {gunzipSync} from 'node:zlib';
 import {keccak256,Interface} from 'ethers';
 import {projectAdditionalArchiveBudget} from './additional-archive-budget.mjs';
 import {replay as replayV4Identity,bytes as v4Bytes,journalBytes as v4JournalBytes} from './v4-identity-observation.mjs';
+import {PREFIX as V4_FINITE_PREFIX,replay as replayV4Finite,bytes as finiteBytes,journalBytes as finiteJournalBytes} from './v4-quote-study-observation.mjs';
+import {V4_QUOTE_ROWS,V4_ASSUMPTIONS} from './v4-quote-study.mjs';
 import {analyzeMixedDepth,analyzeContextualAeroFirstFee} from './weth-depth-size-ceiling.mjs';
 import {BUDGET_RESEARCH_SOURCES,BILLING_ASSUMPTIONS,projectPaperBudget,compareRetrospectiveRanges,compareArchivedShockRangeCosts,DEFAULT_PAPER_POLICY} from './paper-monitor-budget.mjs';
 
 const LIMIT=4*1024*1024;
 const DECLARATION_SHA='1901e8a4cdd7055985ea94caccb3e3cedfca371e2e9529a9b942aee479acca06';
+// Fixed actual study retained after the independent historical identity gate.
+const V4_FINITE_ARCHIVES=Object.freeze([
+ {name:'base-2026-12-31-v4-fixed-quote-study-manifest.json',sha:'5b36e4735c57ebe415949203228502e000089f715c53fe140b52960dfb0826b2'},
+ {name:'base-2026-12-31-v4-fixed-quote-study-result.json.gz',sha:'714576533eafeca839be4e83c4ae60e95fb3d122572ff6ee98ba276d86ab3592',rawSha:'1031ed1329c5e3bad83cade16cfbfe9ba7964332e77d60727f95e361ac777885'},
+ {name:'base-2026-12-31-v4-fixed-quote-study-journal.jsonl.gz',sha:'64e4d0003795eb8c26b0752e77a191bd0a2b864a8c737d127f2765bd96443096',rawSha:'d74413cd0c72e247fccf9f490d3bd24d691913b0948b30365fd39712a48ca665',jsonl:true}
+]);
 export const RESEARCH_ARCHIVES=Object.freeze([
  {name:'base-2026-12-30-size-holdout-declaration.json',sha:DECLARATION_SHA},
  {name:'base-2026-12-30-size-holdout-0-result.json',sha:'b843771ad0553f7705d01fe451749b568b337b07edac841ee196527a335fad7c'},
@@ -181,7 +189,8 @@ export const RESEARCH_ARCHIVES=Object.freeze([
  {name:'base-2026-12-31-stable-cl-prospective-range-journal.jsonl.gz',sha:'c9fb6904d8ee6b7bb188243d0c82496ae725dafa88c76211fd0e311e1f905398',rawSha:'aa47f97dcce10303c49537d0b2ba01193efcc3110ecb8b03694fb1a227ca1078',jsonl:true},
  {name:'base-2026-12-31-v4-hookless-identity-manifest.json',sha:'67b11365bcd318d7241941fcad2ca499e21912ad10c04a90039224ddf3b72bf6'},
  {name:'base-2026-12-31-v4-hookless-identity-result.json.gz',sha:'ba952a3977931d2cdc773c96c1831c2402d05da79f59153f0fa87d0778e7bc9f',rawSha:'df6e647121b38f9237b3aa8d6ec837fb889a686684f2000b3a394b47ed16789a'},
- {name:'base-2026-12-31-v4-hookless-identity-journal.jsonl.gz',sha:'3d0e716d07be3fe65e4b326572ed41cc300d95fd6147a82b5f9e309651ea2819',rawSha:'0fb0b44718b066e1acb3c6fd7cebd93f2cdf70142f359f807bb0453d6f3722c5',jsonl:true}
+ {name:'base-2026-12-31-v4-hookless-identity-journal.jsonl.gz',sha:'3d0e716d07be3fe65e4b326572ed41cc300d95fd6147a82b5f9e309651ea2819',rawSha:'0fb0b44718b066e1acb3c6fd7cebd93f2cdf70142f359f807bb0453d6f3722c5',jsonl:true},
+ ...V4_FINITE_ARCHIVES
 ].map(Object.freeze));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const requireEvidence=(ok)=>{if(!ok)throw Error('Research progress evidence invalid or unavailable');};
@@ -1981,6 +1990,7 @@ export function projectResearchProgress(bytes){
   firstBoundaryResearch:projectFirstBoundary(bytes),
   stableClEventResearch:projectStableClEvents(bytes),
   v4IdentityResearch:projectV4IdentityArchive(bytes),
+  ...(V4_FINITE_ARCHIVES.length?{v4FiniteSizeResearch:projectV4FiniteSizeArchive(bytes)}:{}),
   latestVerifiedCheckpointResearch:{sourceCommit:"a74d63fb27fbc23d0acf655eb562089a8a827314",sourceTree:"8b8227ed5e627db94879b6be3ed4d4c878128b25",monitorTests:946,localEvmTests:69,legacyTests:16,javascriptAndEvmTests:1031,pythonTests:8,totalVerifiedChecks:1039,syntaxFiles:425,boundaries:5,optionalPublicReferenceTestsNotRegistered:7,registeredFailures:0,registeredSkips:0,currentCandidateVerified:false,sourceStatus:"latest_previous_verified_engineering_checkpoint"},
   // Independent engineering run on the frozen previous tree, not a test run
   // of this candidate. 854 full monitor checks plus one distinct final archive.
@@ -2933,4 +2943,73 @@ function projectV4IdentityArchive(bytes){
   failureReason:verified.failure?.reason??null,sourceBytecodeEquivalence:false,initializationEventVerified:false,
   quoteAttempted:false,currentVerified:false,candidateEligible:false,executable:false
  };
+}
+
+// This is a projection of a replayed study only. It does not load data from any
+// live provider. No final header => all nominal amounts, costs, and gas estimates
+// withheld, even if present in the retained raw archive for diagnostic purposes.
+const V4_FINITE_FLAGS=Object.freeze(['sourceBytecodeEquivalence','independentlyVerifiedInitialized','tokenBehaviorVerified','settledInputVerified','realExecutionFeesVerified','loanAvailabilityVerified','currentVerified','candidateEligible','executable']);
+const v4RowStatus=new Set(['historical_two_leg_nominal_outputs','first_leg_unavailable','second_leg_unavailable']);
+const v4Signed=x=>typeof x==='string'&&/^(?:0|-?[1-9][0-9]{0,77})$/.test(x);
+const v4Positive=x=>uint(x)&&BigInt(x)>0n;
+function projectV4FiniteSizeVerified(v){
+ const p=v.projection,g=v.gates,canonical=g.canonicalRecheckMatched,full=v.status==='historical_nominal_quotes_observed';
+ const identityComplete=g.chainMatched===true&&g.preHeaderMatched===true&&g.managerBinding===true&&
+  g.runtime?.manager_code?.runtimeMatchesPublicVerifierArchive===true&&g.runtime?.quoter_code?.runtimeMatchesPublicVerifierArchive===true;
+ requireEvidence(v.sourceType==='historical_v4_fixed_nominal_quote_study'&&iso(v.finishedAt)&&v.anchor.number==='77557043'&&v.anchor.hash==='0x8801b211284942d2ee062b248a0f1716bf39afa4d5279b0d5f75a69829e13fc1'&&
+  typeof canonical==='boolean'&&full===canonical&&nonnegative(v.requests)&&v.requests<=38&&nonnegative(v.quoteAttempts)&&v.quoteAttempts<=32&&v.quoteAttempts<=v.requests&&v.projectionWithheldWithoutPostHeader===!full&&
+  p.observedQuoteReads===v.quoteAttempts&&p.maxOriginQuoteReads===32&&p.rows.length===16&&p.quoterRuntimeIdentityVerified===full&&(!v.quoteAttempts||identityComplete)&&
+  JSON.stringify(p.assumptions)===JSON.stringify(V4_ASSUMPTIONS)&&V4_FINITE_FLAGS.every(k=>v[k]===false&&p[k]===false)&&
+  (full?(identityComplete&&v.failure===null&&v.requests===v.quoteAttempts+6):v.status==='partial_or_unavailable'&&typeof v.failure?.reason==='string'&&/^[a-z0-9_]{1,80}$/.test(v.failure.reason)));
+ const rows=p.rows.map((r,i)=>{
+  const plan=V4_QUOTE_ROWS[i];
+  requireEvidence(r.rowId===plan.rowId&&r.principalUnits===plan.principalUnits&&JSON.stringify(r.order)===JSON.stringify(plan.order)&&
+   r.eligible===false&&r.executable===false);
+  if(!full){
+   requireEvidence(['withheld_no_final_header','not_observed'].includes(r.status)&&r.firstLeg===null&&r.secondLeg===null&&r.costProjection===null);
+   return {rowId:r.rowId,principalUnits:r.principalUnits,order:[...r.order],status:r.status,
+    firstOutputUnits:null,secondOutputUnits:null,grossDeltaUnits:null,illustrativeLoanFeeUnits:null,illustrativeAfterCostsDeltaUnits:null,
+    illustrativeZeroLoanFeeAfterReserveDeltaUnits:null,firstSimulatedGasUnits:null,secondSimulatedGasUnits:null};
+  }
+  requireEvidence(v4RowStatus.has(r.status));
+  const a=r.firstLeg,b=r.secondLeg,c=r.costProjection;
+  const validLeg=leg=>leg?.status==='historical_nominal_simulated_output';
+  const complete=r.status==='historical_two_leg_nominal_outputs';
+  requireEvidence(complete===Boolean(c)&&complete===Boolean(validLeg(a)&&validLeg(b))&&
+   Boolean(a)&&(r.status==='first_leg_unavailable'?a.outputUnits===null&&b===null:validLeg(a)&&Boolean(b))&&
+   [a,b].filter(Boolean).every(leg=>leg.settledInputVerified===false&&(!validLeg(leg)||(v4Positive(leg.outputUnits)&&v4Positive(leg.simulatedGasUnits)&&BigInt(leg.simulatedGasUnits)<=5000000n&&leg.sourceBackedSimulatedFullInputDelta===full))));
+  if(c){
+   const principal=BigInt(r.principalUnits),gross=BigInt(b.outputUnits)-principal,loan=(principal*5n+9999n)/10000n;
+   requireEvidence(c.closingOutputUnits===b.outputUnits&&c.grossDeltaUnits===String(gross)&&c.illustrativeLoanFeeUnits===String(loan)&&
+    c.illustrativeAfterCostsDeltaUnits===String(gross-loan-50000n)&&c.illustrativeZeroLoanFeeAfterReserveDeltaUnits===String(gross-50000n)&&v4Signed(c.grossDeltaUnits));
+  }
+  return {rowId:r.rowId,principalUnits:r.principalUnits,order:[...r.order],status:r.status,
+   firstOutputUnits:validLeg(a)?a.outputUnits:null,secondOutputUnits:validLeg(b)?b.outputUnits:null,
+   grossDeltaUnits:complete?c.grossDeltaUnits:null,illustrativeLoanFeeUnits:complete?c.illustrativeLoanFeeUnits:null,
+   illustrativeAfterCostsDeltaUnits:complete?c.illustrativeAfterCostsDeltaUnits:null,
+   illustrativeZeroLoanFeeAfterReserveDeltaUnits:complete?c.illustrativeZeroLoanFeeAfterReserveDeltaUnits:null,
+   firstSimulatedGasUnits:validLeg(a)?a.simulatedGasUnits:null,secondSimulatedGasUnits:validLeg(b)?b.simulatedGasUnits:null};
+ });
+ const completedRows=rows.filter(r=>r.status==='historical_two_leg_nominal_outputs'),notObservedRows=rows.filter(r=>r.status==='not_observed').length;
+ const unavailableRows=16-completedRows.length-notObservedRows;
+ requireEvidence(full?notObservedRows===0&&v.quoteAttempts===2*completedRows.length+rows.filter(q=>q.status==='first_leg_unavailable').length+2*rows.filter(q=>q.status==='second_leg_unavailable').length:
+  unavailableRows<=v.quoteAttempts&&v.quoteAttempts<=2*unavailableRows&&rows.every((q,i)=>q.status===(i<unavailableRows?'withheld_no_final_header':'not_observed')));
+ return {asOfUtc:v.finishedAt,status:full?'historical_v4_simulation_observed':'partial_or_unavailable',blockNumber:v.anchor.number,blockHash:v.anchor.hash,
+  identityComplete,canonicalRecheckMatched:canonical,originReads:v.requests,originReadCap:38,quoteReads:v.quoteAttempts,plannedRows:16,
+  completeRows:completedRows.length,unavailableRows,notObservedRows,
+  positiveGrossRows:full?completedRows.filter(r=>BigInt(r.grossDeltaUnits)>0n).length:null,
+  positiveAfterCostsRows:full?completedRows.filter(r=>BigInt(r.illustrativeAfterCostsDeltaUnits)>0n).length:null,rows,failureReason:v.failure?.reason??null,
+  ...Object.fromEntries(V4_FINITE_FLAGS.map(k=>[k,false]))};
+}
+function projectV4FiniteSizeArchive(bytes){
+ const get=n=>{
+  const i=RESEARCH_ARCHIVES.findIndex(p=>p.name===V4_FINITE_PREFIX+n);
+  requireEvidence(i>=0);return [RESEARCH_ARCHIVES[i],parseArchive(bytes[i],RESEARCH_ARCHIVES[i]),bytes[i]];
+ };
+ const [mp,m,mb]=get('manifest.json'),[ap,a,ab]=get('result.json.gz'),[jp,j,jb]=get('journal.jsonl.gz');
+ requireEvidence(finiteBytes(m).equals(mb)&&finiteBytes(a).equals(gunzipSync(ab,{maxOutputLength:LIMIT}))&&
+  finiteJournalBytes(j).equals(gunzipSync(jb,{maxOutputLength:LIMIT}))&&a.manifestSHA256===mp.sha&&a.journalSHA256===jp.rawSha&&ap.rawSha&&
+  m.limits.maxOriginReads===38&&m.limits.maxQuoteReads===32);
+ let verified;try{verified=replayV4Finite(a,m,j);}catch{requireEvidence(false);}
+ return projectV4FiniteSizeVerified(verified);
 }

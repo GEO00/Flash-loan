@@ -2183,3 +2183,33 @@ simulated specified-token delta equality, but no historical Quoter runtime
 or model invocation was observed. Its six-read identity-only prerequisite
 is pending; even a supported simulated return would not establish settled
 input, actual transaction fees or profitable execution.
+
+## Real finite-size V4 negative test
+The separate [six-read Quoter identity archive](docs/V4_QUOTER_IDENTITY_ACTUAL.md)
+matched both full runtime fingerprints, historical manager binding and
+reconstructed header. We then ran the [predeclared finite-size study](docs/V4_FINITE_SIZE_SIMULATION_PLAN.md):
+38/38 actual origins including 32 individual single-hop historical simulations,
+16/16 exact chained nominal two-leg observations, both ordered paths and eight
+fixed sizes. **All 16 gross-negative**, also negative under prior illustrative
+loan/reserve and zero-loan-fee with reserve. Best relative gross −0.875% at
+$0.10 nominal input, returning 0.099125 USDC. $12.50 best return 6.676308
+USDC, a far worse finite result than the infinitesimal discrepancy suggested.
+See [actual evidence](docs/V4_FINITE_SIZE_SIMULATION_ACTUAL.md).
+The tests use exact provider-returned raw integer amounts and same-block
+source-backed simulated full-delta guard; no settled input, atomic route,
+actual fees, current liquidity, lender availability, executable trade, or
+real profit. No wallet, transactions, or local fork; negative cohort is
+not an exhaustive bound for all future markets.
+
+Verification of this pass: 1,024 registered monitor tests, 1,020 passed,
+4 optional public-source/preimage tests skipped, zero failures. 69 local
+EVM, 16 legacy characterization and 9 independent Python research checks
+passed. Total **1,114 combined passing**, not added to previous checkpoints.
+Build checked 447 monitor source/test files and 5 runtime dependency
+boundaries. The 72 browser-UI unit tests are a subset of monitor, not counted
+again. Actual private dashboard preview expanded all 16 rows, correct raw
+amount/gas-derived displays and 0 positive count, no section horizontal
+overflow at observed 325px content width; no app-console error observed
+(browser extension logged unrelated metadata warning). Independent mock
+adversarial reviews are not extra counts or security audit. No successful
+trade or profit, and no production release.

@@ -666,3 +666,56 @@ test('V4 fixed-key historical identity archive replays all 28 requests, preserve
   assert.throws(()=>projectResearchProgress(mutant),/Research progress evidence invalid or unavailable/);
  }
 });
+
+test('V4 finite historical study replays only pinned actual archives with separate fixed row denominator; unavailable is not zero',async()=>{
+ const r=await readResearchProgress(),prefix='base-2026-12-31-v4-fixed-quote-study-';
+ const source=RESEARCH_ARCHIVES.filter(p=>p.name.startsWith(prefix));
+ if(source.length===0){
+  // No actual root-reviewed run yet: the optional projection must be absent.
+  assert.equal(Object.hasOwn(r,'v4FiniteSizeResearch'),false);return;
+ }
+ assert.equal(source.length,3);
+ const v=r.v4FiniteSizeResearch;
+ const a=JSON.parse(gunzipSync(await readFile(new URL('../../docs/evidence/'+prefix+'result.json.gz',import.meta.url))));
+ assert.equal(v.originReads,a.requests);assert.equal(v.originReadCap,38);assert.equal(v.quoteReads,a.quoteAttempts);
+ assert.equal(v.plannedRows,16);assert.equal(v.rows.length,16);
+ assert.equal(v.completeRows+v.unavailableRows+v.notObservedRows,16);
+ assert.deepEqual(v.rows.map(q=>q.principalUnits),['10000','100000','1000000','10000000','12500000','20000000','50000000','100000000'].flatMap(x=>[x,x]));
+ const fees=['100-500','500-100'];
+ assert.deepEqual(v.rows.map(q=>q.rowId.split(':')[1]),Array.from({length:8},()=>fees.slice().reverse()).flat());
+ assert.deepEqual(v.rows.map(q=>q.order),a.projection.rows.map(q=>q.order));
+ assert.equal(v.canonicalRecheckMatched,a.gates.canonicalRecheckMatched);
+ const flags=['sourceBytecodeEquivalence','independentlyVerifiedInitialized','tokenBehaviorVerified','settledInputVerified','realExecutionFeesVerified','loanAvailabilityVerified','currentVerified','candidateEligible','executable'];
+ assert.ok(flags.every(k=>v[k]===false));
+ const amounts=['firstOutputUnits','secondOutputUnits','grossDeltaUnits','illustrativeLoanFeeUnits','illustrativeAfterCostsDeltaUnits','illustrativeZeroLoanFeeAfterReserveDeltaUnits','firstSimulatedGasUnits','secondSimulatedGasUnits'];
+ if(!v.canonicalRecheckMatched){
+  assert.equal(v.status,'partial_or_unavailable');assert.equal(v.completeRows,0);
+  assert.equal(v.positiveGrossRows,null);assert.equal(v.positiveAfterCostsRows,null);
+  assert.ok(v.rows.every(q=>['not_observed','withheld_no_final_header'].includes(q.status)&&amounts.every(k=>q[k]===null)));
+ }else{
+  assert.equal(v.status,'historical_v4_simulation_observed');assert.equal(v.notObservedRows,0);assert.equal(v.identityComplete,true);
+  assert.equal(v.positiveGrossRows,v.rows.filter(q=>q.grossDeltaUnits!==null&&BigInt(q.grossDeltaUnits)>0n).length);
+  assert.equal(v.positiveAfterCostsRows,v.rows.filter(q=>q.illustrativeAfterCostsDeltaUnits!==null&&BigInt(q.illustrativeAfterCostsDeltaUnits)>0n).length);
+  for(const [i,q] of v.rows.entries()){
+   const p=a.projection.rows[i];
+   assert.equal(q.status,p.status);
+   assert.equal(q.firstOutputUnits,p.firstLeg?.outputUnits??null);assert.equal(q.secondOutputUnits,p.secondLeg?.outputUnits??null);
+   if(q.status==='historical_two_leg_nominal_outputs'){
+    const input=BigInt(q.principalUnits),gross=BigInt(q.secondOutputUnits)-input,loan=(input*5n+9999n)/10000n;
+    assert.equal(q.grossDeltaUnits,String(gross));assert.equal(q.illustrativeLoanFeeUnits,String(loan));
+    assert.equal(q.illustrativeAfterCostsDeltaUnits,String(gross-loan-50000n));
+    assert.equal(q.illustrativeZeroLoanFeeAfterReserveDeltaUnits,String(gross-50000n));
+   }else assert.ok(amounts.slice(2,6).every(k=>q[k]===null));
+  }
+ }
+ // Preserve the original identity and quote samples and never emit journal/raw provider fields.
+ assert.equal(r.v4IdentityResearch.originReads,28);assert.equal(r.holdout.quotedRows,144);
+ assert.equal(r.stableClEventResearch.originReads,107);assert.equal(r.testCounts.total,408);
+ assert.doesNotMatch(JSON.stringify(v),/https?:|wss?:|journal|rawResult|endpoint|providerURL/);
+ const b=await evidence();
+ for(const p of source){
+  const k=RESEARCH_ARCHIVES.indexOf(p);assert.ok(k>=0);
+  const mutant=b.slice();mutant[k]=Buffer.from(b[k]);mutant[k][mutant[k].length-1]^=1;
+  assert.throws(()=>projectResearchProgress(mutant),/Research progress evidence invalid or unavailable/);
+ }
+});

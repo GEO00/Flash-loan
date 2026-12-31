@@ -1473,3 +1473,72 @@ test('V4 fixed-key lane rejects altered counts, anchor, runtime, key, state widt
   const bad=structuredClone(x);Object.assign(bad.rows[index],m);assert.throws(()=>validateResearchProgress({...old,v4IdentityResearch:bad}));
  }
 });
+
+// Synthetic UI-only fixtures: values below are deliberately invented and do
+// not represent the later historical archive or market observations.
+const finiteNumericKeys=['firstOutputUnits','secondOutputUnits','grossDeltaUnits','illustrativeLoanFeeUnits','illustrativeAfterCostsDeltaUnits','illustrativeZeroLoanFeeAfterReserveDeltaUnits','firstSimulatedGasUnits','secondSimulatedGasUnits'];
+function v4FiniteFixture(){
+ const a='0x4ca7dd5d68319a4b73b14d821d8ebd621c1c5cf6b2d40016d3e37240aa954fd2',b='0x12d76c5c8ec8edffd3c143995b0aa43fe44a6d71eb9113796272909e54b8e078';
+ const rows=['10000','100000','1000000','10000000','12500000','20000000','50000000','100000000'].flatMap(principalUnits=>[
+  {rowId:principalUnits+':500-100',principalUnits,order:[b,a]},
+  {rowId:principalUnits+':100-500',principalUnits,order:[a,b]}
+ ]).map((r,i)=>{
+  const principal=BigInt(r.principalUnits),gross=i===0?100n:i===2?51000n:-1n,fee=(principal*5n+9999n)/10000n;
+  return {...r,status:'historical_two_leg_nominal_outputs',firstOutputUnits:'100',secondOutputUnits:String(principal+gross),grossDeltaUnits:String(gross),illustrativeLoanFeeUnits:String(fee),illustrativeAfterCostsDeltaUnits:String(gross-fee-50000n),illustrativeZeroLoanFeeAfterReserveDeltaUnits:String(gross-50000n),firstSimulatedGasUnits:'12345',secondSimulatedGasUnits:'23456'};
+ });
+ Object.assign(rows[1],{status:'first_leg_unavailable',...Object.fromEntries(finiteNumericKeys.map(k=>[k,null]))});
+ Object.assign(rows[3],{status:'second_leg_unavailable',...Object.fromEntries(finiteNumericKeys.filter(k=>!['firstOutputUnits','firstSimulatedGasUnits'].includes(k)).map(k=>[k,null]))});
+ return {asOfUtc:'2026-12-31T08:36:00.000Z',status:'historical_v4_simulation_observed',blockNumber:'77557043',blockHash:'0x8801b211284942d2ee062b248a0f1716bf39afa4d5279b0d5f75a69829e13fc1',identityComplete:true,canonicalRecheckMatched:true,originReads:37,originReadCap:38,quoteReads:31,plannedRows:16,completeRows:14,unavailableRows:2,notObservedRows:0,positiveGrossRows:2,positiveAfterCostsRows:1,rows,failureReason:null,sourceBytecodeEquivalence:false,independentlyVerifiedInitialized:false,tokenBehaviorVerified:false,settledInputVerified:false,realExecutionFeesVerified:false,loanAvailabilityVerified:false,currentVerified:false,candidateEligible:false,executable:false};
+}
+test('synthetic V4 finite-size fixture renders all sixteen fixed rows and exact illustrative costs, never atomic profit',async()=>{
+ const old=await progressFixture(),x=v4FiniteFixture(),p={...old,v4FiniteSizeResearch:x},{$,root}=v4RenderHarness();
+ assert.equal(validateResearchProgress(p).v4FiniteSizeResearch.rows[2].illustrativeAfterCostsDeltaUnits,'950');
+ renderResearchProgress(p,root);
+ assert.equal($('v4-finite-research').hidden,false);assert.equal($('recent-research').hidden,false);
+ assert.match($('v4-finite-summary').textContent,/14 \/ 16 two-leg simulated rows · 2 unavailable/);
+ assert.match($('v4-finite-reads').textContent,/37 \/ 38 origin reads · 31 simulated quote calls.*before\/after header matched/);
+ assert.match($('v4-finite-results').textContent,/2 positive nominal gross · 1 positive under illustrative costs. Not verified profit/);
+ assert.equal($('v4-finite-block').textContent,x.blockHash);
+ const list=$('v4-finite-rows').children;assert.equal(list.length,16);
+ assert.match(list[0].children[0].textContent,/0.01 USDC · 500\/10 → 100\/1 · USDC → cbBTC → USDC/);
+ assert.match(list[0].children[1].textContent,/0.000001 cbBTC · closing output 0.0101 USDC/);
+ assert.match(list[0].children[2].textContent,/Nominal gross \+0.0001 USDC.*fee 0.000005 USDC.*−0.049905 USDC/);
+ assert.match(list[0].children[3].textContent,/Zero-loan-fee sensitivity.*−0.0499 USDC.*12345 \/ 23456 units/);
+ assert.match(list[1].children[1].textContent,/First simulated leg unavailable; second not dispatched/);
+ assert.match(list[3].children[1].textContent,/Second simulated leg unavailable; gross and costs unknown/);
+ assert.match($('v4-finite-limits').textContent,/two separate reverted historical model calls, not an atomic or settled swap/);
+ assert.match($('v4-finite-limits').textContent,/5 bps rounded up; assumed 0.05 USDC reserve/);
+ assert.match($('v4-finite-limits').textContent,/no loan availability, initialization event, token behavior, settlement, current quote, executable route or actual profit verified/);
+ $('v4-finite-details').open=true;const without={...old};delete without.v4FiniteSizeResearch;renderResearchProgress(without,root);
+ assert.equal($('v4-finite-research').hidden,true);assert.equal($('v4-finite-details').open,false);
+ assert.equal($('v4-finite-rows').children.length,0);assert.equal($('v4-finite-results').textContent,'');
+});
+test('synthetic V4 partial finite-size fixture withholds all unreconciled figures and keeps unattempted rows',async()=>{
+ const old=await progressFixture(),x=v4FiniteFixture();
+ Object.assign(x,{status:'partial_or_unavailable',canonicalRecheckMatched:false,originReads:8,quoteReads:3,completeRows:0,unavailableRows:2,notObservedRows:14,positiveGrossRows:null,positiveAfterCostsRows:null,failureReason:'provider_rpc_error'});
+ x.rows=x.rows.map((r,i)=>({...r,status:i<2?'withheld_no_final_header':'not_observed',...Object.fromEntries(finiteNumericKeys.map(k=>[k,null]))}));
+ const p={...old,v4FiniteSizeResearch:x},{$,root}=v4RenderHarness();validateResearchProgress(p);renderResearchProgress(p,root);
+ assert.match($('v4-finite-summary').textContent,/2 attempted rows withheld · 14 not observed/);
+ assert.match($('v4-finite-results').textContent,/counts unknown \(not zero\)/);
+ assert.match($('v4-finite-reads').textContent,/final header not reconciled/);
+ assert.match($('v4-finite-rows').children[0].children[1].textContent,/Attempted row withheld/);
+ assert.match($('v4-finite-rows').children[2].children[1].textContent,/Not observed; no numeric result/);
+ assert.match($('v4-finite-limits').textContent,/Stopped: provider_rpc_error/);
+ for(const m of [{positiveGrossRows:0},{positiveAfterCostsRows:0},{quoteReads:5},{unavailableRows:3},{canonicalRecheckMatched:true},{failureReason:null},{identityComplete:false}]){
+  assert.throws(()=>validateResearchProgress({...old,v4FiniteSizeResearch:{...x,...m}}));
+ }
+ for(const [index,m] of [[0,{firstOutputUnits:'0'}],[1,{grossDeltaUnits:'1'}],[0,{status:'not_observed'}],[2,{status:'withheld_no_final_header'}]]){
+  const bad=structuredClone(x);Object.assign(bad.rows[index],m);assert.throws(()=>validateResearchProgress({...old,v4FiniteSizeResearch:bad}));
+ }
+ const early={...x,identityComplete:false,originReads:3,quoteReads:0,unavailableRows:0,notObservedRows:16,rows:x.rows.map(r=>({...r,status:'not_observed'})),failureReason:'runtime_mismatch'};
+ renderResearchProgress({...old,v4FiniteSizeResearch:early},root);assert.match($('v4-finite-reads').textContent,/Quoter identity gate incomplete/);
+});
+test('V4 finite-size UI rejects out-of-order rows, invalid output/cost arithmetic, bad denominators and promotion flags',async()=>{
+ const old=await progressFixture(),x=v4FiniteFixture();
+ for(const m of [{originReads:36},{originReadCap:39},{quoteReads:30},{plannedRows:15},{completeRows:13},{positiveGrossRows:0},{positiveAfterCostsRows:0},{blockNumber:'77557044'},{blockHash:'0x'+'ff'.repeat(32)},{identityComplete:false},{canonicalRecheckMatched:false},{failureReason:'bogus'},{sourceBytecodeEquivalence:true},{independentlyVerifiedInitialized:true},{tokenBehaviorVerified:true},{settledInputVerified:true},{realExecutionFeesVerified:true},{loanAvailabilityVerified:true},{currentVerified:true},{candidateEligible:true},{executable:true}]){
+  assert.throws(()=>validateResearchProgress({...old,v4FiniteSizeResearch:{...x,...m}}));
+ }
+ for(const [index,m] of [[0,{rowId:x.rows[1].rowId}],[0,{order:x.rows[1].order}],[0,{principalUnits:'01'}],[0,{firstOutputUnits:'0'}],[0,{firstOutputUnits:'100000001'}],[0,{secondOutputUnits:(1n<<127n).toString()}],[0,{firstSimulatedGasUnits:'5000001'}],[0,{grossDeltaUnits:'0'}],[0,{illustrativeLoanFeeUnits:'4'}],[0,{illustrativeAfterCostsDeltaUnits:'0'}],[0,{illustrativeZeroLoanFeeAfterReserveDeltaUnits:'0'}],[1,{firstOutputUnits:'0'}],[3,{secondOutputUnits:'0'}]]){
+  const bad=structuredClone(x);Object.assign(bad.rows[index],m);assert.throws(()=>validateResearchProgress({...old,v4FiniteSizeResearch:bad}));
+ }
+});

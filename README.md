@@ -349,3 +349,10 @@ Four nonzero state observations are not quotes or active tradable depth.
 The [Maverick V2 identity draft](docs/MAVERICK_V2_IDENTITY_DRAFT.md) has no
 acquisition transport, and factory implementation remains unverified.
 Neither is a live route or execution adapter.
+
+The [actual V4 finite-size study](docs/V4_FINITE_SIZE_SIMULATION_ACTUAL.md)
+reconciled 32 historical single-hop simulation replies in 16 fixed ordered
+round trips, all gross-negative. See [Quoter identity](docs/V4_QUOTER_IDENTITY_ACTUAL.md)
+and [frozen plan](docs/V4_FINITE_SIZE_SIMULATION_PLAN.md).
+These are separate reverted model calls, not atomic settlement or live
+profit opportunities.
