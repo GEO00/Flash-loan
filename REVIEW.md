@@ -1911,3 +1911,87 @@ actual metadata comparisons. The local quota ledgers, experimental
 nominal arithmetic and historical origin collectors remain unreachable
 from active runtime closures. No trade, quote through dust pools,
 source-equivalence or interim-state promotion.
+
+### Resource-first Curve continuation and flow-stratified direct views
+
+The exact same-head Curve-NG USDC/USDbC indexed continuation 4–11
+completed 18/18 historical reads (16.412 s, min 538 ms); eight distinct
+nonzero lookup addresses, no duplicate/zero/unknown/withheld in the
+fixed continuation, not exhaustive membership. A separately constrained
+23/23 token-only holding census (20.976 s, min 530 ms) used only the
+two known token contracts as call targets, all eight lookup addresses
+as fixed balanceOf arguments. Six pairs were literal zero; index4
+5951/5595 and index11 92840/99151 raw six-decimal USDC/USDbC.
+All eight fell below the nominal 10-million-unit-per-side resource
+threshold, not assumed usable liquidity or a proven loss.
+No quote requests made through these addresses. See
+[CURVE_NG_CONTINUATION_ACTUAL.md](docs/CURVE_NG_CONTINUATION_ACTUAL.md)
+and [CURVE_NG_CONTINUATION_HOLDINGS_ACTUAL.md](docs/CURVE_NG_CONTINUATION_HOLDINGS_ACTUAL.md).
+
+In contrast the independently identified older Base Curve plain
+4pool completed 39/39 historical identity and reserve getter reads
+(34.925 s, min 525 ms). Exact factory and implementation fingerprints
+match separately obtained public compiler runtime; canonical proxy,
+factory index and reciprocal direct coin indices, four ordered
+precisions, four individual/vector/factory balance observations and
+all four raw holding/admin residual relationships agree. Stored
+token balances: USDC 26538.926972, USDbC 25983.929003, axlUSDC
+26351.222125, crvUSD 42320.410023193646525074. These are token
+units, not assumed USD or executable depth. No quote/fee-effective
+pricing, actual consumed input or funding claim.
+See [CURVE_BASE_LEGACY_4POOL_RESEARCH.md](docs/CURVE_BASE_LEGACY_4POOL_RESEARCH.md).
+
+Separately selected 8 flow strata from the earlier fixed 570-block
+archive (504 Swap claims, 9 excluded prior evaluated head
+observations, 495 eligible claims; 8 empty stable strata retained),
+by signed direction/pair/chronology and largest observed absolute
+USDC flow, not price outcomes. A 78/78 origin aggregate observation
+(61.358 s, min 525 ms) rechecked six historical heads, 28 pool/head
+observations and 243 child results. All 168 route/size ceilings:
+138 conditional gross nonpositive, 6 further against the historical
+reference premium, 10 further assuming a gas reserve and 14
+inconclusive; zero withheld. These are conditional marginal ceilings,
+not prices or profitable candidates. An independent Python audit
+(`python monitor/test/audit_flow_spot.py`) manually decoded all 243
+aggregate children and recalculated all 168 bounds and exact 14/154
+selection; maximum after assumed costs 5.303974 USDC upper, not
+a return quote.
+
+All 14 predeclared inconclusive cbBTC rows were compared using
+201/201 read-only historical requests (143.037 s, min 525 ms).
+140 direct same-hash getter bytes match prior aggregate child results,
+20 unique quote views/8 reuse hits, all 14 conditional non-atomic
+chained views returned numeric observations: none gross-positive
+or positive after the historical reference fee or assumed reserve.
+154 prior conditional exclusions stay unquoted, not proven losses.
+The highest observed nominal $10 chain returned 7.654659 USDC
+(loss 2.345341 before modeled costs); highest $1000 nominal chain
+returned 94.882564 USDC (loss 905.117436 before modeled costs).
+The maximum positive upper bound was misleading because marginal
+price does not establish available execution depth. No actual input
+consumption, loss realized, gas measured, funding or execution;
+no candidate eligible, no trade.
+See [BASE_FLOW_STRATIFIED_SPOT_ACTUAL.md](docs/BASE_FLOW_STRATIFIED_SPOT_ACTUAL.md).
+
+A further independent, purely offline resource-triage replay retains
+all original 168 rows and actual second-view receipts. Under explicit
+fixed-fee, marginal-price and distinct-pool same-hash assumptions for
+the nominal view amount only, the six unique observed first-leg views
+would have made all 14 second-leg quote calls conditional exclusions,
+with maximum nominal refined return ceiling 94.895383 USDC for 1000
+nominal units, 7.654742 for 10. Counterfactual 6 vs 20 unique quote
+origins and 187 vs observed 201 total, actual calls/CU saved zero.
+No measured performance gain or actual transaction P&L claim.
+Four separate Python unit/replay tests passed. See
+[V3_FIRST_VIEW_RESOURCE_TRIAGE.md](docs/V3_FIRST_VIEW_RESOURCE_TRIAGE.md).
+
+The legacy four-coin Curve pool was then compared directly with
+historical Pancake100 and Uni100 control views at Base block 77486951.
+51/53 maximum requests, canonical recheck matched, 8/8 chained
+nominal USDC view comparisons numeric; all gross-negative. Best
+10 USDC returned 9.999475; best 1000 returned 999.797511, both
+Pancake100→Curve. With historical 5 bps reference and assumed
+0.05 USDC reserve the differences are −0.055525 and −0.752489 USDC.
+No actual consumed input, liquidity funding, transaction gas,
+atomic execution or current price verified, no actual financial return.
+See [CURVE_LEGACY_4POOL_COMPARE_RESEARCH.md](docs/CURVE_LEGACY_4POOL_COMPARE_RESEARCH.md).

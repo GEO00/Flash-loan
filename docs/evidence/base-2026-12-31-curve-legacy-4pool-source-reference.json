@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "scope": "Legacy Base Curve 4pool public identity and verified ABI/runtime reference only; no historical state, pricing or execution.",
+  "chainId": 8453,
+  "pool": "0xf6c5f01c7f3148891ad0e19df78743d31e390d1f",
+  "implementation": "0x1621e58d36eb5ef26f9768ebe9db77181b1f5a02",
+  "factory": "0x3093f9b57a428f3eb6285a589cb35bea6e78c336",
+  "gauge": "0x79edc58c471acf2244b8f93d6f425fd06a439407",
+  "tokens": [
+    {
+      "symbol": "USDC",
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "decimals": 6
+    },
+    {
+      "symbol": "USDbC",
+      "address": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+      "decimals": 6
+    },
+    {
+      "symbol": "axlUSDC",
+      "address": "0xeb466342c4d449bc9f53a865d5cb90586f405215",
+      "decimals": 6
+    },
+    {
+      "symbol": "crvUSD",
+      "address": "0x417ac0e078398c154edfadd9ef675d30be60af93",
+      "decimals": 18
+    }
+  ],
+  "api": {
+    "url": "https://api.curve.finance/api/getPools/base/factory",
+    "responseSHA256": "c88f9c382396fedfe852fef6404158efa9564a78d94ad6e6345c14e5ca090c13",
+    "responseBytes": 33819,
+    "generatedTimeMs": 1798696156917,
+    "registryEntryCount": 15,
+    "poolId": "factory-v2-1",
+    "expectedFactoryIndex": 1,
+    "lpTokenAddress": "0xf6c5f01c7f3148891ad0e19df78743d31e390d1f",
+    "name": "Curve.fi Factory Plain Pool: 4pool",
+    "symbol": "4poolUSD-f",
+    "implementationLabel": "plain4basic",
+    "isMetaPool": false,
+    "assetType": "0",
+    "creationBlockNumber": 3480837,
+    "creationTs": 1693751021,
+    "usesRateOracle": false,
+    "currentBalanceAndPriceFieldsExcluded": true
+  },
+  "daoGaugeReference": "https://www.curve.finance/dao/ethereum/proposals/428-OWNERSHIP",
+  "sdk": {
+    "commit": "61605c379c7ed485ada327063fe9bb579f363970",
+    "url": "https://raw.githubusercontent.com/curvefi/curve-js/61605c379c7ed485ada327063fe9bb579f363970/src/constants/network_constants.ts",
+    "sourceSHA256": "d5c40bf43474f38994faa440ba5976d58bd016fc38d09aab4e36cfb4f2398979",
+    "factoryAlias": "0x3093f9b57a428f3eb6285a589cb35bea6e78c336"
+  },
+  "refs": [
+    {
+      "role": "implementation",
+      "address": "0x1621e58d36eb5ef26f9768ebe9db77181b1f5a02",
+      "matchId": "31253529",
+      "match": "match",
+      "runtimeMatch": "match",
+      "compilerVersion": "0.3.9+commit.66b96705",
+      "sourcePath": "StableSwap.vy",
+      "sourceSHA256": "1e8712dad90661d13064691e92bc977c9bff8e457380343653a44c5d02c687c6",
+      "sourceKeccak256": "0xa3ce5536bbfc2ad4f5515f8d52e7600aadcc1b039dc8b980a61367cfc956f710",
+      "sourceBytes": 31644,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0x1621e58d36eb5ef26f9768ebe9db77181b1f5a02?fields=runtimeBytecode,compilation,metadata,sources,abi",
+      "responseSHA256": "9451323f925951100e2a63ce1f466a367bce0f83dfe4b4a709f1d5cc9c14a87a",
+      "responseBytes": 141880,
+      "storedRuntimeKeccak256": "0x23849e89e82fc93108fa40e44ce983c3e17e1c9b5176a8a2e5df094414814790",
+      "storedRuntimeBytes": 16010,
+      "verifierRecompiledEqualsStored": true,
+      "transformationCount": 0,
+      "selectedViewABI": [
+        {
+          "name": "coins",
+          "inputs": "uint256",
+          "outputs": "address",
+          "stateMutability": "view"
+        },
+        {
+          "name": "balances",
+          "inputs": "uint256",
+          "outputs": "uint256",
+          "stateMutability": "view"
+        },
+        {
+          "name": "get_balances",
+          "inputs": "",
+          "outputs": "uint256[4]",
+          "stateMutability": "view"
+        },
+        {
+          "name": "admin_balances",
+          "inputs": "uint256",
+          "outputs": "uint256",
+          "stateMutability": "view"
+        },
+        {
+          "name": "admin_fee",
+          "inputs": "",
+          "outputs": "uint256",
+          "stateMutability": "view"
+        }
+      ],
+      "sourceFactLineReferences": [
+        {
+          "factId": "implementation-0",
+          "line": 75
+        },
+        {
+          "factId": "implementation-1",
+          "line": 79
+        },
+        {
+          "factId": "implementation-2",
+          "line": 80
+        },
+        {
+          "factId": "implementation-3",
+          "line": 296
+        },
+        {
+          "factId": "implementation-4",
+          "line": 324
+        },
+        {
+          "factId": "implementation-5",
+          "line": 961
+        }
+      ],
+      "officialPinnedSourceByteMatch": false,
+      "historicalRuntimeObserved": false,
+      "sourceBytecodeEquivalence": false
+    },
+    {
+      "role": "legacyFactory",
+      "address": "0x3093f9b57a428f3eb6285a589cb35bea6e78c336",
+      "matchId": "43841870",
+      "match": "match",
+      "runtimeMatch": "match",
+      "compilerVersion": "0.3.9+commit.66b96705",
+      "sourcePath": "CurveSidechain/L2Factory.vy",
+      "sourceSHA256": "96b0eca6a270d592db9e082190ef983a26c435490e7c78e7ad5101b222852695",
+      "sourceKeccak256": "0xb35fb8a6ad8009a73f26b895eeb6d18ccd306486dba04485e27d3a6abb50b976",
+      "sourceBytes": 29075,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0x3093f9b57a428f3eb6285a589cb35bea6e78c336?fields=runtimeBytecode,compilation,metadata,sources,abi",
+      "responseSHA256": "0587d985cab8fef7c47b440db7536a20f4fb50bc5bf1792a59c8a5b0a8fae375",
+      "responseBytes": 118364,
+      "storedRuntimeKeccak256": "0xfc5a591ae0b574951be577b4c163b0152bd087fd56b3eb3e193c5ea08af07b04",
+      "storedRuntimeBytes": 13073,
+      "verifierRecompiledEqualsStored": true,
+      "transformationCount": 0,
+      "selectedViewABI": [
+        {
+          "name": "pool_list",
+          "inputs": "uint256",
+          "outputs": "address",
+          "stateMutability": "view"
+        },
+        {
+          "name": "get_implementation_address",
+          "inputs": "address",
+          "outputs": "address",
+          "stateMutability": "view"
+        },
+        {
+          "name": "is_meta",
+          "inputs": "address",
+          "outputs": "bool",
+          "stateMutability": "view"
+        },
+        {
+          "name": "get_base_pool",
+          "inputs": "address",
+          "outputs": "address",
+          "stateMutability": "view"
+        },
+        {
+          "name": "get_n_coins",
+          "inputs": "address",
+          "outputs": "uint256",
+          "stateMutability": "view"
+        },
+        {
+          "name": "get_coins",
+          "inputs": "address",
+          "outputs": "address[4]",
+          "stateMutability": "view"
+        },
+        {
+          "name": "get_decimals",
+          "inputs": "address",
+          "outputs": "uint256[4]",
+          "stateMutability": "view"
+        },
+        {
+          "name": "get_balances",
+          "inputs": "address",
+          "outputs": "uint256[4]",
+          "stateMutability": "view"
+        },
+        {
+          "name": "get_pool_asset_type",
+          "inputs": "address",
+          "outputs": "uint256",
+          "stateMutability": "view"
+        },
+        {
+          "name": "get_coin_indices",
+          "inputs": "address,address,address",
+          "outputs": "int128,int128,bool",
+          "stateMutability": "view"
+        }
+      ],
+      "sourceFactLineReferences": [
+        {
+          "factId": "legacyFactory-0",
+          "line": 564
+        },
+        {
+          "factId": "legacyFactory-1",
+          "line": 568
+        },
+        {
+          "factId": "legacyFactory-2",
+          "line": 573
+        },
+        {
+          "factId": "legacyFactory-3",
+          "line": 572
+        },
+        {
+          "factId": "legacyFactory-4",
+          "line": 436
+        },
+        {
+          "factId": "legacyFactory-5",
+          "line": 459
+        },
+        {
+          "factId": "legacyFactory-6",
+          "line": 316
+        }
+      ],
+      "officialPinnedSourceByteMatch": false,
+      "historicalRuntimeObserved": false,
+      "sourceBytecodeEquivalence": false
+    }
+  ],
+  "poolVerifier": {
+    "httpStatus": 404,
+    "match": null,
+    "responseSHA256": "f0b804cf1558948e302bc4b9f3c5380c293b62a0d9e80b1c98b9d994511ba48e",
+    "url": "https://sourcify.dev/server/v2/contract/8453/0xf6c5f01c7f3148891ad0e19df78743d31e390d1f?fields=runtimeBytecode,compilation,metadata,sources,abi"
+  },
+  "sourceSemantics": {
+    "poolFactoryCreateForwarder": true,
+    "minimalProxyStandard": "https://eips.ethereum.org/EIPS/eip-1167",
+    "vyperReference": "https://docs.vyperlang.org/en/v0.3.10/built-in-functions.html",
+    "factoryPlainIndicesUnderlyingFlag": false,
+    "adminBalanceRelation": "actual ERC20 balanceOf(pool) minus stored pool balance",
+    "adminFeeConstant": "5000000000",
+    "feeDenominator": "10000000000",
+    "poolStoredBalanceGetter": "uint256[4]",
+    "factoryStoredBalanceGetter": "uint256[4] delegated to pool balances(i)",
+    "sourceLicenseBoundary": "restricted implementation source not copied; factual ABI and behavioral observations only"
+  },
+  "quoteAttempted": false,
+  "historicalRuntimeObserved": false,
+  "sourceBytecodeEquivalence": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}
