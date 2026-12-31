@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Single bounded actual prospective read-only state timing; no amounts or opportunities",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "startUtc": "2026-12-31T23:20:00.000Z",
+  "endUtc": "2026-12-31T23:55:00.000Z",
+  "mustFinishByEnd": true,
+  "bounds": {
+    "hardWallMs": 120000,
+    "acquisitionMs": 116800,
+    "terminalMs": 119800,
+    "attemptTimeoutMs": 5000,
+    "wsMaxPayload": 65536,
+    "httpMaxPayload": 1048576,
+    "maxJournalBytes": 33554432,
+    "maxArchiveBytes": 41943040,
+    "maxRows": 4500,
+    "maxOrigins": 29,
+    "maxControls": 5,
+    "maxDataOrigins": 24,
+    "tickMs": 100,
+    "clockDriftMs": 1000
+  },
+  "coordinator": {
+    "schemaVersion": 1,
+    "sourceType": "offline_adaptive_prospective_policy_only",
+    "purpose": "First three distinct directional Swap hints when idle, selective exact hash state acquisition, latest observed head recheck; no amount, economics or execution.",
+    "chainId": 8453,
+    "scope": {
+      "pools": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0xd0b53d9277642d899df5c87a3966a349a798f224"
+      ],
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fees": [
+        100,
+        500
+      ],
+      "spacing": [
+        1,
+        10
+      ],
+      "runtimeReferences": [
+        {
+          "address": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+          "hash": "0xc4cf5547246c44150ee6b531697f4b80171a18ce116dcffd894d91ad81d7ad1d",
+          "archive": "direct",
+          "journalId": 24
+        },
+        {
+          "address": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+          "hash": "0xcd06f61c6db6a1d8317548aaaa0aa83254624aec741534c51815810e977587ae",
+          "archive": "direct",
+          "journalId": 28
+        },
+        {
+          "address": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+          "hash": "0x95707a4ac71f20181a63ef7d180e3c625be5d20fc8f6f980befa966bad568132",
+          "archive": "temporal",
+          "journalId": 38
+        },
+        {
+          "address": "0x0cdee061c75d43c82520ed998c23ac2991c9ac6d",
+          "hash": "0xbf1bb07babb013f146395ed6e1127f8f48d598f1765bc660a91d7b164cf93ff8",
+          "archive": "dual100",
+          "journalId": 46
+        },
+        {
+          "address": "0x091e99cb1c49331a94dd62755d168e941abd0693",
+          "hash": "0xaa2f42ac8eed7b6fce9828f68d29f3734387c3508e9a71fa83068cdff475cee8",
+          "archive": "temporal",
+          "journalId": 24
+        }
+      ]
+    },
+    "bounds": {
+      "hardWallMs": 120000,
+      "acquisitionMs": 116800,
+      "attemptTimeoutMs": 5000,
+      "maxHeads": 600,
+      "maxLogs": 1024,
+      "maxSlots": 3,
+      "maxOrigins": 29,
+      "controlOrigins": 5,
+      "dataOriginsPerSlot": 8,
+      "maxHeadWallAgeMs": 3000,
+      "maxClockAheadMs": 1500,
+      "maxResponseBytes": 1048576
+    },
+    "controls": [
+      "eth_chainId",
+      "eth_subscribe:newHeads",
+      "eth_subscribe:logs exact addresses",
+      "eth_unsubscribe:newHeads",
+      "eth_unsubscribe:logs"
+    ],
+    "dataOrigins": [
+      "5 eth_getCode exact-hash (both pools,factory,lens,multicall)",
+      "eth_call phase A (20 fixed children)",
+      "eth_call phase B (7 dynamically derived children; fee100 active±1 complete bitmap/lens, fee500 active bitmap only, outer cap 12,000,000 gas)",
+      "eth_getBlockByNumber(number,false) reconstructed final recheck"
+    ],
+    "selection": "After both subscription acknowledgements, first three distinct canonical directional Swap hints considered while idle; busy observations are retained and not queued or replacements. Stale selected hints consume a slot without reads. Log before header waits for matching header, buffered logs sorted by ordinal; no hindsight or lookahead.",
+    "sourcePins": {
+      "historicalDeclaration": "7bfd2b22768fba2e24de79a78ba464c7d018dcb37af08ae7a4bb3b3a5754bc07",
+      "coordinator": "6075cd507ae6d49e79a4c2ee90bdea8c41e52f57bef5e8228b16b757a8e37391",
+      "reviewedFixedCoordinator": "a8d17af9db0eee9c495fbcd43a5361e9d7f48e7ca5a3c24018d3f50b77e3562f",
+      "adaptiveWordStrategy": "0cc82167a24f3207decd2838d1752a8e7fa7b1da7fad7eda0719f5bffc5a3b40",
+      "header": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5",
+      "head": "8eb779abae7025753cbba429df8d89dbf91920afc8e119801652a38e96352ff0",
+      "ticks": "8c4136f8d4f3071f138c0e4dfb2d0af82b1b9b7ec5c4c28593e00b6bc6e7c15b",
+      "word": "3a56f19ccb3a004166a7c617979dc6e1565ec763ad7cbad613aabeb9f87afc55"
+    },
+    "sourceBytecodeEquivalence": false,
+    "historicalAggregateResultVerified": false,
+    "phaseBRequiresLatestObservedHeadAtPlan": true,
+    "phaseBFee500TickNetKnown": false,
+    "amountQuoteComputed": false,
+    "networkAuthorized": false,
+    "providerCompletenessProven": false,
+    "currentVerified": false,
+    "candidateEligible": false,
+    "executable": false
+  },
+  "historicalActualArchivePins": {
+    "resultGzip": "91b0224a93fb5fed701480f00c90a62cb01bca3e8580fa00576c8c8faf3c2200",
+    "resultRaw": "0c5ff32bd3f777e04fcfd6ca271021e8e4b7d3dcd6ba03ccd50fbc5ecd35a3c4",
+    "journalGzip": "7ce5297850aa6ba7755d6f99ea66eb10c6d3b922e85527a0807e23018c2a78cd",
+    "journalRaw": "025e4434c0cf753414f711fe0daa4e92720c82d1d34baa387715fe0c7904caea"
+  },
+  "dependencyLockSHA256": "6723b7a4f9eda074a46799b2cbb34e26083a1edb0113215c6edbee6ff4de111d",
+  "dependencies": {
+    "ws": "8.23.4",
+    "ethers": "6.18.0",
+    "https-proxy-agent": "5.0.1"
+  },
+  "sourcePins": {
+    "transport": "f4f003f7cf8c165aec0c9c333a23565440c84a975b3a8995e8c5bccfb4dc24fa",
+    "historicalReader": "47789a7b774349f749c774b53281b8cf086b8eb87dce9e2a6dd294a1da10c5cd"
+  },
+  "providerCompletenessProven": false,
+  "currentVerified": false,
+  "amountQuoteComputed": false,
+  "candidateEligible": false,
+  "executable": false,
+  "networkAuthorized": false
+}
