@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "profileId": "aero-new-registry-discovery-v1",
+  "purpose": "Observe full enabled NEW Aero CL spacing registry and Basic stable/volatile for exactly five pairs; no price, pool runtime, liquidity, source or execution approval",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "head": {
+    "number": "77486951",
+    "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+    "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+    "timestampSeconds": 1798687765
+  },
+  "anchorStreamSHA256": "709a3275666f7573f057cd498277535992eee194554babea7b94688a5c4e3637",
+  "priorTemporalQuoteSHA256": "3ab04d2a862cc2e3af858f80ecd50474481a30f80aa4d8f5a992c44a98b1bfcf",
+  "sourceEvidence": {
+    "deploymentDocumentSHA256": "4233b6fc8e626873f657992063649fc98991382557143012cd9a43cc4c163c91",
+    "sourcifySelectedABISHA256": "ea2852c2efb83d9e1f8dc75999de0bf63aef69d381363c06fd5a31aeb64481b3",
+    "priorRuntimeResultSHA256": "2e992e769c083e73fa2da69c8517b9b6d0183956dcad8a845f82b2522448c3cb",
+    "priorRuntimeDeclarationSHA256": "08f95f70f0c59abc5f429f6d40c03f6f1ff8f6912e4f80ce8a4031332056ebb0",
+    "clInterfaceReference": "https://github.com/dromos-labs/metadex-slipstream-public/blob/main/contracts/core/interfaces/ICLFactory.sol",
+    "clRawABIIndependentlyArchived": false,
+    "clSourceBytecodeEquivalence": false,
+    "metaquoterIdentity": "archived source/runtime reference; code read only, no quoter calls",
+    "basicLookupABI": "getPool(address,address)",
+    "clLookupABI": "getPool(address,address,int24)",
+    "enabledSpacingsABI": "tickSpacings() returns(int24[])"
+  },
+  "contracts": {
+    "registry": "0x7b2a2c12dc5ea2a31455952a05031c3e4bb28f3e",
+    "stable": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+    "volatile": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+    "cl": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+    "metaquoter": "0x1ddfec5058180c207f55bb77d95acdd0d8227868"
+  },
+  "expectedRuntimeHashes": {
+    "registry": "0xcd0b88f96b36edf4d58c6b41119653e25d12bf52d1ea1cd7f636eab29cdb0bd1",
+    "stable": "0x3b34cd7ed303be01986b097c49f1a29d211783ef63f5e920db0ffb9291396cc2",
+    "volatile": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0",
+    "cl": null,
+    "metaquoter": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0"
+  },
+  "tokens": [
+    {
+      "symbol": "USDC",
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "decimals": 6
+    },
+    {
+      "symbol": "EURC",
+      "address": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "decimals": 6
+    },
+    {
+      "symbol": "USDbC",
+      "address": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+      "decimals": 6
+    },
+    {
+      "symbol": "WETH",
+      "address": "0x4200000000000000000000000000000000000006",
+      "decimals": 18
+    },
+    {
+      "symbol": "cbBTC",
+      "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "decimals": 8
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "USDC/EURC",
+      "tokens": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "pair": "USDC/USDbC",
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ]
+    },
+    {
+      "pair": "EURC/USDbC",
+      "tokens": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ]
+    },
+    {
+      "pair": "USDC/WETH",
+      "tokens": [
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "pair": "USDC/cbBTC",
+      "tokens": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      ]
+    }
+  ],
+  "spacingRule": {
+    "maxEnabledSpacings": 16,
+    "filter": "none; preserve full validated enabled list sorted numerically; duplicates/nonpositive/overbound stop; no truncation"
+  },
+  "bounds": {
+    "maxOriginReads": 104,
+    "plannedExactReadFormula": "24+5*n enabled spacings",
+    "maxDiscoverySlots": 90,
+    "paceMs": 525,
+    "minimumObservedPaceMs": 520,
+    "timeoutMs": 10000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 8388608
+  },
+  "sourceSHA256": {
+    "trial": "b9a682e2be350be3e2aa552ba81e19d2353d22a164f75064a702f5eb9ed8a850",
+    "stream": "6b8e3656c7c73497dc28db4126ae45cb9f2942e86cd01faecef1f89931b759ac",
+    "priorQuote": "46c8f6c8ad5d6713d796ef9ce1f6f6af92e743f75e0e279d512e729d29e975a0",
+    "registry": "e16b48256dc43a70363ff4cf76a9b2aa72e79917b0cc66541769d32603a087a3",
+    "header": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5",
+    "head": "8eb779abae7025753cbba429df8d89dbf91920afc8e119801652a38e96352ff0"
+  },
+  "poolRuntimeVerified": false,
+  "sourceBytecodeEquivalence": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

@@ -301,3 +301,36 @@ test('temporal direct follow-up preserves two new-head quote outcomes and archiv
  assert.equal(review.executable,false);
  assert.equal(review.metrics.realizedProfit,null);
 });
+test('Aero registry discovery retains zero slots, independent spacings and unapproved runtime observation',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.aeroRegistryResearch,{asOfUtc:'2026-12-31T04:51:51.314Z',blockNumber:'77486951',originReads:59,elapsedMs:41758,requiredPaceMs:520,minObservedPaceMs:526,enabledSpacings:[1,10,50,100,150,200,250],
+  lookupSlots:45,nonzeroLookups:14,basicNonzero:4,clNonzero:10,zeroLookups:31,unknownLookups:0,priorRuntimeMatches:4,unapprovedObservedRuntimes:1,
+  pairs:[{pair:'USDC/EURC',nonzero:4,basic:1,cl:3},{pair:'USDC/USDbC',nonzero:1,basic:0,cl:1},{pair:'EURC/USDbC',nonzero:0,basic:0,cl:0},
+   {pair:'USDC/WETH',nonzero:5,basic:2,cl:3},{pair:'USDC/cbBTC',nonzero:4,basic:1,cl:3}],
+  sourceStatus:'observed_registry_only',quoteAttempted:false,poolRuntimeVerified:false,sourceBytecodeEquivalence:false,currentVerified:false,executable:false});
+ assert.equal(r.temporalDirectResearch.quotedRows,47);
+ assert.equal(r.temporalSpotResearch.conditionalRows,912);
+ assert.equal(r.twelvePoolResearch.quotedRows,288);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/factory lookups only, not pool runtime approval, price, liquidity or quotes/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
+test('six-archive ledger uses structural keys instead of source equivalence or market-wide direct quote counts',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.directEvidenceLedgerResearch,{asOfUtc:'2026-12-31T04:52:00Z',sourceArchives:6,sourceOccurrences:1400,distinctStructuralKeys:1066,
+  repeatedOccurrences:334,distinctBlockHashes:4,directNumericKeys:457,directUnavailableOnlyKeys:58,conditionalOnlyKeys:551,conflictingKeys:0,directPlusConditionalKeys:4,
+  carriedMiddleOccurrences:304,grossPositiveKeys:0,sourceContextEquivalence:false,currentVerified:false,executable:false});
+ assert.equal(r.temporalDirectResearch.existingMiddleRows,304);
+ assert.equal(r.temporalDirectResearch.conditionalExcludedRows,555);
+ assert.equal(r.temporalDirectResearch.quotedRows,47);
+ assert.equal(r.twelvePoolResearch.quotedRows,288);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/overlap agreement is not equivalence of observation contexts or a market-wide hit rate/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});

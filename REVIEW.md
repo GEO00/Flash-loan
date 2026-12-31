@@ -1556,3 +1556,90 @@ version 9, source 79bb0d066411c99ec40a1454c631b0b4af8fad26, actual desktop
 render checked; projection SHA
 3cb94736b21264667d726b5c7bed29e4b49b9acf10d9b8e321020922480e2b59.
 No live trading, funds or security release approval.
+
+### Historical evidence overlap and newer Aero registry
+
+A retrospective ledger independently replays six pinned direct research
+archives and normalizes structural route-head-size identity without
+asserting adapter or caller-context equivalence. 1,400 source occurrences
+resolve to 1,066 structural keys across four historical hashes: 457
+direct numeric keys (none gross-positive), 58 direct unavailable only,
+551 conditional exclusion only, zero conflicting keys. 334 repeated
+occurrences include 304 explicitly carried middle-head records; the
+other repeated numeric rows can reuse exact leg receipts and must not be
+called independently observed new trades. Four conditional exclusions
+at 77,486,951 also have separately archived historical direct views,
+all below the conditional gross ceiling. These are selected historical
+archives, not a market-wide opportunity count or probability; unknown
+outcomes do not equal losses. See DIRECT_EVIDENCE_LEDGER.md.
+
+A predeclared NEW Aero Stage A registry-only study (exact historical
+77,486,951) expanded discovery across five pairs and both newer Basic
+factories plus the new CLFactory signed lookup. All enabled CL spacings
+were acquired without truncation: [1,10,50,100,150,200,250].
+59/59 origin reads, 45/45 lookup slots, strict observed minimum 526 ms,
+41.758 seconds, reconstructed canonical pre/post matched. Four known
+factory/registry/metaquoter fingerprints matched; a fifth new CLFactory
+fingerprint was observed but not approved. 14 distinct nonzero factory
+lookup addresses (one already known, 13 new to this research scope),
+four Basic and ten CL, 31 zero returns, zero unknown. Per-pair nonzero
+counts native USDC/EURC 4, USDC/USDbC 1, EURC/USDbC 0, USDC/WETH 5,
+USDC/cbBTC 4. The zero EURC/USDbC pair across these newer factory
+slots does not establish a market-wide liquidity absence. Discovery
+does not establish pool runtime, membership, liquidity, pricing or
+effective fees/hook/consumed-input. No CL reuse of standard V3 math.
+See AERO_NEW_REGISTRY_DISCOVERY_RESEARCH.md and the actual pinned
+compressed archive + independent journal (six focused tests passed).
+
+A separate fixed 14-pool large-swap stream captured actual native-USDC
+signed swap pressure, selecting the first two distinct chronological
+qualifying blocks by predeclared $1,000 absolute single or cumulative
+per-pool threshold, without quote results or threshold adjustments.
+570 heads, 551 logs, 117.080 seconds, five control messages, both
+subscriptions acknowledged and unsubscribed, no recorded integrity
+issue, no missing selected anchor. The two provisional triggers at
+77,511,951 and 77,511,964 had recorded native USDC deltas
++1,223.692500 and +3,055.040000 respectively. They require independent
+exact parent/event-hash reconciling headers and scoped logs before
+any direct before/after quote plan can be authorized. See
+V3_SHOCK_STREAM_RESEARCH.md; no profit claim from observed activity.
+
+The separate fixed Stage B Basic identity/state qualification re-observed
+all four nonzero Basic lookup addresses (six zero slots retained):
+89/89 actual historical requests in 68.221 seconds, min observed 525 ms,
+canonical reconstructed pre/post anchors matched. Exact factory/registry
+membership, clone target, token/scale and reserve/metadata/balance
+checks passed for four pools, all labeled identity-only. Registered
+does not mean useful liquidity: USDC/EURC volatile stored reserve views
+were only 996 USDC base units (0.000996 USDC) and 1,006 EURC base
+units (0.001006 EURC), and WETH/USDC stable was empty (both zero).
+WETH/USDC volatile held historical raw balances 1593156355605670463243
+WETH and 2617146663074 USDC units; USDC/cbBTC volatile held
+638322731327 USDC and 1254489234 cbBTC units. Both factory max fee
+config 2000, default values 5/30 bps stable/volatile, unpaused,
+configured published fee modules, zero MEV module observed. All
+three volatile raw overrides zero (not an effective zero fee).
+Stable implementation/module have new observed fingerprints only,
+not equivalent verified source. No effective caller-specific fee,
+full input consumption, quote or eligibility established. See
+AERO_BASIC_IDENTITY_STAGE_B.md; nine focused tests passed including
+independent actual compressed receipt replay.
+
+The independently authorized 11-read exact header/log follow-up
+reconciled both original provisional shock anchors, no substitution:
+all 3 and 5 scoped raw log keys, triggering signed amounts, and four
+parent/event exact header pairs with full pre/post reconstruction
+matched. 11.679 seconds, min observed 528 ms, no failures. Four focused
+tests including independent original stream/exact source/journal replay
+passed. No provider completeness or independent consensus proof, pricing
+or profitable outcome. See V3_SHOCK_STREAM_RESEARCH.md.
+
+Intermediate integrated verification of the registry, deduplicated
+evidence, Basic identity and exact shock research checkpoints:
+289 monitor JS source/test syntax checks, five static runtime
+boundary closures, existing Hardhat compile; **745 passed**
+(660 monitor, 69 local EVM, 16 legacy; zero failures/skips).
+The registry/ledger dashboard projection (56 focused data/API/UI checks)
+is separately verified; the broader actual shock/identity presentation
+and the direct quote follow-up are subsequent increments, not included
+in this checkpoint's release label. No trading or production eligibility.

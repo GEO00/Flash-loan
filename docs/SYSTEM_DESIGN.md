@@ -407,3 +407,26 @@ unavailable, none gross positive, and zero conditional bound violations.
 The 555 conditional exclusions and prior middle-head results remain
 separate. Do not promote an optimistic positive ceiling to a quote or
 economically actionable result. See V3_TEMPORAL_DIRECT_FOLLOWUP.md.
+
+The predeclared newer Aero registry cohort separates factory lookup
+identity from metadata, liquidity, fee/hook semantics and execution
+admission. On one exact historical head, all 45 Basic/CL lookup slots
+at seven enabled CL spacings were accounted for, 14 nonzero and 31 zero
+returns, with 59 actual origin requests. No pool runtime or quote was
+verified from registry lookup alone. Preserve the old quote graph and
+avoid applying standard V3 ceiling math to dynamic/hooked CL pools.
+A separate historical structural ledger reconciles 1,400 source row
+occurrences across six pinned actual research archives into 1,066
+distinct route-size-head keys. Only 457 have consistent numeric direct
+observations; none gross-positive. It preserves 58 direct-unavailable
+and 551 conditional-only keys; no source-context equivalence, current
+market or execution permission follows.
+
+A separate identity-only Basic Stage B lane binds the 4 nonzero lookup
+addresses and 6 zero slots from the exact Stage A archive, then observes
+89 fixed exact-hash chain, code, membership, configuration, token
+scale, reserve/metadata, and token balance receipts. Two Basic states
+are empty or dust; two volatile ones have sizable historical balances,
+which still do not establish executable depth. Raw override zero,
+factory default and max are not the effective caller-specific loan or
+swap cost. No quote or runtime promotion from this evidence alone.

@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Independent historical exact header/log reconciliation of selected original shock anchors only, no pricing",
+  "sourceType": "actual_dedicated_subscription",
+  "chainId": 8453,
+  "streamRawSHA256": "a6fef8b8750ec31044fb9a896368bbf6a222d1f015f726f27e275b0fcd77c020",
+  "streamArtifactSHA256": "9b1645f4d579440614d7c0fc5f64c198ccd9f660b61e718bd8c590a92ff0191c",
+  "streamDeclarationSHA256": "c0706dc385245eb4759360c633696be5f6e6b68a47e29aed63fa787fda115d47",
+  "streamSourceSHA256": "52b41e1302b5b320c35549f548d94b9a10be0ab23d72f1051f531d18066736d0",
+  "originalAnchors": [
+    {
+      "head": {
+        "number": "77511951",
+        "hash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+        "parentHash": "0xcfa88da95bea822d381a70ae469c774617915e5898cfc4930eb07881a7b31d5c",
+        "timestampSeconds": 1798692765
+      },
+      "parent": {
+        "number": "77511950",
+        "hash": "0xcfa88da95bea822d381a70ae469c774617915e5898cfc4930eb07881a7b31d5c",
+        "parentHash": "0xccca2f82d7d57ad1ff7a33e36a72baf4c6eeaa95659eeb9a689cd65ec53e0640",
+        "timestampSeconds": 1798692765
+      },
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "trigger": {
+        "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "method": "single_swap",
+        "logIndex": "24",
+        "transactionHash": "0x273d410717ef2b6aaef215097cc5cfdd4294dcf314606f25ecc641bd4330648b",
+        "signedNativeUsdcDeltaUnits": "1223692500",
+        "cumulativeSignedNativeUsdcDeltaUnits": "1223692500",
+        "thresholdUnits": "1000000000"
+      },
+      "status": "provisional_observed_trigger",
+      "reason": null
+    },
+    {
+      "head": {
+        "number": "77511964",
+        "hash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+        "parentHash": "0x1965ecf3a89e72889983732c4d5d0cd6a6001ed7effb965ceffaf91e1cd330e1",
+        "timestampSeconds": 1798692768
+      },
+      "parent": {
+        "number": "77511963",
+        "hash": "0x1965ecf3a89e72889983732c4d5d0cd6a6001ed7effb965ceffaf91e1cd330e1",
+        "parentHash": "0x052bf1f85771d69898ad9bc78001c3b4bd7b19db4e34c3cfa1436c423185be4b",
+        "timestampSeconds": 1798692768
+      },
+      "poolId": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+      "trigger": {
+        "poolId": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "method": "single_swap",
+        "logIndex": "8",
+        "transactionHash": "0xa429c03053ded9440ce47738aa4908061103810ce5c52b43e43182e335ab6a8e",
+        "signedNativeUsdcDeltaUnits": "3055040000",
+        "cumulativeSignedNativeUsdcDeltaUnits": "3055040000",
+        "thresholdUnits": "1000000000"
+      },
+      "status": "provisional_observed_trigger",
+      "reason": null
+    }
+  ],
+  "missingAnchors": 0,
+  "plan": {
+    "schemaVersion": 1,
+    "status": "provisional_exact_header_log_plan",
+    "sourceType": "actual_dedicated_subscription",
+    "streamDeclarationSHA256": "c0706dc385245eb4759360c633696be5f6e6b68a47e29aed63fa787fda115d47",
+    "anchors": [
+      {
+        "head": {
+          "number": "77511951",
+          "hash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+          "parentHash": "0xcfa88da95bea822d381a70ae469c774617915e5898cfc4930eb07881a7b31d5c",
+          "timestampSeconds": 1798692765
+        },
+        "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "trigger": {
+          "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+          "method": "single_swap",
+          "logIndex": "24",
+          "transactionHash": "0x273d410717ef2b6aaef215097cc5cfdd4294dcf314606f25ecc641bd4330648b",
+          "signedNativeUsdcDeltaUnits": "1223692500",
+          "cumulativeSignedNativeUsdcDeltaUnits": "1223692500",
+          "thresholdUnits": "1000000000"
+        }
+      },
+      {
+        "head": {
+          "number": "77511964",
+          "hash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+          "parentHash": "0x1965ecf3a89e72889983732c4d5d0cd6a6001ed7effb965ceffaf91e1cd330e1",
+          "timestampSeconds": 1798692768
+        },
+        "poolId": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "trigger": {
+          "poolId": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+          "method": "single_swap",
+          "logIndex": "8",
+          "transactionHash": "0xa429c03053ded9440ce47738aa4908061103810ce5c52b43e43182e335ab6a8e",
+          "signedNativeUsdcDeltaUnits": "3055040000",
+          "cumulativeSignedNativeUsdcDeltaUnits": "3055040000",
+          "thresholdUnits": "1000000000"
+        }
+      }
+    ],
+    "rows": [
+      {
+        "method": "eth_chainId",
+        "params": [],
+        "role": "chain",
+        "id": 1
+      },
+      {
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x49ebd0e",
+          false
+        ],
+        "role": "parent_pre",
+        "eventHash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+        "id": 2
+      },
+      {
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x49ebd0f",
+          false
+        ],
+        "role": "event_pre",
+        "eventHash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+        "id": 3
+      },
+      {
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "blockHash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+            "address": [
+              "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+              "0xd0b53d9277642d899df5c87a3966a349a798f224",
+              "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+              "0xb775272e537cc670c65dc852908ad47015244eaf",
+              "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+              "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+              "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+              "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+              "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef",
+              "0x7279c08a36333e12c3fc81747963264c100d66fb",
+              "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+              "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a",
+              "0x06959273e9a65433de71f5a452d529544e07ddd0",
+              "0x29ed55b18af0add137952cb3e29fb77b32fce426"
+            ]
+          }
+        ],
+        "role": "event_logs",
+        "eventHash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+        "id": 4
+      },
+      {
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x49ebd0f",
+          false
+        ],
+        "role": "event_post",
+        "eventHash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+        "id": 5
+      },
+      {
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x49ebd0e",
+          false
+        ],
+        "role": "parent_post",
+        "eventHash": "0x6c163cf6181f96e8718db397f5175d3dc5694b587e8ff266ad2e9964dbb73bb8",
+        "id": 6
+      },
+      {
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x49ebd1b",
+          false
+        ],
+        "role": "parent_pre",
+        "eventHash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+        "id": 7
+      },
+      {
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x49ebd1c",
+          false
+        ],
+        "role": "event_pre",
+        "eventHash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+        "id": 8
+      },
+      {
+        "method": "eth_getLogs",
+        "params": [
+          {
+            "blockHash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+            "address": [
+              "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+              "0xd0b53d9277642d899df5c87a3966a349a798f224",
+              "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+              "0xb775272e537cc670c65dc852908ad47015244eaf",
+              "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+              "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+              "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+              "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+              "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef",
+              "0x7279c08a36333e12c3fc81747963264c100d66fb",
+              "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+              "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a",
+              "0x06959273e9a65433de71f5a452d529544e07ddd0",
+              "0x29ed55b18af0add137952cb3e29fb77b32fce426"
+            ]
+          }
+        ],
+        "role": "event_logs",
+        "eventHash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+        "id": 9
+      },
+      {
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x49ebd1c",
+          false
+        ],
+        "role": "event_post",
+        "eventHash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+        "id": 10
+      },
+      {
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x49ebd1b",
+          false
+        ],
+        "role": "parent_post",
+        "eventHash": "0xf5ffffe840a1d9db70e5d52d4480b5f588472bd79c86bdfd783c06158a88e371",
+        "id": 11
+      }
+    ],
+    "maxReads": 11,
+    "providerCompletenessProven": false,
+    "currentVerified": false,
+    "executable": false,
+    "networkAuthorized": false
+  },
+  "bounds": {
+    "maximumReads": 11,
+    "requestedPaceMs": 525,
+    "minimumObservedPaceMs": 520,
+    "timeoutMs": 10000,
+    "maxResponseBytes": 1500000,
+    "maxArchiveBytes": 25165824
+  },
+  "sourceSHA256": "69030ea59a7f5c5bcadb2d1e5a9018e49a12fec4739c00edc6ea750ee5aa28d2",
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

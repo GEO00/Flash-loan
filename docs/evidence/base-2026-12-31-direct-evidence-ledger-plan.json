@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Retrospective structural route-key reconciliation across six independently verified historical direct research archives, not a new quote sample, holdout or market-wide hit rate.",
+  "chainId": 8453,
+  "principalToken": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "sources": [
+    {"id":"four_pool","sha256":"b3a782874471a14fb2b2f375027eac18cdd8512dd24f338e84374aaa96f664a6","digestBasis":"raw","rows":24},
+    {"id":"twelve_pool","sha256":"ba5ad17787147ade9d86b7a183c503d8d233d939ff0de9f440ba214c03c21ab5","digestBasis":"raw","rows":304},
+    {"id":"temporal_direct","sha256":"6a6a7d163e22dee0397ada4b2dd9d4bb6b811d0268da8c0cf2c53d4807255b9a","digestBasis":"raw","rows":912},
+    {"id":"eurc_cross_venue","sha256":"2ad7c8ec67369f12217b780bd347da3e69ebe5b4797ebc4a2363c6257f305840","digestBasis":"gzip","rows":60},
+    {"id":"five_family","sha256":"e61b5626d74becc21921053fc5c781dbd59a568a71c983852d82b2ec69227719","digestBasis":"gzip","rows":20},
+    {"id":"five_family_temporal","sha256":"3ab04d2a862cc2e3af858f80ecd50474481a30f80aa4d8f5a992c44a98b1bfcf","digestBasis":"gzip","rows":80}
+  ],
+  "key": "chain ID, exact block hash, raw USDC principal, ordered pool IDs, ordered token addresses. This is structural identity only, not equivalence of callers, quote adapters, receipt origins or execution contexts.",
+  "rules": "Preserve all source occurrences, including older middle rows explicitly reused, unavailable and conditional exclusions. Direct numeric agreement compares exact chained leg token amounts, gross and final amount only; no inference of source-bytecode, caller/fee-context or execution equivalence. Disagreement in direct values or direct availability is reported without selecting a winner. Conditional exclusions are never numeric quotes. Distinguish an independently direct quote from an earlier archived row carried forward. No market-wide hit rate, current data or executable result."
+}

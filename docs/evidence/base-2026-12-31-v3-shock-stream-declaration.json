@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Observe chronological large native-USDC signed Swap or cumulative pressure; no pricing selection or opportunity claim",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "thresholdNativeUsdcUnits": "1000000000",
+  "tokens": [
+    "USDC",
+    "WETH",
+    "cbBTC",
+    "EURC",
+    "USDbC"
+  ],
+  "pools": [
+    {
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "feePips": 100,
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a"
+    },
+    {
+      "poolId": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+      "venue": "uniswap-v3",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "feePips": 500,
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a"
+    },
+    {
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "feePips": 100,
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997"
+    },
+    {
+      "poolId": "0xb775272e537cc670c65dc852908ad47015244eaf",
+      "venue": "pancakeswap-v3",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "feePips": 500,
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997"
+    },
+    {
+      "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+      "venue": "uniswap-v3",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "feePips": 100,
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a"
+    },
+    {
+      "poolId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+      "venue": "uniswap-v3",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "feePips": 500,
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a"
+    },
+    {
+      "poolId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+      "venue": "pancakeswap-v3",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "feePips": 100,
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997"
+    },
+    {
+      "poolId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+      "venue": "pancakeswap-v3",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "feePips": 500,
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997"
+    },
+    {
+      "poolId": "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef",
+      "venue": "uniswap-v3",
+      "token0": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "feePips": 100,
+      "factory": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+      "quoter": "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a"
+    },
+    {
+      "poolId": "0x7279c08a36333e12c3fc81747963264c100d66fb",
+      "venue": "uniswap-v3",
+      "token0": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "feePips": 500,
+      "factory": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+      "quoter": "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a"
+    },
+    {
+      "poolId": "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+      "venue": "pancakeswap-v3",
+      "token0": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "feePips": 100,
+      "factory": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+      "quoter": "0xb048bbc1ee6b733fffcfb9e9cef7375518e25997"
+    },
+    {
+      "poolId": "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a",
+      "venue": "pancakeswap-v3",
+      "token0": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "feePips": 500,
+      "factory": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+      "quoter": "0xb048bbc1ee6b733fffcfb9e9cef7375518e25997"
+    },
+    {
+      "poolId": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+      "venue": "uniswap-v3",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+      "feePips": 100,
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a"
+    },
+    {
+      "poolId": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+      "venue": "pancakeswap-v3",
+      "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "token1": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+      "feePips": 100,
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997"
+    }
+  ],
+  "addresses": [
+    "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+    "0xd0b53d9277642d899df5c87a3966a349a798f224",
+    "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+    "0xb775272e537cc670c65dc852908ad47015244eaf",
+    "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+    "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+    "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+    "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+    "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef",
+    "0x7279c08a36333e12c3fc81747963264c100d66fb",
+    "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+    "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a",
+    "0x06959273e9a65433de71f5a452d529544e07ddd0",
+    "0x29ed55b18af0add137952cb3e29fb77b32fce426"
+  ],
+  "bounds": {
+    "hardWallMs": 120000,
+    "terminalTimerMs": 119800,
+    "acquisitionMs": 116800,
+    "teardownReserveMs": 3000,
+    "headLimit": 600,
+    "logLimit": 1024,
+    "maxControls": 5,
+    "maxPayload": 65536,
+    "maxRawJournalBytes": 8388608,
+    "maxArchiveBytes": 25165824
+  },
+  "sourceDeclarations": [
+    {
+      "name": "base-2026-12-31-v3-12pool-direct-declaration.json",
+      "sha256": "af83636d8109e799770436468ea322ee1c1668eff31e47dba8fd5669212c423b"
+    },
+    {
+      "name": "base-2026-12-31-eurc-stable-cross-venue-declaration.json",
+      "sha256": "810879b6c09abcb2526370dc343e746a179a7ea34d2e2ca0e2121f79df090065"
+    },
+    {
+      "name": "base-2026-12-31-v3-local-state-declaration.json",
+      "sha256": "29db6a0dc050f1e204fed220638353cc3fac6eb8a61c51bd56ea82f5c54c06fe"
+    }
+  ],
+  "selection": "Earliest two distinct eligible block hashes in chronological header order after both subscription acknowledgements; acquisition heads only, late teardown logs may affect these same heads; single or cumulative signed nativeUSDC amount >=1e9; choose first crossing logIndex then poolId; removal, contradictory log/header or invalid stream withholds anchors without replacement; no threshold lowering or retry",
+  "controls": [
+    "eth_chainId",
+    "eth_subscribe:newHeads",
+    "eth_subscribe:logs exact addresses",
+    "eth_unsubscribe:newHeads",
+    "eth_unsubscribe:logs"
+  ],
+  "sourceSHA256": {
+    "trial": "52b41e1302b5b320c35549f548d94b9a10be0ab23d72f1051f531d18066736d0",
+    "header": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5",
+    "head": "8eb779abae7025753cbba429df8d89dbf91920afc8e119801652a38e96352ff0"
+  },
+  "currentVerified": false,
+  "executable": false
+}

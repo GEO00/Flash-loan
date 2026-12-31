@@ -767,3 +767,61 @@ test('outer-head direct follow-up is independently dated and shows negative quot
  assert.equal($('temporal-direct-research').hidden,true);assert.equal($('temporal-direct-summary').textContent,'');
  renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);
 });
+
+const aeroRegistryFixture=()=>({
+ asOfUtc:'2026-12-31T04:51:51.314Z',blockNumber:'77486951',originReads:59,elapsedMs:41758,requiredPaceMs:520,minObservedPaceMs:526,enabledSpacings:[1,10,50,100,150,200,250],lookupSlots:45,nonzeroLookups:14,basicNonzero:4,clNonzero:10,zeroLookups:31,unknownLookups:0,priorRuntimeMatches:4,unapprovedObservedRuntimes:1,pairs:[{pair:'USDC/EURC',nonzero:4,basic:1,cl:3},{pair:'USDC/USDbC',nonzero:1,basic:0,cl:1},{pair:'EURC/USDbC',nonzero:0,basic:0,cl:0},{pair:'USDC/WETH',nonzero:5,basic:2,cl:3},{pair:'USDC/cbBTC',nonzero:4,basic:1,cl:3}],sourceStatus:'observed_registry_only',quoteAttempted:false,poolRuntimeVerified:false,sourceBytecodeEquivalence:false,currentVerified:false,executable:false
+});
+const directEvidenceLedgerFixture=()=>({
+ asOfUtc:'2026-12-31T04:52:00Z',sourceArchives:6,sourceOccurrences:1400,distinctStructuralKeys:1066,repeatedOccurrences:334,distinctBlockHashes:4,directNumericKeys:457,directUnavailableOnlyKeys:58,conditionalOnlyKeys:551,conflictingKeys:0,directPlusConditionalKeys:4,carriedMiddleOccurrences:304,grossPositiveKeys:0,sourceContextEquivalence:false,currentVerified:false,executable:false
+});
+const priorRegistryFixture=async()=>({...await priorTemporalFixture(),temporalSpotResearch:temporalSpotFixture(),costCeilingResearch:costCeilingFixture(),temporalDirectResearch:temporalDirectFixture()});
+test('Aero registry discovery and deduplicated ledger are optional, separate and reject quote, runtime and execution promotion',async()=>{
+ const older=await priorRegistryFixture(),p={...older,aeroRegistryResearch:aeroRegistryFixture(),directEvidenceLedgerResearch:directEvidenceLedgerFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ assert.equal(validateResearchProgress({...older,aeroRegistryResearch:p.aeroRegistryResearch}).aeroRegistryResearch.nonzeroLookups,14);
+ assert.equal(validateResearchProgress({...older,directEvidenceLedgerResearch:p.directEvidenceLedgerResearch}).directEvidenceLedgerResearch.distinctStructuralKeys,1066);
+ const original=await readOperationsReview();assert.equal(validateOperationsReview({...original,researchProgress:p}).counts.quotedPathSizeObservations,104);assert.equal(buildRows({...original,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.holdout.quotedRows,144);assert.equal(p.temporalDirectResearch.quotedRows,47);assert.equal(p.twelvePoolResearch.quotedRows,288);
+ const registryMutations=[
+  x=>x.asOfUtc='invalid',x=>x.blockNumber='0',x=>x.originReads=0,x=>x.elapsedMs=0,x=>x.minObservedPaceMs=519,x=>x.enabledSpacings.pop(),x=>x.enabledSpacings[3]=50,x=>x.lookupSlots++,x=>x.nonzeroLookups++,x=>x.basicNonzero++,x=>x.clNonzero++,x=>x.zeroLookups--,x=>x.unknownLookups=1,x=>x.priorRuntimeMatches=5,x=>x.unapprovedObservedRuntimes=0,
+  x=>x.pairs.pop(),x=>x.pairs[0].pair='WETH/EURC',x=>x.pairs[0].basic=3,x=>x.pairs[1].cl++,x=>x.pairs[4].nonzero--,x=>x.sourceStatus='observed',x=>x.quoteAttempted=true,x=>x.poolRuntimeVerified=true,x=>x.sourceBytecodeEquivalence=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.price='1'
+ ];
+ for(const mutate of registryMutations){const x=structuredClone(p);mutate(x.aeroRegistryResearch);assert.throws(()=>validateResearchProgress(x));}
+ const ledgerMutations=[
+  x=>x.asOfUtc='invalid',x=>x.sourceArchives=0,x=>x.sourceOccurrences++,x=>x.distinctStructuralKeys++,x=>x.repeatedOccurrences--,x=>x.distinctBlockHashes=0,x=>x.directNumericKeys++,x=>x.directUnavailableOnlyKeys++,x=>x.conditionalOnlyKeys--,x=>x.conflictingKeys=1,x=>x.directPlusConditionalKeys=516,x=>x.carriedMiddleOccurrences=1401,x=>x.grossPositiveKeys=1,x=>x.sourceContextEquivalence=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ for(const mutate of ledgerMutations){const x=structuredClone(p);mutate(x.directEvidenceLedgerResearch);assert.throws(()=>validateResearchProgress(x));}
+ assert.throws(()=>validateResearchProgress({...p,aeroRegistryResearch:null}));assert.throws(()=>validateResearchProgress({...p,directEvidenceLedgerResearch:null}));
+});
+test('registry and evidence ledger render exact scoped counts and limitations; independent absent and malformed states clear',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older=await priorRegistryFixture(),p={...older,aeroRegistryResearch:aeroRegistryFixture(),directEvidenceLedgerResearch:directEvidenceLedgerFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('recent-research').hidden,false);assert.equal($('aero-registry-research').hidden,false);assert.equal($('evidence-ledger-research').hidden,false);assert.equal($('temporal-direct-research').hidden,false);
+ assert.match($('aero-registry-date').textContent,/04:51:51 UTC/);assert.match($('evidence-ledger-date').textContent,/04:52:00 UTC/);
+ assert.equal($('aero-registry-summary').textContent,'14 / 45 nonzero lookup addresses · 31 zero · 0 unknown');
+ assert.equal($('aero-registry-types').textContent,'4 Basic · 10 concentrated liquidity (CL). 7 enabled CL spacings: 1, 10, 50, 100, 150, 200, 250.');
+ assert.equal($('aero-registry-eurc').textContent,'4 nonzero · 1 Basic / 3 CL');
+ assert.equal($('aero-registry-bridged').textContent,'1 nonzero · 0 Basic / 1 CL');
+ assert.equal($('aero-registry-crossstable').textContent,'0 nonzero · 0 Basic / 0 CL');
+ assert.equal($('aero-registry-weth').textContent,'5 nonzero · 2 Basic / 3 CL');
+ assert.equal($('aero-registry-cbbtc').textContent,'4 nonzero · 1 Basic / 3 CL');
+ assert.match($('aero-registry-reads').textContent,/Block 77486951 · 59 reads · 41.758 s · min pace 526 ms ≥ 520 ms/);
+ assert.match($('aero-registry-runtime').textContent,/4 prior runtime fingerprints matched; 1 newly observed CL runtime remains unapproved. No pool runtime verification or source-bytecode equivalence; no quotes attempted/);
+ assert.match(html,/Registry lookups identify addresses only/);
+ assert.equal($('evidence-ledger-summary').textContent,'1066 distinct structural keys · 1400 source occurrences');
+ assert.equal($('evidence-ledger-overlap').textContent,'6 archives · 4 block hashes · 334 repeated occurrences · 0 conflicts');
+ assert.equal($('evidence-ledger-numeric').textContent,'457 numeric · 0 gross-positive');
+ assert.equal($('evidence-ledger-unavailable').textContent,'58');assert.equal($('evidence-ledger-conditional').textContent,'551');assert.equal($('evidence-ledger-reused').textContent,'304');
+ assert.match($('evidence-ledger-compatible').textContent,/4 observed compatible keys; source contexts not proven equivalent/);
+ assert.match(html,/not a market-wide hit rate. Conditional keys are not numeric quotes/);
+ renderResearchProgress({...older,aeroRegistryResearch:p.aeroRegistryResearch},root);assert.equal($('aero-registry-research').hidden,false);assert.equal($('evidence-ledger-research').hidden,true);
+ renderResearchProgress({...older,directEvidenceLedgerResearch:p.directEvidenceLedgerResearch},root);assert.equal($('aero-registry-research').hidden,true);assert.equal($('evidence-ledger-research').hidden,false);
+ renderResearchProgress(older,root);assert.equal($('aero-registry-research').hidden,true);assert.equal($('evidence-ledger-research').hidden,true);assert.equal($('temporal-direct-research').hidden,false);
+ for(const [id,node] of ids)if((id.startsWith('aero-registry-')||id.startsWith('evidence-ledger-'))&&!id.endsWith('-research')&&!id.endsWith('-title'))assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);assert.throws(()=>renderResearchProgress({...p,aeroRegistryResearch:{...p.aeroRegistryResearch,quoteAttempted:true}},root));
+ assert.equal($('aero-registry-research').hidden,true);assert.equal($('evidence-ledger-research').hidden,true);assert.equal($('aero-registry-summary').textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);
+});
