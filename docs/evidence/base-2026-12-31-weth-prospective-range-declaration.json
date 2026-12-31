@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "profile": "prospective_weth_low_fee_range_0653_v1",
+  "purpose": "Fresh single-anchor historical flow sample, no economic selection or quote",
+  "chainId": 8453,
+  "provider": "alchemy_base_mainnet_api_key",
+  "proposedEarlierWindow": {
+    "startUtc": "2026-12-31T06:45:00.000Z",
+    "endUtc": "2026-12-31T06:50:00.000Z",
+    "executed": false,
+    "reason": "No reviewed frozen collector; separate timed declaration prepared before any new data"
+  },
+  "acquisitionStartUtc": "2026-12-31T06:53:00.000Z",
+  "acquisitionEndUtc": "2026-12-31T07:00:00.000Z",
+  "latestOnce": true,
+  "latestMaxAgeMs": 30000,
+  "latestMaxFutureMs": 5000,
+  "window": {
+    "firstOffset": 309,
+    "lastOffset": 10,
+    "priorExcludedThroughBlock": "77512494",
+    "selectedParentMustAlsoBeNew": true
+  },
+  "pools": [
+    {
+      "poolId": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "venue": "uniswap-v3",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "feePips": 100,
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a"
+    },
+    {
+      "poolId": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+      "venue": "uniswap-v3",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "feePips": 500,
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a"
+    },
+    {
+      "poolId": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "venue": "pancakeswap-v3",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "feePips": 100,
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997"
+    },
+    {
+      "poolId": "0xb775272e537cc670c65dc852908ad47015244eaf",
+      "venue": "pancakeswap-v3",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "feePips": 500,
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997"
+    }
+  ],
+  "addresses": [
+    "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+    "0xd0b53d9277642d899df5c87a3966a349a798f224",
+    "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+    "0xb775272e537cc670c65dc852908ad47015244eaf"
+  ],
+  "sourceSHA256": {
+    "collector": "b1d6a056142d75338b0e74117590cbf4f6b0dfe30c7b7c126f8a684e22c6b610",
+    "stream": "52b41e1302b5b320c35549f548d94b9a10be0ab23d72f1051f531d18066736d0",
+    "header": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5",
+    "head": "8eb779abae7025753cbba429df8d89dbf91920afc8e119801652a38e96352ff0",
+    "priorRange": "f4124055f5820f9e10d36e3c7f4f313c0fbf1e15ac5f904959505409f39204c7",
+    "priorSpot": "85f6d6f1fb95a473c2a2faf58a458dc370b891afa3b09c2fa67bee03790107ba"
+  },
+  "selection": {
+    "thresholdNativeUsdcUnits": "1000000000",
+    "strata": [
+      "positive",
+      "negative"
+    ],
+    "rule": "largest absolute signed single Swap per sign, tie earliest block/log/address; select only after range endpoint and numeric anchor rechecks; one missing stratum retained, no replacement; deduplicate identical heads for exact reconciliation; no spot or return-based selection"
+  },
+  "bounds": {
+    "maxOriginReads": 47,
+    "baseRangeReads": 37,
+    "rangeBlocks": 10,
+    "ranges": 30,
+    "blocks": 300,
+    "poolBlockCells": 1200,
+    "paceMs": 525,
+    "minimumObservedPaceMs": 520,
+    "timeoutMs": 12000,
+    "maxResponseBytes": 400000,
+    "maxLogsPerRange": 1024,
+    "maxLogsPerBlock": 256,
+    "maxTotalLogs": 8192,
+    "maxJournalBytes": 25165824,
+    "maxArchiveBytes": 50331648
+  },
+  "costProxy": {
+    "methodRates": {
+      "eth_chainId": 0,
+      "eth_getBlockByNumber": 20,
+      "eth_getLogs": 60
+    },
+    "maxBaseCu": 1920,
+    "maxTotalCu": 2200,
+    "measuredBill": false
+  },
+  "networkAuthorized": false,
+  "currentVerified": false,
+  "providerCompletenessProven": false,
+  "headerConsensusIndependentlyVerified": false,
+  "transactionBoundaryStateVerified": false,
+  "exactQuoteAttempted": false,
+  "candidateEligible": false,
+  "executable": false
+}

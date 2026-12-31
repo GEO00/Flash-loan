@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "profileId": "aero-cl-mev-tape-pointer-code-identity-v1",
+  "scope": "exact historical runtime identity fingerprint only, no module call or effective fee inference",
+  "head": {
+    "number": "77486951",
+    "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+    "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+    "timestampSeconds": 1798687765
+  },
+  "chainId": 8453,
+  "sourceRefs": {
+    "source": [
+      "base-2026-12-31-aero-cl-mev-tape-public-reference.json",
+      "dd04f4c094a8d114169808d15191071f9a55ca3742713d3ee95e930904e0d770"
+    ],
+    "config": [
+      "base-2026-12-31-aero-cl-spacing1-hook-config-result.json.gz",
+      "efb7e1e1ed860334cbdcf3434f2ef1d3c1b76471a9d5b3029e73779233fa48d8",
+      "c481fca81b8252aa21610125a97d22add92e2c468a7590e1574dda06ab6cc2ac",
+      86937
+    ],
+    "journal": [
+      "base-2026-12-31-aero-cl-spacing1-hook-config-journal.jsonl.gz",
+      "0c48e1b237afef44e659d2d6620f81ab7faa9c7bad79b5690c602a355d8c3ff5",
+      "c2ed24ab366e2aefcfe7bc3041c8274fc1a62d3049e2ee62c3b15f47569df302",
+      77798
+    ]
+  },
+  "sourceSHA256": {
+    "engine": "6d468254fbc6863dc9d2d864a928b0200d26945d0460e0c9a084a75b37f3e8d3",
+    "runner": "23d99c29cf857bb74c712528e48811e94dc5b69023cb93482c311130c06be01d",
+    "priorCollector": "aec1c470167d96dacd28e3fecafdbad472019c4d9ae8b26039b3af57eb3cc08d",
+    "publicAudit": "2cfaa49fcc48c7fc737434e6c83fcd5308c97d0a8ef4279ac5fe57291f59dddb",
+    "header": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5"
+  },
+  "priorManifestSHA256": "49c29f173753d04b35dfa362d40873c5d996640fb56a3c4c67bc05b7b4c9faf7",
+  "targets": [
+    {
+      "role": "mev",
+      "address": "0x29f12ce5be3d88b56d245b7f4e969c518f799a4a",
+      "expectedKeccak256": "0xfb10c802d480cf1d35d1878c7dc9b9e12a54b600f66da776991554ff0c2f9657",
+      "expectedBytes": 1719,
+      "publicMatchId": "56641934",
+      "pointerReceiptId": 11
+    },
+    {
+      "role": "tape",
+      "address": "0x27d5eb73e7406675f6b0cbd037490ec3dba935a4",
+      "expectedKeccak256": "0x6e8c12f89d5bf6abe6abae4c2e11f3539349a7cb82fac167e183ff046e24c288",
+      "expectedBytes": 16109,
+      "publicMatchId": "56641929",
+      "pointerReceiptId": 12
+    }
+  ],
+  "requests": [
+    {
+      "method": "eth_chainId",
+      "params": [],
+      "role": "chain"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49e5b67",
+        false
+      ],
+      "role": "pre_header"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x29F12cE5Be3D88b56D245B7f4E969C518F799a4a",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "mev",
+      "expectedKeccak256": "0xfb10c802d480cf1d35d1878c7dc9b9e12a54b600f66da776991554ff0c2f9657",
+      "expectedBytes": 1719
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x27D5EB73e7406675F6B0CbD037490ec3dba935a4",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "tape",
+      "expectedKeccak256": "0x6e8c12f89d5bf6abe6abae4c2e11f3539349a7cb82fac167e183ff046e24c288",
+      "expectedBytes": 16109
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49e5b67",
+        false
+      ],
+      "role": "post_header"
+    }
+  ],
+  "maxOriginReads": 5,
+  "paceMs": 525,
+  "minimumObservedPaceMs": 520,
+  "timeoutMs": 12000,
+  "maxResponseBytes": 600000,
+  "provider": "alchemy_base_mainnet_api_key",
+  "sourceBytecodeEquivalence": false,
+  "quoteAttempted": false,
+  "moduleInvoked": false,
+  "effectiveFeeVerified": false,
+  "actualConsumedInputVerified": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

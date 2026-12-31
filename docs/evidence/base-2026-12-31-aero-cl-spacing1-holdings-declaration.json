@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "profileId": "aero-cl-spacing1-stable-holdings-source-closure-v1",
+  "purpose": "Historical identity and literal token holdings only; no fee, quote, depth, price, funding or execution",
+  "head": {
+    "number": "77486951",
+    "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+    "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+    "timestampSeconds": 1798687765
+  },
+  "chainId": 8453,
+  "sourceRefs": {
+    "stageA": [
+      "base-2026-12-31-aero-new-registry-discovery-result.json.gz",
+      "8a919f487dc6021e474d449011286cf03232308dd6cd288de5104af37ea11a62"
+    ],
+    "stageB": [
+      "base-2026-12-31-aero-new-cl-qualification-result.json.gz",
+      "230f189e248f6b090df42e7732bcdfb43d673e382217bcea5ee464bd2faf191f"
+    ],
+    "stageBJournal": [
+      "base-2026-12-31-aero-new-cl-qualification-journal.jsonl.gz",
+      "9f5677933400e05390add1c8a426b889ed6c983c97cac4cf0cd78f7661340843"
+    ],
+    "source": [
+      "base-2026-12-31-aero-new-cl-source-reference.json",
+      "277185d59711840b5bca57ef53497f7bcd91052c1bae728f20dc114df1edd245"
+    ]
+  },
+  "sourceSHA256": {
+    "engine": "2814d43510abdfa247b8a3fd5add59dc582e2eb4007bbb2ae262d981d285f4a6",
+    "runner": "7922baa284d57126b8dffc978213918e10c50e2f15ff62b9a789c49ea42adf06",
+    "priorEngine": "8f83b78a9108f0b48aff59f41b695d0e10745c51986bca8c7196cff4f631f35a",
+    "header": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5"
+  },
+  "priorDeclarationSHA256": "3b71bba1ce5dfdbb71bc58ed3d64c9dee91b4a107e3ab74db427eb62320222d6",
+  "registrySlots": [
+    {
+      "pair": "USDC/EURC",
+      "spacing": 1,
+      "poolAddress": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+      "status": "nonzero_factory_lookup_observed",
+      "scope": "selected_positive_in_range_spacing1"
+    },
+    {
+      "pair": "USDC/EURC",
+      "spacing": 10,
+      "poolAddress": "0x664395946fadc4e243fd3a83972bf2b015c72140",
+      "status": "nonzero_factory_lookup_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/EURC",
+      "spacing": 50,
+      "poolAddress": "0xdc65a7a69e1d647b12e87de6c1c7a84db80c0703",
+      "status": "nonzero_factory_lookup_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/EURC",
+      "spacing": 100,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/EURC",
+      "spacing": 150,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/EURC",
+      "spacing": 200,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/EURC",
+      "spacing": 250,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/USDbC",
+      "spacing": 1,
+      "poolAddress": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+      "status": "nonzero_factory_lookup_observed",
+      "scope": "selected_positive_in_range_spacing1"
+    },
+    {
+      "pair": "USDC/USDbC",
+      "spacing": 10,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/USDbC",
+      "spacing": 50,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/USDbC",
+      "spacing": 100,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/USDbC",
+      "spacing": 150,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/USDbC",
+      "spacing": 200,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/USDbC",
+      "spacing": 250,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "EURC/USDbC",
+      "spacing": 1,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "EURC/USDbC",
+      "spacing": 10,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "EURC/USDbC",
+      "spacing": 50,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "EURC/USDbC",
+      "spacing": 100,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "EURC/USDbC",
+      "spacing": 150,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "EURC/USDbC",
+      "spacing": 200,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "EURC/USDbC",
+      "spacing": 250,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/WETH",
+      "spacing": 1,
+      "poolAddress": "0x20023ded8b82e1e7157734c730121a831ef08447",
+      "status": "nonzero_factory_lookup_observed",
+      "scope": "excluded_zero_in_range"
+    },
+    {
+      "pair": "USDC/WETH",
+      "spacing": 10,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/WETH",
+      "spacing": 50,
+      "poolAddress": "0x4a7af46bc8abc00048c6c7920a1488daf568366c",
+      "status": "nonzero_factory_lookup_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/WETH",
+      "spacing": 100,
+      "poolAddress": "0x2a430bebd2082d8e05d56d64dede8944279bbc24",
+      "status": "nonzero_factory_lookup_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/WETH",
+      "spacing": 150,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/WETH",
+      "spacing": 200,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/WETH",
+      "spacing": 250,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/cbBTC",
+      "spacing": 1,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/cbBTC",
+      "spacing": 10,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/cbBTC",
+      "spacing": 50,
+      "poolAddress": "0x42609aa1e58c5dd7e5a012dc74118fff975f0eac",
+      "status": "nonzero_factory_lookup_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/cbBTC",
+      "spacing": 100,
+      "poolAddress": "0x784e539f15ca2d19449a6311c5dab6cf37d8f1ba",
+      "status": "nonzero_factory_lookup_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/cbBTC",
+      "spacing": 150,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/cbBTC",
+      "spacing": 200,
+      "poolAddress": null,
+      "status": "zero_address_observed",
+      "scope": "outside_fixed_cohort"
+    },
+    {
+      "pair": "USDC/cbBTC",
+      "spacing": 250,
+      "poolAddress": "0x70b7d1015c1c88abaa621d884fd5abdcb62f7c1a",
+      "status": "nonzero_factory_lookup_observed",
+      "scope": "outside_fixed_cohort"
+    }
+  ],
+  "targets": [
+    {
+      "pair": "USDC/EURC",
+      "poolAddress": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+      "tickSpacing": 1,
+      "tokenAddresses": [
+        "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "tokenDecimals": [
+        6,
+        6
+      ],
+      "slot0": {
+        "sqrtPriceX96": "81567067787597857289863640293",
+        "tick": 581,
+        "mathematicalTick": 581,
+        "boundaryTickException": false,
+        "observationIndex": 855,
+        "observationCardinality": 1200,
+        "observationCardinalityNext": 1200,
+        "unlocked": true,
+        "mathSourceScope": "ordinary tick price consistency screen, not CL source equivalence or swap arithmetic",
+        "receiptId": 38
+      },
+      "inRangeLiquidityUnits": "198256029379652",
+      "rawHookOverride": "0x0000000000000000000000000000000000000000",
+      "resolvedHook": "0xc0ed888afe87ed1acf01d9f19bb850159e3ce434",
+      "expectedCloneKeccak256": "0x55e3735acd886d76160bfd959db31dd476e73e46e8a0d70ac36e4c53ef5a2a45"
+    },
+    {
+      "pair": "USDC/USDbC",
+      "poolAddress": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+      "tickSpacing": 1,
+      "tokenAddresses": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      ],
+      "tokenDecimals": [
+        6,
+        6
+      ],
+      "slot0": {
+        "sqrtPriceX96": "79225862934551147339648636289",
+        "tick": -1,
+        "mathematicalTick": -1,
+        "boundaryTickException": false,
+        "observationIndex": 828,
+        "observationCardinality": 900,
+        "observationCardinalityNext": 900,
+        "unlocked": true,
+        "mathSourceScope": "ordinary tick price consistency screen, not CL source equivalence or swap arithmetic",
+        "receiptId": 86
+      },
+      "inRangeLiquidityUnits": "40413477198134",
+      "rawHookOverride": "0x0000000000000000000000000000000000000000",
+      "resolvedHook": "0xc0ed888afe87ed1acf01d9f19bb850159e3ce434",
+      "expectedCloneKeccak256": "0x55e3735acd886d76160bfd959db31dd476e73e46e8a0d70ac36e4c53ef5a2a45"
+    }
+  ],
+  "excluded": {
+    "poolAddress": "0x20023ded8b82e1e7157734c730121a831ef08447",
+    "pair": "USDC/WETH",
+    "tickSpacing": 1,
+    "inRangeLiquidityUnits": "0",
+    "reason": "zero_in_range_not_proof_of_absence_of_balance_or_directional_depth"
+  },
+  "linkedLibrary": "0x1ad7a8703ebff81c0d753190938f228672ec7e42",
+  "requests": [
+    {
+      "method": "eth_chainId",
+      "params": [],
+      "role": "chain"
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49e5b67",
+        false
+      ],
+      "role": "pre_header"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x6eaEc4F69c92BD16a4B018Ceb6FE7A446A113598",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "pool_code",
+      "expectedKeccak256": "0x55e3735acd886d76160bfd959db31dd476e73e46e8a0d70ac36e4c53ef5a2a45"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xf2ADA40abCaa2f5054CEf81f9e5BE4e13f48344d",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "pool_code",
+      "expectedKeccak256": "0x55e3735acd886d76160bfd959db31dd476e73e46e8a0d70ac36e4c53ef5a2a45"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "factory",
+      "expectedKeccak256": "0x6c09090837ace0aefe6bfa24a3bc772d13a9775b7e3109c9fece534a0ce053a6"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x1642634C8CB1C9f1B84c9a1a08534F8c3F4E89f8",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "implementation",
+      "expectedKeccak256": "0x041172c7cbffc45627f9dd52727a0124cd6eeb2b5830ab392df54f71a6948693"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xC0ed888AfE87ed1AcF01D9f19bB850159e3ce434",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "publishedHook",
+      "expectedKeccak256": "0x198b45ce022f423a9852526890d236531333e97861078501357e1c72f0eeecbd"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0xaA48AAef655FB7CD7Acc04717f66022a4771a345",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "publishedDiscountRegistry",
+      "expectedKeccak256": "0x0b972ebfbde67027f54fe4cef10c5c1ec2a2ada1b1f1c532a5b73fd6f0f3b1cf"
+    },
+    {
+      "method": "eth_getCode",
+      "params": [
+        "0x1AD7A8703eBFf81C0d753190938f228672Ec7e42",
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "linked_library_code",
+      "expectedKeccak256": null
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x60a3E35Cc302bFA44Cb288Bc5a4F316Fdb1adb42",
+          "data": "0x70a082310000000000000000000000006eaec4f69c92bd16a4b018ceb6fe7a446a113598"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "token_holding",
+      "poolAddress": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+      "tokenAddress": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+      "coinIndex": 0
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "data": "0x70a082310000000000000000000000006eaec4f69c92bd16a4b018ceb6fe7a446a113598"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "token_holding",
+      "poolAddress": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+      "tokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "coinIndex": 1
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "data": "0x70a08231000000000000000000000000f2ada40abcaa2f5054cef81f9e5be4e13f48344d"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "token_holding",
+      "poolAddress": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+      "tokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "coinIndex": 0
+    },
+    {
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA",
+          "data": "0x70a08231000000000000000000000000f2ada40abcaa2f5054cef81f9e5be4e13f48344d"
+        },
+        "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb"
+      ],
+      "role": "token_holding",
+      "poolAddress": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+      "tokenAddress": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+      "coinIndex": 1
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49e5b67",
+        false
+      ],
+      "role": "post_header"
+    }
+  ],
+  "maxOriginReads": 14,
+  "paceMs": 525,
+  "minimumObservedPaceMs": 520,
+  "timeoutMs": 12000,
+  "maxResponseBytes": 600000,
+  "provider": "alchemy_base_mainnet_api_key",
+  "sourceBytecodeEquivalence": false,
+  "quoteAttempted": false,
+  "hookInvoked": false,
+  "effectiveFeeVerified": false,
+  "actualConsumedInputVerified": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

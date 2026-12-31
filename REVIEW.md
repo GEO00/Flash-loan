@@ -2046,3 +2046,66 @@ hash-pinned view/code observations, 804 distinct structural keys, 112
 cross-run repeated observations, zero conflicts. No actual savings,
 safe cache equivalence, account billing or remaining quota proven.
 See [ADDITIONAL_ARCHIVE_BUDGET.md](docs/ADDITIONAL_ARCHIVE_BUDGET.md).
+
+## Fresh selected flow, first-boundary ceilings and lower-fee venue prerequisites
+
+A distinctly frozen 06:53–07:00 UTC prospective declaration was executed once
+at 06:53:01.397 UTC; the earlier 06:45–06:50 proposal remained unexecuted.
+One reconstructed latest header established a disjoint 300-block historical
+window, 77547743–77548042, with 1,200 exact scoped pool/block cells. 42/47
+maximum origin reads, 75 returned pool logs / 69 Swap events. Predeclared
+non-economic selection found one positive signed native-USDC event
+(+1068.295668 USDC, Pancake100, block77547770); no qualifying negative
+stratum, no replacement. Exact parent/event 77547769/70 reconciled with
+returned scoped log identity, not independent completeness or price proof.
+See [WETH_PROSPECTIVE_RANGE_ACTUAL.md](docs/WETH_PROSPECTIVE_RANGE_ACTUAL.md).
+
+Separate spot-only followup 23/23 exact read requests, eight pool-head
+observations and 70 aggregate getter results, retained 48 conditional
+route-size rows: 46 gross nonpositive, two additional nonpositive after
+historical 5 bps reference, no inconclusive or withheld rows. Event best
+$1000 linear gross upper +0.033797 USDC, after reference fee −0.466203,
+after assumed 0.05 reserve −0.516203. The two tiny positive gross upper
+rows are not quotes; exact rational fee-only necessary bound excludes all
+sizes in this standard fixed-fee model. No actual available funding,
+measured gas, consumed input or current price. See
+[WETH_PROSPECTIVE_SPOT_SCOPE.md](docs/WETH_PROSPECTIVE_SPOT_SCOPE.md).
+
+A new conditional first-possible-tick directional ceiling incorporates
+known active liquidity and conservative continuous integration until the
+first possible tick boundary, then optimistically unlimited liquidity at
+that boundary marginal price. It never assumes unknown bitmap or ticks.
+Independent exact-rational peer review and pinned replay: 288/288 actually
+quoted historical routes and 341/341 unique historical quote legs with no
+observed violations (retain 16 unavailable original paths); actual nominal
+output/consumed input and independent deployed equivalence not established.
+Fresh $1000 event U100→P100 gross upper tightens from +0.033797 to
+−0.091575 USDC; $10 upper +0.000244. All 48 fresh fixed rows have a
+conditional affine closed-native-USDC all-size zero-funding-fee + assumed
+0.05 reserve exclusion witness, with no quote, actual lender fee or gas
+claim. See [V3_FIRST_BOUNDARY_CEILING.md](docs/V3_FIRST_BOUNDARY_CEILING.md).
+This clarifies why repeated size sampling in the same markets is unlikely
+to produce a useful edge, not that future markets are always unprofitable.
+
+Separately, fixed same-head new Aero CL spacing-1 stable asset coverage
+qualified meaningful literal token holdings: 14/14 reads, two selected pools
+and four balances at 77486951, EURC 135038.173235 / USDC30694.718856 and
+USDC4931.148997 / USDbC2995.037218 (not usable reserve or depth). Preserve
+35 prior registry slots and excluded WETH zero in-range liquidity.
+Four actual runtime roles match public verifier transformed byte strings,
+including linked library; no independent compiler or complete source closure.
+17/17 later storage-only config observations on exact pools retain raw
+pips tuples (60,500,1900000,false,0) and (53,200,1400000,false,0), both
+stored blockFee zero, *not* zero or applied effective fee. Known config
+pointers are observed, never invoked. Separate public source witness confirms
+standard CL Swap event ABI, and subsequent five exact read-only code
+identity observations match the public transformed MEV and tape pointer
+runtime expectations at historical 77486951. No module calls, new quote,
+oracle/discount context, actual fee, input consumption or execution.
+See [Stage C holdings](docs/AERO_CL_SPACING1_HOLDINGS_ACTUAL.md),
+[linked source reference](docs/AERO_CL_LINKED_LIBRARY_HOOK_SOURCE_REFERENCE.md),
+[raw configuration](docs/AERO_CL_SPACING1_HOOK_CONFIG_COLLECTOR.md),
+[MEV/tape identity](docs/AERO_CL_MEV_TAPE_CODE_IDENTITY_ACTUAL.md).
+The source-backed next research direction is a separately scoped fresh
+stable-asset event count/cohort with same-head eligible controls; no
+dynamic-hook pathway promoted to ordinary V3 arithmetic or execution.

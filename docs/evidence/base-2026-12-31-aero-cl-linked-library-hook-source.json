@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "scope": "Public verifier transformation and independently pinned selected official source bytes compared with actual historical Stage C code receipts; getter ABI facts only",
+  "head": {
+    "number": "77486951",
+    "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+    "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+    "timestampSeconds": 1798687765
+  },
+  "stageCManifestSHA256": "2802844403c8e47a09364baa3d806db6feaddc6841ebd09293b5d96d605beff1",
+  "stageCResultGzipSHA256": "4e732e3b5632091471428c004d95fe5cc73c43c66eb4937a44efc12718a152e8",
+  "records": [
+    {
+      "role": "library",
+      "address": "0x1ad7a8703ebff81c0d753190938f228672ec7e42",
+      "match": "match",
+      "matchId": "56641907",
+      "compiler": "0.7.6+commit.7338295f",
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0x1ad7a8703ebff81c0d753190938f228672ec7e42?fields=runtimeBytecode,compilation,metadata,abi",
+      "rawResponseSHA256": "ac3569307adf828a256cc8cb50fc56f2093aeccbddbcaadee37af041fb91030a",
+      "rawResponseBytes": 155442,
+      "fullyQualifiedName": "contracts/core/libraries/CLPoolNonSwapPath.sol:CLPoolNonSwapPath",
+      "runtimeBytes": 18261,
+      "runtimeKeccak256": "0xd22c775d0d0fc379574c28a3eaf8c8e586d65f5ef677ce84f067218b9eb8d303",
+      "receiptId": 9,
+      "transformationKinds": {
+        "callProtection": 1,
+        "cborAuxdata": 1
+      },
+      "transformationCount": 2,
+      "libraryCallProtection": {
+        "offset": 1,
+        "bytes": 20,
+        "cborOffset": 18208,
+        "cborBytes": 53
+      },
+      "verifierStoredRuntimeMatchesHistoricalBytes": true,
+      "officialCommit": "f99f2095918cab69eafeffa2c3d0a8762de737b7",
+      "sourceFileTotal": 41,
+      "selectedSources": [
+        {
+          "path": "contracts/core/libraries/CLPoolNonSwapPath.sol",
+          "metadataPath": "contracts/core/libraries/CLPoolNonSwapPath.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/libraries/CLPoolNonSwapPath.sol",
+          "sourceSHA256": "84e5f1cd1a71d86a2a214bbbaf52bfd521cfc327038aeee2f51f4d957e82c023",
+          "sourceKeccak256": "0x91239f1f6f96adbc3ee4ac8c0b226792f48ba2348dd02573b0f7bb38b30ae8b9",
+          "sourceBytes": 24823,
+          "metadataKeccak256": "0x91239f1f6f96adbc3ee4ac8c0b226792f48ba2348dd02573b0f7bb38b30ae8b9",
+          "license": "GPL-2.0-or-later"
+        },
+        {
+          "path": "contracts/core/interfaces/ICLFactory.sol",
+          "metadataPath": "contracts/core/interfaces/ICLFactory.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/interfaces/ICLFactory.sol",
+          "sourceSHA256": "cbd1e42a6f8dd72618694573fb4a1dd95e58017723a3175af88b63a554a00114",
+          "sourceKeccak256": "0x6b01a592afa921d9200147b2b48b8245ef0448a5857618157a10deb567773b95",
+          "sourceBytes": 17915,
+          "metadataKeccak256": "0x6b01a592afa921d9200147b2b48b8245ef0448a5857618157a10deb567773b95",
+          "license": "GPL-2.0-or-later"
+        }
+      ],
+      "selectedSourceFacts": [
+        {
+          "fact": "self_address",
+          "line": 149
+        },
+        {
+          "fact": "before_dispatch",
+          "line": 159
+        },
+        {
+          "fact": "after_dispatch",
+          "line": 168
+        }
+      ],
+      "verifiedViewABI": [],
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false
+    },
+    {
+      "role": "hook",
+      "address": "0xc0ed888afe87ed1acf01d9f19bb850159e3ce434",
+      "match": "match",
+      "matchId": "56641930",
+      "compiler": "0.8.36+commit.8a079791",
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0xc0ed888afe87ed1acf01d9f19bb850159e3ce434?fields=runtimeBytecode,compilation,metadata,abi",
+      "rawResponseSHA256": "6a10f594d95674f85462a7b27946fae5bf8790a9c15c44d1e03a46c9e4a036bd",
+      "rawResponseBytes": 158847,
+      "fullyQualifiedName": "node_modules/metadex/V3/src/hooks/dynamic/DynamicSwapFeeHook.sol:DynamicSwapFeeHook",
+      "runtimeBytes": 15623,
+      "runtimeKeccak256": "0x198b45ce022f423a9852526890d236531333e97861078501357e1c72f0eeecbd",
+      "receiptId": 7,
+      "transformationKinds": {
+        "library": 0,
+        "immutable": 31,
+        "cborAuxdata": 1
+      },
+      "transformationCount": 32,
+      "libraryCallProtection": null,
+      "verifierStoredRuntimeMatchesHistoricalBytes": true,
+      "officialCommit": "2ce1816b20948c26a2eec52419c9eccac3857136",
+      "sourceFileTotal": 15,
+      "selectedSources": [
+        {
+          "path": "V3/src/hooks/dynamic/DynamicSwapFeeHook.sol",
+          "metadataPath": "node_modules/metadex/V3/src/hooks/dynamic/DynamicSwapFeeHook.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/hooks/dynamic/DynamicSwapFeeHook.sol",
+          "sourceSHA256": "97ff4bc4e5fba60018b940b5900d7b05579bb58494ac7a420a720aa620b745ed",
+          "sourceKeccak256": "0x55ef7f9925d21a89aaf200fa11481bd77b5c9d7d9dec8c1afc122b0a5b8f4c31",
+          "sourceBytes": 28523,
+          "metadataKeccak256": "0x55ef7f9925d21a89aaf200fa11481bd77b5c9d7d9dec8c1afc122b0a5b8f4c31",
+          "license": "LicenseRef-Dromos-Restricted-Use-1.0"
+        },
+        {
+          "path": "V3/src/interfaces/hooks/dynamic/IDynamicSwapFeeHook.sol",
+          "metadataPath": "node_modules/metadex/V3/src/interfaces/hooks/dynamic/IDynamicSwapFeeHook.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/hooks/dynamic/IDynamicSwapFeeHook.sol",
+          "sourceSHA256": "b31896130b4f5758b0f940de4a2164b60fa8594aa69487106a481a92c56986f4",
+          "sourceKeccak256": "0x240a41d550369351792812f799e0793e19fb833beab941736cfd46813b8a7217",
+          "sourceBytes": 13988,
+          "metadataKeccak256": "0x240a41d550369351792812f799e0793e19fb833beab941736cfd46813b8a7217",
+          "license": "MIT"
+        },
+        {
+          "path": "V3/src/interfaces/fees/IDiscountRegistry.sol",
+          "metadataPath": "node_modules/metadex/V3/src/interfaces/fees/IDiscountRegistry.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/fees/IDiscountRegistry.sol",
+          "sourceSHA256": "1f254393fca75346cd45b9cb39aa85d31fc0ceef543089fadc8a2d7ecb979f86",
+          "sourceKeccak256": "0x7f18f339da6ac1b65939d89538c2151c17c5a9dda5cb6f697522fb91ac2e283f",
+          "sourceBytes": 6909,
+          "metadataKeccak256": "0x7f18f339da6ac1b65939d89538c2151c17c5a9dda5cb6f697522fb91ac2e283f",
+          "license": "MIT"
+        }
+      ],
+      "selectedSourceFacts": [
+        {
+          "fact": "global_default_scaling_and_cap",
+          "line": 66
+        },
+        {
+          "fact": "cache_mapping",
+          "line": 83
+        },
+        {
+          "fact": "mev_external_call",
+          "line": 301
+        },
+        {
+          "fact": "tape_factory_pointer",
+          "line": 314
+        },
+        {
+          "fact": "tape_gas_limit",
+          "line": 358
+        },
+        {
+          "fact": "custom_raw_base",
+          "line": 402
+        },
+        {
+          "fact": "before_view_calls_mev",
+          "line": 414
+        },
+        {
+          "fact": "cache_write",
+          "line": 504
+        },
+        {
+          "fact": "transient_first_tx",
+          "line": 507
+        },
+        {
+          "fact": "cache_read",
+          "line": 529
+        },
+        {
+          "fact": "fallback_both",
+          "line": 583
+        },
+        {
+          "fact": "sentinel_default_tick",
+          "line": 589
+        },
+        {
+          "fact": "zero_base_default",
+          "line": 593
+        },
+        {
+          "fact": "raw_capped",
+          "line": 599
+        },
+        {
+          "fact": "initial_fee_bypasses_discount",
+          "line": 603
+        },
+        {
+          "fact": "oldest_observation",
+          "line": 634
+        },
+        {
+          "fact": "oracle_observe",
+          "line": 649
+        },
+        {
+          "fact": "current_twap_delta",
+          "line": 662
+        },
+        {
+          "fact": "discount_dispatch",
+          "line": 689
+        },
+        {
+          "fact": "block_source",
+          "line": 701
+        }
+      ],
+      "verifiedViewABI": [
+        {
+          "name": "FACTORY",
+          "inputs": "",
+          "outputs": "address",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0x2dd31000",
+          "stateMutability": "view"
+        },
+        {
+          "name": "dynamicFeeConfig",
+          "inputs": "address",
+          "outputs": "uint24,uint24,uint64,bool,uint24",
+          "outputNames": [
+            "baseFee",
+            "feeCap",
+            "scalingFactor",
+            "initialFeeEnabled",
+            "initialFee"
+          ],
+          "selector": "0x5bb525ff",
+          "stateMutability": "view"
+        },
+        {
+          "name": "blockFee",
+          "inputs": "address,uint256",
+          "outputs": "uint256",
+          "outputNames": [
+            "_blockFee"
+          ],
+          "selector": "0x725710ee",
+          "stateMutability": "view"
+        },
+        {
+          "name": "defaultScalingFactor",
+          "inputs": "",
+          "outputs": "uint256",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0xba743e38",
+          "stateMutability": "view"
+        },
+        {
+          "name": "defaultFeeCap",
+          "inputs": "",
+          "outputs": "uint256",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0xdcf4eb27",
+          "stateMutability": "view"
+        },
+        {
+          "name": "secondsAgo",
+          "inputs": "",
+          "outputs": "uint32",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0x633dd145",
+          "stateMutability": "view"
+        },
+        {
+          "name": "recordCallGasLimit",
+          "inputs": "",
+          "outputs": "uint32",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0x71e60899",
+          "stateMutability": "view"
+        },
+        {
+          "name": "mevTaxModule",
+          "inputs": "",
+          "outputs": "address",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0xfa172435",
+          "stateMutability": "view"
+        },
+        {
+          "name": "customFee",
+          "inputs": "address",
+          "outputs": "uint24",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0x4d419abc",
+          "stateMutability": "view"
+        },
+        {
+          "name": "MAX_BASE_FEE",
+          "inputs": "",
+          "outputs": "uint256",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0x98cc7a37",
+          "stateMutability": "view"
+        },
+        {
+          "name": "MAX_FEE_CAP",
+          "inputs": "",
+          "outputs": "uint256",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0xd71b77ae",
+          "stateMutability": "view"
+        },
+        {
+          "name": "MAX_SCALING_FACTOR",
+          "inputs": "",
+          "outputs": "uint256",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0x448384b8",
+          "stateMutability": "view"
+        },
+        {
+          "name": "SCALING_PRECISION",
+          "inputs": "",
+          "outputs": "uint256",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0xd06152dd",
+          "stateMutability": "view"
+        },
+        {
+          "name": "ZERO_FEE_INDICATOR",
+          "inputs": "",
+          "outputs": "uint256",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0x38c55d46",
+          "stateMutability": "view"
+        },
+        {
+          "name": "MIN_SECONDS_AGO",
+          "inputs": "",
+          "outputs": "uint32",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0x60b3042c",
+          "stateMutability": "view"
+        },
+        {
+          "name": "MAX_SECONDS_AGO",
+          "inputs": "",
+          "outputs": "uint32",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0xda13da91",
+          "stateMutability": "view"
+        }
+      ],
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false
+    },
+    {
+      "role": "discount",
+      "address": "0xaa48aaef655fb7cd7acc04717f66022a4771a345",
+      "match": "match",
+      "matchId": "56639418",
+      "compiler": "0.8.36+commit.8a079791",
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0xaa48aaef655fb7cd7acc04717f66022a4771a345?fields=runtimeBytecode,compilation,metadata,abi",
+      "rawResponseSHA256": "787459aafc874b1f1530b73a603294ffd739b195a809074199210fa5d53a4c91",
+      "rawResponseBytes": 48829,
+      "fullyQualifiedName": "V3/src/fees/DiscountRegistry.sol:DiscountRegistry",
+      "runtimeBytes": 4225,
+      "runtimeKeccak256": "0x0b972ebfbde67027f54fe4cef10c5c1ec2a2ada1b1f1c532a5b73fd6f0f3b1cf",
+      "receiptId": 8,
+      "transformationKinds": {
+        "library": 0,
+        "immutable": 0,
+        "cborAuxdata": 1
+      },
+      "transformationCount": 1,
+      "libraryCallProtection": null,
+      "verifierStoredRuntimeMatchesHistoricalBytes": true,
+      "officialCommit": "2ce1816b20948c26a2eec52419c9eccac3857136",
+      "sourceFileTotal": 13,
+      "selectedSources": [
+        {
+          "path": "V3/src/fees/DiscountRegistry.sol",
+          "metadataPath": "V3/src/fees/DiscountRegistry.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/fees/DiscountRegistry.sol",
+          "sourceSHA256": "cd3c68eb2f137a90d4a33677dc7660d9e6b200875fd60013da058aee6d8ca556",
+          "sourceKeccak256": "0xe8ec544a26fc8f9880de44919178f75a6339eebddca471860c0d8aed7f4fabcf",
+          "sourceBytes": 5872,
+          "metadataKeccak256": "0xe8ec544a26fc8f9880de44919178f75a6339eebddca471860c0d8aed7f4fabcf",
+          "license": "LicenseRef-Dromos-Restricted-Use-1.0"
+        },
+        {
+          "path": "V3/src/interfaces/fees/IDiscountRegistry.sol",
+          "metadataPath": "V3/src/interfaces/fees/IDiscountRegistry.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/fees/IDiscountRegistry.sol",
+          "sourceSHA256": "1f254393fca75346cd45b9cb39aa85d31fc0ceef543089fadc8a2d7ecb979f86",
+          "sourceKeccak256": "0x7f18f339da6ac1b65939d89538c2151c17c5a9dda5cb6f697522fb91ac2e283f",
+          "sourceBytes": 6909,
+          "metadataKeccak256": "0x7f18f339da6ac1b65939d89538c2151c17c5a9dda5cb6f697522fb91ac2e283f",
+          "license": "MIT"
+        }
+      ],
+      "selectedSourceFacts": [
+        {
+          "fact": "origin_precedence",
+          "line": 51
+        },
+        {
+          "fact": "origin_fallback",
+          "line": 55
+        },
+        {
+          "fact": "pool_preference",
+          "line": 144
+        },
+        {
+          "fact": "chain_fallback",
+          "line": 147
+        }
+      ],
+      "verifiedViewABI": [
+        {
+          "name": "MAX_DISCOUNT",
+          "inputs": "",
+          "outputs": "uint24",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0xe3495569",
+          "stateMutability": "view"
+        },
+        {
+          "name": "discounts",
+          "inputs": "address",
+          "outputs": "bool,uint24",
+          "outputNames": [
+            "isPoolDiscountSet",
+            "discount"
+          ],
+          "selector": "0x0fff4474",
+          "stateMutability": "view"
+        },
+        {
+          "name": "getDiscount",
+          "inputs": "address,address",
+          "outputs": "uint24",
+          "outputNames": [
+            "_discount"
+          ],
+          "selector": "0xcd713a43",
+          "stateMutability": "view"
+        },
+        {
+          "name": "poolFeeFloorExempt",
+          "inputs": "address,address",
+          "outputs": "bool",
+          "outputNames": [
+            "_exempt"
+          ],
+          "selector": "0xce0bbbea",
+          "stateMutability": "view"
+        }
+      ],
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false
+    },
+    {
+      "role": "factory",
+      "address": "0x9cb220581b91b0c83223012fe69688b92ad07a76",
+      "match": "match",
+      "matchId": "56641914",
+      "compiler": "0.7.6+commit.7338295f",
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0x9cb220581b91b0c83223012fe69688b92ad07a76?fields=runtimeBytecode,compilation,metadata,abi",
+      "rawResponseSHA256": "4d0d15e3ac87f7845c62f0224aabcef6938b2138714528368ffbb0c932c4dc51",
+      "rawResponseBytes": 121005,
+      "fullyQualifiedName": "contracts/core/CLFactory.sol:CLFactory",
+      "runtimeBytes": 9547,
+      "runtimeKeccak256": "0x6c09090837ace0aefe6bfa24a3bc772d13a9775b7e3109c9fece534a0ce053a6",
+      "receiptId": 5,
+      "transformationKinds": {
+        "library": 0,
+        "immutable": 8,
+        "cborAuxdata": 1
+      },
+      "transformationCount": 9,
+      "libraryCallProtection": null,
+      "verifierStoredRuntimeMatchesHistoricalBytes": true,
+      "officialCommit": "f99f2095918cab69eafeffa2c3d0a8762de737b7",
+      "sourceFileTotal": 47,
+      "selectedSources": [
+        {
+          "path": "contracts/core/CLFactory.sol",
+          "metadataPath": "contracts/core/CLFactory.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/CLFactory.sol",
+          "sourceSHA256": "184653b17798799b229e949bb5cd4a5359a50e92d97eaa1db07113cb59fd35d3",
+          "sourceKeccak256": "0xefd8671e8097bae64f80deb35f1b28acd7481505351b2dc9ce329ec08d3b8816",
+          "sourceBytes": 12363,
+          "metadataKeccak256": "0xefd8671e8097bae64f80deb35f1b28acd7481505351b2dc9ce329ec08d3b8816",
+          "license": "GPL-2.0-or-later"
+        },
+        {
+          "path": "contracts/core/interfaces/ICLFactory.sol",
+          "metadataPath": "contracts/core/interfaces/ICLFactory.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/interfaces/ICLFactory.sol",
+          "sourceSHA256": "cbd1e42a6f8dd72618694573fb4a1dd95e58017723a3175af88b63a554a00114",
+          "sourceKeccak256": "0x6b01a592afa921d9200147b2b48b8245ef0448a5857618157a10deb567773b95",
+          "sourceBytes": 17915,
+          "metadataKeccak256": "0x6b01a592afa921d9200147b2b48b8245ef0448a5857618157a10deb567773b95",
+          "license": "GPL-2.0-or-later"
+        },
+        {
+          "path": "contracts/core/libraries/CLPoolNonSwapPath.sol",
+          "metadataPath": "contracts/core/libraries/CLPoolNonSwapPath.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/libraries/CLPoolNonSwapPath.sol",
+          "sourceSHA256": "84e5f1cd1a71d86a2a214bbbaf52bfd521cfc327038aeee2f51f4d957e82c023",
+          "sourceKeccak256": "0x91239f1f6f96adbc3ee4ac8c0b226792f48ba2348dd02573b0f7bb38b30ae8b9",
+          "sourceBytes": 24823,
+          "metadataKeccak256": "0x91239f1f6f96adbc3ee4ac8c0b226792f48ba2348dd02573b0f7bb38b30ae8b9",
+          "license": "GPL-2.0-or-later"
+        }
+      ],
+      "selectedSourceFacts": [
+        {
+          "fact": "tape_pointer",
+          "line": 43
+        },
+        {
+          "fact": "default_hook_resolution",
+          "line": 213
+        }
+      ],
+      "verifiedViewABI": [
+        {
+          "name": "clPoolTape",
+          "inputs": "",
+          "outputs": "address",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0x5dd17fe8",
+          "stateMutability": "view"
+        },
+        {
+          "name": "defaultSwapHook",
+          "inputs": "",
+          "outputs": "address",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0xbc61849d",
+          "stateMutability": "view"
+        },
+        {
+          "name": "discountRegistry",
+          "inputs": "",
+          "outputs": "address",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0xb46c70b2",
+          "stateMutability": "view"
+        },
+        {
+          "name": "swapFeeManager",
+          "inputs": "",
+          "outputs": "address",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0xd574afa9",
+          "stateMutability": "view"
+        },
+        {
+          "name": "getPoolSwapHook",
+          "inputs": "address",
+          "outputs": "address",
+          "outputNames": [
+            ""
+          ],
+          "selector": "0xd8f75299",
+          "stateMutability": "view"
+        }
+      ],
+      "sourceBytecodeEquivalence": false,
+      "independentCompilerRebuild": false
+    }
+  ],
+  "proposedConfigurationOnly": {
+    "maxOriginReads": 17,
+    "chainAndHeaders": 3,
+    "codeRoles": [
+      "factory",
+      "hook",
+      "discount"
+    ],
+    "hookCommonGetters": [
+      "FACTORY()",
+      "defaultScalingFactor()",
+      "defaultFeeCap()",
+      "secondsAgo()",
+      "recordCallGasLimit()",
+      "mevTaxModule()"
+    ],
+    "factoryGetters": [
+      "clPoolTape()"
+    ],
+    "perPool": [
+      {
+        "pool": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+        "getters": [
+          "dynamicFeeConfig(address)",
+          "blockFee(address,uint256)"
+        ]
+      },
+      {
+        "pool": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+        "getters": [
+          "dynamicFeeConfig(address)",
+          "blockFee(address,uint256)"
+        ]
+      }
+    ],
+    "cacheHeight": "77486951",
+    "unknownDiscoveredDependencies": "record pointers only, do not invoke or expand targets",
+    "discountCallerAndOriginNotChosen": true,
+    "quoteOrHookDispatch": false
+  },
+  "remaining": [
+    "full source/compiler closure incomplete",
+    "actual hook configuration and oracle/window/cache/first-tx state unobserved",
+    "MEV module and tape configured pointers/behavior unobserved",
+    "discount sender and tx.origin not established",
+    "actual consumed input/full swap outcome unknown",
+    "unknown WETH100 hook excluded"
+  ],
+  "sourceBytecodeEquivalence": false,
+  "independentCompilerRebuild": false,
+  "effectiveFeeVerified": false,
+  "actualConsumedInputVerified": false,
+  "quoteAttempted": false,
+  "hookInvoked": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

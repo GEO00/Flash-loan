@@ -1,0 +1,14 @@
+# New Aero CL spacing1 actual historical literal holdings
+
+This follows the separately frozen `AERO_CL_SPACING1_HOLDINGS_SOURCE_CLOSURE_PLAN.md`. The exact 14-read declaration SHA is `2802844403c8e47a09364baa3d806db6feaddc6841ebd09293b5d96d605beff1`. A single approved dedicated read-only run at Base 77486951, exact hash `0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb`, completed all14/14 reads, no failure, canonical end check matched. 2026-12-31 06:49:57.178–06:50:09.369 UTC, 12.191 seconds, minimum observed post-completion spacing 526ms. Original 35 CL registry slots retained; two selected positive-in-range spacing1 pools and one explicitly excluded zero-in-range WETH spacing1. All four literal token holdings and six prior runtime fingerprints validated. No quote, fee or hook invocation, no wallet, transaction, fallback, retry, depth/peg or funding claim.
+
+| Pool | Token | Raw amount | Decimal token units |
+|---|---|---:|---:|
+| `0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598` | EURC | 135038173235 | 135038.173235 |
+| same | native USDC | 30694718856 | 30694.718856 |
+| `0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d` | native USDC | 4931148997 | 4931.148997 |
+| same | USDbC | 2995037218 | 2995.037218 |
+
+These are literal token `balanceOf(pool)` observations; not necessarily swap-spendable reserves or active/directional depth, no fiat dollar equivalence. They establish that the new selected pools are not merely dust registries on this exact historical anchor. The named linked CLPoolNonSwapPath dependency `0x1ad7a8703ebff81c0d753190938f228672ec7e42` has 18,261 raw runtime bytes, Keccak `0xd22c775d0d0fc379574c28a3eaf8c8e586d65f5ef677ce84f067218b9eb8d303`, a new observed code fingerprint (not source or runtime equivalence). Next prerequisite: exact public verifier metadata/transformations and corresponding official source facts for this named library, offline where available, then independently reviewed exact hook configuration ABI and context. No source-equivalence, effective fee, actual consumed input, executable or current eligibility established. The selected pool holdings warrant further dependency review, not repeated historical quote attempts; use fresh event-selected scope only after evidence closure.
+
+Archive `base-2026-12-31-aero-cl-spacing1-holdings-result.json.gz` 46,891B / raw175,849B; gzip SHA `4e732e3b5632091471428c004d95fe5cc73c43c66eb4937a44efc12718a152e8`, raw SHA `a3e5f5a98ab00450193b846228be13cd6f3580e0db436bcf23c241635bebc6bd`. Journal gzip44,832B/raw161,056B; gzip SHA `3818d32cd606cfe81e1d93790211e78543a4d4e860a48800d5038c971363670d`; raw SHA `96eba35659fcbf611cc10fbf5cdc1de5bf7f5478e95f3e3b08a349b0b4092e78`. Independent compressed-only replay plus fixture and negative tests: 8/8 (2.015s), `node --test monitor/test/aero-cl-spacing1-holdings{,-archive}.test.mjs`. No further provider call.

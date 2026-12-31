@@ -569,3 +569,52 @@ test('two contextual WETH fee observations close only the retained two nominal r
  assert.equal(r.verifiedCheckpointResearch.totalVerifiedChecks,944);assert.match(r.notice,/Contextual fee observations are not execution fees/);assert.ok(r.notice.length<=4096);
  assert.doesNotMatch(JSON.stringify(r.wethDepthFeeResearch),/0x[a-f0-9]{40}|https?:|journal/);
 });
+test('Aero CL Stage C literal holdings cover two exact selected spacing1 pools, preserve original registry scope, do not imply usable depth',async()=>{
+ const r=await readResearchProgress();
+ assert.deepEqual(r.aeroClHoldingsResearch,{asOfUtc:'2026-12-31T06:50:09.369Z',blockNumber:'77486951',originReads:14,readCap:14,elapsedMs:12191,minObservedPaceMs:526,
+  registrySlots:35,selectedPools:2,excludedZeroInRange:1,plannedHoldings:4,observedHoldings:4,priorRuntimeFingerprintMatches:6,linkedLibraryRuntimeBytes:18261,linkedLibraryFingerprintObserved:true,
+  pools:[{pair:'USDC/EURC',spacing:1,holdings:[{symbol:'EURC',decimals:6,holdingRaw:'135038173235'},{symbol:'USDC',decimals:6,holdingRaw:'30694718856'}]},
+   {pair:'USDC/USDbC',spacing:1,holdings:[{symbol:'USDC',decimals:6,holdingRaw:'4931148997'},{symbol:'USDbC',decimals:6,holdingRaw:'2995037218'}]}],
+  excludedPair:'USDC/WETH',excludedInRangeLiquidityRaw:'0',sourceBytecodeEquivalence:false,swapSpendabilityVerified:false,usableLiquidityVerified:false,quoteAttempted:false,hookInvoked:false,effectiveFeeVerified:false,
+  actualConsumedInputVerified:false,currentVerified:false,candidateEligible:false,executable:false});
+ assert.equal(r.aeroRegistryResearch.lookupSlots,45);assert.equal(r.additionalArchiveBudgetResearch.observedOriginRequests,1069);assert.equal(r.holdout.quotedRows,144);
+ assert.doesNotMatch(JSON.stringify(r.aeroClHoldingsResearch),/0x[a-f0-9]{40}|https?:|journal/);
+});
+test('later archived engineering checkpoint explicitly preserves prior 944, 408 and 387 checkpoints and excludes absent optional public-reference tests',async()=>{
+ const r=await readResearchProgress(),c=r.laterVerifiedCheckpointResearch,a=await readOperationsReview();
+ assert.deepEqual(c,{sourceCommit:'9d5b9f3345b763efb52416d107a9893cf8f2646f',sourceTree:'3fbe099fd93ece0a797d5f73cfc7653479793254',
+  monitorTests:889,localEvmTests:69,legacyTests:16,javascriptAndEvmTests:974,pythonTests:8,totalVerifiedChecks:982,syntaxFiles:398,boundaries:5,
+  optionalPublicReferenceTestsNotRegistered:7,registeredFailures:0,registeredSkips:0,currentCandidateVerified:false,sourceStatus:'later_verified_engineering_checkpoint'});
+ assert.equal(c.monitorTests+c.localEvmTests+c.legacyTests,c.javascriptAndEvmTests);assert.equal(c.javascriptAndEvmTests+c.pythonTests,c.totalVerifiedChecks);
+ assert.equal(r.verifiedCheckpointResearch.totalVerifiedChecks,944);assert.equal(r.testCounts.total,408);assert.equal(a.testCounts.total,387);assert.ok(r.notice.length<=4096);
+});
+test('fresh prospective historical WETH returned events and 48 exact-parent/event conditional rows remain separate from actual quotes',async()=>{
+ const r=await readResearchProgress();
+ assert.deepEqual(r.prospectiveWethResearch,{asOfUtc:'2026-12-31T06:55:33.887Z',rangeAsOfUtc:'2026-12-31T06:53:32.470Z',rangeOriginReads:42,rangeReadCap:47,rangeElapsedMs:31073,rangeMinObservedPaceMs:527,
+  firstBlock:'77547743',lastBlock:'77548042',sampledBlocks:300,poolBlockCells:1200,returnedLogs:75,returnedSwaps:69,positiveEligibleEvents:1,negativeEligibleEvents:0,selectedVenue:'pancakeswap-v3',selectedFeePips:100,
+  selectedSignedUsdcUnits:'1068295668',parentBlock:'77547769',eventBlock:'77547770',exactAnchorsReconciled:1,spotOriginReads:23,spotReadCap:23,spotElapsedMs:19142,spotMinObservedPaceMs:535,spotHeads:2,poolHeadObservations:8,aggregateChildReads:70,
+  plannedRows:48,grossNonpositiveRows:46,referenceFeeNonpositiveRows:2,inconclusiveRows:0,withheldRows:0,loanFeeBps:5,actualQuoteAttempted:false,providerCompletenessProven:false,headerConsensusIndependentlyVerified:false,
+  transactionBoundaryStateVerified:false,currentVerified:false,candidateEligible:false,executable:false,heads:[
+   {blockNumber:'77547769',bestTenGrossUpperUsdcUnits:'-1851',bestTenAfterReferenceFeeUpperUsdcUnits:'-6851',bestTenAfterReserveUpperUsdcUnits:'-56851',bestThousandGrossUpperUsdcUnits:'-185038',bestThousandAfterReferenceFeeUpperUsdcUnits:'-685038',bestThousandAfterReserveUpperUsdcUnits:'-735038'},
+   {blockNumber:'77547770',bestTenGrossUpperUsdcUnits:'337',bestTenAfterReferenceFeeUpperUsdcUnits:'-4663',bestTenAfterReserveUpperUsdcUnits:'-54663',bestThousandGrossUpperUsdcUnits:'33797',bestThousandAfterReferenceFeeUpperUsdcUnits:'-466203',bestThousandAfterReserveUpperUsdcUnits:'-516203'}],
+   independentDirectGetterParityAtNewHeads:false,assumedGasReserveUsdcUnits:'50000',loanAvailability:'unknown',actualExecutionGasUsdcUnits:null});
+ assert.equal(r.additionalArchiveBudgetResearch.observedOriginRequests,1069);assert.equal(r.shockRangeParityResearch.comparedBlocks,570);assert.equal(r.aeroClHoldingsResearch.observedHoldings,4);
+ assert.equal(r.laterVerifiedCheckpointResearch.totalVerifiedChecks,982);assert.equal(r.verifiedCheckpointResearch.totalVerifiedChecks,944);assert.ok(r.notice.length<=4096);
+ assert.doesNotMatch(JSON.stringify(r.prospectiveWethResearch),/0x[a-f0-9]{40}|https?:|journal/);
+});
+test('Aero CL transformed runtime source witness and raw configuration getters remain distinct from actual fee and swap depth',async()=>{
+ const r=await readResearchProgress();
+ assert.deepEqual(r.aeroClConfigResearch,{asOfUtc:'2026-12-31T06:57:16.775Z',blockNumber:'77486951',originReads:17,readCap:17,elapsedMs:13622,minObservedPaceMs:525,
+  selectedPools:2,plannedGetters:11,observedGetters:11,sourceRuntimeMatches:4,runtimeRechecks:3,defaultScalingFactorRaw:'0',defaultFeeCapRawPips:'50000',secondsAgo:120,recordCallGasLimit:250000,
+  mevTaxModulePointerObserved:true,clPoolTapePointerObserved:true,pointerInvocations:0,pools:[
+   {pair:'USDC/EURC',baseFeeRawPips:'60',feeCapRawPips:'500',scalingFactorRaw:'1900000',initialFeeEnabled:false,initialFeeRawPips:'0',storedBlockFeeRawPips:'0'},
+   {pair:'USDC/USDbC',baseFeeRawPips:'53',feeCapRawPips:'200',scalingFactorRaw:'1400000',initialFeeEnabled:false,initialFeeRawPips:'0',storedBlockFeeRawPips:'0'}],
+  sourceBytecodeEquivalence:false,independentCompilerRebuild:false,zeroCacheIsEffectiveFee:false,quoteAttempted:false,hookDispatchInvoked:false,effectiveFeeVerified:false,actualConsumedInputVerified:false,currentVerified:false,candidateEligible:false,executable:false});
+ assert.equal(r.aeroClHoldingsResearch.observedHoldings,4);assert.equal(r.aeroClHoldingsResearch.effectiveFeeVerified,false);assert.equal(r.prospectiveWethResearch.plannedRows,48);assert.equal(r.laterVerifiedCheckpointResearch.totalVerifiedChecks,982);
+ assert.ok(r.notice.length<=4096);assert.doesNotMatch(JSON.stringify(r.aeroClConfigResearch),/0x[a-f0-9]{40}|https?:|journal/);
+});
+test('first possible usable tick conditional ceiling replay links frozen historical routes and fresh marginal rows',async()=>{
+ const r=await readResearchProgress();
+ assert.deepEqual(r.firstBoundaryResearch,{asOfUtc:'2026-12-31T07:02:00Z',historicalPlannedRows:304,historicalActualRows:288,historicalUnavailableRows:16,historicalRouteViolations:0,historicalUniqueLegs:341,historicalLegViolations:0,freshRows:48,freshGrossNonpositiveRows:47,allSizeConditionalExcludedRows:48,bestGrossUpperUsdcUnits:'244',eventThousandGrossUpperUsdcUnits:'-91575',eventThousandAfterAssumedReserveUpperUsdcUnits:'-141575',assumedReserveUsdcUnits:'50000',actualQuoteAttempted:false,currentVerified:false,executable:false});
+ assert.equal(r.prospectiveWethResearch.plannedRows,48);assert.ok(r.notice.length<=4096);
+});

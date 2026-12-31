@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "scope": "Public verifier source/ABI and expected runtime only for exact actual MEV and tape pointers plus actual matched CL implementation Swap event ABI. No historical module runtime queried, no provider.",
+  "head": {
+    "number": "77486951",
+    "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+    "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+    "timestampSeconds": 1798687765
+  },
+  "configManifestSHA256": "49c29f173753d04b35dfa362d40873c5d996640fb56a3c4c67bc05b7b4c9faf7",
+  "configResultGzipSHA256": "efb7e1e1ed860334cbdcf3434f2ef1d3c1b76471a9d5b3029e73779233fa48d8",
+  "records": [
+    {
+      "role": "mev",
+      "address": "0x29f12ce5be3d88b56d245b7f4e969c518f799a4a",
+      "actualHistoricalPointerReceiptId": 11,
+      "actualPointerObserved": true,
+      "historicalRuntimeObserved": false,
+      "sourceBytecodeEquivalence": false,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0x29f12ce5be3d88b56d245b7f4e969c518f799a4a?fields=runtimeBytecode,compilation,metadata,abi",
+      "rawResponseBytes": 29626,
+      "rawResponseSHA256": "5eea29c2da84e0c11b9e7b47a3e8556c164eb1da00b1163b747d0deed69900cc",
+      "match": "match",
+      "matchId": "56641934",
+      "compilerVersion": "0.8.36+commit.8a079791",
+      "fullyQualifiedName": "node_modules/metadex/V3/src/fees/PriorityFeeMevTaxModule.sol:PriorityFeeMevTaxModule",
+      "expectedRuntimeBytes": 1719,
+      "expectedRuntimeKeccak256": "0xfb10c802d480cf1d35d1878c7dc9b9e12a54b600f66da776991554ff0c2f9657",
+      "transformationKinds": {
+        "library": 0,
+        "immutable": 0,
+        "cborAuxdata": 1
+      },
+      "transformationCount": 1,
+      "verifierRecompiledMatchesVerifierStored": true,
+      "sourceFileTotal": 6,
+      "selectedSources": [
+        {
+          "path": "V3/src/fees/PriorityFeeMevTaxModule.sol",
+          "metadataPath": "node_modules/metadex/V3/src/fees/PriorityFeeMevTaxModule.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/fees/PriorityFeeMevTaxModule.sol",
+          "sourceSHA256": "303a8b0f912504f2806d8f75343f39f1f56cc823bad4e469f42ce4eb65556884",
+          "sourceKeccak256": "0xdc9c4fe43e9ab3e0c1bfb462a2f1487763ee6289640f590720d2688a0b343555",
+          "metadataKeccak256": "0xdc9c4fe43e9ab3e0c1bfb462a2f1487763ee6289640f590720d2688a0b343555",
+          "sourceBytes": 4145,
+          "license": "LicenseRef-Dromos-Restricted-Use-1.0"
+        },
+        {
+          "path": "V3/src/interfaces/fees/IMevTaxModule.sol",
+          "metadataPath": "node_modules/metadex/V3/src/interfaces/fees/IMevTaxModule.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/fees/IMevTaxModule.sol",
+          "sourceSHA256": "5eec2a66df6ee34b5f10cbf35763bc04df0a3caaa4a8bcc22263c4c4577b5db5",
+          "sourceKeccak256": "0xa74db7375c8bbf8e296648295be7d6d590d17f525dc152dddf4912982553ad8b",
+          "metadataKeccak256": "0xa74db7375c8bbf8e296648295be7d6d590d17f525dc152dddf4912982553ad8b",
+          "sourceBytes": 3291,
+          "license": "MIT"
+        }
+      ],
+      "relevantViewABI": [
+        {
+          "name": "baseFeeFactor",
+          "inputs": [],
+          "outputs": [
+            "uint96"
+          ],
+          "selector": "0xd353b05d",
+          "stateMutability": "view"
+        },
+        {
+          "name": "minThreshold",
+          "inputs": [],
+          "outputs": [
+            "uint96"
+          ],
+          "selector": "0xc85501bb",
+          "stateMutability": "view"
+        },
+        {
+          "name": "priorityFeeMultiplier",
+          "inputs": [],
+          "outputs": [
+            "uint64"
+          ],
+          "selector": "0xc21c82bd",
+          "stateMutability": "view"
+        },
+        {
+          "name": "MEV_TAX_CAP",
+          "inputs": [],
+          "outputs": [
+            "uint24"
+          ],
+          "selector": "0xf0b0c745",
+          "stateMutability": "view"
+        },
+        {
+          "name": "PRECISION",
+          "inputs": [],
+          "outputs": [
+            "uint256"
+          ],
+          "selector": "0xaaf5eb68",
+          "stateMutability": "view"
+        },
+        {
+          "name": "getMevTax",
+          "inputs": [],
+          "outputs": [
+            "uint24",
+            "bool"
+          ],
+          "selector": "0x1bd46505",
+          "stateMutability": "view"
+        }
+      ]
+    },
+    {
+      "role": "tape",
+      "address": "0x27d5eb73e7406675f6b0cbd037490ec3dba935a4",
+      "actualHistoricalPointerReceiptId": 12,
+      "actualPointerObserved": true,
+      "historicalRuntimeObserved": false,
+      "sourceBytecodeEquivalence": false,
+      "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0x27d5eb73e7406675f6b0cbd037490ec3dba935a4?fields=runtimeBytecode,compilation,metadata,abi",
+      "rawResponseBytes": 152835,
+      "rawResponseSHA256": "f4e98e74ed09751fc4f02162243ee4d3f63e9a4d7aba29fbc802dd8a197ebe26",
+      "match": "match",
+      "matchId": "56641929",
+      "compilerVersion": "0.8.36+commit.8a079791",
+      "fullyQualifiedName": "node_modules/metadex/V3/src/pools/tape/CLPoolTape.sol:CLPoolTape",
+      "expectedRuntimeBytes": 16109,
+      "expectedRuntimeKeccak256": "0x6e8c12f89d5bf6abe6abae4c2e11f3539349a7cb82fac167e183ff046e24c288",
+      "transformationKinds": {
+        "library": 0,
+        "immutable": 0,
+        "cborAuxdata": 1
+      },
+      "transformationCount": 1,
+      "verifierRecompiledMatchesVerifierStored": true,
+      "sourceFileTotal": 11,
+      "selectedSources": [
+        {
+          "path": "V3/src/pools/tape/CLPoolTape.sol",
+          "metadataPath": "node_modules/metadex/V3/src/pools/tape/CLPoolTape.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/pools/tape/CLPoolTape.sol",
+          "sourceSHA256": "bdb365b98b57c85100739f7c12cb2cf68b47e4b58119424798c2b4d98c7d9560",
+          "sourceKeccak256": "0x5f4975d52446e3c779639ef7a8c9193ecff4776a33a1efbc90a5bf503ad77082",
+          "metadataKeccak256": "0x5f4975d52446e3c779639ef7a8c9193ecff4776a33a1efbc90a5bf503ad77082",
+          "sourceBytes": 38209,
+          "license": "LicenseRef-Dromos-Restricted-Use-1.0"
+        },
+        {
+          "path": "V3/src/pools/tape/BasePoolTape.sol",
+          "metadataPath": "node_modules/metadex/V3/src/pools/tape/BasePoolTape.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/pools/tape/BasePoolTape.sol",
+          "sourceSHA256": "58f38cce80f1fe2f55204aa3065e842e559fa233016481096fe7981bdc287cc6",
+          "sourceKeccak256": "0xdb277b89de169fc88b022400fded1cd64b578f423abfb2a0a5f9816208ba3239",
+          "metadataKeccak256": "0xdb277b89de169fc88b022400fded1cd64b578f423abfb2a0a5f9816208ba3239",
+          "sourceBytes": 4164,
+          "license": "LicenseRef-Dromos-Restricted-Use-1.0"
+        },
+        {
+          "path": "V3/src/interfaces/pools/tape/ICLPoolTape.sol",
+          "metadataPath": "node_modules/metadex/V3/src/interfaces/pools/tape/ICLPoolTape.sol",
+          "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/pools/tape/ICLPoolTape.sol",
+          "sourceSHA256": "18662c8dc13737f5fe53550480819c8039d20f2489c9f66300a3484a433f49b3",
+          "sourceKeccak256": "0xcc84b88e7ed20890a7e0d48995ad57645c9251014183b93b9afd4cd5c71cd4b8",
+          "metadataKeccak256": "0xcc84b88e7ed20890a7e0d48995ad57645c9251014183b93b9afd4cd5c71cd4b8",
+          "sourceBytes": 12222,
+          "license": "MIT"
+        }
+      ],
+      "relevantViewABI": [
+        {
+          "name": "allowedCaller",
+          "inputs": [
+            "address"
+          ],
+          "outputs": [
+            "address"
+          ],
+          "selector": "0x72eb8caf",
+          "stateMutability": "view"
+        },
+        {
+          "name": "elasticFeeModule",
+          "inputs": [],
+          "outputs": [
+            "address"
+          ],
+          "selector": "0x0d819739",
+          "stateMutability": "view"
+        },
+        {
+          "name": "defaultCadenceInterval",
+          "inputs": [],
+          "outputs": [
+            "uint32"
+          ],
+          "selector": "0x13a2eeac",
+          "stateMutability": "view"
+        },
+        {
+          "name": "poolCadence",
+          "inputs": [
+            "address"
+          ],
+          "outputs": [
+            "uint32"
+          ],
+          "selector": "0x304d4b01",
+          "stateMutability": "view"
+        }
+      ]
+    }
+  ],
+  "event": {
+    "implementation": "0x1642634c8cb1c9f1b84c9a1a08534f8c3f4e89f8",
+    "implementationRuntimeKeccak256": "0x041172c7cbffc45627f9dd52727a0124cd6eeb2b5830ab392df54f71a6948693",
+    "verifierRawSHA256": "7552c168b0e870a19b29a271c3b1164ffede6fa6e0ef1b9fa158bd6066f5368b",
+    "verifierRawBytes": 246748,
+    "verifierMatchId": "56667219",
+    "transformationCount": 17,
+    "verifierStoredRuntimeMatchesHistoricalBytes": true,
+    "source": {
+      "path": "contracts/core/interfaces/pool/ICLPoolEvents.sol",
+      "metadataPath": "contracts/core/interfaces/pool/ICLPoolEvents.sol",
+      "officialURL": "https://raw.githubusercontent.com/dromos-labs/metadex-slipstream-public/f99f2095918cab69eafeffa2c3d0a8762de737b7/contracts/core/interfaces/pool/ICLPoolEvents.sol",
+      "sourceSHA256": "9e4f40a2a62b1268a23ed4e9ad407a6f141fa55e3d690bdb38932a096c320a8a",
+      "sourceKeccak256": "0x51a30a3b2e298c62fa80a8679a1e50c3991babcea42bcab2d1e96e173b48fff7",
+      "metadataKeccak256": "0x51a30a3b2e298c62fa80a8679a1e50c3991babcea42bcab2d1e96e173b48fff7",
+      "sourceBytes": 5545,
+      "license": "GPL-2.0-or-later"
+    },
+    "sourceEventLine": 72,
+    "signature": "Swap(address,address,int256,int256,uint160,uint128,int24)",
+    "topic0": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+    "indexedTopics": 2,
+    "dataWords": 5,
+    "fields": [
+      {
+        "name": "sender",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "recipient",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "amount0",
+        "type": "int256",
+        "indexed": false
+      },
+      {
+        "name": "amount1",
+        "type": "int256",
+        "indexed": false
+      },
+      {
+        "name": "sqrtPriceX96",
+        "type": "uint160",
+        "indexed": false
+      },
+      {
+        "name": "liquidity",
+        "type": "uint128",
+        "indexed": false
+      },
+      {
+        "name": "tick",
+        "type": "int24",
+        "indexed": false
+      }
+    ],
+    "normalV3Shape": true,
+    "eventCountOnly": true,
+    "noPriceFeeOrInputInference": true
+  },
+  "effectiveFeeVerified": false,
+  "actualConsumedInputVerified": false,
+  "sourceBytecodeEquivalence": false,
+  "quoteAttempted": false,
+  "hookInvoked": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

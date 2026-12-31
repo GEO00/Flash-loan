@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact historical spot-only parent/event followup; fixed selected anchors, no latest or quote read",
+  "declarationSHA256": "f098a23676ed07178b97d776e30cfadaaa9f32357f36aef0546bb5593fb2d4ec",
+  "collectorSHA256": "f49a55358dbb3eb5355441c7e1de883b41e6e732d8370226f4b12666a4ae5fec",
+  "runnerSHA256": "686b616b88c6afffcf2080836ca0403ceef6abacb8df014f481c6c819905df87",
+  "sourcePins": {
+    "resultGzip": "24a8055a646f219c00fbfe72f756dc7dc4258cd91f22a8ba30b8acfe025d4b82",
+    "resultRaw": "1f523174ef3060b44f99bd6abe826e8d07b31dd07b4fd3375810c433445541e7",
+    "journalGzip": "822d84cd2118704b389655349c6f5d6772609d9ef5620032f2960fd9a4663769",
+    "journalRaw": "5be9095c3c221ad16f1d846b227c887c0aed9cc328a2af5ca18f2966f4356f9c",
+    "declaration": "c1397fdb9769a8d8597fcd6aa8ab96c33d4d62d0fdc72284276fe39e2bc6e812"
+  },
+  "provider": "alchemy_base_mainnet_api_key",
+  "plannedHeads": 2,
+  "plannedRows": 48,
+  "bounds": {
+    "hardMaxOriginReads": 45,
+    "paceMs": 525,
+    "minimumObservedPaceMs": 520,
+    "timeoutMs": 12000,
+    "maxResponseBytes": 1000000,
+    "maxArchiveBytes": 50331648,
+    "maxJournalBytes": 25165824,
+    "subcallGasLimit": 500000,
+    "maximumSubcallsPerChunk": 24,
+    "outerGasLimit": "0xe4e1c0",
+    "maxOriginReads": 23
+  },
+  "networkAuthorized": false,
+  "exactQuoteAttempted": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}
