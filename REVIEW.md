@@ -1694,3 +1694,30 @@ Projection SHA-256
 Dashboard validates 80 immutable archives and preserves the archival
 408-test label. No trading, deployment of financial contracts,
 fund movements, measured execution costs or security approval.
+
+### Historical transaction-receipt identity and event parity
+
+The predeclared follow-up to the two actual shock blocks completed 17/17
+read-only calls, all eight original transaction receipts matched one scoped
+Swap each. Across 24 returned logs, 16 token Transfer event claims reproduce
+the signed pool-side Swap deltas exactly. Independent replays matched 8/8
+reported transaction index/hash entries and bloom subsets, across 377
+reported transaction hashes in the two blocks. This does not establish
+receipt-root or transaction-root inclusion, provider completeness,
+intermediate transaction state, pricing, or positive returns.
+See [V3_SHOCK_TRANSACTION_RECEIPTS_RESEARCH.md](docs/V3_SHOCK_TRANSACTION_RECEIPTS_RESEARCH.md).
+
+### Compute budget and monitoring cadence
+
+Actual archived WebSocket raw-notification bytes, measured separately
+from local quote arithmetic: 1,666,313 bytes in a 117.080-second
+14-pool capture (570 heads, 551 logs). At the documented default
+0.04 CU/byte, the sampled delivery rate is about 569 CU/s; if sustained
+for 30 days, approximately 1.476 billion CU, far above the published
+30 million CU/month free allowance. This is a short rate proxy, not
+provider billing, account status or a market-wide rate. Three distinct
+archived sessions total 1,716,280 bytes; no inferred missing-session usage.
+The offline planner explicitly rejects unknown or insufficient confirmed
+quota, protects a reserve, and does not enable monitoring even when the
+hypothetical budget fits. No provider request or paid plan is triggered.
+See [PAPER_MONITOR_BUDGET_RESEARCH.md](docs/PAPER_MONITOR_BUDGET_RESEARCH.md).
