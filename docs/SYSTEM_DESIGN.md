@@ -306,3 +306,14 @@ prove historical replay equivalence and isolate immutable artifacts
 from the one shared active implementation. Do not elevate one
 sample's local arithmetic parity to a validated current quote,
 guaranteed liquidity, or a commercial trading engine.
+
+### Reviewed runtime dependency guard
+
+The new static check (see RUNTIME_BOUNDARIES.md) preserves five
+entrypoint module boundaries independently of research growth;
+new experimental route models and acquisition plans cannot become
+transitive runtime pricing dependencies silently. Build now checks all
+monitor JavaScript source/test files dynamically rather than relying
+on an ever-growing manual syntax list. This guards design consistency,
+not security certification; actual runtime and test behavior remains
+the primary verification.

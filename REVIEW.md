@@ -1281,3 +1281,38 @@ No current profitable candidate, execution, measured costs, or
 independent security audit. Next widen beyond this pair and
 measure bounded speculative-state updates without compromising the
 separate exact verification and current-head admission gates.
+
+### Three-token topology and architecture guard
+
+An immutable registry-derived three-token candidate expands the
+research graph to twelve reviewed historical registrations in the
+common 100/500-pip tiers, 152 ordered distinct routes (24 two-hop,
+128 three-hop), and 304 retained path-size rows across $10/$1000.
+The independently frozen candidate currently has synthetic/red-green
+and V1/V2 equivalent-state checks only; missing reviewed exact-block
+metadata or state withholds rather than zeroes route rows. The
+old V1/V2 source fingerprints and prior actual parity remain
+unchanged. No actual twelve-pool state or quote parity yet.
+
+New offline multipool state plan is exact block 77,474,371 and
+eight additional pools involving cbBTC; 89 preflight and at most
+137 state reads (226 total cap, no retries, strict 500 ms minimum).
+Per-pool bitmap scope frozen only from observed preflight. This plan
+is not a provider acquisition or independent state proof.
+
+Cross-family offline scope retains all 20 ordered distinct $10
+routes among five reviewed WETH/native USDC identities (including
+legacy Aero, new Aero and Uni V2). Prior new-Aero arithmetic parity
+replayed separately; no fee or local pricing inference for other
+pools. New cross-family network evidence pending.
+
+The build now dynamically checks all monitor JS files; 208 checked
+and five reviewed runtime dependency closures verified. No new
+model or acquisition path introduced in runtime. Guard deliberately
+not a security audit. See RUNTIME_BOUNDARIES.md, V3_MULTIPOOL_STATE_PLAN.md
+and CROSS_FAMILY_SCOPE_RESEARCH.md. Corrected synthetic guard test
+expected entrypoint vs offending module diagnostic after reproducing
+the mismatch; all intended mutations now rejected.
+
+Build and 590 automated checks passed (505 monitor, 69 local EVM,
+16 legacy; no failures/skips). No profitable candidate or execution.
