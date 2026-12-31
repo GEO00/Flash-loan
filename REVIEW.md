@@ -1643,3 +1643,54 @@ The registry/ledger dashboard projection (56 focused data/API/UI checks)
 is separately verified; the broader actual shock/identity presentation
 and the direct quote follow-up are subsequent increments, not included
 in this checkpoint's release label. No trading or production eligibility.
+
+The actual shock direct before/after lane completed every fixed row:
+197 origin reads (208 including independent trigger reconciliation),
+80 unique quote views and 16 in-head cache hits, all four canonical
+rechecks, 48/48 direct historical quotes, 24/24 paired comparisons.
+141.273 seconds, min observed 525 ms, no failure or unavailable row.
+11 matched gross outcomes improved and 13 worsened, none unchanged;
+all 48 were nonpositive gross and after observed fee-reference and
+assumed-reserve scenarios. Best $1,000 event-head gross results
+−0.612633 and −0.414687 USDC; the maximum matched-route improvements
++0.304698 and +0.139780 did not produce profit. Both exact trigger
+blocks also show later same-direction swaps across other watched
+pools within the block; end-block observations cannot establish
+intermediate state or causal response. See V3_SHOCK_DIRECT_RESEARCH.md
+and V3_SHOCK_TRANSACTION_BOUNDARIES_RESEARCH.md.
+
+The fixed same-hash newer Basic volatile cbBTC/USDC mixed cohort
+evaluated all 16 declared V3-to-Aero and Aero-to-V3 paths with
+$10/$1,000 native USDC principal, independently revalidating prior
+Basic identity, V3 direct identity/runtime/precision and canonical
+head. 143/143 actual origin reads (66 fixed prechecks + 1 final
+header, 16 V3 exact direct views, ten distinct Aero amount contexts
+each with six fee/output views), 6 cache hits, 101.938 s, minimum
+observed 525 ms. All 16 conditional non-atomic chained view rows
+returned, no unavailable or withheld, and zero positive gross,
+fee-only or after-assumed-reserve estimates. All 10 Aero contexts
+observed 30 bps under the exact tested base/total/metaquoter
+sender-argument settings, zero MEV fee/toxic false, and all three
+output views matched whole-raw-unit fee-floor arithmetic. This does
+not establish actual token consumption, arbitrary caller fee,
+atomic swap, real costs or execution. Best $10 gross −0.021476
+(reference-fee-only −0.026476; assumed-reserve −0.076476);
+best $1,000 gross −4.276344 (−4.776344 and −4.826344).
+Separate published source/actual identity, no CL hook or stable
+pricing assumptions, no new profitable candidate. See
+AERO_CBBTC_CROSS_VENUE_PLAN.md (seven focused tests, independent
+compressed actual result/journal replay).
+
+Final integrated verification of all completed registry, Basic identity,
+shock before/after and newer Aero/cbBTC evidence lanes: 298 JS source/test
+syntax files and five reviewed runtime boundaries, existing Hardhat
+compile; **772 checks passed** (687 monitor, 69 isolated EVM, 16 legacy;
+zero failures/skips). Owner-only dashboard version 10, source
+1c867f77aaf65253d63a2a944151ab9d7ed198f0, actual desktop rendered
+reserve/identity, shock and conditional cbBTC panels inspected with
+correct exact decimal values and no verified positive result.
+Projection SHA-256
+9e4daed7f79aefe335861ac33c67bc0688ebf22e402177b25147ac5a0995ac33.
+Dashboard validates 80 immutable archives and preserves the archival
+408-test label. No trading, deployment of financial contracts,
+fund movements, measured execution costs or security approval.

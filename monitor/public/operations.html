@@ -171,6 +171,36 @@
                     </dl>
                     <p class="progress-copy" id="aero-registry-runtime"></p>
                     <p class="progress-copy">Registry lookups identify addresses only. They do not establish pool membership, liquidity, pricing, reviewed runtime or trade eligibility.</p>
+                    <section class="screened-pipeline" id="aero-stageb-research" aria-labelledby="aero-stageb-title" hidden>
+                        <div class="eyebrow">LATER BASIC POOL IDENTITY CHECK</div>
+                        <h4 id="aero-stageb-title">Basic pool reserves and identity</h4>
+                        <p class="recent-date" id="aero-stageb-date"></p>
+                        <strong class="v3-highlight" id="aero-stageb-summary">—</strong>
+                        <p class="progress-copy" id="aero-stageb-reads"></p>
+                        <dl class="progress-results compact">
+                            <div><dt>Volatile USDC / EURC</dt><dd id="aero-stageb-eurc">—</dd></div>
+                            <div><dt>Stable USDC / WETH</dt><dd id="aero-stageb-stableweth">—</dd></div>
+                            <div><dt>Volatile USDC / WETH</dt><dd id="aero-stageb-weth">—</dd></div>
+                            <div><dt>Volatile USDC / cbBTC</dt><dd id="aero-stageb-cbbtc">—</dd></div>
+                        </dl>
+                        <p class="progress-copy" id="aero-stageb-fees"></p>
+                        <p class="progress-copy">Identity-only historical reserve and balance observations; reserve size is not pricing, effective trade liquidity, current eligibility or quote evidence.</p>
+                    </section>
+                    <section class="screened-pipeline" id="aero-cbbtc-research" aria-labelledby="aero-cbbtc-title" hidden>
+                        <div class="eyebrow">LATER MIXED FAMILY DIRECT VIEWS</div>
+                        <h4 id="aero-cbbtc-title">New Aero / V3 cbBTC quote comparison</h4>
+                        <p class="recent-date" id="aero-cbbtc-date"></p>
+                        <strong class="v3-highlight" id="aero-cbbtc-summary">—</strong>
+                        <p class="progress-copy" id="aero-cbbtc-reads"></p>
+                        <p class="progress-copy" id="aero-cbbtc-contexts"></p>
+                        <p class="progress-copy" id="aero-cbbtc-parity"></p>
+                        <dl class="progress-results compact">
+                            <div><dt>$10 best gross / fee / assumed reserve</dt><dd id="aero-cbbtc-ten">—</dd></div>
+                            <div><dt>$1,000 best gross / fee / assumed reserve</dt><dd id="aero-cbbtc-thousand">—</dd></div>
+                        </dl>
+                        <p class="progress-copy" id="aero-cbbtc-costs"></p>
+                        <p class="progress-copy">Conditional non-atomic chained views only: no actual input consumption, atomic swap, current eligibility or realized return. This later cohort is not included in the earlier structural-key ledger.</p>
+                    </section>
                 </section>
                 <section id="evidence-ledger-research" aria-labelledby="evidence-ledger-title" hidden>
                     <div class="eyebrow">SEPARATE ARCHIVE RECONCILIATION</div>
@@ -186,6 +216,47 @@
                         <div><dt>Compatible direct + conditional keys</dt><dd id="evidence-ledger-compatible">—</dd></div>
                     </dl>
                     <p class="progress-copy">Deduplicated historical structure and overlapping source evidence, not a market-wide hit rate. Conditional keys are not numeric quotes; no current prices or execution.</p>
+                </section>
+                <section id="shock-stream-research" aria-labelledby="shock-stream-title" hidden>
+                    <div class="eyebrow">SEPARATE BOUNDED WEBSOCKET CAPTURE</div>
+                    <h3 id="shock-stream-title">Observed swap-event shocks</h3>
+                    <p class="recent-date" id="shock-stream-date"></p>
+                    <strong class="v3-highlight" id="shock-stream-summary">—</strong>
+                    <p class="progress-copy" id="shock-stream-control"></p>
+                    <dl class="progress-results compact">
+                        <div><dt>First provisional shock</dt><dd id="shock-stream-first">—</dd></div>
+                        <div><dt>Second provisional shock</dt><dd id="shock-stream-second">—</dd></div>
+                    </dl>
+                    <p class="progress-copy">Signed pool USDC movement is an event observation, not profit or a quote. Provisional selection must be distinguished from later exact historical reconciliation. No current trade eligibility.</p>
+                    <section class="screened-pipeline" id="shock-exact-research" aria-labelledby="shock-exact-title" hidden>
+                        <div class="eyebrow">LATER EXACT HISTORICAL RECONCILIATION</div>
+                        <h4 id="shock-exact-title">Original shock anchors reconciled</h4>
+                        <p class="recent-date" id="shock-exact-date"></p>
+                        <strong class="v3-highlight" id="shock-exact-summary">—</strong>
+                        <p class="progress-copy" id="shock-exact-reads"></p>
+                        <dl class="progress-results compact">
+                            <div><dt>First reconciled anchor</dt><dd id="shock-exact-first">—</dd></div>
+                            <div><dt>Second reconciled anchor</dt><dd id="shock-exact-second">—</dd></div>
+                        </dl>
+                        <p class="progress-copy">Exact scoped historical log reconciliation, not proof of provider completeness, quote outputs, profit or current eligibility.</p>
+                    </section>
+                    <section class="screened-pipeline" id="shock-quote-research" aria-labelledby="shock-quote-title" hidden>
+                        <div class="eyebrow">LATER HISTORICAL QUOTE OUTCOMES</div>
+                        <h4 id="shock-quote-title">Before vs after the selected shocks</h4>
+                        <p class="recent-date" id="shock-quote-date"></p>
+                        <strong class="v3-highlight" id="shock-quote-summary">—</strong>
+                        <p class="progress-copy" id="shock-quote-changes"></p>
+                        <p class="progress-copy" id="shock-quote-reads"></p>
+                        <dl class="progress-results compact">
+                            <div><dt>First anchor best $10 gross</dt><dd id="shock-quote-first-ten">—</dd></div>
+                            <div><dt>First anchor best $1,000 gross</dt><dd id="shock-quote-first-thousand">—</dd></div>
+                            <div><dt>Second anchor best $10 gross</dt><dd id="shock-quote-second-ten">—</dd></div>
+                            <div><dt>Second anchor best $1,000 gross</dt><dd id="shock-quote-second-thousand">—</dd></div>
+                        </dl>
+                        <p class="progress-copy" id="shock-quote-improvements"></p>
+                        <p class="progress-copy" id="shock-quote-costs"></p>
+                        <p class="progress-copy">Parent to event historical comparisons are not causal proof or a current signal. An improvement can still be a loss. No measured execution cost, live trade or realized profit.</p>
+                    </section>
                 </section>
             </div>
             <div class="progress-content">

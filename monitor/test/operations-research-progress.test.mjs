@@ -334,3 +334,90 @@ test('six-archive ledger uses structural keys instead of source equivalence or m
  assert.equal(review.executable,false);
  assert.equal(review.metrics.realizedProfit,null);
 });
+test('Aero Basic identity observations retain raw reserve decimals, zero overrides and effective-fee unknown',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.aeroBasicIdentityResearch,{asOfUtc:'2026-12-31T04:56:12.741Z',blockNumber:'77486951',originReads:89,readCap:89,elapsedMs:68221,requiredPaceMs:520,minObservedPaceMs:525,
+  identityOnlyPools:4,balanceReserveMatches:4,stableDefaultFeeBps:5,volatileDefaultFeeBps:30,rawZeroOverridesObserved:3,
+  pools:[{pair:'USDC/EURC',factoryRole:'volatile',token0:'EURC',token1:'USDC',decimals0:6,decimals1:6,reserve0Units:'1006',reserve1Units:'996',balanceReserveMatched:true,rawFeeOverride:'0'},
+   {pair:'USDC/WETH',factoryRole:'stable',token0:'WETH',token1:'USDC',decimals0:18,decimals1:6,reserve0Units:'0',reserve1Units:'0',balanceReserveMatched:true,rawFeeOverride:null},
+   {pair:'USDC/WETH',factoryRole:'volatile',token0:'WETH',token1:'USDC',decimals0:18,decimals1:6,reserve0Units:'1593156355605670463243',reserve1Units:'2617146663074',balanceReserveMatched:true,rawFeeOverride:'0'},
+   {pair:'USDC/cbBTC',factoryRole:'volatile',token0:'USDC',token1:'cbBTC',decimals0:6,decimals1:8,reserve0Units:'638322731327',reserve1Units:'1254489234',balanceReserveMatched:true,rawFeeOverride:'0'}],
+  sourceStatus:'observed_identity_only',quoteAttempted:false,effectiveFeeVerified:false,sourceBytecodeEquivalence:false,currentVerified:false,executable:false});
+ assert.equal(r.aeroRegistryResearch.quoteAttempted,false);
+ assert.equal(r.aeroRegistryResearch.nonzeroLookups,14);
+ assert.equal(r.directEvidenceLedgerResearch.directNumericKeys,457);
+ assert.match(r.notice,/default fees and raw overrides not effective fees/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
+test('shock stream capture retains provisional triggers and uses only its own exact decoded size allowance',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.shockStreamResearch,{asOfUtc:'2026-12-31T04:54:34.627Z',startedAt:'2026-12-31T04:52:37.547Z',captureDurationMs:117080,heads:570,scopeLogs:551,controls:5,
+  bothAcknowledged:true,bothUnsubscribed:true,integrityIssues:0,thresholdNativeUsdcUnits:'1000000000',provisionalTriggers:2,
+  triggers:[{blockNumber:'77511951',pair:'WETH/USDC',venue:'pancakeswap-v3',feePips:100,signedNativeUsdcDeltaUnits:'1223692500',logIndex:'24'},
+   {blockNumber:'77511964',pair:'WETH/USDC',venue:'uniswap-v3',feePips:500,signedNativeUsdcDeltaUnits:'3055040000',logIndex:'8'}],
+  sourceStatus:'observed',selectionStatus:'observed_shock_anchors_requires_exact_reconciliation',providerCompletenessProven:false,currentVerified:false,executable:false});
+ assert.deepEqual(RESEARCH_ARCHIVES.filter(s=>s.rawLength!==undefined).map(s=>[s.name,s.rawLength]),[['base-2026-12-31-v3-shock-stream-result.json.gz',4298230]]);
+ assert.equal(r.temporalDirectResearch.quotedRows,47);
+ assert.equal(r.directEvidenceLedgerResearch.sourceOccurrences,1400);
+ assert.match(r.notice,/signed native-USDC flow is not a profit measure/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
+test('shock exact reconciliation verifies original triggers without replacement, no completeness or pricing claims',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.shockExactResearch,{asOfUtc:'2026-12-31T04:57:17.257Z',originReads:11,readCap:11,elapsedMs:11679,requiredPaceMs:520,minObservedPaceMs:528,
+  originalTriggers:2,reconciledTriggers:2,missingTriggers:0,scopedLogs:8,prePostHeaderPairs:4,
+  anchors:[{blockNumber:'77511951',pair:'WETH/USDC',venue:'pancakeswap-v3',feePips:100,exactLogCount:3},{blockNumber:'77511964',pair:'WETH/USDC',venue:'uniswap-v3',feePips:500,exactLogCount:5}],
+  sourceStatus:'all_observed_triggers_reconciled',providerCompletenessProven:false,currentVerified:false,executable:false});
+ assert.equal(r.shockStreamResearch.selectionStatus,'observed_shock_anchors_requires_exact_reconciliation');
+ assert.equal(r.directEvidenceLedgerResearch.distinctStructuralKeys,1066);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/exact trigger reconciliation does not establish provider completeness, current data, price or opportunity/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
+test('shock parent/event direct comparisons retain full paired route changes and do not imply causality',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.shockDirectResearch,{asOfUtc:'2026-12-31T05:02:31.603Z',historicalHeads:4,originReads:197,readCap:197,elapsedMs:141273,requiredPaceMs:520,minObservedPaceMs:525,
+  plannedRows:48,quotedRows:48,unavailableRows:0,quotedViews:80,cacheHits:16,pairedRoutes:24,improvedPairs:11,worsenedPairs:13,unchangedPairs:0,
+  grossPositive:0,feePositive:0,assumedReservePositive:0,loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',
+  heads:[{blockNumber:'77511950',anchorIndex:0,phase:'parent',bestTenGrossUsdcUnits:'-1157',bestThousandGrossUsdcUnits:'-577300'},
+   {blockNumber:'77511951',anchorIndex:0,phase:'event',bestTenGrossUsdcUnits:'-1701',bestThousandGrossUsdcUnits:'-612633'},
+   {blockNumber:'77511963',anchorIndex:1,phase:'parent',bestTenGrossUsdcUnits:'-2600',bestThousandGrossUsdcUnits:'-405810'},
+   {blockNumber:'77511964',anchorIndex:1,phase:'event',bestTenGrossUsdcUnits:'-2690',bestThousandGrossUsdcUnits:'-414687'}],
+  pairedImprovements:[{anchorIndex:0,maxTenGrossChangeUsdcUnits:'3048',maxThousandGrossChangeUsdcUnits:'304698'},{anchorIndex:1,maxTenGrossChangeUsdcUnits:'1399',maxThousandGrossChangeUsdcUnits:'139780'}],
+  sourceStatus:'observed',providerCompletenessProven:false,currentVerified:false,executable:false});
+ assert.equal(r.shockExactResearch.reconciledTriggers,2);
+ assert.equal(r.shockStreamResearch.provisionalTriggers,2);
+ assert.equal(r.directEvidenceLedgerResearch.distinctStructuralKeys,1066);
+ assert.equal(r.temporalDirectResearch.quotedRows,47);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/observed differences, not proof the trigger caused a price change/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
+test('Aero cbBTC conditional view chains retain observed fee contexts but no consumed-input or execution claim',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.aeroCbBtcResearch,{asOfUtc:'2026-12-31T05:04:51.968Z',blockNumber:'77486951',plannedRows:16,conditionalQuotedRows:16,unavailableRows:0,
+  originReads:143,readCap:143,elapsedMs:101938,requiredPaceMs:520,minObservedPaceMs:525,fixedPreQuoteReads:66,postHeaderReads:1,v3UniqueViews:16,aeroUniqueContexts:10,
+  aeroFeeCalls:30,aeroOutputCalls:30,cacheHits:6,matchingAeroContexts:10,baseFeeBps:30,totalFeeBps:30,metaquoterFeeBps:30,mevFeeBps:0,toxicContexts:0,
+  grossPositive:0,feePositive:0,assumedReservePositive:0,bestTenGrossUsdcUnits:'-21476',bestTenAfterFeeUsdcUnits:'-26476',bestTenAfterReserveUsdcUnits:'-76476',
+  bestThousandGrossUsdcUnits:'-4276344',bestThousandAfterFeeUsdcUnits:'-4776344',bestThousandAfterReserveUsdcUnits:'-4826344',
+  loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',actualConsumedInputVerified:false,sourceStatus:'observed_conditional_view_chains',currentVerified:false,executable:false});
+ assert.equal(r.aeroBasicIdentityResearch.identityOnlyPools,4);
+ assert.equal(r.shockDirectResearch.quotedRows,48);
+ assert.equal(r.directEvidenceLedgerResearch.sourceOccurrences,1400);
+ assert.equal(r.directEvidenceLedgerResearch.distinctStructuralKeys,1066);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/conditional non-atomic view chains, not consumed input, swaps or effective execution fees/);
+ assert.match(r.notice,/not added to the earlier structural direct ledger/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});

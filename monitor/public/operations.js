@@ -172,10 +172,61 @@ function validateDirectEvidenceLedgerResearch(x){
  !positiveInteger(x.sourceArchives)||!positiveInteger(x.distinctBlockHashes)||!positiveInteger(x.distinctStructuralKeys)||x.sourceOccurrences!==x.distinctStructuralKeys+x.repeatedOccurrences||x.distinctStructuralKeys!==x.directNumericKeys+x.directUnavailableOnlyKeys+x.conditionalOnlyKeys||x.conflictingKeys!==0||
  !positiveInteger(x.directNumericKeys)||x.directPlusConditionalKeys>x.directNumericKeys+x.directUnavailableOnlyKeys||x.carriedMiddleOccurrences>x.sourceOccurrences||x.grossPositiveKeys!==0||x.sourceContextEquivalence!==false||x.currentVerified!==false||x.executable!==false)throw Error('Invalid historical direct evidence ledger');
 }
+// Later Basic identities and exact reserve units do not authorize pricing or execution.
+function validateAeroBasicIdentityResearch(x,r){
+ const counts=['originReads','readCap','elapsedMs','requiredPaceMs','minObservedPaceMs','identityOnlyPools','balanceReserveMatches','stableDefaultFeeBps','volatileDefaultFeeBps','rawZeroOverridesObserved'];
+ const expected=[['USDC/EURC','volatile','EURC','USDC',6,6],['USDC/WETH','stable','WETH','USDC',18,6],['USDC/WETH','volatile','WETH','USDC',18,6],['USDC/cbBTC','volatile','USDC','cbBTC',6,8]];
+ if(!exactKeys(x,['asOfUtc','blockNumber',...counts,'pools','sourceStatus','quoteAttempted','effectiveFeeVerified','sourceBytecodeEquivalence','currentVerified','executable'])||!utc(x.asOfUtc)||!r||x.blockNumber!==r.blockNumber||Date.parse(x.asOfUtc)<=Date.parse(r.asOfUtc)||x.sourceStatus!=='observed_identity_only'||!countFields(x,counts)||
+ !positiveInteger(x.originReads)||x.originReads!==x.readCap||!positiveDuration(x.elapsedMs)||x.requiredPaceMs!==r.requiredPaceMs||x.minObservedPaceMs<x.requiredPaceMs||x.identityOnlyPools!==r.basicNonzero||x.identityOnlyPools!==expected.length||x.balanceReserveMatches!==x.identityOnlyPools||x.stableDefaultFeeBps>10000||x.volatileDefaultFeeBps>10000||
+ !Array.isArray(x.pools)||x.pools.length!==expected.length||!x.pools.every((p,i)=>exactKeys(p,['pair','factoryRole','token0','token1','decimals0','decimals1','reserve0Units','reserve1Units','balanceReserveMatched','rawFeeOverride'])&&['pair','factoryRole','token0','token1','decimals0','decimals1'].every((k,j)=>p[k]===expected[i][j])&&['reserve0Units','reserve1Units'].every(k=>integral(p[k])&&BigInt(p[k])>=0n)&&p.balanceReserveMatched===true&&p.rawFeeOverride===(i===1?null:'0'))||
+ x.rawZeroOverridesObserved!==x.pools.filter(p=>p.rawFeeOverride==='0').length||x.quoteAttempted!==false||x.effectiveFeeVerified!==false||x.sourceBytecodeEquivalence!==false||x.currentVerified!==false||x.executable!==false)throw Error('Invalid historical Aero Basic identity evidence');
+}
+function exactTokenAmount(units,decimals,symbol){
+ const n=BigInt(units),scale=10n**BigInt(decimals),whole=String(n/scale).replace(/\B(?=(\d{3})+(?!\d))/g,','),frac=String(n%scale).padStart(decimals,'0').replace(/0+$/,'');
+ return whole+(frac?'.'+frac:'')+' '+symbol;
+}
+// Provisional event anchors remain event observations, not exact quote/return outcomes.
+function validateShockStreamResearch(x){
+ const counts=['captureDurationMs','heads','scopeLogs','controls','integrityIssues','provisionalTriggers'];
+ if(!exactKeys(x,['asOfUtc','startedAt',...counts,'bothAcknowledged','bothUnsubscribed','thresholdNativeUsdcUnits','triggers','sourceStatus','selectionStatus','providerCompletenessProven','currentVerified','executable'])||!utc(x.asOfUtc)||!utc(x.startedAt)||!countFields(x,counts)||
+ !positiveDuration(x.captureDurationMs)||Date.parse(x.asOfUtc)-Date.parse(x.startedAt)!==x.captureDurationMs||!positiveInteger(x.heads)||!positiveInteger(x.scopeLogs)||x.controls!==5||x.bothAcknowledged!==true||x.bothUnsubscribed!==true||x.integrityIssues!==0||!integral(x.thresholdNativeUsdcUnits)||BigInt(x.thresholdNativeUsdcUnits)<=0n||
+ x.provisionalTriggers!==2||!Array.isArray(x.triggers)||x.triggers.length!==x.provisionalTriggers||!x.triggers.every((r,i)=>exactKeys(r,['blockNumber','pair','venue','feePips','signedNativeUsdcDeltaUnits','logIndex'])&&r.pair==='WETH/USDC'&&r.venue===(i===0?'pancakeswap-v3':'uniswap-v3')&&r.feePips===(i===0?100:500)&&blockNumber(r.blockNumber)&&(i===0||BigInt(r.blockNumber)>BigInt(x.triggers[i-1].blockNumber))&&integral(r.signedNativeUsdcDeltaUnits)&&(BigInt(r.signedNativeUsdcDeltaUnits)<0n?-BigInt(r.signedNativeUsdcDeltaUnits):BigInt(r.signedNativeUsdcDeltaUnits))>=BigInt(x.thresholdNativeUsdcUnits)&&integral(r.logIndex)&&BigInt(r.logIndex)>=0n)||
+ x.sourceStatus!=='observed'||x.selectionStatus!=='observed_shock_anchors_requires_exact_reconciliation'||x.providerCompletenessProven!==false||x.currentVerified!==false||x.executable!==false)throw Error('Invalid provisional historical shock capture evidence');
+}
+// Reconciliation is scoped to the original two provisional selections, not a full log completeness guarantee.
+function validateShockExactResearch(x,s){
+ const counts=['originReads','readCap','elapsedMs','requiredPaceMs','minObservedPaceMs','originalTriggers','reconciledTriggers','missingTriggers','scopedLogs','prePostHeaderPairs'];
+ if(!exactKeys(x,['asOfUtc',...counts,'anchors','sourceStatus','providerCompletenessProven','currentVerified','executable'])||!utc(x.asOfUtc)||!s||Date.parse(x.asOfUtc)<=Date.parse(s.asOfUtc)||!countFields(x,counts)||
+ !positiveInteger(x.originReads)||x.originReads!==x.readCap||!positiveDuration(x.elapsedMs)||!positiveInteger(x.requiredPaceMs)||x.minObservedPaceMs<x.requiredPaceMs||x.originalTriggers!==s.provisionalTriggers||x.reconciledTriggers!==x.originalTriggers||x.missingTriggers!==0||x.prePostHeaderPairs!==2*x.originalTriggers||
+ !Array.isArray(x.anchors)||x.anchors.length!==x.reconciledTriggers||!x.anchors.every((a,i)=>exactKeys(a,['blockNumber','pair','venue','feePips','exactLogCount'])&&['blockNumber','pair','venue','feePips'].every(k=>a[k]===s.triggers[i][k])&&positiveInteger(a.exactLogCount))||sum(x.anchors.map(a=>a.exactLogCount))!==x.scopedLogs||
+ x.sourceStatus!=='all_observed_triggers_reconciled'||x.providerCompletenessProven!==false||x.currentVerified!==false||x.executable!==false)throw Error('Invalid exact historical shock reconciliation evidence');
+}
+// Paired parent/event direct quotes compare identical paths; they prove no causal or current signal.
+function validateShockDirectResearch(x,e){
+ const counts=['historicalHeads','originReads','readCap','elapsedMs','requiredPaceMs','minObservedPaceMs','plannedRows','quotedRows','unavailableRows','quotedViews','cacheHits','pairedRoutes','improvedPairs','worsenedPairs','unchangedPairs','grossPositive','feePositive','assumedReservePositive','loanFeeBps'];
+ if(!exactKeys(x,['asOfUtc',...counts,'assumedGasReserveUsdcUnits','heads','pairedImprovements','sourceStatus','providerCompletenessProven','currentVerified','executable'])||!utc(x.asOfUtc)||!e||Date.parse(x.asOfUtc)<=Date.parse(e.asOfUtc)||!countFields(x,counts)||
+ x.historicalHeads!==2*e.reconciledTriggers||!positiveInteger(x.originReads)||x.originReads!==x.readCap||!positiveDuration(x.elapsedMs)||x.requiredPaceMs!==e.requiredPaceMs||x.minObservedPaceMs<x.requiredPaceMs||!positiveInteger(x.plannedRows)||x.quotedRows!==x.plannedRows||x.unavailableRows!==0||
+ !positiveInteger(x.quotedViews)||x.quotedViews>x.originReads||x.quotedViews+x.cacheHits!==2*x.quotedRows||!positiveInteger(x.pairedRoutes)||x.quotedRows!==2*x.pairedRoutes||x.improvedPairs+x.worsenedPairs+x.unchangedPairs!==x.pairedRoutes||x.grossPositive!==0||x.feePositive!==0||x.assumedReservePositive!==0||x.loanFeeBps>10000||!integral(x.assumedGasReserveUsdcUnits)||BigInt(x.assumedGasReserveUsdcUnits)<=0n||
+ !Array.isArray(x.heads)||x.heads.length!==x.historicalHeads||!x.heads.every((h,i)=>{const anchor=Math.floor(i/2),event=i%2===1;return exactKeys(h,['blockNumber','anchorIndex','phase','bestTenGrossUsdcUnits','bestThousandGrossUsdcUnits'])&&blockNumber(h.blockNumber)&&h.anchorIndex===anchor&&h.phase===(event?'event':'parent')&&BigInt(h.blockNumber)===BigInt(e.anchors[anchor].blockNumber)-(event?0n:1n)&&['bestTenGrossUsdcUnits','bestThousandGrossUsdcUnits'].every(k=>integral(h[k])&&BigInt(h[k])<0n);})||
+ !Array.isArray(x.pairedImprovements)||x.pairedImprovements.length!==e.reconciledTriggers||!x.pairedImprovements.every((r,i)=>exactKeys(r,['anchorIndex','maxTenGrossChangeUsdcUnits','maxThousandGrossChangeUsdcUnits'])&&r.anchorIndex===i&&['maxTenGrossChangeUsdcUnits','maxThousandGrossChangeUsdcUnits'].every(k=>integral(r[k])&&BigInt(r[k])>0n))||
+ x.sourceStatus!=='observed'||x.providerCompletenessProven!==false||x.currentVerified!==false||x.executable!==false)throw Error('Invalid historical shock quote comparison evidence');
+}
+// Later cbBTC mixed-family conditional direct views do not prove actual input consumption.
+function validateAeroCbBtcResearch(x,b){
+ const counts=['plannedRows','conditionalQuotedRows','unavailableRows','originReads','readCap','elapsedMs','requiredPaceMs','minObservedPaceMs','fixedPreQuoteReads','postHeaderReads','v3UniqueViews','aeroUniqueContexts','aeroFeeCalls','aeroOutputCalls','cacheHits','matchingAeroContexts','baseFeeBps','totalFeeBps','metaquoterFeeBps','mevFeeBps','toxicContexts','grossPositive','feePositive','assumedReservePositive','loanFeeBps'];
+ const values=['bestTenGrossUsdcUnits','bestTenAfterFeeUsdcUnits','bestTenAfterReserveUsdcUnits','bestThousandGrossUsdcUnits','bestThousandAfterFeeUsdcUnits','bestThousandAfterReserveUsdcUnits'];
+ if(!exactKeys(x,['asOfUtc','blockNumber',...counts,...values,'assumedGasReserveUsdcUnits','actualConsumedInputVerified','sourceStatus','currentVerified','executable'])||!utc(x.asOfUtc)||!b||x.blockNumber!==b.blockNumber||Date.parse(x.asOfUtc)<=Date.parse(b.asOfUtc)||!countFields(x,counts)||
+ !positiveInteger(x.plannedRows)||x.conditionalQuotedRows!==x.plannedRows||x.unavailableRows!==0||!positiveInteger(x.originReads)||x.originReads!==x.readCap||!positiveDuration(x.elapsedMs)||x.requiredPaceMs!==b.requiredPaceMs||x.minObservedPaceMs<x.requiredPaceMs||
+ !positiveInteger(x.fixedPreQuoteReads)||x.postHeaderReads!==1||x.originReads!==x.fixedPreQuoteReads+x.postHeaderReads+x.v3UniqueViews+x.aeroFeeCalls+x.aeroOutputCalls||x.v3UniqueViews!==x.plannedRows||!positiveInteger(x.aeroUniqueContexts)||x.aeroFeeCalls!==3*x.aeroUniqueContexts||x.aeroOutputCalls!==3*x.aeroUniqueContexts||x.aeroUniqueContexts+x.cacheHits!==x.plannedRows||x.matchingAeroContexts!==x.aeroUniqueContexts||
+ x.baseFeeBps>10000||x.totalFeeBps!==x.baseFeeBps||x.metaquoterFeeBps!==x.totalFeeBps||x.mevFeeBps!==0||x.toxicContexts!==0||x.grossPositive!==0||x.feePositive!==0||x.assumedReservePositive!==0||x.loanFeeBps>10000||!integral(x.assumedGasReserveUsdcUnits)||BigInt(x.assumedGasReserveUsdcUnits)<=0n||
+ !values.every(k=>integral(x[k])&&BigInt(x[k])<0n)||x.actualConsumedInputVerified!==false||x.sourceStatus!=='observed_conditional_view_chains'||x.currentVerified!==false||x.executable!==false)throw Error('Invalid historical Aero cbBTC conditional quote evidence');
+ const fee=BigInt(x.loanFeeBps),reserve=BigInt(x.assumedGasReserveUsdcUnits);
+ if(BigInt(x.bestTenAfterFeeUsdcUnits)!==BigInt(x.bestTenGrossUsdcUnits)-10000000n*fee/10000n||BigInt(x.bestTenAfterReserveUsdcUnits)!==BigInt(x.bestTenAfterFeeUsdcUnits)-reserve||BigInt(x.bestThousandAfterFeeUsdcUnits)!==BigInt(x.bestThousandGrossUsdcUnits)-1000000000n*fee/10000n||BigInt(x.bestThousandAfterReserveUsdcUnits)!==BigInt(x.bestThousandAfterFeeUsdcUnits)-reserve)throw Error('Invalid Aero cbBTC cost calculation');
+}
 // An independently pinned, completed read-only study, never an execution result.
 // The optional lane is validated separately so older archives remain usable.
 export function validateResearchProgress(p){
- if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[]),...(p&&Object.hasOwn(p,'wethEventResearch')?['wethEventResearch']:[]),...(p&&Object.hasOwn(p,'dualStreamResearch')?['dualStreamResearch']:[]),...(p&&Object.hasOwn(p,'fourPoolV2Research')?['fourPoolV2Research']:[]),...(p&&Object.hasOwn(p,'twelvePoolResearch')?['twelvePoolResearch']:[]),...(p&&Object.hasOwn(p,'twelvePoolLocalResearch')?['twelvePoolLocalResearch']:[]),...(p&&Object.hasOwn(p,'crossFamilyResearch')?['crossFamilyResearch']:[]),...(p&&Object.hasOwn(p,'searchEfficiencyResearch')?['searchEfficiencyResearch']:[]),...(p&&Object.hasOwn(p,'eurcResearch')?['eurcResearch']:[]),...(p&&Object.hasOwn(p,'screenedPipelineResearch')?['screenedPipelineResearch']:[]),...(p&&Object.hasOwn(p,'temporalSpotResearch')?['temporalSpotResearch']:[]),...(p&&Object.hasOwn(p,'costCeilingResearch')?['costCeilingResearch']:[]),...(p&&Object.hasOwn(p,'temporalDirectResearch')?['temporalDirectResearch']:[]),...(p&&Object.hasOwn(p,'aeroRegistryResearch')?['aeroRegistryResearch']:[]),...(p&&Object.hasOwn(p,'directEvidenceLedgerResearch')?['directEvidenceLedgerResearch']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
+ if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[]),...(p&&Object.hasOwn(p,'wethEventResearch')?['wethEventResearch']:[]),...(p&&Object.hasOwn(p,'dualStreamResearch')?['dualStreamResearch']:[]),...(p&&Object.hasOwn(p,'fourPoolV2Research')?['fourPoolV2Research']:[]),...(p&&Object.hasOwn(p,'twelvePoolResearch')?['twelvePoolResearch']:[]),...(p&&Object.hasOwn(p,'twelvePoolLocalResearch')?['twelvePoolLocalResearch']:[]),...(p&&Object.hasOwn(p,'crossFamilyResearch')?['crossFamilyResearch']:[]),...(p&&Object.hasOwn(p,'searchEfficiencyResearch')?['searchEfficiencyResearch']:[]),...(p&&Object.hasOwn(p,'eurcResearch')?['eurcResearch']:[]),...(p&&Object.hasOwn(p,'screenedPipelineResearch')?['screenedPipelineResearch']:[]),...(p&&Object.hasOwn(p,'temporalSpotResearch')?['temporalSpotResearch']:[]),...(p&&Object.hasOwn(p,'costCeilingResearch')?['costCeilingResearch']:[]),...(p&&Object.hasOwn(p,'temporalDirectResearch')?['temporalDirectResearch']:[]),...(p&&Object.hasOwn(p,'aeroRegistryResearch')?['aeroRegistryResearch']:[]),...(p&&Object.hasOwn(p,'directEvidenceLedgerResearch')?['directEvidenceLedgerResearch']:[]),...(p&&Object.hasOwn(p,'aeroBasicIdentityResearch')?['aeroBasicIdentityResearch']:[]),...(p&&Object.hasOwn(p,'shockStreamResearch')?['shockStreamResearch']:[]),...(p&&Object.hasOwn(p,'shockExactResearch')?['shockExactResearch']:[]),...(p&&Object.hasOwn(p,'shockDirectResearch')?['shockDirectResearch']:[]),...(p&&Object.hasOwn(p,'aeroCbBtcResearch')?['aeroCbBtcResearch']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
  const t=p.testCounts;
  if(!exactKeys(t,['total','monitor','localEvm','legacy','sourceTree'])||!['total','monitor','localEvm','legacy'].every(k=>number(t[k]))||!positiveInteger(t.total)||t.monitor+t.localEvm+t.legacy!==t.total||typeof t.sourceTree!=='string'||!/^[0-9a-f]{40}$/.test(t.sourceTree))throw Error('Invalid research progress test checkpoint');
  const h=p.holdout;
@@ -205,6 +256,11 @@ export function validateResearchProgress(p){
  if(Object.hasOwn(p,'temporalDirectResearch'))validateTemporalDirectResearch(p.temporalDirectResearch,p.temporalSpotResearch);
  if(Object.hasOwn(p,'aeroRegistryResearch'))validateAeroRegistryResearch(p.aeroRegistryResearch);
  if(Object.hasOwn(p,'directEvidenceLedgerResearch'))validateDirectEvidenceLedgerResearch(p.directEvidenceLedgerResearch);
+ if(Object.hasOwn(p,'aeroBasicIdentityResearch'))validateAeroBasicIdentityResearch(p.aeroBasicIdentityResearch,p.aeroRegistryResearch);
+ if(Object.hasOwn(p,'shockStreamResearch'))validateShockStreamResearch(p.shockStreamResearch);
+ if(Object.hasOwn(p,'shockExactResearch'))validateShockExactResearch(p.shockExactResearch,p.shockStreamResearch);
+ if(Object.hasOwn(p,'shockDirectResearch'))validateShockDirectResearch(p.shockDirectResearch,p.shockExactResearch);
+ if(Object.hasOwn(p,'aeroCbBtcResearch'))validateAeroCbBtcResearch(p.aeroCbBtcResearch,p.aeroBasicIdentityResearch);
  return p;
 }
 export function validateOperationsReview(d){
@@ -315,7 +371,12 @@ export function renderResearchProgress(progress,root=document){
  const temporalDirectIds=['temporal-direct-date','temporal-direct-summary','temporal-direct-exclusions','temporal-direct-origin','temporal-direct-positive','temporal-direct-earlier','temporal-direct-earlier-gross','temporal-direct-later','temporal-direct-later-gross','temporal-direct-net-ten','temporal-direct-net-thousand','temporal-direct-costs'];
  const aeroRegistryIds=['aero-registry-date','aero-registry-summary','aero-registry-types','aero-registry-eurc','aero-registry-bridged','aero-registry-crossstable','aero-registry-weth','aero-registry-cbbtc','aero-registry-reads','aero-registry-runtime'];
  const ledgerIds=['evidence-ledger-date','evidence-ledger-summary','evidence-ledger-overlap','evidence-ledger-numeric','evidence-ledger-unavailable','evidence-ledger-conditional','evidence-ledger-reused','evidence-ledger-compatible'];
- const clearRecent=()=>{$('recent-research').hidden=true;$('efficiency-research').hidden=true;$('eurc-research').hidden=true;$('screened-pipeline-research').hidden=true;$('temporal-spot-research').hidden=true;$('temporal-cost-research').hidden=true;$('temporal-direct-research').hidden=true;$('aero-registry-research').hidden=true;$('evidence-ledger-research').hidden=true;for(const id of [...efficiencyIds,...eurcIds,...pipelineIds,...temporalSpotIds,...temporalCostIds,...temporalDirectIds,...aeroRegistryIds,...ledgerIds])put(id,'');};
+ const aeroBasicIds=['aero-stageb-date','aero-stageb-summary','aero-stageb-reads','aero-stageb-eurc','aero-stageb-stableweth','aero-stageb-weth','aero-stageb-cbbtc','aero-stageb-fees'];
+ const shockIds=['shock-stream-date','shock-stream-summary','shock-stream-control','shock-stream-first','shock-stream-second'];
+ const shockExactIds=['shock-exact-date','shock-exact-summary','shock-exact-reads','shock-exact-first','shock-exact-second'];
+ const shockQuoteIds=['shock-quote-date','shock-quote-summary','shock-quote-changes','shock-quote-reads','shock-quote-first-ten','shock-quote-first-thousand','shock-quote-second-ten','shock-quote-second-thousand','shock-quote-improvements','shock-quote-costs'];
+ const aeroCbBtcIds=['aero-cbbtc-date','aero-cbbtc-summary','aero-cbbtc-reads','aero-cbbtc-contexts','aero-cbbtc-parity','aero-cbbtc-ten','aero-cbbtc-thousand','aero-cbbtc-costs'];
+ const clearRecent=()=>{$('recent-research').hidden=true;$('aero-cbbtc-research').hidden=true;$('efficiency-research').hidden=true;$('eurc-research').hidden=true;$('screened-pipeline-research').hidden=true;$('temporal-spot-research').hidden=true;$('temporal-cost-research').hidden=true;$('temporal-direct-research').hidden=true;$('aero-registry-research').hidden=true;$('evidence-ledger-research').hidden=true;$('aero-stageb-research').hidden=true;$('shock-stream-research').hidden=true;$('shock-exact-research').hidden=true;$('shock-quote-research').hidden=true;for(const id of [...efficiencyIds,...eurcIds,...pipelineIds,...temporalSpotIds,...temporalCostIds,...temporalDirectIds,...aeroRegistryIds,...ledgerIds,...aeroBasicIds,...shockIds,...shockExactIds,...shockQuoteIds,...aeroCbBtcIds])put(id,'');};
  if(progress===undefined){
   clearEventQuote();clearV3();clearWeth();clearDual();clearFourPool();clearTwelve();clearTwelveLocal();clearCrossFamily();clearRecent();
   section.hidden=true;$('holdout-samples').replaceChildren();
@@ -573,7 +634,67 @@ export function renderResearchProgress(progress,root=document){
   put('evidence-ledger-compatible',x.directPlusConditionalKeys+' observed compatible keys; source contexts not proven equivalent');
   $('evidence-ledger-research').hidden=false;
  }
- $('recent-research').hidden=!p.searchEfficiencyResearch&&!p.eurcResearch&&!p.temporalSpotResearch&&!p.aeroRegistryResearch&&!p.directEvidenceLedgerResearch;
+ if(p.aeroBasicIdentityResearch){
+  const x=p.aeroBasicIdentityResearch;
+  put('aero-stageb-date','Observed archive finish · '+applyDate(x.asOfUtc));
+  put('aero-stageb-summary',x.identityOnlyPools+' identity-only pools · '+x.balanceReserveMatches+' / '+x.identityOnlyPools+' reserve/balance matches');
+  put('aero-stageb-reads','Block '+x.blockNumber+' · '+x.originReads+' / '+x.readCap+' reads · '+(x.elapsedMs/1000).toFixed(3)+' s · min pace '+x.minObservedPaceMs+' ms ≥ '+x.requiredPaceMs+' ms');
+  for(const [i,id] of ['aero-stageb-eurc','aero-stageb-stableweth','aero-stageb-weth','aero-stageb-cbbtc'].entries()){
+   const r=x.pools[i],v0=exactTokenAmount(r.reserve0Units,r.decimals0,r.token0),v1=exactTokenAmount(r.reserve1Units,r.decimals1,r.token1);
+   put(id,r.token0==='USDC'?v0+' + '+v1:v1+' + '+v0);
+  }
+  put('aero-stageb-fees','Factory defaults: stable '+x.stableDefaultFeeBps+' bps, volatile '+x.volatileDefaultFeeBps+' bps. Not effective fees. '+x.rawZeroOverridesObserved+' raw override values were zero; zero override is not a zero swap fee. No quotes attempted.');
+  $('aero-stageb-research').hidden=false;
+ }
+ if(p.shockStreamResearch){
+  const x=p.shockStreamResearch;
+  put('shock-stream-date','Observed capture · '+applyDate(x.startedAt)+' – '+applyDate(x.asOfUtc));
+  put('shock-stream-summary',x.heads+' heads · '+x.scopeLogs+' scoped logs · '+(x.captureDurationMs/1000).toFixed(3)+' s');
+  put('shock-stream-control',x.controls+' controls · both subscriptions acknowledged and unsubscribed · '+x.integrityIssues+' recorded integrity issues; provider completeness not proven. '+x.provisionalTriggers+' provisional triggers at '+money(x.thresholdNativeUsdcUnits)+' absolute signed movement threshold.');
+  for(const [i,id] of ['shock-stream-first','shock-stream-second'].entries()){
+   const r=x.triggers[i];put(id,'Block '+r.blockNumber+' · '+r.pair+' · '+r.venue+' '+r.feePips+' pip · log '+r.logIndex+' · '+money(r.signedNativeUsdcDeltaUnits,{plus:true})+' signed movement');
+  }
+  $('shock-stream-research').hidden=false;
+ }
+ if(p.shockExactResearch){
+  const x=p.shockExactResearch;
+  put('shock-exact-date','Observed archive finish · '+applyDate(x.asOfUtc));
+  put('shock-exact-summary',x.reconciledTriggers+' / '+x.originalTriggers+' reconciled · '+x.missingTriggers+' missing · '+x.scopedLogs+' scoped logs');
+  put('shock-exact-reads',x.originReads+' / '+x.readCap+' origin reads · '+(x.elapsedMs/1000).toFixed(3)+' s · min pace '+x.minObservedPaceMs+' ms ≥ '+x.requiredPaceMs+' ms · '+x.prePostHeaderPairs+' pre/post header pairs');
+  for(const [i,id] of ['shock-exact-first','shock-exact-second'].entries()){
+   const a=x.anchors[i];put(id,'Block '+a.blockNumber+' · '+a.pair+' · '+a.venue+' '+a.feePips+' pip · '+a.exactLogCount+' exact scoped logs');
+  }
+  $('shock-exact-research').hidden=false;
+ }
+ if(p.shockDirectResearch){
+  const x=p.shockDirectResearch;
+  put('shock-quote-date','Observed archive finish · '+applyDate(x.asOfUtc));
+  put('shock-quote-summary',x.quotedRows+' / '+x.plannedRows+' quoted · '+x.pairedRoutes+' paired route / size comparisons · '+x.unavailableRows+' unavailable');
+  put('shock-quote-changes',x.improvedPairs+' improved · '+x.worsenedPairs+' worsened · '+x.unchangedPairs+' unchanged. All gross quotes negative; '+x.grossPositive+' gross-positive, '+x.feePositive+' after historical fee, '+x.assumedReservePositive+' after assumed reserve.');
+  put('shock-quote-reads',x.historicalHeads+' historical heads · '+x.originReads+' / '+x.readCap+' origin reads · '+x.quotedViews+' unique direct views · '+x.cacheHits+' cache hits · '+(x.elapsedMs/1000).toFixed(3)+' s · min pace '+x.minObservedPaceMs+' ms ≥ '+x.requiredPaceMs+' ms');
+  for(const [i,name] of ['first','second'].entries()){
+   const a=x.heads[2*i],b=x.heads[2*i+1];
+   put('shock-quote-'+name+'-ten',money(a.bestTenGrossUsdcUnits)+' → '+money(b.bestTenGrossUsdcUnits));
+   put('shock-quote-'+name+'-thousand',money(a.bestThousandGrossUsdcUnits)+' → '+money(b.bestThousandGrossUsdcUnits));
+  }
+  const a=x.pairedImprovements[0],b=x.pairedImprovements[1];
+  put('shock-quote-improvements','Largest matched-path gross improvement: first anchor '+money(a.maxTenGrossChangeUsdcUnits,{plus:true})+' ($10), '+money(a.maxThousandGrossChangeUsdcUnits,{plus:true})+' ($1,000); second '+money(b.maxTenGrossChangeUsdcUnits,{plus:true})+' ($10), '+money(b.maxThousandGrossChangeUsdcUnits,{plus:true})+' ($1,000). Still negative.');
+  put('shock-quote-costs','Historical Aave fee reference '+x.loanFeeBps+' bps · assumed '+money(x.assumedGasReserveUsdcUnits)+' gas reserve. Actual borrowing availability and execution cost not verified.');
+  $('shock-quote-research').hidden=false;
+ }
+ if(p.aeroCbBtcResearch){
+  const x=p.aeroCbBtcResearch;
+  put('aero-cbbtc-date','Observed archive finish · '+applyDate(x.asOfUtc));
+  put('aero-cbbtc-summary',x.conditionalQuotedRows+' / '+x.plannedRows+' conditional view chains · '+x.unavailableRows+' unavailable');
+  put('aero-cbbtc-reads','Block '+x.blockNumber+' · '+x.originReads+' / '+x.readCap+' origin reads · '+(x.elapsedMs/1000).toFixed(3)+' s · min pace '+x.minObservedPaceMs+' ms ≥ '+x.requiredPaceMs+' ms · '+x.fixedPreQuoteReads+' prequote + '+x.postHeaderReads+' post-header reads');
+  put('aero-cbbtc-contexts',x.v3UniqueViews+' unique V3 views · '+x.aeroUniqueContexts+' unique Aero input contexts · '+x.aeroFeeCalls+' fee + '+x.aeroOutputCalls+' output calls · '+x.cacheHits+' cache hits');
+  put('aero-cbbtc-parity',x.matchingAeroContexts+' / '+x.aeroUniqueContexts+' contexts matched all three output views against fee-first local arithmetic. Sender-argument base/total/metaquoter fee '+x.baseFeeBps+'/'+x.totalFeeBps+'/'+x.metaquoterFeeBps+' bps, MEV fee '+x.mevFeeBps+' bps, '+x.toxicContexts+' toxic contexts; not actual swap fee measurement.');
+  put('aero-cbbtc-ten',[x.bestTenGrossUsdcUnits,x.bestTenAfterFeeUsdcUnits,x.bestTenAfterReserveUsdcUnits].map(v=>money(v)).join(' / '));
+  put('aero-cbbtc-thousand',[x.bestThousandGrossUsdcUnits,x.bestThousandAfterFeeUsdcUnits,x.bestThousandAfterReserveUsdcUnits].map(v=>money(v)).join(' / '));
+  put('aero-cbbtc-costs','All gross and cost estimates negative: '+x.grossPositive+' gross-positive, '+x.feePositive+' after historical fee, '+x.assumedReservePositive+' after assumed reserve. Aave reference '+x.loanFeeBps+' bps · assumed '+money(x.assumedGasReserveUsdcUnits)+' gas reserve, not measured.');
+  $('aero-cbbtc-research').hidden=false;
+ }
+ $('recent-research').hidden=!p.searchEfficiencyResearch&&!p.eurcResearch&&!p.temporalSpotResearch&&!p.aeroRegistryResearch&&!p.directEvidenceLedgerResearch&&!p.shockStreamResearch;
  put('progress-tests',String(t.total));put('progress-test-detail',t.monitor+' monitor · '+t.localEvm+' local EVM · '+t.legacy+' legacy. Tree '+t.sourceTree.slice(0,8)+'. Tests are not a security audit.');
  put('progress-notice',p.notice);section.hidden=false;
 }

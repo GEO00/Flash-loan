@@ -430,3 +430,17 @@ are empty or dust; two volatile ones have sizable historical balances,
 which still do not establish executable depth. Raw override zero,
 factory default and max are not the effective caller-specific loan or
 swap cost. No quote or runtime promotion from this evidence alone.
+
+The newer volatile cbBTC lane is a separate conditional non-atomic
+direct-view cohort, not a promotion into active pricing. For all
+16 fixed route-size rows, 143 real origin requests validated
+historical code/identity, 16 standard V3 quote views, and ten
+amount-specific Aero fee/output contexts (three fee and three
+output views each). All exact tested Aero whole-unit fee-first
+comparisons matched; all 16 conditional round trips were gross
+negative. This is neither independent observed token consumption
+nor atomic transaction. The exact 48-row historical shock quote
+follow-up likewise reconciles all 24 before/after route-size pairs
+but has zero positive returns under every observed scenario.
+Maintain separate proof of data quality, price observation, costs,
+actual input consumption, and admission; no live trading here.

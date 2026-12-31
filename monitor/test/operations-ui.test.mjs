@@ -825,3 +825,149 @@ test('registry and evidence ledger render exact scoped counts and limitations; i
  assert.equal($('aero-registry-research').hidden,true);assert.equal($('evidence-ledger-research').hidden,true);assert.equal($('aero-registry-summary').textContent,'');
  renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);
 });
+
+const aeroBasicIdentityFixture=()=>({
+ asOfUtc:'2026-12-31T04:56:12.741Z',blockNumber:'77486951',originReads:89,readCap:89,elapsedMs:68221,requiredPaceMs:520,minObservedPaceMs:525,identityOnlyPools:4,balanceReserveMatches:4,stableDefaultFeeBps:5,volatileDefaultFeeBps:30,rawZeroOverridesObserved:3,pools:[{pair:'USDC/EURC',factoryRole:'volatile',token0:'EURC',token1:'USDC',decimals0:6,decimals1:6,reserve0Units:'1006',reserve1Units:'996',balanceReserveMatched:true,rawFeeOverride:'0'},{pair:'USDC/WETH',factoryRole:'stable',token0:'WETH',token1:'USDC',decimals0:18,decimals1:6,reserve0Units:'0',reserve1Units:'0',balanceReserveMatched:true,rawFeeOverride:null},{pair:'USDC/WETH',factoryRole:'volatile',token0:'WETH',token1:'USDC',decimals0:18,decimals1:6,reserve0Units:'1593156355605670463243',reserve1Units:'2617146663074',balanceReserveMatched:true,rawFeeOverride:'0'},{pair:'USDC/cbBTC',factoryRole:'volatile',token0:'USDC',token1:'cbBTC',decimals0:6,decimals1:8,reserve0Units:'638322731327',reserve1Units:'1254489234',balanceReserveMatched:true,rawFeeOverride:'0'}],sourceStatus:'observed_identity_only',quoteAttempted:false,effectiveFeeVerified:false,sourceBytecodeEquivalence:false,currentVerified:false,executable:false
+});
+const shockStreamFixture=()=>({
+ asOfUtc:'2026-12-31T04:54:34.627Z',startedAt:'2026-12-31T04:52:37.547Z',captureDurationMs:117080,heads:570,scopeLogs:551,controls:5,bothAcknowledged:true,bothUnsubscribed:true,integrityIssues:0,thresholdNativeUsdcUnits:'1000000000',provisionalTriggers:2,triggers:[{blockNumber:'77511951',pair:'WETH/USDC',venue:'pancakeswap-v3',feePips:100,signedNativeUsdcDeltaUnits:'1223692500',logIndex:'24'},{blockNumber:'77511964',pair:'WETH/USDC',venue:'uniswap-v3',feePips:500,signedNativeUsdcDeltaUnits:'3055040000',logIndex:'8'}],sourceStatus:'observed',selectionStatus:'observed_shock_anchors_requires_exact_reconciliation',providerCompletenessProven:false,currentVerified:false,executable:false
+});
+const shockExactFixture=()=>({
+ asOfUtc:'2026-12-31T04:57:17.257Z',originReads:11,readCap:11,elapsedMs:11679,requiredPaceMs:520,minObservedPaceMs:528,originalTriggers:2,reconciledTriggers:2,missingTriggers:0,scopedLogs:8,prePostHeaderPairs:4,anchors:[{blockNumber:'77511951',pair:'WETH/USDC',venue:'pancakeswap-v3',feePips:100,exactLogCount:3},{blockNumber:'77511964',pair:'WETH/USDC',venue:'uniswap-v3',feePips:500,exactLogCount:5}],sourceStatus:'all_observed_triggers_reconciled',providerCompletenessProven:false,currentVerified:false,executable:false
+});
+const priorShockFixture=async()=>({...await priorRegistryFixture(),aeroRegistryResearch:aeroRegistryFixture(),directEvidenceLedgerResearch:directEvidenceLedgerFixture()});
+test('identity-only reserves and provisional/exact shock archives validate independently without authorizing quotes or current trading',async()=>{
+ const older=await priorShockFixture(),p={...older,aeroBasicIdentityResearch:aeroBasicIdentityFixture(),shockStreamResearch:shockStreamFixture(),shockExactResearch:shockExactFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ assert.equal(validateResearchProgress({...older,aeroBasicIdentityResearch:p.aeroBasicIdentityResearch}).aeroBasicIdentityResearch.identityOnlyPools,4);
+ assert.equal(validateResearchProgress({...older,shockStreamResearch:p.shockStreamResearch}).shockStreamResearch.scopeLogs,551);
+ const original=await readOperationsReview();assert.equal(validateOperationsReview({...original,researchProgress:p}).counts.quotedPathSizeObservations,104);assert.equal(buildRows({...original,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.temporalDirectResearch.quotedRows,47);assert.equal(p.directEvidenceLedgerResearch.directNumericKeys,457);
+ const basicMutations=[
+  x=>x.asOfUtc='2026-12-31T04:51:00Z',x=>x.blockNumber='77486952',x=>x.originReads++,x=>x.readCap--,x=>x.elapsedMs=0,x=>x.minObservedPaceMs=519,x=>x.identityOnlyPools=5,x=>x.balanceReserveMatches=3,x=>x.stableDefaultFeeBps=10001,x=>x.rawZeroOverridesObserved=0,x=>x.pools.pop(),x=>x.pools[0].factoryRole='stable',x=>x.pools[1].reserve0Units='-1',x=>x.pools[2].decimals0=6,x=>x.pools[2].reserve1Units=2617146663074,x=>x.pools[2].balanceReserveMatched=false,x=>x.pools[3].rawFeeOverride='5',x=>x.sourceStatus='observed',x=>x.quoteAttempted=true,x=>x.effectiveFeeVerified=true,x=>x.sourceBytecodeEquivalence=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ const shockMutations=[
+  x=>x.asOfUtc='2026-12-31T04:54:34.628Z',x=>x.startedAt='invalid',x=>x.captureDurationMs--,x=>x.heads=0,x=>x.scopeLogs=0,x=>x.controls=4,x=>x.bothAcknowledged=false,x=>x.bothUnsubscribed=false,x=>x.integrityIssues=1,x=>x.provisionalTriggers=1,x=>x.thresholdNativeUsdcUnits='0',x=>x.triggers.pop(),x=>x.triggers[0].venue='uniswap-v3',x=>x.triggers[1].feePips=100,x=>x.triggers[1].blockNumber=x.triggers[0].blockNumber,x=>x.triggers[0].signedNativeUsdcDeltaUnits='999',x=>x.triggers[1].logIndex='-8',x=>x.sourceStatus='synthetic',x=>x.selectionStatus='verified',x=>x.providerCompletenessProven=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ const exactMutations=[
+  x=>x.asOfUtc='2026-12-31T04:54:00Z',x=>x.originReads=10,x=>x.elapsedMs=0,x=>x.minObservedPaceMs=519,x=>x.originalTriggers=1,x=>x.reconciledTriggers=1,x=>x.missingTriggers=1,x=>x.scopedLogs=7,x=>x.prePostHeaderPairs=3,x=>x.anchors.pop(),x=>x.anchors[0].venue='uniswap-v3',x=>x.anchors[1].blockNumber='77511965',x=>x.anchors[1].exactLogCount=6,x=>x.sourceStatus='observed',x=>x.providerCompletenessProven=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ for(const [key,mutations] of [['aeroBasicIdentityResearch',basicMutations],['shockStreamResearch',shockMutations],['shockExactResearch',exactMutations]])for(const mutate of mutations){const x=structuredClone(p);mutate(x[key]);assert.throws(()=>validateResearchProgress(x));}
+ const missingRegistry=structuredClone(p);delete missingRegistry.aeroRegistryResearch;assert.throws(()=>validateResearchProgress(missingRegistry));
+ const missingStream=structuredClone(p);delete missingStream.shockStreamResearch;assert.throws(()=>validateResearchProgress(missingStream));
+});
+test('Stage B reserves keep exact decimal precision and shock evidence labels distinct provisional capture and exact reconciliation',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older=await priorShockFixture(),p={...older,aeroBasicIdentityResearch:aeroBasicIdentityFixture(),shockStreamResearch:shockStreamFixture(),shockExactResearch:shockExactFixture()};
+ renderResearchProgress(p,root);
+ for(const id of ['recent-research','aero-registry-research','aero-stageb-research','shock-stream-research','shock-exact-research','evidence-ledger-research'])assert.equal($(id).hidden,false);
+ assert.match($('aero-stageb-date').textContent,/04:56:12 UTC/);assert.match($('shock-stream-date').textContent,/04:52:37 UTC.*04:54:34 UTC/);assert.match($('shock-exact-date').textContent,/04:57:17 UTC/);
+ assert.equal($('aero-stageb-summary').textContent,'4 identity-only pools · 4 / 4 reserve/balance matches');
+ assert.match($('aero-stageb-reads').textContent,/Block 77486951 · 89 \/ 89 reads · 68.221 s · min pace 525 ms ≥ 520 ms/);
+ assert.equal($('aero-stageb-eurc').textContent,'0.000996 USDC + 0.001006 EURC');
+ assert.equal($('aero-stageb-stableweth').textContent,'0 USDC + 0 WETH');
+ assert.equal($('aero-stageb-weth').textContent,'2,617,146.663074 USDC + 1,593.156355605670463243 WETH');
+ assert.equal($('aero-stageb-cbbtc').textContent,'638,322.731327 USDC + 12.54489234 cbBTC');
+ assert.match($('aero-stageb-fees').textContent,/stable 5 bps, volatile 30 bps. Not effective fees. 3 raw override values were zero; zero override is not a zero swap fee/);
+ assert.equal($('shock-stream-summary').textContent,'570 heads · 551 scoped logs · 117.080 s');
+ assert.match($('shock-stream-control').textContent,/5 controls · both subscriptions acknowledged and unsubscribed · 0 recorded integrity issues; provider completeness not proven/);
+ assert.match($('shock-stream-first').textContent,/Block 77511951 · WETH\/USDC · pancakeswap-v3 100 pip · log 24 · \+1,223.6925 USDC signed movement/);
+ assert.match($('shock-stream-second').textContent,/Block 77511964 · WETH\/USDC · uniswap-v3 500 pip · log 8 · \+3,055.04 USDC signed movement/);
+ assert.equal($('shock-exact-summary').textContent,'2 / 2 reconciled · 0 missing · 8 scoped logs');
+ assert.match($('shock-exact-reads').textContent,/11 \/ 11 origin reads · 11.679 s · min pace 528 ms ≥ 520 ms · 4 pre\/post header pairs/);
+ assert.equal($('shock-exact-first').textContent,'Block 77511951 · WETH/USDC · pancakeswap-v3 100 pip · 3 exact scoped logs');
+ assert.equal($('shock-exact-second').textContent,'Block 77511964 · WETH/USDC · uniswap-v3 500 pip · 5 exact scoped logs');
+ assert.match(html,/event observation, not profit or a quote/);assert.match(html,/not proof of provider completeness, quote outputs, profit or current eligibility/);
+ const noExact=structuredClone(p);delete noExact.shockExactResearch;renderResearchProgress(noExact,root);assert.equal($('shock-stream-research').hidden,false);assert.equal($('shock-exact-research').hidden,true);
+ renderResearchProgress(older,root);for(const id of ['aero-stageb-research','shock-stream-research','shock-exact-research'])assert.equal($(id).hidden,true);assert.equal($('aero-registry-research').hidden,false);
+ for(const [id,node] of ids)if((id.startsWith('aero-stageb-')||id.startsWith('shock-stream-')||id.startsWith('shock-exact-'))&&!id.endsWith('-research')&&!id.endsWith('-title'))assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);assert.throws(()=>renderResearchProgress({...p,shockExactResearch:{...p.shockExactResearch,providerCompletenessProven:true}},root));
+ assert.equal($('shock-exact-research').hidden,true);assert.equal($('shock-exact-summary').textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);
+});
+
+const shockDirectFixture=()=>({
+ asOfUtc:'2026-12-31T05:02:31.603Z',historicalHeads:4,originReads:197,readCap:197,elapsedMs:141273,requiredPaceMs:520,minObservedPaceMs:525,plannedRows:48,quotedRows:48,unavailableRows:0,quotedViews:80,cacheHits:16,pairedRoutes:24,improvedPairs:11,worsenedPairs:13,unchangedPairs:0,grossPositive:0,feePositive:0,assumedReservePositive:0,loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',heads:[{blockNumber:'77511950',anchorIndex:0,phase:'parent',bestTenGrossUsdcUnits:'-1157',bestThousandGrossUsdcUnits:'-577300'},{blockNumber:'77511951',anchorIndex:0,phase:'event',bestTenGrossUsdcUnits:'-1701',bestThousandGrossUsdcUnits:'-612633'},{blockNumber:'77511963',anchorIndex:1,phase:'parent',bestTenGrossUsdcUnits:'-2600',bestThousandGrossUsdcUnits:'-405810'},{blockNumber:'77511964',anchorIndex:1,phase:'event',bestTenGrossUsdcUnits:'-2690',bestThousandGrossUsdcUnits:'-414687'}],pairedImprovements:[{anchorIndex:0,maxTenGrossChangeUsdcUnits:'3048',maxThousandGrossChangeUsdcUnits:'304698'},{anchorIndex:1,maxTenGrossChangeUsdcUnits:'1399',maxThousandGrossChangeUsdcUnits:'139780'}],sourceStatus:'observed',providerCompletenessProven:false,currentVerified:false,executable:false
+});
+const priorShockDirectFixture=async()=>({...await priorShockFixture(),aeroBasicIdentityResearch:aeroBasicIdentityFixture(),shockStreamResearch:shockStreamFixture(),shockExactResearch:shockExactFixture()});
+test('historical shock direct quotes validate paired parent/event scope, negative outcomes and separate improvements',async()=>{
+ const older=await priorShockDirectFixture(),p={...older,shockDirectResearch:shockDirectFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ const original=await readOperationsReview();assert.equal(validateOperationsReview({...original,researchProgress:p}).counts.quotedPathSizeObservations,104);assert.equal(buildRows({...original,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.shockStreamResearch.scopeLogs,551);assert.equal(p.shockExactResearch.reconciledTriggers,2);assert.equal(p.temporalDirectResearch.quotedRows,47);
+ const mutations=[
+  x=>x.asOfUtc='2026-12-31T04:57:00Z',x=>x.historicalHeads=3,x=>x.originReads=196,x=>x.readCap=196,x=>x.elapsedMs=0,x=>x.minObservedPaceMs=519,x=>x.plannedRows++,x=>x.quotedRows--,x=>x.unavailableRows=1,x=>x.quotedViews--,x=>x.cacheHits--,x=>x.pairedRoutes++,x=>x.improvedPairs++,x=>x.worsenedPairs--,x=>x.unchangedPairs=1,x=>x.grossPositive=1,x=>x.feePositive=1,x=>x.assumedReservePositive=1,x=>x.loanFeeBps=10001,x=>x.assumedGasReserveUsdcUnits='0',
+  x=>x.heads.pop(),x=>x.heads[0].blockNumber='77511949',x=>x.heads[1].phase='parent',x=>x.heads[2].anchorIndex=0,x=>x.heads[3].bestThousandGrossUsdcUnits='0',x=>x.heads[1].bestTenGrossUsdcUnits='1',x=>x.pairedImprovements.pop(),x=>x.pairedImprovements[0].maxThousandGrossChangeUsdcUnits='-1',x=>x.pairedImprovements[1].anchorIndex=0,x=>x.sourceStatus='synthetic',x=>x.providerCompletenessProven=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.shockDirectResearch);assert.throws(()=>validateResearchProgress(x));}
+ const missing=structuredClone(p);delete missing.shockExactResearch;assert.throws(()=>validateResearchProgress(missing));
+ assert.throws(()=>validateResearchProgress({...p,shockDirectResearch:null}));
+});
+test('shock quote comparison renders separately from capture and reconciliation, including negative gross and positive-but-loss improvements',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older=await priorShockDirectFixture(),p={...older,shockDirectResearch:shockDirectFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('shock-quote-research').hidden,false);assert.equal($('shock-stream-research').hidden,false);assert.equal($('shock-exact-research').hidden,false);
+ assert.match($('shock-quote-date').textContent,/05:02:31 UTC/);assert.match($('shock-exact-date').textContent,/04:57:17 UTC/);
+ assert.equal($('shock-quote-summary').textContent,'48 / 48 quoted · 24 paired route / size comparisons · 0 unavailable');
+ assert.match($('shock-quote-changes').textContent,/11 improved · 13 worsened · 0 unchanged. All gross quotes negative; 0 gross-positive, 0 after historical fee, 0 after assumed reserve/);
+ assert.match($('shock-quote-reads').textContent,/4 historical heads · 197 \/ 197 origin reads · 80 unique direct views · 16 cache hits · 141.273 s · min pace 525 ms ≥ 520 ms/);
+ assert.equal($('shock-quote-first-ten').textContent,'−0.001157 USDC → −0.001701 USDC');
+ assert.equal($('shock-quote-first-thousand').textContent,'−0.5773 USDC → −0.612633 USDC');
+ assert.equal($('shock-quote-second-ten').textContent,'−0.0026 USDC → −0.00269 USDC');
+ assert.equal($('shock-quote-second-thousand').textContent,'−0.40581 USDC → −0.414687 USDC');
+ assert.match($('shock-quote-improvements').textContent,/first anchor \+0.003048 USDC \(\$10\), \+0.304698 USDC \(\$1,000\); second \+0.001399 USDC \(\$10\), \+0.13978 USDC \(\$1,000\). Still negative/);
+ assert.match($('shock-quote-costs').textContent,/Historical Aave fee reference 5 bps · assumed 0.05 USDC gas reserve/);
+ assert.match(html,/Parent to event historical comparisons are not causal proof or a current signal. An improvement can still be a loss/);
+ renderResearchProgress(older,root);assert.equal($('shock-quote-research').hidden,true);assert.equal($('shock-exact-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('shock-quote-')&&!id.endsWith('-research')&&!id.endsWith('-title'))assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);assert.throws(()=>renderResearchProgress({...p,shockDirectResearch:{...p.shockDirectResearch,grossPositive:1}},root));
+ assert.equal($('shock-quote-research').hidden,true);assert.equal($('shock-quote-summary').textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);
+});
+
+const aeroCbBtcFixture=()=>({
+ asOfUtc:'2026-12-31T05:04:51.968Z',blockNumber:'77486951',plannedRows:16,conditionalQuotedRows:16,unavailableRows:0,originReads:143,readCap:143,elapsedMs:101938,requiredPaceMs:520,minObservedPaceMs:525,fixedPreQuoteReads:66,postHeaderReads:1,v3UniqueViews:16,aeroUniqueContexts:10,aeroFeeCalls:30,aeroOutputCalls:30,cacheHits:6,matchingAeroContexts:10,baseFeeBps:30,totalFeeBps:30,metaquoterFeeBps:30,mevFeeBps:0,toxicContexts:0,grossPositive:0,feePositive:0,assumedReservePositive:0,bestTenGrossUsdcUnits:'-21476',bestTenAfterFeeUsdcUnits:'-26476',bestTenAfterReserveUsdcUnits:'-76476',bestThousandGrossUsdcUnits:'-4276344',bestThousandAfterFeeUsdcUnits:'-4776344',bestThousandAfterReserveUsdcUnits:'-4826344',loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',actualConsumedInputVerified:false,sourceStatus:'observed_conditional_view_chains',currentVerified:false,executable:false
+});
+const priorAeroCbBtcFixture=async()=>({...await priorShockDirectFixture(),shockDirectResearch:shockDirectFixture()});
+test('Aero cbBTC conditional direct views validate exact call accounting, scoped parity and assumed costs without claiming atomic input consumption',async()=>{
+ const older=await priorAeroCbBtcFixture(),p={...older,aeroCbBtcResearch:aeroCbBtcFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ const original=await readOperationsReview();assert.equal(validateOperationsReview({...original,researchProgress:p}).counts.quotedPathSizeObservations,104);assert.equal(buildRows({...original,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.directEvidenceLedgerResearch.directNumericKeys,457);assert.equal(p.shockDirectResearch.quotedRows,48);assert.equal(p.aeroBasicIdentityResearch.identityOnlyPools,4);
+ const mutations=[
+  x=>x.asOfUtc='2026-12-31T04:55:00Z',x=>x.blockNumber='77486952',x=>x.plannedRows++,x=>x.conditionalQuotedRows--,x=>x.unavailableRows=1,x=>x.originReads--,x=>x.readCap--,x=>x.elapsedMs=0,x=>x.requiredPaceMs=500,x=>x.minObservedPaceMs=519,x=>x.fixedPreQuoteReads--,x=>x.postHeaderReads=0,x=>x.v3UniqueViews--,x=>x.aeroUniqueContexts--,x=>x.aeroFeeCalls--,x=>x.aeroOutputCalls--,x=>x.cacheHits--,x=>x.matchingAeroContexts--,x=>x.baseFeeBps=31,x=>x.totalFeeBps=31,x=>x.metaquoterFeeBps=31,x=>x.mevFeeBps=1,x=>x.toxicContexts=1,
+  x=>x.grossPositive=1,x=>x.feePositive=1,x=>x.assumedReservePositive=1,x=>x.bestTenGrossUsdcUnits='0',x=>x.bestTenAfterFeeUsdcUnits='-26475',x=>x.bestThousandAfterReserveUsdcUnits='-4826343',x=>x.loanFeeBps=10001,x=>x.assumedGasReserveUsdcUnits='0',x=>x.actualConsumedInputVerified=true,x=>x.sourceStatus='observed',x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.aeroCbBtcResearch);assert.throws(()=>validateResearchProgress(x));}
+ const missing=structuredClone(p);delete missing.aeroBasicIdentityResearch;assert.throws(()=>validateResearchProgress(missing));
+ assert.throws(()=>validateResearchProgress({...p,aeroCbBtcResearch:null}));
+});
+test('later mixed Aero/V3 cbBTC quote lane separates conditional view chains, scoped parity and gross/estimated costs from prior ledger',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older=await priorAeroCbBtcFixture(),p={...older,aeroCbBtcResearch:aeroCbBtcFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('aero-cbbtc-research').hidden,false);assert.equal($('aero-stageb-research').hidden,false);assert.equal($('evidence-ledger-research').hidden,false);assert.equal($('shock-quote-research').hidden,false);
+ assert.match($('aero-cbbtc-date').textContent,/05:04:51 UTC/);assert.match($('aero-stageb-date').textContent,/04:56:12 UTC/);
+ assert.equal($('aero-cbbtc-summary').textContent,'16 / 16 conditional view chains · 0 unavailable');
+ assert.match($('aero-cbbtc-reads').textContent,/Block 77486951 · 143 \/ 143 origin reads · 101.938 s · min pace 525 ms ≥ 520 ms · 66 prequote \+ 1 post-header reads/);
+ assert.equal($('aero-cbbtc-contexts').textContent,'16 unique V3 views · 10 unique Aero input contexts · 30 fee + 30 output calls · 6 cache hits');
+ assert.match($('aero-cbbtc-parity').textContent,/10 \/ 10 contexts matched all three output views against fee-first local arithmetic. Sender-argument base\/total\/metaquoter fee 30\/30\/30 bps, MEV fee 0 bps, 0 toxic contexts; not actual swap fee measurement/);
+ assert.equal($('aero-cbbtc-ten').textContent,'−0.021476 USDC / −0.026476 USDC / −0.076476 USDC');
+ assert.equal($('aero-cbbtc-thousand').textContent,'−4.276344 USDC / −4.776344 USDC / −4.826344 USDC');
+ assert.match($('aero-cbbtc-costs').textContent,/All gross and cost estimates negative: 0 gross-positive, 0 after historical fee, 0 after assumed reserve. Aave reference 5 bps · assumed 0.05 USDC gas reserve, not measured/);
+ assert.equal($('evidence-ledger-numeric').textContent,'457 numeric · 0 gross-positive');
+ assert.match(html,/Conditional non-atomic chained views only: no actual input consumption, atomic swap, current eligibility or realized return/);
+ assert.match(html,/This later cohort is not included in the earlier structural-key ledger/);
+ renderResearchProgress(older,root);assert.equal($('aero-cbbtc-research').hidden,true);assert.equal($('aero-stageb-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('aero-cbbtc-')&&!id.endsWith('-research')&&!id.endsWith('-title'))assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);assert.throws(()=>renderResearchProgress({...p,aeroCbBtcResearch:{...p.aeroCbBtcResearch,actualConsumedInputVerified:true}},root));
+ assert.equal($('aero-cbbtc-research').hidden,true);assert.equal($('aero-cbbtc-summary').textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);assert.equal($('recent-research').hidden,true);assert.equal($('research-progress').hidden,true);
+});
