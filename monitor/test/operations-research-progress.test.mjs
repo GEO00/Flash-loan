@@ -618,3 +618,22 @@ test('first possible usable tick conditional ceiling replay links frozen histori
  assert.deepEqual(r.firstBoundaryResearch,{asOfUtc:'2026-12-31T07:02:00Z',historicalPlannedRows:304,historicalActualRows:288,historicalUnavailableRows:16,historicalRouteViolations:0,historicalUniqueLegs:341,historicalLegViolations:0,freshRows:48,freshGrossNonpositiveRows:47,allSizeConditionalExcludedRows:48,bestGrossUpperUsdcUnits:'244',eventThousandGrossUpperUsdcUnits:'-91575',eventThousandAfterAssumedReserveUpperUsdcUnits:'-141575',assumedReserveUsdcUnits:'50000',actualQuoteAttempted:false,currentVerified:false,executable:false});
  assert.equal(r.prospectiveWethResearch.plannedRows,48);assert.ok(r.notice.length<=4096);
 });
+test('stable CL prospective returned-event census preserves all eight zero observations and no selected anchors; actual archives fail closed on mutation',async()=>{
+ const r=await readResearchProgress(),s=r.stableClEventResearch;
+ assert.deepEqual({...s,perPool:undefined},{asOfUtc:'2026-12-31T07:24:08.954Z',status:'observed_historical_range_flow_only',failure:null,completed:true,originReads:107,readCap:117,
+  elapsedMs:67557,minObservedPaceMs:527,firstBlock:'77556034',lastBlock:'77557033',plannedBlocks:1000,plannedPoolBlockCells:8000,rawRetainedRangeBlocks:1000,sampledBlocks:1000,poolBlockCells:8000,returnedLogs:0,returnedSwaps:0,selectedPools:0,exactAnchorsReconciled:0,perPool:undefined,
+  currentRuntimeIdentityVerified:false,currentVerified:false,providerCompletenessProven:false,headerConsensusIndependentlyVerified:false,transactionBoundaryStateVerified:false,exactQuoteAttempted:false,candidateEligible:false,executable:false});
+ const pairs=['USDC/EURC','USDC/USDbC','USDC/EURC','USDC/EURC','USDC/EURC','USDC/EURC','USDC/USDbC','USDC/USDbC'],venues=['aero-new-cl','aero-new-cl','uniswap-v3','uniswap-v3','pancakeswap-v3','pancakeswap-v3','uniswap-v3','pancakeswap-v3'],fees=[null,null,100,500,100,500,100,100];
+ assert.equal(s.perPool.length,8);
+ for(const [i,p] of s.perPool.entries())assert.deepEqual(p,{pair:pairs[i],venue:venues[i],role:i<2?'new_cl_sample':'ordinary_context_only',feePips:fees[i],tickSpacing:i<2?1:null,
+  returnedLogs:0,returnedSwaps:0,unclassifiedSwaps:0,positiveNativeUsdc:0,negativeNativeUsdc:0,zeroNativeUsdc:0,selectedSignedUsdcUnits:null,eventBlock:null,parentBlock:null});
+ assert.doesNotMatch(JSON.stringify(s),/0x[a-f0-9]{40}|https?:|journal/);assert.ok(r.notice.length<=4096);
+ assert.deepEqual(r.latestVerifiedCheckpointResearch,{sourceCommit:'a74d63fb27fbc23d0acf655eb562089a8a827314',sourceTree:'8b8227ed5e627db94879b6be3ed4d4c878128b25',monitorTests:946,localEvmTests:69,legacyTests:16,javascriptAndEvmTests:1031,pythonTests:8,totalVerifiedChecks:1039,syntaxFiles:425,boundaries:5,optionalPublicReferenceTestsNotRegistered:7,registeredFailures:0,registeredSkips:0,currentCandidateVerified:false,sourceStatus:'latest_previous_verified_engineering_checkpoint'});
+ assert.equal(r.laterVerifiedCheckpointResearch.totalVerifiedChecks,982);assert.equal(r.verifiedCheckpointResearch.totalVerifiedChecks,944);assert.equal(r.testCounts.total,408);
+ const b=await evidence();
+ for(const suffix of ['result.json.gz','journal.jsonl.gz']){
+  const k=RESEARCH_ARCHIVES.findIndex(p=>p.name==='base-2026-12-31-stable-cl-prospective-range-'+suffix);assert.ok(k>=0);
+  const mutant=b.slice();mutant[k]=Buffer.from(b[k]);mutant[k][mutant[k].length-1]^=1;
+  assert.throws(()=>projectResearchProgress(mutant),/Research progress evidence invalid or unavailable/);
+ }
+});

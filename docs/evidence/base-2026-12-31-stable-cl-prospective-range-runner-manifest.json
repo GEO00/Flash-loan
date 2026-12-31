@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "scope": "Fixed prospective window; one latest header; subsequent exact range/selected header and log requests derived solely from validated results. No other RPC access.",
+  "declarationSHA256": "2bded7185bb82c9e960fc359db897f06060b6eca29dc625257a37f5ef818ded5",
+  "collectorSHA256": "eae81a87d723a29ea138edb9f3623a0eafeb66151e311de2bd4e98d13b713573",
+  "runnerSHA256": "149c6e81808760235a0b0413af4d1c80ea8bb866f14b046df1743a2f012a101a",
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T07:23:00.000Z",
+  "endUtc": "2026-12-31T07:30:00.000Z",
+  "addresses": [
+    "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+    "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+    "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef",
+    "0x7279c08a36333e12c3fc81747963264c100d66fb",
+    "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+    "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a",
+    "0x06959273e9a65433de71f5a452d529544e07ddd0",
+    "0x29ed55b18af0add137952cb3e29fb77b32fce426"
+  ],
+  "bounds": {
+    "maxOriginReads": 117,
+    "baseRangeReads": 107,
+    "rangeBlocks": 10,
+    "ranges": 100,
+    "blocks": 1000,
+    "poolBlockCells": 8000,
+    "paceMs": 525,
+    "minimumObservedPaceMs": 520,
+    "timeoutMs": 12000,
+    "maxAcquisitionStartElapsedMs": 180000,
+    "maxResponseBytes": 400000,
+    "maxLogsPerRange": 1024,
+    "maxLogsPerBlock": 256,
+    "maxTotalLogs": 8192,
+    "maxJournalBytes": 25165824,
+    "maxArchiveBytes": 50331648
+  },
+  "networkAuthorized": false,
+  "exactQuoteAttempted": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

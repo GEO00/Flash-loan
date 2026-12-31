@@ -2109,3 +2109,32 @@ See [Stage C holdings](docs/AERO_CL_SPACING1_HOLDINGS_ACTUAL.md),
 The source-backed next research direction is a separately scoped fresh
 stable-asset event count/cohort with same-head eligible controls; no
 dynamic-hook pathway promoted to ordinary V3 arithmetic or execution.
+
+## Fresh stable-asset activity census
+
+Independent comparison of ten pinned actual archives confirms the ordinary
+EURC subset quoted 4/24 planned rows (20 unavailable) at fixed historical
+block 77474371, all observed rows gross-negative; all eight USDbC ordinary
+holdout and eight Curve mixed nominal observations were also gross-negative
+at their separately identified historical heads. Earlier six ordinary stable
+controls returned no logs in a separate 570-block cohort.
+See [STABLE_CONTROLS_RESEARCH.md](docs/STABLE_CONTROLS_RESEARCH.md).
+
+A new prospective eight-pool event-only census was frozen before provider
+acquisition. Alchemy's documented free-tier ten-block range limit excluded
+a 100-block-batch proposal before any call. Actual 107/117 maximum reads,
+1,000 disjoint blocks (77556034–77557033), 8,000 pool/block cells and 100
+exact ten-block log responses, all empty. Both newly observed Aero CL
+spacing1 pools and all six ordinary controls returned zero events. Neither
+CL pool selected an eligible anchor; only the base schedule ran. The 67.557s
+elapsed and 527ms minimum request separation are observed. Endpoint
+rechecks are not provider completeness proof, zero returned logs are not
+proof of inactivity elsewhere or no pricing discrepancy. No quote,
+receipt follow-up, price, effective fee, input, depth, execution or profit.
+See [STABLE_CL_PROSPECTIVE_RANGE_ACTUAL.md](docs/STABLE_CL_PROSPECTIVE_RANGE_ACTUAL.md)
+and [AERO_CL_EVENT_CONTEXT_AND_FEE_EVIDENCE.md](docs/AERO_CL_EVENT_CONTEXT_AND_FEE_EVIDENCE.md).
+The independent audit explains why event-accounting deltas cannot establish
+a charged fee, requested input, or executable route; no fresh event means
+no separate receipt-context collector is warranted in this cohort.
+The prior verified 1,039-check checkpoint remains a distinct archive;
+the current candidate and earlier checkpoints are not additive tests.

@@ -1,0 +1,772 @@
+{
+  "actualCostsVerified": false,
+  "candidateEligible": false,
+  "curveNG": {
+    "continuationCoverage": {
+      "belowMinimum": 8,
+      "minimumHoldingsMet": 0,
+      "observedAddresses": 8,
+      "plannedAddresses": 8,
+      "plannedHoldingReads": 16,
+      "withheld": 0
+    },
+    "head": {
+      "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+      "number": "77486951",
+      "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+      "timestampSeconds": 1798687765
+    },
+    "rawPoolBalances": [
+      {
+        "pool": "0xd4e59bfd7bce4a5bc1ee12ea930c7495831d6aef",
+        "status": "reserve_configuration_getters_observed_requires_source_review",
+        "values": [
+          "1015296",
+          "985245"
+        ]
+      },
+      {
+        "pool": "0x3a38e9b0b5cb034de01d5298fc2ed2d793c0c36f",
+        "status": "reserve_configuration_getters_observed_requires_source_review",
+        "values": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "pool": "0x1ab35116c3fa0b2f507d8c8c3261d42683c1e31e",
+        "status": "reserve_configuration_getters_observed_requires_source_review",
+        "values": [
+          "103032",
+          "97007"
+        ]
+      },
+      {
+        "pool": "0xbc3705b2bfd42d38e8fa2c8efdc3fdda645c3b2a",
+        "status": "reserve_configuration_getters_observed_requires_source_review",
+        "values": [
+          "99965",
+          "108045"
+        ]
+      },
+      {
+        "pool": "0x2540400d8964f55973988f09348b359ef58636f9",
+        "status": "withheld_nonstandard_asset_type",
+        "values": null
+      },
+      {
+        "pool": "0x0c890040f2770b7d04ae151c78f1b9452b36a34c",
+        "status": "withheld_nonstandard_asset_type",
+        "values": null
+      },
+      {
+        "pool": "0x2e99b1125fa5b87185317700facaf11bacfff782",
+        "status": "withheld_nonstandard_asset_type",
+        "values": null
+      },
+      {
+        "pool": "0xfcd41d0b7041d4de602687018f4552d5f71b34a7",
+        "status": "withheld_nonstandard_asset_type",
+        "values": null
+      }
+    ]
+  },
+  "eurcExact60": {
+    "all": {
+      "10000000": {
+        "bestGrossRaw": -3100,
+        "bestPools": [
+          "0xc5e51044eb7318950b1afb044fccfb25782c48c1",
+          "0x1ca42c7219f0cb1b67927e26502320cb98f725bd"
+        ],
+        "hypotheticalAfter5Bps": -8100,
+        "hypotheticalAfter5BpsAndReserve": -58100,
+        "hypotheticalAfterZeroFundingFeeAndReserve": -53100,
+        "planned": 30,
+        "positiveGross": 0,
+        "quoted": 12,
+        "unavailable": 18
+      },
+      "1000000000": {
+        "bestGrossRaw": -496257,
+        "bestPools": [
+          "0x7279c08a36333e12c3fc81747963264c100d66fb",
+          "0xc5e51044eb7318950b1afb044fccfb25782c48c1"
+        ],
+        "hypotheticalAfter5Bps": -996257,
+        "hypotheticalAfter5BpsAndReserve": -1046257,
+        "hypotheticalAfterZeroFundingFeeAndReserve": -546257,
+        "planned": 30,
+        "positiveGross": 0,
+        "quoted": 12,
+        "unavailable": 18
+      }
+    },
+    "head": {
+      "hash": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723",
+      "number": "77474371",
+      "parentHash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+      "timestampSeconds": 1798685249
+    },
+    "ordinary4PoolOnly": {
+      "10000000": {
+        "bestGrossRaw": -5102,
+        "bestPools": [
+          "0x7279c08a36333e12c3fc81747963264c100d66fb",
+          "0x1ca42c7219f0cb1b67927e26502320cb98f725bd"
+        ],
+        "hypotheticalAfter5Bps": -10102,
+        "hypotheticalAfter5BpsAndReserve": -60102,
+        "hypotheticalAfterZeroFundingFeeAndReserve": -55102,
+        "planned": 12,
+        "positiveGross": 0,
+        "quoted": 2,
+        "unavailable": 10
+      },
+      "1000000000": {
+        "bestGrossRaw": -7808845,
+        "bestPools": [
+          "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+          "0x7279c08a36333e12c3fc81747963264c100d66fb"
+        ],
+        "hypotheticalAfter5Bps": -8308845,
+        "hypotheticalAfter5BpsAndReserve": -8358845,
+        "hypotheticalAfterZeroFundingFeeAndReserve": -7858845,
+        "planned": 12,
+        "positiveGross": 0,
+        "quoted": 2,
+        "unavailable": 10
+      }
+    },
+    "statusCounts": {
+      "first_leg_unavailable": 20,
+      "quoted_historical_only": 24,
+      "second_leg_unavailable": 16
+    }
+  },
+  "executable": false,
+  "freshEventCountProposal": {
+    "addressCount": 8,
+    "futureNominalRowsAtMost": 24,
+    "futureQuoteCohortBlocked": true,
+    "futureTwoLegPathsWithCLAtMost": 12,
+    "maxHeads": 600,
+    "maxLogs": 2000,
+    "maxRawNotificationBytes": 5500000,
+    "maxSeconds": 120,
+    "maxWindows": 1,
+    "networkAuthorized": false,
+    "noQuote": true
+  },
+  "legacyCurve4Pool": {
+    "head": {
+      "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+      "number": "77486951",
+      "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+      "timestampSeconds": 1798687765
+    },
+    "sizes": {
+      "10000000": {
+        "bestGrossRaw": -525,
+        "bestPools": [
+          "pancake100",
+          "curve"
+        ],
+        "hypotheticalAfter5Bps": -5525,
+        "hypotheticalAfter5BpsAndReserve": -55525,
+        "hypotheticalAfterZeroFundingFeeAndReserve": -50525,
+        "planned": 4,
+        "positiveGross": 0,
+        "quoted": 4,
+        "unavailable": 0
+      },
+      "1000000000": {
+        "bestGrossRaw": -202489,
+        "bestPools": [
+          "pancake100",
+          "curve"
+        ],
+        "hypotheticalAfter5Bps": -702489,
+        "hypotheticalAfter5BpsAndReserve": -752489,
+        "hypotheticalAfterZeroFundingFeeAndReserve": -252489,
+        "planned": 4,
+        "positiveGross": 0,
+        "quoted": 4,
+        "unavailable": 0
+      }
+    }
+  },
+  "matrix": {
+    "EURC": {
+      "coverage": {
+        "amountsWithPositiveEstimate": 0,
+        "amountsWithQuotes": 2,
+        "amountsWithoutQuotes": 0,
+        "nonPositiveEstimateRows": 18,
+        "positiveEstimateRows": 0,
+        "quotedRows": 18,
+        "routeRows": 30,
+        "unavailableRows": 12,
+        "unknownCostRows": 0
+      },
+      "head": {
+        "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+        "number": "77189766",
+        "tag": "0x499d286",
+        "timestamp": "2026-12-30T10:58:48.000Z"
+      },
+      "ordinaryRegistered": [
+        {
+          "id": "uniswap-v3-100",
+          "label": "Uniswap V3 \u00b7 0.01%",
+          "poolAddress": "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef",
+          "status": "registered",
+          "venue": "uniswap-v3"
+        },
+        {
+          "id": "uniswap-v3-500",
+          "label": "Uniswap V3 \u00b7 0.05%",
+          "poolAddress": "0x7279c08a36333e12c3fc81747963264c100d66fb",
+          "status": "registered",
+          "venue": "uniswap-v3"
+        },
+        {
+          "id": "uniswap-v3-3000",
+          "label": "Uniswap V3 \u00b7 0.3%",
+          "poolAddress": "0x03d8219070e54a55a9ce60889ead2ffd18eb6aa9",
+          "status": "registered",
+          "venue": "uniswap-v3"
+        },
+        {
+          "id": "uniswap-v3-10000",
+          "label": "Uniswap V3 \u00b7 1%",
+          "poolAddress": "0xd99fad95b3d1235b403ee26c5b16531d9aa8e576",
+          "status": "registered",
+          "venue": "uniswap-v3"
+        },
+        {
+          "id": "pancakeswap-v3-100",
+          "label": "PancakeSwap V3 \u00b7 0.01%",
+          "poolAddress": "0x1ca42c7219f0cb1b67927e26502320cb98f725bd",
+          "status": "registered",
+          "venue": "pancakeswap-v3"
+        },
+        {
+          "id": "pancakeswap-v3-500",
+          "label": "PancakeSwap V3 \u00b7 0.05%",
+          "poolAddress": "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a",
+          "status": "registered",
+          "venue": "pancakeswap-v3"
+        },
+        {
+          "id": "pancakeswap-v3-2500",
+          "label": "PancakeSwap V3 \u00b7 0.25%",
+          "poolAddress": "0x1f4fee8d9e0a3afa3ee0ac1051e323f4369ff465",
+          "status": "registered",
+          "venue": "pancakeswap-v3"
+        },
+        {
+          "id": "pancakeswap-v3-10000",
+          "label": "PancakeSwap V3 \u00b7 1%",
+          "poolAddress": "0xcd83e5e45ee238a88717b2b20aec93c616d698dc",
+          "status": "registered",
+          "venue": "pancakeswap-v3"
+        },
+        {
+          "id": "sushi-v3-100",
+          "label": "SushiSwap V3 \u00b7 0.01%",
+          "poolAddress": "0x63621ecc0cae05c69c1db3ecf4766cac21791886",
+          "status": "registered",
+          "venue": "sushi-v3"
+        },
+        {
+          "id": "sushi-v3-3000",
+          "label": "SushiSwap V3 \u00b7 0.3%",
+          "poolAddress": "0x9ddc688e3de43e3a213ab48127717b6000d442bc",
+          "status": "registered",
+          "venue": "sushi-v3"
+        }
+      ],
+      "sizes": {
+        "100000000": {
+          "bestGrossRaw": -100975,
+          "bestPools": [
+            "uniswap-v3-500",
+            "aerodrome-slipstream-v1-1"
+          ],
+          "hypotheticalAfter5Bps": -150975,
+          "hypotheticalAfter5BpsAndReserve": -200975,
+          "hypotheticalAfterZeroFundingFeeAndReserve": -150975,
+          "planned": 15,
+          "positiveGross": 0,
+          "quoted": 9,
+          "unavailable": 6
+        },
+        "1000000000": {
+          "bestGrossRaw": -1221969,
+          "bestPools": [
+            "aerodrome-slipstream-v1-1",
+            "uniswap-v3-500"
+          ],
+          "hypotheticalAfter5Bps": -1721969,
+          "hypotheticalAfter5BpsAndReserve": -1771969,
+          "hypotheticalAfterZeroFundingFeeAndReserve": -1271969,
+          "planned": 15,
+          "positiveGross": 0,
+          "quoted": 9,
+          "unavailable": 6
+        }
+      }
+    },
+    "USDbC": {
+      "coverage": {
+        "amountsWithPositiveEstimate": 0,
+        "amountsWithQuotes": 2,
+        "amountsWithoutQuotes": 0,
+        "nonPositiveEstimateRows": 22,
+        "positiveEstimateRows": 0,
+        "quotedRows": 22,
+        "routeRows": 30,
+        "unavailableRows": 8,
+        "unknownCostRows": 0
+      },
+      "head": {
+        "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+        "number": "77189766",
+        "tag": "0x499d286",
+        "timestamp": "2026-12-30T10:58:48.000Z"
+      },
+      "ordinaryRegistered": [
+        {
+          "id": "uniswap-v3-100",
+          "label": "Uniswap V3 \u00b7 0.01%",
+          "poolAddress": "0x06959273e9a65433de71f5a452d529544e07ddd0",
+          "status": "registered",
+          "venue": "uniswap-v3"
+        },
+        {
+          "id": "uniswap-v3-500",
+          "label": "Uniswap V3 \u00b7 0.05%",
+          "poolAddress": "0x92722287d2819012dd8ec07b4e426ac00dd11103",
+          "status": "registered",
+          "venue": "uniswap-v3"
+        },
+        {
+          "id": "uniswap-v3-3000",
+          "label": "Uniswap V3 \u00b7 0.3%",
+          "poolAddress": "0xc986bd739c99f4fda7b82a8bcb49cb159bf5c993",
+          "status": "registered",
+          "venue": "uniswap-v3"
+        },
+        {
+          "id": "uniswap-v3-10000",
+          "label": "Uniswap V3 \u00b7 1%",
+          "poolAddress": "0x4fefc6745c3cbdc8069f6133f61a0951467ddf3f",
+          "status": "registered",
+          "venue": "uniswap-v3"
+        },
+        {
+          "id": "pancakeswap-v3-100",
+          "label": "PancakeSwap V3 \u00b7 0.01%",
+          "poolAddress": "0x29ed55b18af0add137952cb3e29fb77b32fce426",
+          "status": "registered",
+          "venue": "pancakeswap-v3"
+        },
+        {
+          "id": "pancakeswap-v3-500",
+          "label": "PancakeSwap V3 \u00b7 0.05%",
+          "poolAddress": "0xdeabdc16042b871934b6ea2afdb2da824c9cd315",
+          "status": "registered",
+          "venue": "pancakeswap-v3"
+        },
+        {
+          "id": "pancakeswap-v3-2500",
+          "label": "PancakeSwap V3 \u00b7 0.25%",
+          "poolAddress": "0xa002b68292131d2f70518d7dff63bd9d99d189f2",
+          "status": "registered",
+          "venue": "pancakeswap-v3"
+        },
+        {
+          "id": "pancakeswap-v3-10000",
+          "label": "PancakeSwap V3 \u00b7 1%",
+          "poolAddress": "0xe513d88b4894ea0281b3dbe0066b8a72f103c125",
+          "status": "registered",
+          "venue": "pancakeswap-v3"
+        },
+        {
+          "id": "sushi-v3-100",
+          "label": "SushiSwap V3 \u00b7 0.01%",
+          "poolAddress": "0xd3f749ada01af29a713545fb6b8e782b49a75a20",
+          "status": "registered",
+          "venue": "sushi-v3"
+        },
+        {
+          "id": "sushi-v3-500",
+          "label": "SushiSwap V3 \u00b7 0.05%",
+          "poolAddress": "0x27d8d938d9cfb97a85ca70defa4d44762a2e1884",
+          "status": "registered",
+          "venue": "sushi-v3"
+        },
+        {
+          "id": "sushi-v3-3000",
+          "label": "SushiSwap V3 \u00b7 0.3%",
+          "poolAddress": "0x8d297e4bb28a0ecc9616e1f53213953c5a18ba11",
+          "status": "registered",
+          "venue": "sushi-v3"
+        },
+        {
+          "id": "sushi-v3-10000",
+          "label": "SushiSwap V3 \u00b7 1%",
+          "poolAddress": "0xf66dc6c9c8083f1cbc3bde0d3fef206c15a4b64e",
+          "status": "registered",
+          "venue": "sushi-v3"
+        }
+      ],
+      "sizes": {
+        "100000000": {
+          "bestGrossRaw": -8982,
+          "bestPools": [
+            "pancakeswap-v3-100",
+            "uniswap-v3-100"
+          ],
+          "hypotheticalAfter5Bps": -58982,
+          "hypotheticalAfter5BpsAndReserve": -108982,
+          "hypotheticalAfterZeroFundingFeeAndReserve": -58982,
+          "planned": 15,
+          "positiveGross": 0,
+          "quoted": 11,
+          "unavailable": 4
+        },
+        "1000000000": {
+          "bestGrossRaw": -124576,
+          "bestPools": [
+            "aerodrome-slipstream-v1-1",
+            "uniswap-v3-100"
+          ],
+          "hypotheticalAfter5Bps": -624576,
+          "hypotheticalAfter5BpsAndReserve": -674576,
+          "hypotheticalAfterZeroFundingFeeAndReserve": -174576,
+          "planned": 15,
+          "positiveGross": 0,
+          "quoted": 11,
+          "unavailable": 4
+        }
+      }
+    }
+  },
+  "newCL": {
+    "config": [
+      {
+        "interpretation": "raw_configuration_only",
+        "poolAddress": null,
+        "rawValues": [
+          "0x9cb220581b91b0c83223012fe69688b92ad07a76"
+        ],
+        "receiptId": 6,
+        "role": "FACTORY",
+        "status": "observed_raw_configuration"
+      },
+      {
+        "interpretation": "raw_configuration_only",
+        "poolAddress": null,
+        "rawValues": [
+          "0"
+        ],
+        "receiptId": 7,
+        "role": "defaultScalingFactor",
+        "status": "observed_raw_configuration"
+      },
+      {
+        "interpretation": "raw_configuration_only",
+        "poolAddress": null,
+        "rawValues": [
+          "50000"
+        ],
+        "receiptId": 8,
+        "role": "defaultFeeCap",
+        "status": "observed_raw_configuration"
+      },
+      {
+        "interpretation": "raw_configuration_only",
+        "poolAddress": null,
+        "rawValues": [
+          "120"
+        ],
+        "receiptId": 9,
+        "role": "secondsAgo",
+        "status": "observed_raw_configuration"
+      },
+      {
+        "interpretation": "raw_configuration_only",
+        "poolAddress": null,
+        "rawValues": [
+          "250000"
+        ],
+        "receiptId": 10,
+        "role": "recordCallGasLimit",
+        "status": "observed_raw_configuration"
+      },
+      {
+        "interpretation": "raw_configuration_only",
+        "poolAddress": null,
+        "rawValues": [
+          "0x29f12ce5be3d88b56d245b7f4e969c518f799a4a"
+        ],
+        "receiptId": 11,
+        "role": "mevTaxModule",
+        "status": "observed_raw_configuration"
+      },
+      {
+        "interpretation": "raw_configuration_only",
+        "poolAddress": null,
+        "rawValues": [
+          "0x27d5eb73e7406675f6b0cbd037490ec3dba935a4"
+        ],
+        "receiptId": 12,
+        "role": "clPoolTape",
+        "status": "observed_raw_configuration"
+      },
+      {
+        "interpretation": "raw_configuration_only",
+        "poolAddress": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+        "rawValues": [
+          "60",
+          "500",
+          "1900000",
+          false,
+          "0"
+        ],
+        "receiptId": 13,
+        "role": "dynamicFeeConfig",
+        "status": "observed_raw_configuration"
+      },
+      {
+        "interpretation": "raw_configuration_only",
+        "poolAddress": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+        "rawValues": [
+          "0"
+        ],
+        "receiptId": 14,
+        "role": "blockFee",
+        "status": "observed_raw_configuration"
+      },
+      {
+        "interpretation": "raw_configuration_only",
+        "poolAddress": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+        "rawValues": [
+          "53",
+          "200",
+          "1400000",
+          false,
+          "0"
+        ],
+        "receiptId": 15,
+        "role": "dynamicFeeConfig",
+        "status": "observed_raw_configuration"
+      },
+      {
+        "interpretation": "raw_configuration_only",
+        "poolAddress": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+        "rawValues": [
+          "0"
+        ],
+        "receiptId": 16,
+        "role": "blockFee",
+        "status": "observed_raw_configuration"
+      }
+    ],
+    "configCoverage": {
+      "observedGetters": 11,
+      "plannedGetters": 11,
+      "selectedPools": 2
+    },
+    "coverage": {
+      "canonicalWithheldRows": 0,
+      "identityObservedRows": 10,
+      "notAttemptedRows": 0,
+      "plannedPoolRows": 10,
+      "stageACLSlots": 35,
+      "stageAZeroSlots": 25,
+      "unknownResolvedHookRows": 1,
+      "zeroInRangeLiquidityRows": 3
+    },
+    "head": {
+      "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+      "number": "77486951",
+      "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+      "timestampSeconds": 1798687765
+    },
+    "holdings": [
+      {
+        "coinIndex": 0,
+        "decimals": 6,
+        "holdingRaw": "135038173235",
+        "poolAddress": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+        "receiptId": 10,
+        "status": "observed_literal_holding",
+        "swapSpendabilityVerified": false,
+        "tokenAddress": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42"
+      },
+      {
+        "coinIndex": 1,
+        "decimals": 6,
+        "holdingRaw": "30694718856",
+        "poolAddress": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+        "receiptId": 11,
+        "status": "observed_literal_holding",
+        "swapSpendabilityVerified": false,
+        "tokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      },
+      {
+        "coinIndex": 0,
+        "decimals": 6,
+        "holdingRaw": "4931148997",
+        "poolAddress": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+        "receiptId": 12,
+        "status": "observed_literal_holding",
+        "swapSpendabilityVerified": false,
+        "tokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      },
+      {
+        "coinIndex": 1,
+        "decimals": 6,
+        "holdingRaw": "2995037218",
+        "poolAddress": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+        "receiptId": 13,
+        "status": "observed_literal_holding",
+        "swapSpendabilityVerified": false,
+        "tokenAddress": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca"
+      }
+    ],
+    "holdingsCoverage": {
+      "excludedZeroInRange": 1,
+      "observedHoldings": 4,
+      "plannedHoldings": 4,
+      "registrySlots": 35,
+      "selectedPools": 2
+    }
+  },
+  "pins": {
+    "base-2026-12-30-matrix-result.json": "41cbc57505310dbbf6a4d1ff5d11529d1c2fc7ac9251acf0d1039e1f8d577042",
+    "base-2026-12-31-aero-cl-spacing1-holdings-result.json.gz": "4e732e3b5632091471428c004d95fe5cc73c43c66eb4937a44efc12718a152e8",
+    "base-2026-12-31-aero-cl-spacing1-hook-config-result.json.gz": "efb7e1e1ed860334cbdcf3434f2ef1d3c1b76471a9d5b3029e73779233fa48d8",
+    "base-2026-12-31-aero-new-cl-qualification-result.json.gz": "230f189e248f6b090df42e7732bcdfb43d673e382217bcea5ee464bd2faf191f",
+    "base-2026-12-31-curve-legacy-4pool-compare-result.json.gz": "aa1dd0972aa24e12c8b95d21c37e977f68f16b0c76cffefd283cb6955fea06b2",
+    "base-2026-12-31-curve-ng-continuation-holdings-result.json.gz": "adb2f521c88c046bf4ce81890e923370186e202004f94fd90a9f6ea9f3c57dbb",
+    "base-2026-12-31-curve-ng-stage-b2-result.json.gz": "a77a98f0d48e710433829d7630fece864bb120d50aaeb883962dc0c4ac77859a",
+    "base-2026-12-31-eurc-stable-cross-venue-result.json.gz": "2ad7c8ec67369f12217b780bd347da3e69ebe5b4797ebc4a2363c6257f305840",
+    "base-2026-12-31-v3-local-holdout-result.json": "72fcaf7df74f73bdae37c70b34a6e537b926e370322f79c1b844a525be0aacaa",
+    "base-2026-12-31-v3-shock-range-parity-result.json.gz": "f4124055f5820f9e10d36e3c7f4f313c0fbf1e15ac5f904959505409f39204c7"
+  },
+  "priorOrdinaryStableActivity": {
+    "newCLNotWatchedInPriorScope": true,
+    "observedHeads": 570,
+    "ordinaryStablePoolBlockCells": 3420,
+    "providerCompletenessProven": false,
+    "returnedScopedLogs": 0
+  },
+  "shortlist": [
+    {
+      "newCLPool": "0x6eaec4f69c92bd16a4b018ceb6fe7a446a113598",
+      "nextStage": "conditional_fresh_event_count_identity_only",
+      "ordinaryControls": [
+        {
+          "family": "uniswap-v3-100",
+          "poolAddress": "0x6a1c74e023fe2619516f89408e9d8c541e4e3eef"
+        },
+        {
+          "family": "uniswap-v3-500",
+          "poolAddress": "0x7279c08a36333e12c3fc81747963264c100d66fb"
+        },
+        {
+          "family": "pancakeswap-v3-100",
+          "poolAddress": "0x1ca42c7219f0cb1b67927e26502320cb98f725bd"
+        },
+        {
+          "family": "pancakeswap-v3-500",
+          "poolAddress": "0xbcc009c3ae38374944b73bb00334f50aa7bfd29a"
+        }
+      ],
+      "pair": "EURC",
+      "quoteEligible": false
+    },
+    {
+      "newCLPool": "0xf2ada40abcaa2f5054cef81f9e5be4e13f48344d",
+      "nextStage": "conditional_fresh_event_count_identity_only",
+      "ordinaryControls": [
+        {
+          "family": "uniswap-v3-100",
+          "poolAddress": "0x06959273e9a65433de71f5a452d529544e07ddd0"
+        },
+        {
+          "family": "pancakeswap-v3-100",
+          "poolAddress": "0x29ed55b18af0add137952cb3e29fb77b32fce426"
+        }
+      ],
+      "pair": "USDbC",
+      "quoteEligible": false
+    }
+  ],
+  "usdBcPriorV3Holdout": {
+    "headNumber": 77438098,
+    "localAbstentions": 2,
+    "sizes": {
+      "10000000": {
+        "bestGrossRaw": -1126,
+        "bestPools": [
+          "0x29Ed55B18Af0Add137952CB3E29FB77B32fCE426",
+          "0x06959273E9A65433De71F5A452D529544E07dDD0"
+        ],
+        "hypotheticalAfter5Bps": -6126,
+        "hypotheticalAfter5BpsAndReserve": -56126,
+        "hypotheticalAfterZeroFundingFeeAndReserve": -51126,
+        "planned": 2,
+        "positiveGross": 0,
+        "quoted": 2,
+        "unavailable": 0
+      },
+      "100000000": {
+        "bestGrossRaw": -11701,
+        "bestPools": [
+          "0x29Ed55B18Af0Add137952CB3E29FB77B32fCE426",
+          "0x06959273E9A65433De71F5A452D529544E07dDD0"
+        ],
+        "hypotheticalAfter5Bps": -61701,
+        "hypotheticalAfter5BpsAndReserve": -111701,
+        "hypotheticalAfterZeroFundingFeeAndReserve": -61701,
+        "planned": 2,
+        "positiveGross": 0,
+        "quoted": 2,
+        "unavailable": 0
+      },
+      "1000000000": {
+        "bestGrossRaw": -161919,
+        "bestPools": [
+          "0x29Ed55B18Af0Add137952CB3E29FB77B32fCE426",
+          "0x06959273E9A65433De71F5A452D529544E07dDD0"
+        ],
+        "hypotheticalAfter5Bps": -661919,
+        "hypotheticalAfter5BpsAndReserve": -711919,
+        "hypotheticalAfterZeroFundingFeeAndReserve": -211919,
+        "planned": 2,
+        "positiveGross": 0,
+        "quoted": 2,
+        "unavailable": 0
+      },
+      "10000000000": {
+        "bestGrossRaw": -3635788385,
+        "bestPools": [
+          "0x29Ed55B18Af0Add137952CB3E29FB77B32fCE426",
+          "0x06959273E9A65433De71F5A452D529544E07dDD0"
+        ],
+        "hypotheticalAfter5Bps": -3640788385,
+        "hypotheticalAfter5BpsAndReserve": -3640838385,
+        "hypotheticalAfterZeroFundingFeeAndReserve": -3635838385,
+        "planned": 2,
+        "positiveGross": 0,
+        "quoted": 2,
+        "unavailable": 0
+      }
+    }
+  }
+}
