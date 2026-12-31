@@ -1,0 +1,1057 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "public_static_sourcify_plus_existing_pinned_receipt_no_new_historical_reads",
+  "chainId": 8453,
+  "networkReads": {
+    "staticHttpGet": 3,
+    "rpc": 0,
+    "libraryLookup": {
+      "url": "https://sourcify.dev/server/v2/contract/8453/0xa0e135f0ea5ca04b51926cce4d43ed82d2514260?fields=all",
+      "result": "HTTP 404, no verified standalone current library runtime from this endpoint"
+    }
+  },
+  "pools": [
+    {
+      "address": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+      "url": "https://sourcify.dev/server/v2/contract/8453/0x8f905f09c0c1982b7149f35e1d23bd649a65a177?fields=all",
+      "match": "match",
+      "matchId": "62660370",
+      "compiler": "0.8.24+commit.e11b9ed9",
+      "contract": "src/amm/ALTBCPool.sol:ALTBCPool",
+      "archiveSHA256": "8cbdffc0c1fc53e53ef300985f0d164591041eebb5906c5f7b55b5eeef55d4ca",
+      "archiveBytes": 1281654,
+      "runtimeKeccak": "0xd7b687abaa19df885f936122a065134f4d1e8652ac07e12ab445fb3365050d0c",
+      "runtimeBytes": 23866,
+      "sourceCount": 33,
+      "allSourcesMatch": true,
+      "runtimeReconstructedExactly": true,
+      "transformCounts": {
+        "immutable": 54,
+        "library": 1,
+        "cborAuxdata": 1
+      },
+      "library": {
+        "lib/liquidity-base/lib/float128/src/Ln.sol:Ln": "0xa0e135f0ea5ca04b51926cce4d43ed82d2514260"
+      },
+      "immutables": {
+        "6406": "0x0000000000000000000000004200000000000000000000000000000000000006",
+        "6408": "0x000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "6410": "0x000000000000000000000000245d352067e2a06fcdc8f8b63a0c330b2a713c70",
+        "6412": "0x0000000000000000000000000000000000000000000000000000000000000257",
+        "6414": "0x0000000000000000000000000000000000000000000000000000000000000258",
+        "6417": "0x000000000000000000000000000000000000000000000000000000000000000c"
+      },
+      "metadataSourceHashes": {
+        "lib/liquidity-base/lib/float128/lib/Uint512.sol": "0x44d24947f6a4eb673aec531e1de46584f825b60a874baddfea29d4cf70583593",
+        "lib/liquidity-base/lib/float128/src/Float128.sol": "0xd549cc72b278347972c396f094a6076e6b372960bdd801bc9b7fccd2a5695280",
+        "lib/liquidity-base/lib/float128/src/Ln.sol": "0xc2dc6aca7e6fe55b21745ba9e029d76dd7c57f98e51e2f3173e4f1349c461b84",
+        "lib/liquidity-base/lib/float128/src/Types.sol": "0x08afdee4004f2b52d4b52768abd532e192b7e77bbf5ca9e153be0603e0bbfdd4",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/access/Ownable.sol": "0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol": "0xdcad8898fda432696597752e8ec361b87d85c82cb258115427af006dacf7128c",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol": "0x9b6b3e7803bc5f2f8cd7ad57db8ac1def61a9930a5a3107df4882e028a9605d7",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol": "0xde7e9fd9aee8d4f40772f96bb3b58836cbc6dfc0227014a061947f8821ea9724",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol": "0xce41876e78d1badc0512229b4d14e4daf83bc1003d7f83978d18e0e56f965b9c",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": "0xe06a3f08a987af6ad2e1c1e774405d4fe08f1694b67517438b467cecf0da0ef7",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol": "0x70f2f713b13b7ce4610bcd0ac9fec0f3cc43693b043abcb8dc40a42a726eb330",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol": "0x4251fed1ac036ad28996501522371736318527d7bf2bf7d66fbd2769d6c4771b",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol": "0x5dc63d1c6a12fe1b17793e1745877b2fcbe1964c3edfd0a482fac21ca8f18261",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Enumerable.sol": "0x3d6954a93ac198a2ffa384fa58ccf18e7e235263e051a394328002eff4e073de",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/utils/Context.sol": "0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/utils/Pausable.sol": "0xb2e5f50762c27fb4b123e3619c3c02bdcba5e515309382e5bfb6f7d6486510bd",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol": "0x79796192ec90263f21b464d5bc90b777a525971d3de8232be80d9c4f9fb353b8",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol": "0x195533c86d0ef72bcc06456a4f66a9b941f38eb403739b00f21fd7c1abd1ae54",
+        "lib/liquidity-base/lib/solady/src/utils/Initializable.sol": "0x039ac865df50f874528619e58f2bfaa665b6cec82647c711e515cb252a45a2ec",
+        "lib/liquidity-base/src/amm/base/CalculatorBase.sol": "0x3aa4a9e71a9170ad8a490ac2f3970b97956999f2bb5ddea343c87cb7d5db15ef",
+        "lib/liquidity-base/src/amm/base/IPool.sol": "0x573df1d793b1a014594a2f2826400de8d1bba0acb2423d4a7f8ccbd16000c578",
+        "lib/liquidity-base/src/amm/base/PoolBase.sol": "0xf6634632e38483f7f50e9f862da7263c2827e01adcab9085a11ba216ef71de7a",
+        "lib/liquidity-base/src/amm/mathLibs/MathLibs.sol": "0x9501b0e191a1522ce97c819b545458de57d7cec6611c97c982bbf097359fb83e",
+        "lib/liquidity-base/src/amm/mathLibs/lib/MathUtils.sol": "0xaecd40152aa46e6d7ccfbb55287649924bd4a877eef8b4770887cc2c4b34d2f9",
+        "lib/liquidity-base/src/common/Constants.sol": "0x8102771ccf1a4b24922ff74cd532a9c65caba2d1595bccbe9f8cbf7e4f8aab02",
+        "lib/liquidity-base/src/common/IErrors.sol": "0x51698620af2d5659f4fffcb37bdac0a1d26b12fb82dcb327886307fa6ac39f5f",
+        "lib/liquidity-base/src/common/IEvents.sol": "0x1fe38904087f28156f1e14ba7cd9df491db338ec7e01dd63451a240c1c1671e4",
+        "lib/liquidity-base/src/common/ILPToken.sol": "0x852c373ea1b6d5d6e72e79fe50087b8a8aca0c90e7544b2b33cf5b0df454a771",
+        "lib/liquidity-base/src/common/TBC.sol": "0x56a6836e03950c21c1a3c7353a2777a2fe1898229801c0fb2a35b62db3565f1b",
+        "src/amm/ALTBC.sol": "0xcb11af427ec4ff6e7ffe281448870c0ff2db1219be399c44920e8b639122360f",
+        "src/amm/ALTBCEquations.sol": "0xc85c4d4488d6350b2f203141015d5d916879c6339063fd5f6cb35adc614def8f",
+        "src/amm/ALTBCPool.sol": "0x2ecc36361c59516b869aa3e7b66b633cd7803f9616e5ac72c74c1bb09971b12c",
+        "src/common/IALTBCEvents.sol": "0x2c7ae0b752dbdef7d8bce4c186d70aa14084d7ab21e8bd94f0954f7817ea082b"
+      },
+      "staticDeployment": {
+        "transactionHash": "0x071f23d4c848fa682a7fa9bb66f5eeaa251f7da717a1584e5e6699fa87c47176",
+        "blockNumber": "71325295",
+        "transactionIndex": "19",
+        "deployer": "0xbab9e8922Dd4611D6b6b39a3B28175c7d4991098"
+      },
+      "staticProxyResolution": {
+        "isProxy": false,
+        "proxyType": null,
+        "implementations": []
+      },
+      "abi": [
+        {
+          "name": "ALTBCCurveState",
+          "type": "event",
+          "inputs": [
+            {
+              "name": "altbc",
+              "type": "tuple",
+              "indexed": false,
+              "components": [
+                {
+                  "name": "b",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                },
+                {
+                  "name": "c",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                },
+                {
+                  "name": "C",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                },
+                {
+                  "name": "xMin",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                },
+                {
+                  "name": "xMax",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                },
+                {
+                  "name": "V",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                },
+                {
+                  "name": "Zn",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                }
+              ],
+              "internalType": "struct ALTBCDef"
+            },
+            {
+              "name": "x",
+              "type": "uint256",
+              "indexed": false,
+              "internalType": "packedFloat"
+            }
+          ],
+          "anonymous": false
+        },
+        {
+          "name": "FeesGenerated",
+          "type": "event",
+          "inputs": [
+            {
+              "name": "lpFee",
+              "type": "uint256",
+              "indexed": false,
+              "internalType": "uint256"
+            },
+            {
+              "name": "protocolFee",
+              "type": "uint256",
+              "indexed": false,
+              "internalType": "uint256"
+            }
+          ],
+          "anonymous": false
+        },
+        {
+          "name": "Swap",
+          "type": "event",
+          "inputs": [
+            {
+              "name": "_tokenIn",
+              "type": "address",
+              "indexed": false,
+              "internalType": "address"
+            },
+            {
+              "name": "_amountIn",
+              "type": "uint256",
+              "indexed": false,
+              "internalType": "uint256"
+            },
+            {
+              "name": "_amountOut",
+              "type": "uint256",
+              "indexed": false,
+              "internalType": "uint256"
+            },
+            {
+              "name": "_minOut",
+              "type": "uint256",
+              "indexed": false,
+              "internalType": "uint256"
+            },
+            {
+              "name": "_recipient",
+              "type": "address",
+              "indexed": false,
+              "internalType": "address"
+            }
+          ],
+          "anonymous": false
+        },
+        {
+          "name": "getFeeInfo",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "getPoolConstants",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "",
+              "type": "uint16",
+              "internalType": "uint16"
+            }
+          ],
+          "stateMutability": "pure"
+        },
+        {
+          "name": "lpToken",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "owner",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "paused",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "simSwap",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "_tokenIn",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_amountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "amountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "lpFeeAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "protocolFeeAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "simSwapReversed",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "_tokenout",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_amountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "amountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "lpFeeAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "protocolFeeAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "tbc",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "b",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            },
+            {
+              "name": "c",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            },
+            {
+              "name": "C",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            },
+            {
+              "name": "xMin",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            },
+            {
+              "name": "xMax",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            },
+            {
+              "name": "V",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            },
+            {
+              "name": "Zn",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "w",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "x",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "xToken",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "yToken",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        }
+      ]
+    },
+    {
+      "address": "0x423a5755a53055d414dee96a286df06215fadcf7",
+      "url": "https://sourcify.dev/server/v2/contract/8453/0x423a5755a53055d414dee96a286df06215fadcf7?fields=all",
+      "match": "match",
+      "matchId": "62577000",
+      "compiler": "0.8.24+commit.e11b9ed9",
+      "contract": "src/amm/ALTBCPool.sol:ALTBCPool",
+      "archiveSHA256": "259eb58ed427c07d29fab99b9556cbb9f032bb1381ce7bae6055ca8d1a7bf99b",
+      "archiveBytes": 1281654,
+      "runtimeKeccak": "0xea68b7d607a05e880c339a5ddcdb0205e13822c08b5be7fb3ffbfb3d9b609271",
+      "runtimeBytes": 23866,
+      "sourceCount": 33,
+      "allSourcesMatch": true,
+      "runtimeReconstructedExactly": true,
+      "transformCounts": {
+        "immutable": 54,
+        "library": 1,
+        "cborAuxdata": 1
+      },
+      "library": {
+        "lib/liquidity-base/lib/float128/src/Ln.sol:Ln": "0xa0e135f0ea5ca04b51926cce4d43ed82d2514260"
+      },
+      "immutables": {
+        "6406": "0x0000000000000000000000004200000000000000000000000000000000000006",
+        "6408": "0x000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "6410": "0x000000000000000000000000245d352067e2a06fcdc8f8b63a0c330b2a713c70",
+        "6412": "0x0000000000000000000000000000000000000000000000000000000000000263",
+        "6414": "0x0000000000000000000000000000000000000000000000000000000000000264",
+        "6417": "0x000000000000000000000000000000000000000000000000000000000000000c"
+      },
+      "metadataSourceHashes": {
+        "lib/liquidity-base/lib/float128/lib/Uint512.sol": "0x44d24947f6a4eb673aec531e1de46584f825b60a874baddfea29d4cf70583593",
+        "lib/liquidity-base/lib/float128/src/Float128.sol": "0xd549cc72b278347972c396f094a6076e6b372960bdd801bc9b7fccd2a5695280",
+        "lib/liquidity-base/lib/float128/src/Ln.sol": "0xc2dc6aca7e6fe55b21745ba9e029d76dd7c57f98e51e2f3173e4f1349c461b84",
+        "lib/liquidity-base/lib/float128/src/Types.sol": "0x08afdee4004f2b52d4b52768abd532e192b7e77bbf5ca9e153be0603e0bbfdd4",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/access/Ownable.sol": "0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol": "0xdcad8898fda432696597752e8ec361b87d85c82cb258115427af006dacf7128c",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol": "0x9b6b3e7803bc5f2f8cd7ad57db8ac1def61a9930a5a3107df4882e028a9605d7",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol": "0xde7e9fd9aee8d4f40772f96bb3b58836cbc6dfc0227014a061947f8821ea9724",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol": "0xce41876e78d1badc0512229b4d14e4daf83bc1003d7f83978d18e0e56f965b9c",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": "0xe06a3f08a987af6ad2e1c1e774405d4fe08f1694b67517438b467cecf0da0ef7",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol": "0x70f2f713b13b7ce4610bcd0ac9fec0f3cc43693b043abcb8dc40a42a726eb330",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol": "0x4251fed1ac036ad28996501522371736318527d7bf2bf7d66fbd2769d6c4771b",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol": "0x5dc63d1c6a12fe1b17793e1745877b2fcbe1964c3edfd0a482fac21ca8f18261",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Enumerable.sol": "0x3d6954a93ac198a2ffa384fa58ccf18e7e235263e051a394328002eff4e073de",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/utils/Context.sol": "0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/utils/Pausable.sol": "0xb2e5f50762c27fb4b123e3619c3c02bdcba5e515309382e5bfb6f7d6486510bd",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol": "0x79796192ec90263f21b464d5bc90b777a525971d3de8232be80d9c4f9fb353b8",
+        "lib/liquidity-base/lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol": "0x195533c86d0ef72bcc06456a4f66a9b941f38eb403739b00f21fd7c1abd1ae54",
+        "lib/liquidity-base/lib/solady/src/utils/Initializable.sol": "0x039ac865df50f874528619e58f2bfaa665b6cec82647c711e515cb252a45a2ec",
+        "lib/liquidity-base/src/amm/base/CalculatorBase.sol": "0x3aa4a9e71a9170ad8a490ac2f3970b97956999f2bb5ddea343c87cb7d5db15ef",
+        "lib/liquidity-base/src/amm/base/IPool.sol": "0x573df1d793b1a014594a2f2826400de8d1bba0acb2423d4a7f8ccbd16000c578",
+        "lib/liquidity-base/src/amm/base/PoolBase.sol": "0xf6634632e38483f7f50e9f862da7263c2827e01adcab9085a11ba216ef71de7a",
+        "lib/liquidity-base/src/amm/mathLibs/MathLibs.sol": "0x9501b0e191a1522ce97c819b545458de57d7cec6611c97c982bbf097359fb83e",
+        "lib/liquidity-base/src/amm/mathLibs/lib/MathUtils.sol": "0xaecd40152aa46e6d7ccfbb55287649924bd4a877eef8b4770887cc2c4b34d2f9",
+        "lib/liquidity-base/src/common/Constants.sol": "0x8102771ccf1a4b24922ff74cd532a9c65caba2d1595bccbe9f8cbf7e4f8aab02",
+        "lib/liquidity-base/src/common/IErrors.sol": "0x51698620af2d5659f4fffcb37bdac0a1d26b12fb82dcb327886307fa6ac39f5f",
+        "lib/liquidity-base/src/common/IEvents.sol": "0x1fe38904087f28156f1e14ba7cd9df491db338ec7e01dd63451a240c1c1671e4",
+        "lib/liquidity-base/src/common/ILPToken.sol": "0x852c373ea1b6d5d6e72e79fe50087b8a8aca0c90e7544b2b33cf5b0df454a771",
+        "lib/liquidity-base/src/common/TBC.sol": "0x56a6836e03950c21c1a3c7353a2777a2fe1898229801c0fb2a35b62db3565f1b",
+        "src/amm/ALTBC.sol": "0xcb11af427ec4ff6e7ffe281448870c0ff2db1219be399c44920e8b639122360f",
+        "src/amm/ALTBCEquations.sol": "0xc85c4d4488d6350b2f203141015d5d916879c6339063fd5f6cb35adc614def8f",
+        "src/amm/ALTBCPool.sol": "0x2ecc36361c59516b869aa3e7b66b633cd7803f9616e5ac72c74c1bb09971b12c",
+        "src/common/IALTBCEvents.sol": "0x2c7ae0b752dbdef7d8bce4c186d70aa14084d7ab21e8bd94f0954f7817ea082b"
+      },
+      "staticDeployment": {
+        "transactionHash": "0x83ae32aa1a7e3decc40d447f8da1ab353795e36199476a4fde69017fbe390d28",
+        "blockNumber": "72189515",
+        "transactionIndex": "11",
+        "deployer": "0xbab9e8922Dd4611D6b6b39a3B28175c7d4991098"
+      },
+      "staticProxyResolution": {
+        "isProxy": false,
+        "proxyType": null,
+        "implementations": []
+      },
+      "abi": [
+        {
+          "name": "ALTBCCurveState",
+          "type": "event",
+          "inputs": [
+            {
+              "name": "altbc",
+              "type": "tuple",
+              "indexed": false,
+              "components": [
+                {
+                  "name": "b",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                },
+                {
+                  "name": "c",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                },
+                {
+                  "name": "C",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                },
+                {
+                  "name": "xMin",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                },
+                {
+                  "name": "xMax",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                },
+                {
+                  "name": "V",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                },
+                {
+                  "name": "Zn",
+                  "type": "uint256",
+                  "internalType": "packedFloat"
+                }
+              ],
+              "internalType": "struct ALTBCDef"
+            },
+            {
+              "name": "x",
+              "type": "uint256",
+              "indexed": false,
+              "internalType": "packedFloat"
+            }
+          ],
+          "anonymous": false
+        },
+        {
+          "name": "FeesGenerated",
+          "type": "event",
+          "inputs": [
+            {
+              "name": "lpFee",
+              "type": "uint256",
+              "indexed": false,
+              "internalType": "uint256"
+            },
+            {
+              "name": "protocolFee",
+              "type": "uint256",
+              "indexed": false,
+              "internalType": "uint256"
+            }
+          ],
+          "anonymous": false
+        },
+        {
+          "name": "Swap",
+          "type": "event",
+          "inputs": [
+            {
+              "name": "_tokenIn",
+              "type": "address",
+              "indexed": false,
+              "internalType": "address"
+            },
+            {
+              "name": "_amountIn",
+              "type": "uint256",
+              "indexed": false,
+              "internalType": "uint256"
+            },
+            {
+              "name": "_amountOut",
+              "type": "uint256",
+              "indexed": false,
+              "internalType": "uint256"
+            },
+            {
+              "name": "_minOut",
+              "type": "uint256",
+              "indexed": false,
+              "internalType": "uint256"
+            },
+            {
+              "name": "_recipient",
+              "type": "address",
+              "indexed": false,
+              "internalType": "address"
+            }
+          ],
+          "anonymous": false
+        },
+        {
+          "name": "getFeeInfo",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "getPoolConstants",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "",
+              "type": "uint16",
+              "internalType": "uint16"
+            }
+          ],
+          "stateMutability": "pure"
+        },
+        {
+          "name": "lpToken",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "owner",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "paused",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "simSwap",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "_tokenIn",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_amountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "amountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "lpFeeAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "protocolFeeAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "simSwapReversed",
+          "type": "function",
+          "inputs": [
+            {
+              "name": "_tokenout",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "_amountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "amountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "lpFeeAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "protocolFeeAmount",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "tbc",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "b",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            },
+            {
+              "name": "c",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            },
+            {
+              "name": "C",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            },
+            {
+              "name": "xMin",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            },
+            {
+              "name": "xMax",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            },
+            {
+              "name": "V",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            },
+            {
+              "name": "Zn",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "w",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "x",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "internalType": "packedFloat"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "xToken",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        },
+        {
+          "name": "yToken",
+          "type": "function",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "internalType": "address"
+            }
+          ],
+          "stateMutability": "view"
+        }
+      ]
+    }
+  ],
+  "sourceLicense": "BUSL-1.1 for core reviewed contracts; no raw source copied into repository",
+  "observedReceipt": {
+    "archiveSHA256": "d353e3422254b22ab2a2247b1c453c4bef70a3cfe8230cfb5a6d93bebfa46c23",
+    "tx": "0x84574edf88403492badaffbd6ae8f426baa30f93dd610d251ae053b608673e86",
+    "block": 77428677,
+    "index": 39,
+    "blockHash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+    "observations": [
+      {
+        "pool": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+        "swapLogIndex": "0x48",
+        "tokenIn": "0x4200000000000000000000000000000000000006",
+        "amountIn": "54170423775901593",
+        "amountOut": "86458727",
+        "minOut": "1",
+        "recipient": "0x82e1b1b4a368620253a390404b1de4fe225e6086",
+        "feesLog": {
+          "address": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "topics": [
+            "0xca5f7361ea42c74fda1fb5461d79fc07a5a0bc02cc7a317ecb2dc5a27d68488e"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "blockHash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+          "blockNumber": "0x49d77c5",
+          "blockTimestamp": "0x6b359e8f",
+          "transactionHash": "0x84574edf88403492badaffbd6ae8f426baa30f93dd610d251ae053b608673e86",
+          "transactionIndex": "0x27",
+          "logIndex": "0x47",
+          "removed": false,
+          "blockTimestampMs": "0x1a2c9735e98"
+        },
+        "curveLog": {
+          "address": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "topics": [
+            "0x41d81c238d179b323f52fe9ae5587317d77b7d300b6eff3edba3c6ca3d56288f"
+          ],
+          "data": "0x7f6c000000000000000000000000000009d391b05125fe9bc035863fea9b3e4a7f7400000000000000000000000000002ac004fa20a128b5165a2f39ddab356e7f7800000000000000000000000000001353ec4fbfc884cbe4ba5fe30309f0fd7f740000000000000000000000000000140791cf0aa0d77a9b707c6f5e20d7e07f740000000000000000000000000000444b6bee8d8dbac1b6dbf620ff11328a7f78000000000000000000000000000020fa3280ffa7f07145490d0d064c000000000000000000000000000000000000000000000000000000000000000000007f7400000000000000000000000000003b329343988f68e9fa0776fc87df328d",
+          "blockHash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+          "blockNumber": "0x49d77c5",
+          "blockTimestamp": "0x6b359e8f",
+          "transactionHash": "0x84574edf88403492badaffbd6ae8f426baa30f93dd610d251ae053b608673e86",
+          "transactionIndex": "0x27",
+          "logIndex": "0x49",
+          "removed": false,
+          "blockTimestampMs": "0x1a2c9735e98"
+        }
+      },
+      {
+        "pool": "0x423a5755a53055d414dee96a286df06215fadcf7",
+        "swapLogIndex": "0x4d",
+        "tokenIn": "0x4200000000000000000000000000000000000006",
+        "amountIn": "233271273367671523",
+        "amountOut": "372316014",
+        "minOut": "1",
+        "recipient": "0x82e1b1b4a368620253a390404b1de4fe225e6086",
+        "feesLog": {
+          "address": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "topics": [
+            "0xca5f7361ea42c74fda1fb5461d79fc07a5a0bc02cc7a317ecb2dc5a27d68488e"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "blockHash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+          "blockNumber": "0x49d77c5",
+          "blockTimestamp": "0x6b359e8f",
+          "transactionHash": "0x84574edf88403492badaffbd6ae8f426baa30f93dd610d251ae053b608673e86",
+          "transactionIndex": "0x27",
+          "logIndex": "0x4c",
+          "removed": false,
+          "blockTimestampMs": "0x1a2c9735e98"
+        },
+        "curveLog": {
+          "address": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "topics": [
+            "0x41d81c238d179b323f52fe9ae5587317d77b7d300b6eff3edba3c6ca3d56288f"
+          ],
+          "data": "0x7f68000000000000000000000000000020143cacbe9e824c258cf882c1fb61aa7f780000000000000000000000000000080749d004b400e5ab1b6e36a33bab697f780000000000000000000000000000208de4c2a618a7034dce8331bf3121a87f74000000000000000000000000000021bc79dcd1f7d0b64038686b571bfe2c7f7800000000000000000000000000000b80c539eaab5ba84b5287eaa95e8d6d7f78000000000000000000000000000011dc2627d645ec9ed4482790a1b0000000000000000000000000000000000000000000000000000000000000000000007f7800000000000000000000000000000954b051c2d1aa0d370d653211688d6d",
+          "blockHash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+          "blockNumber": "0x49d77c5",
+          "blockTimestamp": "0x6b359e8f",
+          "transactionHash": "0x84574edf88403492badaffbd6ae8f426baa30f93dd610d251ae053b608673e86",
+          "transactionIndex": "0x27",
+          "logIndex": "0x4e",
+          "removed": false,
+          "blockTimestampMs": "0x1a2c9735e98"
+        }
+      }
+    ],
+    "transferResidualUsdcUnits": "17446",
+    "assertion": "event ABI and raw transfer agreement only; historical runtime, exact prestate, funder identity, permissionless path, economic profit not yet established"
+  },
+  "eventSignatures": {
+    "swap": "0xfcfa612587d1091cc6d8ce39878a7e6e8742c856865fc9d64db3e1a2f1ab52ef",
+    "fees": "0xca5f7361ea42c74fda1fb5461d79fc07a5a0bc02cc7a317ecb2dc5a27d68488e",
+    "curve": "0x41d81c238d179b323f52fe9ae5587317d77b7d300b6eff3edba3c6ca3d56288f"
+  },
+  "futureHistoricalScope": {
+    "anchors": {
+      "parent": {
+        "number": 77428676,
+        "hash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      },
+      "event": {
+        "number": 77428677,
+        "hash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      }
+    },
+    "maxReads": 57,
+    "chainReads": 1,
+    "headerReads": 4,
+    "codeReadsPerAnchor": 6,
+    "poolGettersPerPoolPerAnchor": [
+      "xToken()",
+      "yToken()",
+      "lpToken()",
+      "paused()",
+      "getFeeInfo()",
+      "getPoolConstants()",
+      "tbc()",
+      "x()"
+    ],
+    "tokenDecimalsPerAnchor": 2,
+    "quoteReadsPerAnchor": 2,
+    "rule": "fixed exact anchors and targets, no latest/fallback, public view quote only; 1+4+12+32+4+4=57. Unknown library and LP runtime and token proxy behavior retained, no execution clearance."
+  }
+}
