@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {keccak256,Interface} from 'ethers';
 import {projectAdditionalArchiveBudget} from './additional-archive-budget.mjs';
+import {replay as replayV4Identity,bytes as v4Bytes,journalBytes as v4JournalBytes} from './v4-identity-observation.mjs';
 import {analyzeMixedDepth,analyzeContextualAeroFirstFee} from './weth-depth-size-ceiling.mjs';
 import {BUDGET_RESEARCH_SOURCES,BILLING_ASSUMPTIONS,projectPaperBudget,compareRetrospectiveRanges,compareArchivedShockRangeCosts,DEFAULT_PAPER_POLICY} from './paper-monitor-budget.mjs';
 
@@ -177,7 +178,10 @@ export const RESEARCH_ARCHIVES=Object.freeze([
  ,{name:'base-2026-12-31-stable-cl-prospective-range-declaration.json',sha:'2bded7185bb82c9e960fc359db897f06060b6eca29dc625257a37f5ef818ded5'},
  {name:'base-2026-12-31-stable-cl-prospective-range-runner-manifest.json',sha:'54f347c9d7bd332c7b79fe1b650532b6dc6b9f6aced3b115a10de5c7cd2971a1'},
  {name:'base-2026-12-31-stable-cl-prospective-range-result.json.gz',sha:'de2df875dea9565bd648c23743d71e2feb2ec2336d5377dba305cdc7ffb79476',rawSha:'9fbb8b5efb20a3d2a80e0017779fa0d0d0e0c2b74e6ff53a93250beb80c9aa13'},
- {name:'base-2026-12-31-stable-cl-prospective-range-journal.jsonl.gz',sha:'c9fb6904d8ee6b7bb188243d0c82496ae725dafa88c76211fd0e311e1f905398',rawSha:'aa47f97dcce10303c49537d0b2ba01193efcc3110ecb8b03694fb1a227ca1078',jsonl:true}
+ {name:'base-2026-12-31-stable-cl-prospective-range-journal.jsonl.gz',sha:'c9fb6904d8ee6b7bb188243d0c82496ae725dafa88c76211fd0e311e1f905398',rawSha:'aa47f97dcce10303c49537d0b2ba01193efcc3110ecb8b03694fb1a227ca1078',jsonl:true},
+ {name:'base-2026-12-31-v4-hookless-identity-manifest.json',sha:'67b11365bcd318d7241941fcad2ca499e21912ad10c04a90039224ddf3b72bf6'},
+ {name:'base-2026-12-31-v4-hookless-identity-result.json.gz',sha:'ba952a3977931d2cdc773c96c1831c2402d05da79f59153f0fa87d0778e7bc9f',rawSha:'df6e647121b38f9237b3aa8d6ec837fb889a686684f2000b3a394b47ed16789a'},
+ {name:'base-2026-12-31-v4-hookless-identity-journal.jsonl.gz',sha:'3d0e716d07be3fe65e4b326572ed41cc300d95fd6147a82b5f9e309651ea2819',rawSha:'0fb0b44718b066e1acb3c6fd7cebd93f2cdf70142f359f807bb0453d6f3722c5',jsonl:true}
 ].map(Object.freeze));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const requireEvidence=(ok)=>{if(!ok)throw Error('Research progress evidence invalid or unavailable');};
@@ -1976,6 +1980,7 @@ export function projectResearchProgress(bytes){
   prospectiveWethResearch:projectProspectiveWeth(bytes),
   firstBoundaryResearch:projectFirstBoundary(bytes),
   stableClEventResearch:projectStableClEvents(bytes),
+  v4IdentityResearch:projectV4IdentityArchive(bytes),
   latestVerifiedCheckpointResearch:{sourceCommit:"a74d63fb27fbc23d0acf655eb562089a8a827314",sourceTree:"8b8227ed5e627db94879b6be3ed4d4c878128b25",monitorTests:946,localEvmTests:69,legacyTests:16,javascriptAndEvmTests:1031,pythonTests:8,totalVerifiedChecks:1039,syntaxFiles:425,boundaries:5,optionalPublicReferenceTestsNotRegistered:7,registeredFailures:0,registeredSkips:0,currentCandidateVerified:false,sourceStatus:"latest_previous_verified_engineering_checkpoint"},
   // Independent engineering run on the frozen previous tree, not a test run
   // of this candidate. 854 full monitor checks plus one distinct final archive.
@@ -2881,4 +2886,51 @@ function projectStableClEvents(bytes){
  return {asOfUtc:a.finishedAt,status:a.status,failure:a.failure,completed:full,originReads:a.requests,readCap:d.bounds.maxOriginReads,elapsedMs:Date.parse(a.finishedAt)-Date.parse(a.startedAt),minObservedPaceMs:gaps.length?Math.min(...gaps):null,
   firstBlock:first,lastBlock:last,plannedBlocks:1000,plannedPoolBlockCells:8000,rawRetainedRangeBlocks:p.rawRetainedRangeBlocks,sampledBlocks:p.completedRangeBlocks,poolBlockCells:p.completedRangeBlocks*8,
   returnedLogs:p.returnedLogCount,returnedSwaps:swaps,selectedPools,exactAnchorsReconciled:p.exactAnchorsReconciled,perPool:pools,...Object.fromEntries(flags.map(k=>[k,false]))};
+}
+
+// Fixed-key V4 identity observations. The dashboard replays the exact requests
+// and response journal from pinned bytes, using the same pure reducer as the
+// acquisition runner (not the runner or its transport). No quote or pool
+// registration claim can be promoted by this projection.
+function projectV4IdentityArchive(bytes){
+ const get=n=>{
+  const i=RESEARCH_ARCHIVES.findIndex(p=>p.name==='base-2026-12-31-v4-hookless-identity-'+n);
+  requireEvidence(i>=0);
+  return [RESEARCH_ARCHIVES[i],parseArchive(bytes[i],RESEARCH_ARCHIVES[i]),bytes[i]];
+ };
+ const [mp,m,mb]=get('manifest.json'),[ap,a,ab]=get('result.json.gz'),[jp,j,jb]=get('journal.jsonl.gz');
+ requireEvidence(v4Bytes(m).equals(mb)&&v4Bytes(a).equals(gunzipSync(ab,{maxOutputLength:LIMIT}))&&
+  v4JournalBytes(j).equals(gunzipSync(jb,{maxOutputLength:LIMIT}))&&a.manifestSHA256===mp.sha&&a.journalSHA256===jp.rawSha&&
+  a.sourceType==='historical_v4_fixed_key_identity_only'&&ap.rawSha);
+ let verified;
+ try{verified=replayV4Identity(a,m,j);}catch{requireEvidence(false);}
+ const p=verified.projection,full=verified.status==='historical_identity_observed',
+  falseFlags=['sourceBytecodeEquivalence','initializationEventVerified','quoteAttempted','currentVerified','candidateEligible','executable'];
+ requireEvidence(falseFlags.every(k=>verified[k]===false)&&iso(verified.finishedAt)&&hash(verified.anchor.hash)&&uint(verified.anchor.number)&&
+  m.limits.maxOriginReads===28&&nonnegative(verified.requests)&&verified.requests<=28&&p.keys.length===4&&
+  full===p.canonicalRecheckMatched&&(full?(verified.failure===null&&verified.requests===28):
+   (verified.status==='partial_or_unavailable'&&typeof verified.failure?.reason==='string'&&/^[a-z0-9_]{1,80}$/.test(verified.failure.reason))));
+ const runtimeMatch=role=>{
+  const value=p.runtime[role]?.runtimeMatchesPublicVerifierArchive??null;
+  requireEvidence(value===null||typeof value==='boolean');return value;
+ };
+ const managerRuntimeMatchesVerifier=runtimeMatch('manager_code'),stateViewRuntimeMatchesVerifier=runtimeMatch('state_view_code');
+ requireEvidence(!full||(managerRuntimeMatchesVerifier===true&&stateViewRuntimeMatchesVerifier===true&&p.managerBinding===true));
+ return {
+  asOfUtc:verified.finishedAt,status:verified.status,blockNumber:verified.anchor.number,blockHash:verified.anchor.hash,
+  originReads:verified.requests,originReadCap:m.limits.maxOriginReads,canonicalRecheckMatched:p.canonicalRecheckMatched,
+  managerRuntimeMatchesVerifier,stateViewRuntimeMatchesVerifier,
+  rows:p.keys.map(({key,status,state})=>{
+   const available=status==='parity_state_observation';
+   requireEvidence(hash(key.poolId)&&['parity_state_observation','withheld_no_final_header','not_attempted'].includes(status)&&
+    available===full&&(!available||(state.poolId===key.poolId&&state.storageViewParity===true&&state.mathematicalConsistency===true&&state.independentlyVerifiedInitialized===false&&
+     ['sourceBytecodeEquivalence','quoteAttempted','currentVerified','candidateEligible','executable'].every(k=>state[k]===false))));
+   return {name:key.name,poolId:key.poolId,status,
+    activeLiquidity:available?state.liquidity:null,sqrtPriceX96:available?state.sqrtPriceX96:null,
+    lpFeePips:available?state.lpFeePips:null,protocolFeeZeroForOnePips:available?state.protocolFeeZeroForOnePips:null,
+    protocolFeeOneForZeroPips:available?state.protocolFeeOneForZeroPips:null};
+  }),
+  failureReason:verified.failure?.reason??null,sourceBytecodeEquivalence:false,initializationEventVerified:false,
+  quoteAttempted:false,currentVerified:false,candidateEligible:false,executable:false
+ };
 }

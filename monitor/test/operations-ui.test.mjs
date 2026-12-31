@@ -1404,3 +1404,72 @@ test('partial stable activity archive never substitutes zero for unknown reconci
  const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
  renderResearchProgress(p,root);assert.match($('stable-activity-summary').textContent,/Partial or unavailable.*unreconciled results unknown/);assert.match($('stable-activity-reads').textContent,/min pace unknown.*block window unknown · returned log\/swap counts unknown/);assert.equal($('stable-activity-pools').children.length,0);assert.match($('stable-activity-limits').textContent,/Stopped: fixture unavailable/);
 });
+
+function v4IdentityFixture(){
+ const rows=[
+  ['WETH/USDC 100/1','0xf97566d3f65c048c9fa568ac3346c7970fd8030e62eeb5c0bdf409fe17c7c511',100],
+  ['WETH/USDC 500/10','0x90333bb05c258fe0dddb2840ef66f1a05165aa7dac6815d24e807cc6ebd943a0',500],
+  ['USDC/cbBTC 100/1','0x4ca7dd5d68319a4b73b14d821d8ebd621c1c5cf6b2d40016d3e37240aa954fd2',100],
+  ['USDC/cbBTC 500/10','0x12d76c5c8ec8edffd3c143995b0aa43fe44a6d71eb9113796272909e54b8e078',500]
+ ].map(([name,poolId,fee],i)=>({name,poolId,status:'parity_state_observation',
+  activeLiquidity:i===0?'12345678901234567890':'0',sqrtPriceX96:i===0?'79228162514264337593543950336':'0',
+  lpFeePips:i===0?fee:0,protocolFeeZeroForOnePips:i===0?17:0,protocolFeeOneForZeroPips:i===0?29:0}));
+ return {asOfUtc:'2026-12-31T07:54:00.000Z',status:'historical_identity_observed',blockNumber:'77557043',
+  blockHash:'0x8801b211284942d2ee062b248a0f1716bf39afa4d5279b0d5f75a69829e13fc1',originReads:28,originReadCap:28,
+  canonicalRecheckMatched:true,managerRuntimeMatchesVerifier:true,stateViewRuntimeMatchesVerifier:true,rows,failureReason:null,
+  sourceBytecodeEquivalence:false,initializationEventVerified:false,quoteAttempted:false,currentVerified:false,candidateEligible:false,executable:false};
+}
+function v4RenderHarness(){
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);};
+ return {$,root:{getElementById:$,createElement:()=>new Node()}};
+}
+test('fixed V4 identity fixture renders exact four keys and raw historical state, never profit or depth proof',async()=>{
+ const old=await progressFixture(),x=v4IdentityFixture(),p={...old,v4IdentityResearch:x};
+ assert.equal(validateResearchProgress(p).v4IdentityResearch.rows[0].activeLiquidity,'12345678901234567890');
+ const {$,root}=v4RenderHarness();renderResearchProgress(p,root);
+ assert.equal($('v4-identity-research').hidden,false);assert.equal($('recent-research').hidden,false);
+ assert.match($('v4-identity-summary').textContent,/4 fixed keys · 1 nonzero state observations · 3 zero state observations/);
+ assert.match($('v4-identity-reads').textContent,/28 \/ 28 origin reads · historical block 77557043 · before\/after header matched/);
+ assert.match($('v4-identity-runtime').textContent,/manager runtime: matched verifier archive.*StateView runtime: matched verifier archive/);
+ assert.equal($('v4-identity-block').textContent,x.blockHash);
+ const list=$('v4-identity-rows').children;assert.equal(list.length,4);
+ assert.match(list[0].children[1].textContent,/0xf97566d3f65c048c9fa568ac3346c7970fd8030e62eeb5c0bdf409fe17c7c511/);
+ assert.match(list[0].children[2].textContent,/usable depth unknown · raw active liquidity 12345678901234567890/);
+ assert.match(list[0].children[3].textContent,/LP fee 100 pips · directional protocol fees 17 \/ 29 pips/);
+ assert.match(list[1].children[2].textContent,/Zero storage\/view state; registration unknown/);
+ assert.match($('v4-identity-limits').textContent,/Zero state is not proof of no pool; nonzero state and raw liquidity are not usable depth/);
+ assert.match($('v4-identity-limits').textContent,/No initialization event, current verification, executable quote or profit verified/);
+ $('v4-identity-details').open=true;renderResearchProgress(old,root);
+ assert.equal($('v4-identity-research').hidden,true);assert.equal($('v4-identity-details').open,false);
+ assert.equal($('v4-identity-rows').children.length,0);assert.equal($('v4-identity-summary').textContent,'');
+});
+test('partial fixed V4 identity fixture withholds unreconciled numerics and preserves absent runtime',async()=>{
+ const old=await progressFixture(),x=v4IdentityFixture();Object.assign(x,{status:'partial_or_unavailable',originReads:13,canonicalRecheckMatched:false,failureReason:'http_429'});
+ x.rows=x.rows.map((r,i)=>({...r,status:i===0?'withheld_no_final_header':'not_attempted',activeLiquidity:null,sqrtPriceX96:null,lpFeePips:null,protocolFeeZeroForOnePips:null,protocolFeeOneForZeroPips:null}));
+ const p={...old,v4IdentityResearch:x},{$,root}=v4RenderHarness();validateResearchProgress(p);renderResearchProgress(p,root);
+ assert.match($('v4-identity-summary').textContent,/all unreconciled pool state withheld/);
+ assert.match($('v4-identity-reads').textContent,/13 \/ 28.*final header not reconciled/);
+ assert.match($('v4-identity-rows').children[0].children[2].textContent,/Partial data withheld/);
+ assert.match($('v4-identity-rows').children[1].children[2].textContent,/Not attempted. State unavailable/);
+ assert.match($('v4-identity-limits').textContent,/Stopped: http_429/);
+ const early={...x,originReads:3,managerRuntimeMatchesVerifier:false,stateViewRuntimeMatchesVerifier:null,failureReason:'public_verifier_runtime_mismatch',rows:x.rows.map(r=>({...r,status:'not_attempted'}))};
+ renderResearchProgress({...old,v4IdentityResearch:early},root);assert.match($('v4-identity-runtime').textContent,/did not match verifier archive.*StateView runtime: unavailable/);
+ for(const update of [{canonicalRecheckMatched:true},{failureReason:null},{originReads:3},{status:'historical_identity_observed'}])assert.throws(()=>validateResearchProgress({...old,v4IdentityResearch:{...x,...update}}));
+ for(const r of [{activeLiquidity:'0'},{status:'parity_state_observation'},{status:'withheld_no_final_header'}]){
+  const bad=structuredClone(x);Object.assign(bad.rows[1],r);assert.throws(()=>validateResearchProgress({...old,v4IdentityResearch:bad}));
+ }
+});
+test('V4 fixed-key lane rejects altered counts, anchor, runtime, key, state width and eligibility flags',async()=>{
+ const old=await progressFixture(),x=v4IdentityFixture();
+ for(const m of [{originReads:27},{originReadCap:29},{blockNumber:'77557044'},
+  {blockHash:'0x'+'ff'.repeat(32)},{canonicalRecheckMatched:false},{managerRuntimeMatchesVerifier:false},{stateViewRuntimeMatchesVerifier:null},
+  {sourceBytecodeEquivalence:true},{initializationEventVerified:true},{quoteAttempted:true},{currentVerified:true},{candidateEligible:true},{executable:true}])
+  assert.throws(()=>validateResearchProgress({...old,v4IdentityResearch:{...x,...m}}));
+ for(const [index,m] of [[0,{name:'unapproved key'}],[1,{poolId:x.rows[0].poolId}],[0,{activeLiquidity:(1n<<128n).toString()}],
+  [0,{activeLiquidity:'-0'}],[0,{sqrtPriceX96:'4295128738'}],[0,{lpFeePips:500}],[0,{protocolFeeOneForZeroPips:1001}],
+  [1,{activeLiquidity:'1'}],[1,{lpFeePips:500}],[0,{status:'not_attempted'}]]){
+  const bad=structuredClone(x);Object.assign(bad.rows[index],m);assert.throws(()=>validateResearchProgress({...old,v4IdentityResearch:bad}));
+ }
+});

@@ -2138,3 +2138,48 @@ a charged fee, requested input, or executable route; no fresh event means
 no separate receipt-context collector is warranted in this cohort.
 The prior verified 1,039-check checkpoint remains a distinct archive;
 the current candidate and earlier checkpoints are not additive tests.
+
+## Distinct liquidity architecture: Uniswap V4
+Four static-fee hookless ERC20 keys were predeclared at block 77557043.
+All 28 historical origin reads completed in 20.799 s. Full manager and
+StateView runtime bytes matched the public verifier archive; both official
+gitlink differences and lack of independently compiled source equivalence
+remain explicit. All four returned nonzero state and exact storage/view
+parity, three had positive raw active liquidity and one zero. Raw liquidity
+has no spendable-depth or profitability meaning. No initialization-event
+proof, quote, live scan or candidate admission. See [actual evidence](docs/V4_HOOKLESS_IDENTITY_ACTUAL.md)
+and [source review](docs/V4_HOOKLESS_SOURCE_REFERENCE.md).
+The read-only [Maverick V2 identity draft](docs/MAVERICK_V2_IDENTITY_DRAFT.md)
+has strict count/page decoding but no transport; factory source and
+pagination unresolved. This is a separate research path, not added
+market coverage. No transaction, wallet or funds.
+
+The actual two nonzero-active-liquidity cbBTC keys provide a conditional
+infinitesimal fee-adjusted marginal ratio of about 1.0045253 in one
+direction. This is not a finite-size quote or executable profit. The
+smaller key's illustrative virtual local scale is tiny; fixed-liquidity
+sensitivity shows why costs and tick boundaries matter. Both directions,
+exact rational arithmetic and explicit limitations are in
+[conditional marginal triage](docs/V4_CONDITIONAL_MARGINAL_TRIAGE.md).
+The next independently reviewable event/depth evidence draft is
+[the fixed V4 cohort plan](docs/V4_HISTORICAL_EVENT_CENSUS_PLAN.md).
+
+Verification for this engineering pass: 986 registered monitor tests,
+982 passed, 4 optional public-source/preimage checks skipped, no failures;
+69 local EVM tests, 16 legacy characterization tests, and 9 independent
+Python research checks passed (1,076 combined passing, not additive to prior
+checkpoints). Build checked 437 monitor source/test files and 5 runtime
+dependency boundaries. Browser preview loaded real archive and expanded all
+four states with exact active-liquidity raw strings and explicit limits.
+No app-console error was observed; browser extension metadata logging is
+unrelated. Source archive audit, 4 exact rational arithmetic cross-checks,
+and syntax/boundary checks are separate from the 1,076 count. Not a security
+audit, real trading operation, profitable execution or deployment clearance.
+
+Separate [V4 Quoter source reference](docs/V4_QUOTER_SOURCE_REFERENCE.md)
+reviewed all 34 verifier compilation source checksums and exact archived
+immutable substitutions. The archived quoter explicitly checks full
+simulated specified-token delta equality, but no historical Quoter runtime
+or model invocation was observed. Its six-read identity-only prerequisite
+is pending; even a supported simulated return would not establish settled
+input, actual transaction fees or profitable execution.

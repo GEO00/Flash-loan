@@ -637,3 +637,32 @@ test('stable CL prospective returned-event census preserves all eight zero obser
   assert.throws(()=>projectResearchProgress(mutant),/Research progress evidence invalid or unavailable/);
  }
 });
+test('V4 fixed-key historical identity archive replays all 28 requests, preserves four exact row observations and cannot promote eligibility',async()=>{
+ const r=await readResearchProgress(),v=r.v4IdentityResearch;
+ assert.deepEqual(v,{
+  asOfUtc:'2026-12-31T07:53:22.214Z',status:'historical_identity_observed',blockNumber:'77557043',blockHash:'0x8801b211284942d2ee062b248a0f1716bf39afa4d5279b0d5f75a69829e13fc1',
+  originReads:28,originReadCap:28,canonicalRecheckMatched:true,managerRuntimeMatchesVerifier:true,stateViewRuntimeMatchesVerifier:true,
+  rows:[
+   {name:'WETH/USDC 100/1',poolId:'0xf97566d3f65c048c9fa568ac3346c7970fd8030e62eeb5c0bdf409fe17c7c511',status:'parity_state_observation',
+    activeLiquidity:'0',sqrtPriceX96:'4125593611853186161943899',lpFeePips:100,protocolFeeZeroForOnePips:0,protocolFeeOneForZeroPips:0},
+   {name:'WETH/USDC 500/10',poolId:'0x90333bb05c258fe0dddb2840ef66f1a05165aa7dac6815d24e807cc6ebd943a0',status:'parity_state_observation',
+    activeLiquidity:'23198695787769',sqrtPriceX96:'3207909389160698345563593',lpFeePips:500,protocolFeeZeroForOnePips:125,protocolFeeOneForZeroPips:125},
+   {name:'USDC/cbBTC 100/1',poolId:'0x4ca7dd5d68319a4b73b14d821d8ebd621c1c5cf6b2d40016d3e37240aa954fd2',status:'parity_state_observation',
+    activeLiquidity:'595939',sqrtPriceX96:'3501082102553641307728026220',lpFeePips:100,protocolFeeZeroForOnePips:25,protocolFeeOneForZeroPips:25},
+   {name:'USDC/cbBTC 500/10',poolId:'0x12d76c5c8ec8edffd3c143995b0aa43fe44a6d71eb9113796272909e54b8e078',status:'parity_state_observation',
+    activeLiquidity:'78517965831',sqrtPriceX96:'3510311390828223577446800288',lpFeePips:500,protocolFeeZeroForOnePips:125,protocolFeeOneForZeroPips:125}
+  ],failureReason:null,sourceBytecodeEquivalence:false,initializationEventVerified:false,quoteAttempted:false,currentVerified:false,candidateEligible:false,executable:false
+ });
+ // Nonzero sqrt and zero active liquidity remain literal observations, not
+ // a liquidity, registration, current-state or trade-admission assertion.
+ assert.equal(v.rows.filter(x=>x.activeLiquidity==='0').length,1);
+ assert.equal(r.stableClEventResearch.originReads,107);assert.equal(r.holdout.quotedRows,144);
+ assert.equal(r.latestVerifiedCheckpointResearch.totalVerifiedChecks,1039);assert.equal(r.testCounts.total,408);
+ assert.doesNotMatch(JSON.stringify(v),/https?:|wss?:|journal|rawSlot0|rawLiquidity|endpoint|provider|verifiedInitialized/);
+ const b=await evidence();
+ for(const suffix of ['manifest.json','result.json.gz','journal.jsonl.gz']){
+  const k=RESEARCH_ARCHIVES.findIndex(p=>p.name==='base-2026-12-31-v4-hookless-identity-'+suffix);assert.ok(k>=0);
+  const mutant=b.slice();mutant[k]=Buffer.from(b[k]);mutant[k][mutant[k].length-1]^=1;
+  assert.throws(()=>projectResearchProgress(mutant),/Research progress evidence invalid or unavailable/);
+ }
+});

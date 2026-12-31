@@ -340,3 +340,12 @@ gross loss ratios at 1,000 versus 100 USDC; none had positive net.
 or executable candidate is created.
 
 See [profitability research and evidence gates](docs/PROFITABILITY_RESEARCH.md).
+
+### New venue identity studies
+
+The fixed four-key Uniswap V4 historical read-only study and strict
+storage/view replay are described in [actual identity evidence](docs/V4_HOOKLESS_IDENTITY_ACTUAL.md).
+Four nonzero state observations are not quotes or active tradable depth.
+The [Maverick V2 identity draft](docs/MAVERICK_V2_IDENTITY_DRAFT.md) has no
+acquisition transport, and factory implementation remains unverified.
+Neither is a live route or execution adapter.
