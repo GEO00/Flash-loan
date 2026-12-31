@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "profile": "base_v4_pool_prefix_events_v1",
+  "chainId": 8453,
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T22:55:00.000Z",
+  "endUtc": "2026-12-31T23:25:00.000Z",
+  "limits": {
+    "maxOriginReads": 4,
+    "paceMs": 1200,
+    "minPaceMs": 1190,
+    "timeoutMs": 15000,
+    "maxElapsedMs": 90000,
+    "maxResponseBytes": 2097152,
+    "maxJournalBytes": 8388608,
+    "maxArchiveBytes": 10485760,
+    "maxLogs": 1024
+  },
+  "manager": "0x498581ff718922c3f8e6a244956af099b2652b2b",
+  "head": {
+    "number": "0x1db0b87",
+    "hash": "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d",
+    "parentHash": "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde",
+    "timestamp": "0x684073f1"
+  },
+  "target": {
+    "hash": "0x009f0869c035769e1eee4ff1651e1949ec6f2054cae7866c916a417a0d407d17",
+    "index": 190,
+    "sourceHeaderReportedTransactionCount": 210,
+    "headerTransactionHashListSHA256": "56a004fceb9df1947730ea43c8b3fd36555a0b4c690462cc2d53ffa6412b9fab",
+    "priorScopedLogSHA256": "1581819176ef6f5537e0821e4162e4d84ba2d430f6238215eb6ab96ace4c3036"
+  },
+  "poolKeys": [
+    {
+      "name": "native ETH/USDT 200/4",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+      "fee": 200,
+      "tickSpacing": 4,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "poolId": "0xf400d527c07b3c8d4fcb50069af1fe705b5ce826555004c73ba2376c8c250ff0",
+      "history": "historical_calldata_tuple"
+    },
+    {
+      "name": "USDC/USDT 20/1",
+      "currency0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "currency1": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+      "fee": 20,
+      "tickSpacing": 1,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "poolId": "0xd3020570106c58635ff7f549659c4c310409c9a5d698cb826842bc8a39e3ce81",
+      "history": "historical_calldata_tuple"
+    },
+    {
+      "name": "native ETH/USDC 500/10 hookless alternative",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": 500,
+      "tickSpacing": 10,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "poolId": "0x96d4b53a38337a5733179751781178a2613306063c511b78cd02684739288c0a",
+      "history": "predeclared_distinct_hookless_alternative"
+    }
+  ],
+  "sourcePins": {
+    "manifest": "2256111b4605a7bc4f2de2345f8dae805439b80b62d8e8c67fb74c387d9065c5",
+    "rg": "92ec626112d4e0bf31ff47bfc0c9d3b07393a8a23b8a6add88c321c76a32ee0c",
+    "rr": "e180f3b080dce8fd8bf0260346472eea5431a0a6eb72752b6c8e5bef8ab6e5eb",
+    "jg": "70f41a696d5898720cc6daf7c3a2f1f91cab80d7296f5fee482c2a74126daa94",
+    "jr": "21610df22ce8dee4ec5d30d916ce399b54d2dc5e8ad561037d04dfc594daef14"
+  },
+  "observerSHA256": "1ee9af8e88930a6e54c0b028f85814369687cee582487782b8d54c34d48211fa",
+  "runnerSHA256": "5007925e1402eb15477c77560d7a8ecb50ee4af4c33b6693925148e28c32a51b",
+  "priorAnalysisSHA256": "b9e5b1d434ac7a155715a84b00479e13bd7e2d4982932deac318a95bf80022db",
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "event_pre",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1db0b87",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "scoped_logs",
+      "method": "eth_getLogs",
+      "params": [
+        {
+          "blockHash": "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d",
+          "address": "0x498581ff718922c3f8e6a244956af099b2652b2b",
+          "topics": [
+            null,
+            [
+              "0xf400d527c07b3c8d4fcb50069af1fe705b5ce826555004c73ba2376c8c250ff0",
+              "0xd3020570106c58635ff7f549659c4c310409c9a5d698cb826842bc8a39e3ce81",
+              "0x96d4b53a38337a5733179751781178a2613306063c511b78cd02684739288c0a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "role": "event_post",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1db0b87",
+        false
+      ]
+    }
+  ],
+  "policy": "Exact block hash, manager, three pool keys and wildcard first event topic; unknown matching event retained and prestate withheld. No other calls, fallback, execution or provider completeness claim.",
+  "providerCompletenessProven": false,
+  "headerConsensusIndependentlyVerified": false,
+  "transactionTrieInclusionVerified": false,
+  "receiptTrieInclusionVerified": false,
+  "transactionBoundaryStateVerified": false,
+  "fullStateVerified": false,
+  "actualHistoricalRouteRecreated": false,
+  "settlementVerified": false,
+  "profitVerified": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}
