@@ -80,3 +80,30 @@ test('second fixed sample uses dedicated provider and replays all 48 rows exactl
  assert.equal(a.report.routes.reduce((best,r)=>BigInt(r.estimatedNetUsdcUnits)>best?BigInt(r.estimatedNetUsdcUnits):best,-999999999999n),-55851n);
  assert.equal(a.report.actualExecutionVerified,false);assert.equal(a.report.actualExecutionGasUsdcUnits,null);
 });
+
+test('third fixed sample uses dedicated provider and replays all 48 rows exactly',async()=>{
+ const bytes=gunzipSync(readFileSync(new URL('base-2026-12-30-size-holdout-2-alchemy-result.json.gz',root)),{maxOutputLength:1024*1024});
+ assert.equal(sha(bytes),'7a95a544fbcfa6acf3b7795c948207ccc5ef17b732fecf83ead0247c4af0ebb2');
+ const a=JSON.parse(bytes);
+ assert.equal(a.provider,'alchemy_base_mainnet_api_key');assert.equal(Object.hasOwn(a,'endpoint'),false);
+ assert.equal(a.declarationSHA256,sha(decl));assert.equal(a.targetBlock,d.blocks[2]);
+ assert.equal(a.requestCount,116);assert.equal(a.requests.length,116);assert.equal(a.retries,0);
+ assert.equal(a.error,null);assert.equal(a.stopped,null);
+ assert.equal(a.report.block.hash,'0x369021c0eda00418de1b07330de02fec4d2273708ae786fc3f60684fda8893dd');
+ assert.deepEqual(a.report.coverage,{declaredRows:48,quotedRows:48,unavailableRows:0,allDeclaredRowsRecorded:true,allDeclaredRowsQuoted:true,exhaustiveMarketCoverage:false});
+ let cursor=0,time=Date.parse(a.report.startedAt),last=Date.parse(a.startedAt),mismatch=null;
+ const replay=await makeHistoricalSizeHoldout({fixturePaceMs:0})({targetBlock:a.targetBlock,now:()=>time,rpc:async(method,params)=>{
+  try{
+   const r=a.requests[cursor++];
+   assert.equal(r.method,method);assert.deepEqual(r.params,params);assert.equal(r.httpStatus,200);
+   assert.ok(Date.parse(r.startedAt)-last>=(cursor>1?500:0));last=Date.parse(r.completedAt);
+   time=last;if(r.error)throw Error(r.error);return structuredClone(r.response);
+  }catch(e){mismatch=e;throw e;}
+ }});
+ assert.equal(mismatch,null);assert.equal(cursor,116);
+ const normalized=x=>{const y=structuredClone(x);delete y.startedAt;delete y.finishedAt;delete y.requested.paceMs;return y;};
+ assert.deepEqual(normalized(replay),normalized(a.report));
+ assert.ok(a.report.routes.every(r=>r.executable===false&&BigInt(r.grossUsdcUnits)<0n&&BigInt(r.estimatedNetUsdcUnits)<0n));
+ assert.equal(a.report.routes.reduce((best,r)=>BigInt(r.estimatedNetUsdcUnits)>best?BigInt(r.estimatedNetUsdcUnits):best,-999999999999n),-55665n);
+ assert.equal(a.report.actualExecutionVerified,false);assert.equal(a.report.actualExecutionGasUsdcUnits,null);
+});

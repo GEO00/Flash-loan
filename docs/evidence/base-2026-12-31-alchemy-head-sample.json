@@ -1,0 +1,366 @@
+{
+  "provider": "alchemy_base_mainnet_api_key",
+  "host": "base-mainnet.g.alchemy.com",
+  "transport": "websocket_newHeads",
+  "chainId": 8453,
+  "status": "observed",
+  "reason": null,
+  "startedAt": "2026-12-31T00:15:08.047Z",
+  "finishedAt": "2026-12-31T00:15:18.665Z",
+  "declaration": {
+    "count": 40,
+    "deadlineMs": 30000,
+    "unsubscribeDeadlineMs": 3000,
+    "retries": 0
+  },
+  "unsubscribed": true,
+  "receipts": [
+    {
+      "number": "77428676",
+      "hash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+      "parentHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+      "timestampSeconds": 1798676110,
+      "elapsedMs": 2672,
+      "receivedWallMs": 1798676110719
+    },
+    {
+      "number": "77428677",
+      "hash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+      "parentHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+      "timestampSeconds": 1798676111,
+      "elapsedMs": 2894,
+      "receivedWallMs": 1798676110941
+    },
+    {
+      "number": "77428678",
+      "hash": "0x1690c93326e43c9ca28b21585b565e17116d8fa3c7d52669a8c22f8d662d6bca",
+      "parentHash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+      "timestampSeconds": 1798676111,
+      "elapsedMs": 3082,
+      "receivedWallMs": 1798676111129
+    },
+    {
+      "number": "77428679",
+      "hash": "0xb18aac5db08546097749bd62a0fc370895f7ca18ba093bd19a2209c9ceec2b4a",
+      "parentHash": "0x1690c93326e43c9ca28b21585b565e17116d8fa3c7d52669a8c22f8d662d6bca",
+      "timestampSeconds": 1798676111,
+      "elapsedMs": 3281,
+      "receivedWallMs": 1798676111328
+    },
+    {
+      "number": "77428680",
+      "hash": "0x018945956f4cefa0517f425367c755d626ece102274b8120021fe792aed21973",
+      "parentHash": "0xb18aac5db08546097749bd62a0fc370895f7ca18ba093bd19a2209c9ceec2b4a",
+      "timestampSeconds": 1798676111,
+      "elapsedMs": 3481,
+      "receivedWallMs": 1798676111528
+    },
+    {
+      "number": "77428681",
+      "hash": "0xf48a5133a16dbd3457f98a8b5ef6c568ffe423efb65a4d3de15e15ec80446855",
+      "parentHash": "0x018945956f4cefa0517f425367c755d626ece102274b8120021fe792aed21973",
+      "timestampSeconds": 1798676111,
+      "elapsedMs": 3673,
+      "receivedWallMs": 1798676111720
+    },
+    {
+      "number": "77428682",
+      "hash": "0xbd10e29c64133d5c013a83e3181110b3ee8206da32e85007dc31c32a0c78be4e",
+      "parentHash": "0xf48a5133a16dbd3457f98a8b5ef6c568ffe423efb65a4d3de15e15ec80446855",
+      "timestampSeconds": 1798676112,
+      "elapsedMs": 3885,
+      "receivedWallMs": 1798676111932
+    },
+    {
+      "number": "77428683",
+      "hash": "0x8cb1b28efcae25e1bf1c9f1c6e9e2be0c97a9e75448cb21569918e6b7a1fb315",
+      "parentHash": "0xbd10e29c64133d5c013a83e3181110b3ee8206da32e85007dc31c32a0c78be4e",
+      "timestampSeconds": 1798676112,
+      "elapsedMs": 4101,
+      "receivedWallMs": 1798676112148
+    },
+    {
+      "number": "77428684",
+      "hash": "0x586a8204c55d75c9850056442ad422a1e1879e3e768ca666167804f7b7bc1e51",
+      "parentHash": "0x8cb1b28efcae25e1bf1c9f1c6e9e2be0c97a9e75448cb21569918e6b7a1fb315",
+      "timestampSeconds": 1798676112,
+      "elapsedMs": 4272,
+      "receivedWallMs": 1798676112319
+    },
+    {
+      "number": "77428685",
+      "hash": "0x365ca70f37853ae4a51fac79705ee8d0c7dc274e2202380d1ad67f55087ac126",
+      "parentHash": "0x586a8204c55d75c9850056442ad422a1e1879e3e768ca666167804f7b7bc1e51",
+      "timestampSeconds": 1798676112,
+      "elapsedMs": 4486,
+      "receivedWallMs": 1798676112533
+    },
+    {
+      "number": "77428686",
+      "hash": "0xe9cd0683f83163a6792546ade12fd71d0287187785e1093600ab6f3088a0308f",
+      "parentHash": "0x365ca70f37853ae4a51fac79705ee8d0c7dc274e2202380d1ad67f55087ac126",
+      "timestampSeconds": 1798676112,
+      "elapsedMs": 4669,
+      "receivedWallMs": 1798676112716
+    },
+    {
+      "number": "77428687",
+      "hash": "0x326c98461b8a2d0de302f2c9a3d03f336769dd5e89d3a773785986e2f868af9e",
+      "parentHash": "0xe9cd0683f83163a6792546ade12fd71d0287187785e1093600ab6f3088a0308f",
+      "timestampSeconds": 1798676113,
+      "elapsedMs": 4879,
+      "receivedWallMs": 1798676112926
+    },
+    {
+      "number": "77428688",
+      "hash": "0xf9a00a9640de714a3f55d91a3f768be2ca6853cb9767ec87bd3af9ec771c54db",
+      "parentHash": "0x326c98461b8a2d0de302f2c9a3d03f336769dd5e89d3a773785986e2f868af9e",
+      "timestampSeconds": 1798676113,
+      "elapsedMs": 5076,
+      "receivedWallMs": 1798676113124
+    },
+    {
+      "number": "77428689",
+      "hash": "0xd5f93c76ca245b0cbc5b193c8ff4c7de8f0cd421b36583d2573e6c6c17b58d5a",
+      "parentHash": "0xf9a00a9640de714a3f55d91a3f768be2ca6853cb9767ec87bd3af9ec771c54db",
+      "timestampSeconds": 1798676113,
+      "elapsedMs": 5281,
+      "receivedWallMs": 1798676113328
+    },
+    {
+      "number": "77428690",
+      "hash": "0x9a1b1cbb5196046754c4c5f8f6bfba1583cf3762d4fa6862022d5dc354e35abf",
+      "parentHash": "0xd5f93c76ca245b0cbc5b193c8ff4c7de8f0cd421b36583d2573e6c6c17b58d5a",
+      "timestampSeconds": 1798676113,
+      "elapsedMs": 5474,
+      "receivedWallMs": 1798676113521
+    },
+    {
+      "number": "77428691",
+      "hash": "0x02011ba1d6ef78960547bd8b59e177908c19839874bcff49c2fc09e49aa4ff68",
+      "parentHash": "0x9a1b1cbb5196046754c4c5f8f6bfba1583cf3762d4fa6862022d5dc354e35abf",
+      "timestampSeconds": 1798676113,
+      "elapsedMs": 5695,
+      "receivedWallMs": 1798676113742
+    },
+    {
+      "number": "77428692",
+      "hash": "0x5f51de619d280904eb8f1186a95a74ce58487858904fd9deeaeb9173f7d819ec",
+      "parentHash": "0x02011ba1d6ef78960547bd8b59e177908c19839874bcff49c2fc09e49aa4ff68",
+      "timestampSeconds": 1798676114,
+      "elapsedMs": 5882,
+      "receivedWallMs": 1798676113929
+    },
+    {
+      "number": "77428693",
+      "hash": "0x9561edb6c1185bd1d066a5c7a1a2f9660404b4c55194e9082340a943aa8affe4",
+      "parentHash": "0x5f51de619d280904eb8f1186a95a74ce58487858904fd9deeaeb9173f7d819ec",
+      "timestampSeconds": 1798676114,
+      "elapsedMs": 6063,
+      "receivedWallMs": 1798676114110
+    },
+    {
+      "number": "77428694",
+      "hash": "0xa04e0fda858be85f844ff577fd11bda85a76ba9adcd52a4781c978e247ce98b7",
+      "parentHash": "0x9561edb6c1185bd1d066a5c7a1a2f9660404b4c55194e9082340a943aa8affe4",
+      "timestampSeconds": 1798676114,
+      "elapsedMs": 6262,
+      "receivedWallMs": 1798676114309
+    },
+    {
+      "number": "77428695",
+      "hash": "0x913f89581fc03bc2eb71bca01b1367a84b3b241caaeadebff93f0fec1a7145db",
+      "parentHash": "0xa04e0fda858be85f844ff577fd11bda85a76ba9adcd52a4781c978e247ce98b7",
+      "timestampSeconds": 1798676114,
+      "elapsedMs": 6485,
+      "receivedWallMs": 1798676114532
+    },
+    {
+      "number": "77428696",
+      "hash": "0x751d0441c321a3d565a02fac754d44d5496bb2c97dafad6959fe3c04970feaf3",
+      "parentHash": "0x913f89581fc03bc2eb71bca01b1367a84b3b241caaeadebff93f0fec1a7145db",
+      "timestampSeconds": 1798676114,
+      "elapsedMs": 6675,
+      "receivedWallMs": 1798676114722
+    },
+    {
+      "number": "77428697",
+      "hash": "0x613d0636298d601bf051a5f503737509cc1ac7aececc855b2ebe151a4f36602f",
+      "parentHash": "0x751d0441c321a3d565a02fac754d44d5496bb2c97dafad6959fe3c04970feaf3",
+      "timestampSeconds": 1798676115,
+      "elapsedMs": 6861,
+      "receivedWallMs": 1798676114908
+    },
+    {
+      "number": "77428698",
+      "hash": "0x38e5a16acb6009e5981fdbef9c1032ecb7a2d31a166841a2a354ce5810f12eda",
+      "parentHash": "0x613d0636298d601bf051a5f503737509cc1ac7aececc855b2ebe151a4f36602f",
+      "timestampSeconds": 1798676115,
+      "elapsedMs": 7072,
+      "receivedWallMs": 1798676115120
+    },
+    {
+      "number": "77428699",
+      "hash": "0x9d80647abee529fca022496d086de5db2180aae302b19c8644da61b103efca19",
+      "parentHash": "0x38e5a16acb6009e5981fdbef9c1032ecb7a2d31a166841a2a354ce5810f12eda",
+      "timestampSeconds": 1798676115,
+      "elapsedMs": 7281,
+      "receivedWallMs": 1798676115328
+    },
+    {
+      "number": "77428700",
+      "hash": "0x7c6ce753ec10d5f1872185d9d2a790992156f620ef29b6338ad041435e1a3308",
+      "parentHash": "0x9d80647abee529fca022496d086de5db2180aae302b19c8644da61b103efca19",
+      "timestampSeconds": 1798676115,
+      "elapsedMs": 7501,
+      "receivedWallMs": 1798676115548
+    },
+    {
+      "number": "77428701",
+      "hash": "0x039303324982e6063960ed392c46c2365fa9a9a7ed1a0129e962700cb1c05d96",
+      "parentHash": "0x7c6ce753ec10d5f1872185d9d2a790992156f620ef29b6338ad041435e1a3308",
+      "timestampSeconds": 1798676115,
+      "elapsedMs": 7707,
+      "receivedWallMs": 1798676115754
+    },
+    {
+      "number": "77428702",
+      "hash": "0x5b7e8c2e5d5c05e1db6572b1ed9c7376b93a2779b7665d45e2891d0cbfbc1697",
+      "parentHash": "0x039303324982e6063960ed392c46c2365fa9a9a7ed1a0129e962700cb1c05d96",
+      "timestampSeconds": 1798676116,
+      "elapsedMs": 7878,
+      "receivedWallMs": 1798676115925
+    },
+    {
+      "number": "77428703",
+      "hash": "0xd71bc8d340b90a198c274e939acdc76d4c1f98aa06b5f0f7bdc87e6d2e5d66c5",
+      "parentHash": "0x5b7e8c2e5d5c05e1db6572b1ed9c7376b93a2779b7665d45e2891d0cbfbc1697",
+      "timestampSeconds": 1798676116,
+      "elapsedMs": 8182,
+      "receivedWallMs": 1798676116229
+    },
+    {
+      "number": "77428704",
+      "hash": "0x431e788a1c6c7f073171e4aaee1f802855326a7c1a224fe20637ea60147365dd",
+      "parentHash": "0xd71bc8d340b90a198c274e939acdc76d4c1f98aa06b5f0f7bdc87e6d2e5d66c5",
+      "timestampSeconds": 1798676116,
+      "elapsedMs": 8416,
+      "receivedWallMs": 1798676116463
+    },
+    {
+      "number": "77428705",
+      "hash": "0x9ce10a2333a3d87aa0cc4c62f3ada4402c0d37c176dd4897664bf9dfaf0b6f25",
+      "parentHash": "0x431e788a1c6c7f073171e4aaee1f802855326a7c1a224fe20637ea60147365dd",
+      "timestampSeconds": 1798676116,
+      "elapsedMs": 8472,
+      "receivedWallMs": 1798676116519
+    },
+    {
+      "number": "77428706",
+      "hash": "0xfaf0405aa56535c17a177337cd9a00fd56de3313cdb25efa24b3d092d96c51c9",
+      "parentHash": "0x9ce10a2333a3d87aa0cc4c62f3ada4402c0d37c176dd4897664bf9dfaf0b6f25",
+      "timestampSeconds": 1798676116,
+      "elapsedMs": 8662,
+      "receivedWallMs": 1798676116709
+    },
+    {
+      "number": "77428707",
+      "hash": "0x75ccce1bff732e5b923114c7cf6fbf99f2bad68d83728a8ca22af1b5042adbbb",
+      "parentHash": "0xfaf0405aa56535c17a177337cd9a00fd56de3313cdb25efa24b3d092d96c51c9",
+      "timestampSeconds": 1798676117,
+      "elapsedMs": 8872,
+      "receivedWallMs": 1798676116919
+    },
+    {
+      "number": "77428708",
+      "hash": "0x2b48c2f899549db61350fb26ae5041ca39e2bad3b10c653908b9c44c85029b06",
+      "parentHash": "0x75ccce1bff732e5b923114c7cf6fbf99f2bad68d83728a8ca22af1b5042adbbb",
+      "timestampSeconds": 1798676117,
+      "elapsedMs": 9069,
+      "receivedWallMs": 1798676117116
+    },
+    {
+      "number": "77428709",
+      "hash": "0x5063998d76a04c8ab6547ef27af38bb08a6f31134af17b928edda07357392e92",
+      "parentHash": "0x2b48c2f899549db61350fb26ae5041ca39e2bad3b10c653908b9c44c85029b06",
+      "timestampSeconds": 1798676117,
+      "elapsedMs": 9263,
+      "receivedWallMs": 1798676117310
+    },
+    {
+      "number": "77428710",
+      "hash": "0x974e3e5ef40343ce409c4d545620c7116843394dd1809d2c19bd9caded0d890f",
+      "parentHash": "0x5063998d76a04c8ab6547ef27af38bb08a6f31134af17b928edda07357392e92",
+      "timestampSeconds": 1798676117,
+      "elapsedMs": 9466,
+      "receivedWallMs": 1798676117513
+    },
+    {
+      "number": "77428711",
+      "hash": "0x813bacbb266dbcc4bf1a5e8a66ac3fba37fe2475f1a238e5f709d4e7ba753748",
+      "parentHash": "0x974e3e5ef40343ce409c4d545620c7116843394dd1809d2c19bd9caded0d890f",
+      "timestampSeconds": 1798676117,
+      "elapsedMs": 9675,
+      "receivedWallMs": 1798676117722
+    },
+    {
+      "number": "77428712",
+      "hash": "0x6206869e91337aff548b6544f052d4d35ccb45d53d124e4f6d7bae6bd8360253",
+      "parentHash": "0x813bacbb266dbcc4bf1a5e8a66ac3fba37fe2475f1a238e5f709d4e7ba753748",
+      "timestampSeconds": 1798676118,
+      "elapsedMs": 9860,
+      "receivedWallMs": 1798676117907
+    },
+    {
+      "number": "77428713",
+      "hash": "0xcd43552da497a518117900661de79e64e9e77115d6d042225549a36b51224d45",
+      "parentHash": "0x6206869e91337aff548b6544f052d4d35ccb45d53d124e4f6d7bae6bd8360253",
+      "timestampSeconds": 1798676118,
+      "elapsedMs": 10069,
+      "receivedWallMs": 1798676118116
+    },
+    {
+      "number": "77428714",
+      "hash": "0xaba90727352a58422941b5f7fcd7b40d1a00c1cd2c73b3648407f288c82562a3",
+      "parentHash": "0xcd43552da497a518117900661de79e64e9e77115d6d042225549a36b51224d45",
+      "timestampSeconds": 1798676118,
+      "elapsedMs": 10263,
+      "receivedWallMs": 1798676118310
+    },
+    {
+      "number": "77428715",
+      "hash": "0x4aa11c566d758b14d742f1f943912423d95dea24bab11f221679a91c087479a7",
+      "parentHash": "0xaba90727352a58422941b5f7fcd7b40d1a00c1cd2c73b3648407f288c82562a3",
+      "timestampSeconds": 1798676118,
+      "elapsedMs": 10463,
+      "receivedWallMs": 1798676118510
+    }
+  ],
+  "analysis": {
+    "received": 40,
+    "contiguous": 39,
+    "duplicates": 0,
+    "gaps": 0,
+    "conflicts": 0,
+    "reordered": 0,
+    "staleOrFutureTimestamp": 0,
+    "interArrivalMs": {
+      "min": 56,
+      "p50": 200,
+      "p95": 234,
+      "max": 304
+    },
+    "localWallMinusBlockTimestampMs": {
+      "min": -93,
+      "p50": 319,
+      "p95": 722,
+      "max": 754
+    },
+    "timestampLimit": "Block timestamp is integer seconds and local wall clock has unmeasured error; not a one-way network latency measurement.",
+    "oldQuoteEligibility": false,
+    "poolLogCompleteness": null,
+    "executable": false
+  },
+  "notice": "One bounded actual header-arrival sample. No independent canonical finality, logs, market quotes or profitability established.",
+  "executable": false
+}

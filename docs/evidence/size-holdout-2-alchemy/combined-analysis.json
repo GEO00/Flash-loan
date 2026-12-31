@@ -1,0 +1,717 @@
+{
+  "sourceArchiveSHA256": [
+    "b843771ad0553f7705d01fe451749b568b337b07edac841ee196527a335fad7c",
+    "e85234310ad9dc0c2b1241164f49dc2294c24dfaf514fd609abed492846ec4fd",
+    "7a95a544fbcfa6acf3b7795c948207ccc5ef17b732fecf83ead0247c4af0ebb2"
+  ],
+  "unit": "micro-USDC; 1 USDC=1000000",
+  "samples": [
+    {
+      "block": {
+        "number": "77194266",
+        "tag": "0x499e41a",
+        "hash": "0xb3ad11069cba1e844f57fee676b07b8ce3508866c5897124d1128e5cd3c3a8d3",
+        "timestamp": "2026-12-30T11:13:48.000Z"
+      },
+      "requestCount": 116,
+      "provider": "public_base_https",
+      "declared": 48,
+      "quoted": 48,
+      "unavailable": 0,
+      "positiveGross": 0,
+      "positiveEstimated": 0,
+      "positiveEstimatedExtraMargin": 0,
+      "positiveZeroFeeCounterfactual": 0,
+      "knownNet": 48,
+      "best": {
+        "route": [
+          "USDbC",
+          "10",
+          "pancakeswap-v3-100",
+          "uniswap-v3-100"
+        ],
+        "gross": "-855",
+        "netAssumedGas": "-55855",
+        "netExtraMargin": "-105855"
+      },
+      "perAssetSize": {
+        "USDbC:10": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "USDbC",
+              "10",
+              "pancakeswap-v3-100",
+              "uniswap-v3-100"
+            ],
+            "gross": "-855",
+            "netAssumedGas": "-55855",
+            "netExtraMargin": "-105855"
+          }
+        },
+        "USDbC:100": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "USDbC",
+              "100",
+              "pancakeswap-v3-100",
+              "uniswap-v3-100"
+            ],
+            "gross": "-8994",
+            "netAssumedGas": "-108994",
+            "netExtraMargin": "-158994"
+          }
+        },
+        "USDbC:1000": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "USDbC",
+              "1000",
+              "aerodrome-slipstream-v1-1",
+              "uniswap-v3-100"
+            ],
+            "gross": "-124692",
+            "netAssumedGas": "-674692",
+            "netExtraMargin": "-724692"
+          }
+        },
+        "USDbC:10000": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "USDbC",
+              "10000",
+              "pancakeswap-v3-100",
+              "aerodrome-slipstream-v1-1"
+            ],
+            "gross": "-1924343917",
+            "netAssumedGas": "-1929393917",
+            "netExtraMargin": "-1929443917"
+          }
+        },
+        "WETH:10": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "WETH",
+              "10",
+              "uniswap-v3-100",
+              "pancakeswap-v3-100"
+            ],
+            "gross": "-1884",
+            "netAssumedGas": "-56884",
+            "netExtraMargin": "-106884"
+          }
+        },
+        "WETH:100": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "WETH",
+              "100",
+              "uniswap-v3-100",
+              "pancakeswap-v3-100"
+            ],
+            "gross": "-24204",
+            "netAssumedGas": "-124204",
+            "netExtraMargin": "-174204"
+          }
+        },
+        "WETH:1000": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "WETH",
+              "1000",
+              "pancakeswap-v3-100",
+              "aerodrome-slipstream-v1-100"
+            ],
+            "gross": "-498414",
+            "netAssumedGas": "-1048414",
+            "netExtraMargin": "-1098414"
+          }
+        },
+        "WETH:10000": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "WETH",
+              "10000",
+              "aerodrome-slipstream-v1-100",
+              "pancakeswap-v3-100"
+            ],
+            "gross": "-28520363",
+            "netAssumedGas": "-33570363",
+            "netExtraMargin": "-33620363"
+          }
+        }
+      }
+    },
+    {
+      "block": {
+        "number": "77198766",
+        "tag": "0x499f5ae",
+        "hash": "0x51667060a167e10a1db35bb80833a31d92b8f51cd1e2233b57155edb7db78847",
+        "timestamp": "2026-12-30T11:28:48.000Z"
+      },
+      "requestCount": 116,
+      "provider": "alchemy_base_mainnet_api_key",
+      "declared": 48,
+      "quoted": 48,
+      "unavailable": 0,
+      "positiveGross": 0,
+      "positiveEstimated": 0,
+      "positiveEstimatedExtraMargin": 0,
+      "positiveZeroFeeCounterfactual": 0,
+      "knownNet": 48,
+      "best": {
+        "route": [
+          "USDbC",
+          "10",
+          "pancakeswap-v3-100",
+          "uniswap-v3-100"
+        ],
+        "gross": "-851",
+        "netAssumedGas": "-55851",
+        "netExtraMargin": "-105851"
+      },
+      "perAssetSize": {
+        "USDbC:10": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "USDbC",
+              "10",
+              "pancakeswap-v3-100",
+              "uniswap-v3-100"
+            ],
+            "gross": "-851",
+            "netAssumedGas": "-55851",
+            "netExtraMargin": "-105851"
+          }
+        },
+        "USDbC:100": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "USDbC",
+              "100",
+              "pancakeswap-v3-100",
+              "uniswap-v3-100"
+            ],
+            "gross": "-8954",
+            "netAssumedGas": "-108954",
+            "netExtraMargin": "-158954"
+          }
+        },
+        "USDbC:1000": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "USDbC",
+              "1000",
+              "aerodrome-slipstream-v1-1",
+              "uniswap-v3-100"
+            ],
+            "gross": "-124266",
+            "netAssumedGas": "-674266",
+            "netExtraMargin": "-724266"
+          }
+        },
+        "USDbC:10000": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "USDbC",
+              "10000",
+              "pancakeswap-v3-100",
+              "aerodrome-slipstream-v1-1"
+            ],
+            "gross": "-1924344162",
+            "netAssumedGas": "-1929394162",
+            "netExtraMargin": "-1929444162"
+          }
+        },
+        "WETH:10": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "WETH",
+              "10",
+              "pancakeswap-v3-100",
+              "uniswap-v3-100"
+            ],
+            "gross": "-1516",
+            "netAssumedGas": "-56516",
+            "netExtraMargin": "-106516"
+          }
+        },
+        "WETH:100": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "WETH",
+              "100",
+              "pancakeswap-v3-100",
+              "uniswap-v3-100"
+            ],
+            "gross": "-20705",
+            "netAssumedGas": "-120705",
+            "netExtraMargin": "-170705"
+          }
+        },
+        "WETH:1000": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "WETH",
+              "1000",
+              "aerodrome-slipstream-v1-100",
+              "pancakeswap-v3-100"
+            ],
+            "gross": "-466902",
+            "netAssumedGas": "-1016902",
+            "netExtraMargin": "-1066902"
+          }
+        },
+        "WETH:10000": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "WETH",
+              "10000",
+              "aerodrome-slipstream-v1-100",
+              "pancakeswap-v3-100"
+            ],
+            "gross": "-26548178",
+            "netAssumedGas": "-31598178",
+            "netExtraMargin": "-31648178"
+          }
+        }
+      }
+    },
+    {
+      "block": {
+        "number": "77207766",
+        "tag": "0x49a18d6",
+        "hash": "0x369021c0eda00418de1b07330de02fec4d2273708ae786fc3f60684fda8893dd",
+        "timestamp": "2026-12-30T11:58:48.000Z"
+      },
+      "requestCount": 116,
+      "provider": "alchemy_base_mainnet_api_key",
+      "declared": 48,
+      "quoted": 48,
+      "unavailable": 0,
+      "positiveGross": 0,
+      "positiveEstimated": 0,
+      "positiveEstimatedExtraMargin": 0,
+      "positiveZeroFeeCounterfactual": 0,
+      "knownNet": 48,
+      "best": {
+        "route": [
+          "USDbC",
+          "10",
+          "pancakeswap-v3-100",
+          "uniswap-v3-100"
+        ],
+        "gross": "-665",
+        "netAssumedGas": "-55665",
+        "netExtraMargin": "-105665"
+      },
+      "perAssetSize": {
+        "USDbC:10": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "USDbC",
+              "10",
+              "pancakeswap-v3-100",
+              "uniswap-v3-100"
+            ],
+            "gross": "-665",
+            "netAssumedGas": "-55665",
+            "netExtraMargin": "-105665"
+          }
+        },
+        "USDbC:100": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "USDbC",
+              "100",
+              "pancakeswap-v3-100",
+              "uniswap-v3-100"
+            ],
+            "gross": "-7811",
+            "netAssumedGas": "-107811",
+            "netExtraMargin": "-157811"
+          }
+        },
+        "USDbC:1000": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "USDbC",
+              "1000",
+              "aerodrome-slipstream-v1-1",
+              "uniswap-v3-100"
+            ],
+            "gross": "-118066",
+            "netAssumedGas": "-668066",
+            "netExtraMargin": "-718066"
+          }
+        },
+        "USDbC:10000": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "USDbC",
+              "10000",
+              "pancakeswap-v3-100",
+              "aerodrome-slipstream-v1-1"
+            ],
+            "gross": "-1924600224",
+            "netAssumedGas": "-1929650224",
+            "netExtraMargin": "-1929700224"
+          }
+        },
+        "WETH:10": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "WETH",
+              "10",
+              "uniswap-v3-100",
+              "pancakeswap-v3-100"
+            ],
+            "gross": "-1749",
+            "netAssumedGas": "-56749",
+            "netExtraMargin": "-106749"
+          }
+        },
+        "WETH:100": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "WETH",
+              "100",
+              "uniswap-v3-100",
+              "pancakeswap-v3-100"
+            ],
+            "gross": "-22840",
+            "netAssumedGas": "-122840",
+            "netExtraMargin": "-172840"
+          }
+        },
+        "WETH:1000": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "WETH",
+              "1000",
+              "aerodrome-slipstream-v1-100",
+              "pancakeswap-v3-100"
+            ],
+            "gross": "-472480",
+            "netAssumedGas": "-1022480",
+            "netExtraMargin": "-1072480"
+          }
+        },
+        "WETH:10000": {
+          "declared": 6,
+          "quoted": 6,
+          "unavailable": 0,
+          "positiveGross": 0,
+          "positiveEstimated": 0,
+          "positiveEstimatedExtraMargin": 0,
+          "positiveZeroFeeCounterfactual": 0,
+          "knownNet": 6,
+          "best": {
+            "route": [
+              "WETH",
+              "10000",
+              "aerodrome-slipstream-v1-100",
+              "pancakeswap-v3-100"
+            ],
+            "gross": "-28097071",
+            "netAssumedGas": "-33147071",
+            "netExtraMargin": "-33197071"
+          }
+        }
+      }
+    }
+  ],
+  "actualExecutionVerified": false,
+  "gasBasis": "0.05 USDC assumed, extra margin 0.05 USDC illustrative",
+  "notLiveQuoteOrRepresentativeMarket": true,
+  "combined": {
+    "declared": 144,
+    "quoted": 144,
+    "unavailable": 0,
+    "positiveGross": 0,
+    "positiveEstimated": 0,
+    "positiveEstimatedExtraMargin": 0,
+    "positiveZeroFeeCounterfactual": 0,
+    "knownNet": 144,
+    "best": {
+      "route": [
+        "USDbC",
+        "10",
+        "pancakeswap-v3-100",
+        "uniswap-v3-100"
+      ],
+      "gross": "-665",
+      "netAssumedGas": "-55665",
+      "netExtraMargin": "-105665"
+    }
+  },
+  "bestNetByAmountAcrossAllSamples": {
+    "10": {
+      "declared": 36,
+      "quoted": 36,
+      "unavailable": 0,
+      "positiveGross": 0,
+      "positiveEstimated": 0,
+      "positiveEstimatedExtraMargin": 0,
+      "positiveZeroFeeCounterfactual": 0,
+      "knownNet": 36,
+      "best": {
+        "route": [
+          "USDbC",
+          "10",
+          "pancakeswap-v3-100",
+          "uniswap-v3-100"
+        ],
+        "gross": "-665",
+        "netAssumedGas": "-55665",
+        "netExtraMargin": "-105665"
+      }
+    },
+    "100": {
+      "declared": 36,
+      "quoted": 36,
+      "unavailable": 0,
+      "positiveGross": 0,
+      "positiveEstimated": 0,
+      "positiveEstimatedExtraMargin": 0,
+      "positiveZeroFeeCounterfactual": 0,
+      "knownNet": 36,
+      "best": {
+        "route": [
+          "USDbC",
+          "100",
+          "pancakeswap-v3-100",
+          "uniswap-v3-100"
+        ],
+        "gross": "-7811",
+        "netAssumedGas": "-107811",
+        "netExtraMargin": "-157811"
+      }
+    },
+    "1000": {
+      "declared": 36,
+      "quoted": 36,
+      "unavailable": 0,
+      "positiveGross": 0,
+      "positiveEstimated": 0,
+      "positiveEstimatedExtraMargin": 0,
+      "positiveZeroFeeCounterfactual": 0,
+      "knownNet": 36,
+      "best": {
+        "route": [
+          "USDbC",
+          "1000",
+          "aerodrome-slipstream-v1-1",
+          "uniswap-v3-100"
+        ],
+        "gross": "-118066",
+        "netAssumedGas": "-668066",
+        "netExtraMargin": "-718066"
+      }
+    },
+    "10000": {
+      "declared": 36,
+      "quoted": 36,
+      "unavailable": 0,
+      "positiveGross": 0,
+      "positiveEstimated": 0,
+      "positiveEstimatedExtraMargin": 0,
+      "positiveZeroFeeCounterfactual": 0,
+      "knownNet": 36,
+      "best": {
+        "route": [
+          "WETH",
+          "10000",
+          "aerodrome-slipstream-v1-100",
+          "pancakeswap-v3-100"
+        ],
+        "gross": "-26548178",
+        "netAssumedGas": "-31598178",
+        "netExtraMargin": "-31648178"
+      }
+    }
+  }
+}

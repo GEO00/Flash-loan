@@ -909,7 +909,7 @@ The best $10 USDbC route was gross -0.000851 USDC, net -0.055851 under the
 observed 5 bps fee and assumed $0.05 gas, or -0.105851 with the extra
 illustrative margin. Actual gas and execution remain unknown. Combined
 with the first holdout, 96/96 predeclared rows were observed, all negative.
-The third original fixed block remains unobserved. These samples are not
+At the second checkpoint, the third original fixed block remained unobserved; see the final sample below. These samples are not
 exhaustive market coverage and the serial runtime is not actionable at
 200 ms blocks.
 
@@ -922,3 +922,56 @@ its sibling directory named `flash-holdout1-alchemy-evidence`, decompress the
 archive to `actual.json` and the journal to `actual.jsonl`, then run the
 auditor with `--audit-recorded` from that checkout. The integrated regression
 test replays all 116 requests without network access on the current tree.
+
+### Dedicated Base live canonical-head timing sample (2026-12-31 00:15 UTC)
+
+A fixed read-only WebSocket experiment predeclared 40 notifications, 30-second
+deadline, no retries, and explicit unsubscription. Chain ID 8453 was confirmed
+on the socket. The actual observation ran 00:15:08.047–00:15:18.665 UTC,
+received 40 notifications (77,428,676–77,428,715), 39 contiguous transitions,
+zero duplicate/gap/conflict/reordered notifications and no stale/future
+timestamps outside the conservative acceptance window. Unsubscription succeeded.
+Measured local inter-arrival time: min 56 ms, p50 200 ms, p95 234 ms,
+max 304 ms. This supports actual 200 ms-scale dispatch, not end-to-end
+opportunity capture. The local wall clock minus integer-second block timestamp
+range was -93 to 754 ms (p50 319 ms); it is **not** a one-way network latency
+measurement. Header-only observations cannot prove finality or complete event
+logs, and do not authorize cached quotes. The preceding 9-read fixed event
+sample took 7.318s, and the 116-read holdout took 75.508s; the existing serial
+acquisition is not suitable for same-head opportunities. Next measure the
+freshness window for a bounded, event-triggered exact path without trading.
+
+Archive `docs/evidence/base-2026-12-31-alchemy-head-sample.json`, SHA256
+`b8386ae8fc8051d724384c54536699ff10172e6aea8ac531af3d4031b54f8075`.
+Offline analysis reproduces the exact counts and statistics. No credential,
+wallet, market quote, execution, or sustained reliability claim.
+
+### Final frozen four-size holdout — dedicated Alchemy
+
+The third and final predeclared block, 77,207,766 (11:58:48 UTC,
+hash `0x369021c0eda00418de1b07330de02fec4d2273708ae786fc3f60684fda8893dd`),
+was observed 2026-12-31 from 00:14:54.510–00:16:09.344 UTC.
+The frozen probe/declaration was unchanged. All 116 reads returned HTTP 200,
+minimum measured pace 502 ms, no reverts or retries. All 48 rows quoted;
+none positive before or after assumed costs. Best $10 USDbC route
+(PancakeSwap 100 to Uniswap 100) gross -0.000665, after observed 5 bps
+and assumed $0.05 gas -0.055665, after extra illustrative margin -0.105665
+USDC. Actual execution gas unmeasured. Independent exact receipt replay matched.
+
+Across all three previously declared samples, 144/144 rows quoted with zero
+gross-positive, net-positive, or zero-loan-fee-counterfactual-positive rows.
+Best estimated net after fee and $0.05 gas by principal size
+($10/$100/$1000/$10000): -0.055665/-0.107811/-0.668066/-31.598178 USDC.
+These deliberately limited paths are not exhaustive coverage or proof that
+profitable arbitrages never exist. Larger sizing did not rescue any observed
+route. Focus next on event-driven selective freshness and additional
+economically justified liquid venues rather than mining this frozen holdout.
+
+Exact compressed archive `docs/evidence/base-2026-12-30-size-holdout-2-alchemy-result.json.gz`,
+decompressed SHA256 `7a95a544fbcfa6acf3b7795c948207ccc5ef17b732fecf83ead0247c4af0ebb2`.
+Runner, audit, compressed journal and combined exact-integer analysis are
+in `docs/evidence/size-holdout-2-alchemy/`. For standalone audit of the final
+sample, restore the files and decompressed archive/journal to the frozen
+checkout's sibling directory `flash-holdout2-alchemy-evidence` and execute
+the recorded auditor from the frozen checkout with `--audit-recorded`.
+Current-tree tests replay all three raw request/response sets offline.
