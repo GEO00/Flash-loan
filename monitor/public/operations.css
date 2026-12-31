@@ -57,3 +57,7 @@ main{padding:0 30px 24px;max-width:1600px;margin:auto;width:100%;min-width:0}.to
 .fourpool-v2{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;min-width:0}
 .fourpool-v2 h4{font-size:15px;margin:4px 0;line-height:1.35}
 .fourpool-v2 .progress-copy{margin:4px 0 7px}
+
+.twelvepool .twelvepool-results{margin:5px 0 8px}
+.twelvepool .twelvepool-results dd{max-width:64%}
+@media(max-width:375px){.twelvepool .twelvepool-results div{flex-wrap:wrap;gap:3px 8px}.twelvepool .twelvepool-results dd{max-width:100%;text-align:left}}

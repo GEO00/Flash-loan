@@ -594,3 +594,107 @@ No live feed, current candidate, source equivalence, or execution
 inference. Prior 02:54 dashboard local100-only subset remains
 historical evidence, later V2 validation is separate. See
 `V3_MULTITIER_SCOPE_REVIEW.md` for architecture limits.
+
+### Complete bounded twelve-pool three-token direct quote cohort
+
+Fixed WETH/native USDC/cbBTC common 100/500-pip tier registry
+(12 pools) and exact earlier event-selected historical block
+77,474,371, both principal sizes $10/$1,000. No economic selection.
+All 304 planned ordered route rows retained (24 two-hop and 128
+three-hop per size). 405 actual origin requests, 92 identity/header
+and 313 new quote requests; all 32 exact same-hash prior verified
+quote keys reused after binding factory, decimal, fee/spacing,
+runtime and exact source receipts; 535 cache hits (176 prior,
+359 newly read keys). Final exact canonical header recheck matched.
+Actual elapsed 261.505 s, minimum post-completion gap 520 ms.
+No transport failures or retries. 288/304 quoted; 16 unavailable
+because four distinct raw Uni100 WETH/cbBTC quote keys reached
+price-limit boundary, blocking 16 subsequent route legs; none
+incomplete/unsearched, no zero substitution. $10 all 152/152;
+$1000 136/152 (24/24 two-hop and 112/128 three-hop). All completed
+288 quotes gross negative, none after fee or fee+assumed reserve.
+Historical same-hash Aave reference 5bps and cap as prior, not
+current availability; $0.05 gas reserve assumption only. Best $10
+gross −0.001744, estimated fee-only −0.006744, after assumed gas
+−0.056744 (USDC→cbBTC→WETH→USDC P100/P500/P100). Best $1000 gross
+−0.626362, fee-only −1.126362, reserve −1.176362 (two-hop).
+No realized returns or actual execution cost or candidate proof.
+
+Declaration SHA af83636d8109e799770436468ea322ee1c1668eff31e47dba8fd5669212c423b;
+result raw SHA ba5ad17787147ade9d86b7a183c503d8d233d939ff0de9f440ba214c03c21ab5;
+journal raw SHA 66d883c75c7219a89d50bbb8a464a5dea767d480e0452ef9056c0015031538c6.
+Exact raw and compressed length/SHA pinned, no raw duplicates;
+npm run --silent v3:twelve-pool-direct-review. See
+V3_12POOL_DIRECT_REVIEW.md. Local V3 reviewed candidate remains
+separate; actual state and quote comparisons must not be inferred
+from direct route outcomes or synthetic tests.
+
+### Independent twelve-pool state and bounded local V3 comparison
+
+At the same fixed historical event-selected block, independently
+observe eight additional cbBTC pair states: 89 preflight and 137
+direct state reads, 226 total. Strict minimum recorded gap 520 ms
+both phases, canonical header checks, token precision 18/8 or 6/8,
+verified registered identity/runtime/spacing, all eight snapshots
+available with known frozen ±1 bitmap word scope. Two thin Uni100
+cbBTC scope pairs have extremely sparse initialized ticks (1/0/1).
+Do not infer full curve coverage or quote success from state presence.
+Exact reconciliation raw SHA
+10bd8e4d9c6a69a0519b1992cb0b49fc492a40d7ac0fd8f35c6661b4a01ecbbb;
+compressed SHA b0b6bf5ff3d7f66a41ee46c8eb760cf88dc8b1930cf3ae28cfc5889d203e037a.
+Previously reviewed four WETH state entries at same hash complete
+the twelve-pool exact snapshot inputs. No source equivalence or
+provider completeness claim. See V3_MULTIPOOL_STATE_PLAN.md.
+
+V3 reviewed-profile candidate frozen before newly acquired eight
+pool state. Same integer amount loop as V2 outside profile plumbing,
+immutable V1 TickMath, requires independent exact metadata and
+state receipt source wrappers. Explicit 304 path-size denominator,
+not a hidden 64 row cap; no arbitrary pool or caller scope.
+Synthetic RED/GREEN and archived V1/V2-equivalent checks preserved.
+Exact historical actual quote comparison: all 304 rows retained,
+204 exact, 84 locally withheld due bounded coverage, 16 directly
+unavailable, zero arithmetic mismatch. Of 341 actual independent
+quoted leg keys, 303 exact, 38 withheld with unknown_bitmap_word
+(34 at Uni100 USDC/cbBTC 0xe9e25e35… and four at Uni100 WETH/cbBTC
+0x4c1e404a…), zero mismatch; all four distinct directly clipped keys
+also locally withheld. Do not count abstentions as parity. Two
+thin pools motivate a new, separately fixed wider bitmap study on
+independent holdout rather than changing the frozen current profile.
+Graph 287 unique local computations, 479 cache hits, 204 complete,
+100 withheld, zero unsearched. At $10 114 exact/38 withheld;
+$1000 90 exact/46 withheld/16 direct unavailable. All direct quoted
+economics negative; no new direct quote or execution.
+Parity raw SHA 644400164c793132e0495c96c0a7b101d768f2cf82c9d614d15bdd9339c6a56c,
+gzip SHA fe629839e678adf61220d2c752f288c4a3a0df39236fcfce4654b0c2baaf0c7c.
+Offline npm run --silent v3:twelve-pool-local-review verifies the
+frozen candidate source SHA, direct and both state origins, and
+byte-exact numeric comparison. No current eligibility or candidate.
+
+### Cross-family direct-view comparison (five WETH/USDC pools)
+
+Separate fixed same event-selected historical block 77,474,371,
+five pools: Uniswap V3, Pancake V3, legacy Aero volatile, new Aero
+volatile and Uniswap V2. All 20 ordered distinct $10 routes (18
+involving non-V3), no outcome-selected paths, 79/79 origin reads,
+25 direct-view quote calls, 20/20 complete, no failures, strict min
+520ms, 52.501s. Canonical rechecks match. All 20 gross, estimated
+Aave 5 bps fee-only and after $0.05 assumed reserve negative.
+Best overall UniswapV3→PancakeV3 −0.002046 gross, fee-only
+−0.007046, reserve −0.057046 USDC. Best involving non-V3 new Aero→
+Pancake V3 −0.005336 gross, fee-only −0.010336, reserve −0.060336.
+No actual execution or measured gas; separate Aave premium
+reference only, loan availability not established for this lane.
+
+All five distinct new-Aero exact-input/context fee reads showed
+30 bps; local formula matched each respective direct metaquoter
+view, five independent contexts over eight leg usages, not eight
+independent reads. Six new-Aero historical runtime fingerprints
+and four V3 runtime fingerprints match known references; legacy
+Aero/V2 nonempty runtime but no prior equivalence proof, local
+arithmetic not promoted. No mixed-family local parity claim.
+Declaration SHA39bf23ce255f65d33b6094e7a8111f2d9b57f6288450b864c767f56fc3215029,
+result raw SHA1c9f5c6bae5b6ef710b12e6eaf08151ed583028d46df5ae1c76534b1203e4116,
+journal raw SHAeec60c6ccf5e102c250b39ad0d94cbdd7515905fe02b4e8dae911ebb64749258.
+Result and independent journal gzip/raw byte digests checked.
+npm run --silent cross-family:review; see CROSS_FAMILY_SCOPE_RESEARCH.md.

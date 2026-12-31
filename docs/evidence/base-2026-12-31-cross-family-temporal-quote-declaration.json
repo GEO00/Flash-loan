@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Fixed chronological first two nonempty stream anchors; compare all five-pool distinct direct-view paths at both $10 and $1000; no economics selection or replacement",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "heads": [
+    {
+      "number": "77486951",
+      "hash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+      "parentHash": "0xfab50b9e1a842ed7b29076a6383be006940263448721ccdf64b231b56c3f5dcd",
+      "timestampSeconds": 1798687765
+    },
+    {
+      "number": "77486952",
+      "hash": "0xcc62126f3ae0305655a30e5d2b670f7b5127925692cc96c2a02a492f8d424c3b",
+      "parentHash": "0x77586c69cf37d4e95f057d96f39354bafd11830acc39d180f2d3a4a1441130fb",
+      "timestampSeconds": 1798687766
+    }
+  ],
+  "anchorStreamSHA256": "709a3275666f7573f057cd498277535992eee194554babea7b94688a5c4e3637",
+  "anchorStreamDeclarationSHA256": "f0b2f57b944438cac7ef7a9eb29d8af2b896cc4a55c373bf1b2923cb2786a22c",
+  "priorQuoteSHA256": "e61b5626d74becc21921053fc5c781dbd59a568a71c983852d82b2ec69227719",
+  "registrySourceSHA256": {
+    "six-family": "cf800fc31ab9735fe125bfc387e40511794628bdff726ea3cbfe36d997cd0701",
+    "matrix": "41cbc57505310dbbf6a4d1ff5d11529d1c2fc7ac9251acf0d1039e1f8d577042",
+    "aero-volatile-parity": "516332b4a98e4fa81c246b1365b319f60a52193d56233b198f4746c0f25219eb",
+    "uniswap-v2-reference": "dc2e033ace7e8c0517920b57f3b10de3daf08ed5e262b16083a743f046febb71"
+  },
+  "pools": [
+    {
+      "id": "uniswap-v3-100",
+      "venue": "uniswap-v3",
+      "model": "concentrated_v3",
+      "fee": "100",
+      "feeUnit": "pips",
+      "factory": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+      "view": "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a",
+      "address": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "registration": "archived_factory_discovery",
+      "currentRegistrationVerified": false,
+      "currentRuntimeVerified": false
+    },
+    {
+      "id": "pancakeswap-v3-100",
+      "venue": "pancakeswap-v3",
+      "model": "concentrated_v3",
+      "fee": "100",
+      "feeUnit": "pips",
+      "factory": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+      "view": "0xb048bbc1ee6b733fffcfb9e9cef7375518e25997",
+      "address": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "registration": "archived_factory_discovery",
+      "currentRegistrationVerified": false,
+      "currentRuntimeVerified": false
+    },
+    {
+      "id": "aerodrome-classic-false",
+      "venue": "aerodrome-classic",
+      "model": "legacy_aero_volatile",
+      "fee": null,
+      "feeUnit": null,
+      "factory": "0x420dd381b31aef6683db6b902084cb0ffece40da",
+      "view": "0xcf77a3ba9a5ca399b7c97c74d54e5b1beb874e43",
+      "address": "0xcdac0d6c6c59727a65f871236188350531885c43",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "registration": "archived_factory_discovery",
+      "currentRegistrationVerified": false,
+      "currentRuntimeVerified": false
+    },
+    {
+      "id": "uniswap-v2-pair",
+      "venue": "uniswap-v2",
+      "model": "uniswap_v2",
+      "fee": "30",
+      "feeUnit": "bps_source_semantics_only",
+      "factory": "0x8909dc15e40173ff4699343b6eb8132c65e18ec6",
+      "view": "0x4752ba5dbc23f44d87826276bf6fd6b1c372ad24",
+      "address": "0x88a43bbdf9d098eec7bceda4e2494615dfd9bb9c",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "registration": "archived_factory_discovery",
+      "currentRegistrationVerified": false,
+      "currentRuntimeVerified": false
+    },
+    {
+      "id": "aero-new-v2-volatile",
+      "venue": "aero-new",
+      "model": "new_aero_volatile",
+      "fee": null,
+      "feeUnit": null,
+      "address": "0x800eb395b577b234c5065c8e0ccb0f3a1401b2c2",
+      "factory": "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2",
+      "view": "0x1ddfec5058180c207f55bb77d95acdd0d8227868",
+      "token0": "0x4200000000000000000000000000000000000006",
+      "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "registration": "archived_factory_registry_and_runtime_observation",
+      "runtimeHistorical": [
+        {
+          "role": "factory",
+          "address": "0x8E6a9FCd1d638CC760Ffba397605Fe3355dE76D2",
+          "bytes": 11002,
+          "keccak256": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0",
+          "source": "direct_pinned_read"
+        },
+        {
+          "role": "pool",
+          "address": "0x800EB395B577B234C5065c8E0cCb0F3A1401B2c2",
+          "bytes": 45,
+          "keccak256": "0x7604f8b17690bd85de7be0b616a0c999322a6d44ae6f6786c314e5644c78a06a",
+          "source": "direct_pinned_read"
+        },
+        {
+          "role": "implementation",
+          "address": "0x0526cF035C1156b5C598b0d3c2445e38af2e8bDE",
+          "bytes": 20148,
+          "keccak256": "0x15269fbb3aca4305485be2669a8394ec6a14c75181e1eb4c2d46c5b1ee2a7782",
+          "source": "direct_pinned_read"
+        },
+        {
+          "role": "feeModule",
+          "address": "0x7949DE8d67E4F6b8509Bdbb43FF0503aF1247a7A",
+          "bytes": 1503,
+          "keccak256": "0xa56614fe447178e62c473ff1333d660c1dbb70965b4a059fae228bf52457c0f2",
+          "source": "direct_pinned_read"
+        },
+        {
+          "role": "metaquoter",
+          "address": "0x1dDfeC5058180C207F55BB77D95AcDd0d8227868",
+          "bytes": 15299,
+          "keccak256": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0",
+          "source": "direct_pinned_read"
+        },
+        {
+          "role": "registry",
+          "address": "0x7b2A2c12dC5Ea2a31455952a05031C3E4BB28F3E",
+          "bytes": 8285,
+          "keccak256": "0xcd0b88f96b36edf4d58c6b41119653e25d12bf52d1ea1cd7f636eab29cdb0bd1",
+          "source": "prior_same_block_archive"
+        }
+      ],
+      "feeReference": "30 bps historical direct/metaquoter contexts only; per amount/caller view required",
+      "currentRegistrationVerified": false,
+      "currentRuntimeVerified": false
+    }
+  ],
+  "paths": [
+    {
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ],
+      "models": [
+        "concentrated_v3",
+        "concentrated_v3"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": false,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0xcdac0d6c6c59727a65f871236188350531885c43"
+      ],
+      "models": [
+        "concentrated_v3",
+        "legacy_aero_volatile"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0x88a43bbdf9d098eec7bceda4e2494615dfd9bb9c"
+      ],
+      "models": [
+        "concentrated_v3",
+        "uniswap_v2"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        "0x800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+      ],
+      "models": [
+        "concentrated_v3",
+        "new_aero_volatile"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ],
+      "models": [
+        "concentrated_v3",
+        "concentrated_v3"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": false,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0xcdac0d6c6c59727a65f871236188350531885c43"
+      ],
+      "models": [
+        "concentrated_v3",
+        "legacy_aero_volatile"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0x88a43bbdf9d098eec7bceda4e2494615dfd9bb9c"
+      ],
+      "models": [
+        "concentrated_v3",
+        "uniswap_v2"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        "0x800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+      ],
+      "models": [
+        "concentrated_v3",
+        "new_aero_volatile"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0xcdac0d6c6c59727a65f871236188350531885c43",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ],
+      "models": [
+        "legacy_aero_volatile",
+        "concentrated_v3"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0xcdac0d6c6c59727a65f871236188350531885c43",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ],
+      "models": [
+        "legacy_aero_volatile",
+        "concentrated_v3"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0xcdac0d6c6c59727a65f871236188350531885c43",
+        "0x88a43bbdf9d098eec7bceda4e2494615dfd9bb9c"
+      ],
+      "models": [
+        "legacy_aero_volatile",
+        "uniswap_v2"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0xcdac0d6c6c59727a65f871236188350531885c43",
+        "0x800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+      ],
+      "models": [
+        "legacy_aero_volatile",
+        "new_aero_volatile"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0x88a43bbdf9d098eec7bceda4e2494615dfd9bb9c",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ],
+      "models": [
+        "uniswap_v2",
+        "concentrated_v3"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0x88a43bbdf9d098eec7bceda4e2494615dfd9bb9c",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ],
+      "models": [
+        "uniswap_v2",
+        "concentrated_v3"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0x88a43bbdf9d098eec7bceda4e2494615dfd9bb9c",
+        "0xcdac0d6c6c59727a65f871236188350531885c43"
+      ],
+      "models": [
+        "uniswap_v2",
+        "legacy_aero_volatile"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0x88a43bbdf9d098eec7bceda4e2494615dfd9bb9c",
+        "0x800eb395b577b234c5065c8e0ccb0f3a1401b2c2"
+      ],
+      "models": [
+        "uniswap_v2",
+        "new_aero_volatile"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0x800eb395b577b234c5065c8e0ccb0f3a1401b2c2",
+        "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+      ],
+      "models": [
+        "new_aero_volatile",
+        "concentrated_v3"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0x800eb395b577b234c5065c8e0ccb0f3a1401b2c2",
+        "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38"
+      ],
+      "models": [
+        "new_aero_volatile",
+        "concentrated_v3"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0x800eb395b577b234c5065c8e0ccb0f3a1401b2c2",
+        "0xcdac0d6c6c59727a65f871236188350531885c43"
+      ],
+      "models": [
+        "new_aero_volatile",
+        "legacy_aero_volatile"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    },
+    {
+      "poolIds": [
+        "0x800eb395b577b234c5065c8e0ccb0f3a1401b2c2",
+        "0x88a43bbdf9d098eec7bceda4e2494615dfd9bb9c"
+      ],
+      "models": [
+        "new_aero_volatile",
+        "uniswap_v2"
+      ],
+      "tokenOrder": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x4200000000000000000000000000000000000006",
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ],
+      "principalUnits": "10000000",
+      "requiresNonV3": true,
+      "currentVerified": false,
+      "executable": false
+    }
+  ],
+  "expectedCode": {
+    "0xb4cb800910b228ed3d0834cf79d697127bbb00e5": "0xc4cf5547246c44150ee6b531697f4b80171a18ce116dcffd894d91ad81d7ad1d",
+    "0x33128a8fc17869897dce68ed026d694621f6fdfd": "0x95707a4ac71f20181a63ef7d180e3c625be5d20fc8f6f980befa966bad568132",
+    "0x3d4e44eb1374240ce5f1b871ab261cd16335b76a": "0xceb5b8bc35e09fc64b1c48c6b920e0d2e37d5710e4f3ef214e1a81f75acee51e",
+    "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38": "0xa7148c289366d3a41d1761f623df1fd29d317f03d0377023fd58d49942043e60",
+    "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865": "0x8191d3ab1d55d3da9822199f28865415c99566b6f1aee4a4b16713f57930678c",
+    "0xb048bbc1ee6b733fffcfb9e9cef7375518e25997": "0x945e158b4d4b58c41ade0a10f7e6df0a3c631468fcd762eced1b3fe38fe1f812",
+    "0xcdac0d6c6c59727a65f871236188350531885c43": "0x7dd6ffe6daf4e82054c91becd71b8c9ba0a135f0f403da1ef7b0f81bb8ba4408",
+    "0x420dd381b31aef6683db6b902084cb0ffece40da": "0xe2a176e5d2bcfb214b784ec6d6733708a6376a464f203cc265c284c9f349fea3",
+    "0xcf77a3ba9a5ca399b7c97c74d54e5b1beb874e43": "0x8efb4345abb93beb898eb5674f03118003594d744fcb9eb0f261cf942b609146",
+    "0x88a43bbdf9d098eec7bceda4e2494615dfd9bb9c": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+    "0x8909dc15e40173ff4699343b6eb8132c65e18ec6": "0xbab145d02e7005f0d84c6c1639d39b799b0ea16df99ebbdaf5a14d9da820b4e0",
+    "0x4752ba5dbc23f44d87826276bf6fd6b1c372ad24": "0xec2a9bc649a4a1f23eee18c570628b28c03c665cdd7ebbdb3c46a6c4007959c1",
+    "0x800eb395b577b234c5065c8e0ccb0f3a1401b2c2": "0x7604f8b17690bd85de7be0b616a0c999322a6d44ae6f6786c314e5644c78a06a",
+    "0x8e6a9fcd1d638cc760ffba397605fe3355de76d2": "0x975417bdbc8e5df051479a271f5a03582df5f09f179771c68e2708dddeb56ef0",
+    "0x1ddfec5058180c207f55bb77d95acdd0d8227868": "0x8f9a9051a4509af163d400db3221d612d37656bb07753d71dfe78bf2016259b0",
+    "0x0526cf035c1156b5c598b0d3c2445e38af2e8bde": "0x15269fbb3aca4305485be2669a8394ec6a14c75181e1eb4c2d46c5b1ee2a7782",
+    "0x7949de8d67e4f6b8509bdbb43ff0503af1247a7a": "0xa56614fe447178e62c473ff1333d660c1dbb70965b4a059fae228bf52457c0f2",
+    "0x7b2a2c12dc5ea2a31455952a05031c3e4bb28f3e": "0xcd0b88f96b36edf4d58c6b41119653e25d12bf52d1ea1cd7f636eab29cdb0bd1"
+  },
+  "principalUsdcUnits": [
+    "10000000",
+    "1000000000"
+  ],
+  "gasReserveUsdcUnits": "50000",
+  "gasBasis": "illustrative fixed reserve only, not actual gas",
+  "newAeroContext": {
+    "callFrom": "0x0000000000000000000000000000000000000000",
+    "feeSenderArgument": "0x1ddfec5058180c207f55bb77d95acdd0d8227868",
+    "feeBasis": "actual matching amount/pool/reserve/context getFee; no prior default substitution"
+  },
+  "maxReadsPerHead": 109,
+  "maxQuotesPerHead": 50,
+  "maxReads": 218,
+  "maxQuotes": 100,
+  "paceMs": 520,
+  "minimumObservedPaceMs": 500,
+  "timeoutMs": 10000,
+  "maxResponseBytes": 600000,
+  "maxArchiveBytes": 25165824,
+  "sourceSHA256": {
+    "trial": "46c8f6c8ad5d6713d796ef9ce1f6f6af92e743f75e0e279d512e729d29e975a0",
+    "stream": "6b8e3656c7c73497dc28db4126ae45cb9f2942e86cd01faecef1f89931b759ac",
+    "priorQuote": "e6e6102b00aa768d0d895b9baf3a4f0753251bc7a40a8ef07d8ede1121307913",
+    "scope": "e5fe79692f1ebd2b8d2ace3e72a4d05558d31cf0e83d8db5e52a784f6fb9d1c6",
+    "arithmetic": "75bbae46d496dcf9cf5f74b43918b7141e0d9cf8f6d09b74b53a627adb114907",
+    "head": "8eb779abae7025753cbba429df8d89dbf91920afc8e119801652a38e96352ff0",
+    "header": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5"
+  },
+  "executable": false
+}

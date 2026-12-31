@@ -317,3 +317,22 @@ monitor JavaScript source/test files dynamically rather than relying
 on an ever-growing manual syntax list. This guards design consistency,
 not security certification; actual runtime and test behavior remains
 the primary verification.
+
+The twelve-pool, three-token direct-quote acquisition now accounts
+for all 304 predeclared ordered rows at the same historical event
+head, with 288 measured quotes and 16 dependency-blocked price-limit
+unavailable rows. No hidden pruning or treating unknown as zero.
+Prior exact-hash quote seeds are reused only after revalidating fixed
+same-head identities and original receipt keys. All actual gross
+quoted routes are negative. Broader local candidate remains isolated
+and requires independently observed eight additional pool states
+and strict exact row/leg comparisons.
+
+The separately acquired bitmap-limited twelve-pool candidate matches
+204 historical rows and explicitly withholds 100 (including 16 also
+unavailable on the direct path), with zero compared-quote mismatch.
+Its 303/341 distinct exact actual leg comparisons are not full-state
+coverage. Unknown words remain unknown. The five-pool cross-family
+cohort also obtained 20/20 historical direct quotes, all gross
+negative. Its new-Aero formula observations are a narrow local
+comparison, not authorization to integrate mixed live routes.

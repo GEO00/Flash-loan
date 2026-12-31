@@ -423,3 +423,145 @@ test('later four-pool results render inside prior dual lane without replacing ol
  renderResearchProgress(p,root);renderResearchProgress(undefined,root);
  assert.equal($('fourpool-v2-research').hidden,true);assert.equal($('research-progress').hidden,true);assert.equal($('fourpool-v2-parity').textContent,'');
 });
+
+const twelvePoolResearchFixture=()=>({
+ asOfUtc:'2026-12-31T03:23:00Z',historicalBlocks:1,pools:12,tokens:3,feePips:[100,500],plannedRows:304,quotedRows:288,unavailableRows:16,clippedUniqueQuoteKeys:4,unsearchedRows:0,incomplete:false,tenPlanned:152,tenQuoted:152,thousandPlanned:152,thousandQuoted:136,thousandTwoHopPlanned:24,thousandTwoHopQuoted:24,thousandThreeHopPlanned:128,thousandThreeHopQuoted:112,originReads:405,newQuoteReads:313,priorQuoteSeeds:32,cacheHits:535,minObservedPaceMs:520,grossPositive:0,feePositive:0,assumedReservePositive:0,bestTenGrossUsdcUnits:'-1744',bestThousandGrossUsdcUnits:'-626362',loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',historicalLoanReference:true,localParityVerified:false,currentVerified:false,executable:false
+});
+const priorTwelveFixture=async()=>({...await progressFixture(),...v3ResearchFixture(),wethEventResearch:wethEventResearchFixture(),dualStreamResearch:{...dualStreamResearchFixture(),asOfUtc:'2026-12-31T02:54:00Z'},fourPoolV2Research:{...fourPoolV2Fixture(),asOfUtc:'2026-12-31T03:05:00Z'}});
+test('twelve-pool quote-only expansion validates separately without combining denominators or promoting unverified local parity',async()=>{
+ const older=await priorTwelveFixture(),p={...older,twelvePoolResearch:twelvePoolResearchFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ const d=await readOperationsReview();assert.equal(validateOperationsReview({...d,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(buildRows({...d,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.holdout.quotedRows,144);assert.equal(p.fourPoolV2Research.localMatchedRoutes,24);assert.equal(p.dualStreamResearch.localComparedPaths,4);
+ const mutations=[
+  x=>x.asOfUtc='2026-12-31T03:05:00Z',x=>x.historicalBlocks=2,x=>x.pools=13,x=>x.tokens=2,x=>x.feePips=[100],
+  x=>x.plannedRows++,x=>x.quotedRows++,x=>x.unavailableRows--,x=>x.clippedUniqueQuoteKeys=0,x=>x.unsearchedRows=1,x=>x.incomplete=true,
+  x=>x.tenPlanned--,x=>x.tenQuoted--,x=>x.thousandPlanned++,x=>x.thousandQuoted++,x=>x.thousandTwoHopQuoted--,x=>x.thousandThreeHopQuoted++,x=>x.originReads=312,x=>x.priorQuoteSeeds--,x=>x.cacheHits=0,x=>x.minObservedPaceMs=499,
+  x=>x.grossPositive=1,x=>x.feePositive=1,x=>x.assumedReservePositive=1,x=>x.bestTenGrossUsdcUnits='0',x=>x.bestThousandGrossUsdcUnits='1',x=>x.loanFeeBps=10001,x=>x.assumedGasReserveUsdcUnits='-50000',x=>x.historicalLoanReference=false,x=>x.localParityVerified=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1',x=>delete x.incomplete
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.twelvePoolResearch);assert.throws(()=>validateResearchProgress(x));}
+ const missing=structuredClone(p);delete missing.fourPoolV2Research;assert.throws(()=>validateResearchProgress(missing));
+ assert.throws(()=>validateResearchProgress({...p,twelvePoolResearch:null}));
+});
+test('twelve-pool coverage shows size-specific unavailable triangles, quote-only economics and observed pacing',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older=await priorTwelveFixture(),p={...older,twelvePoolResearch:twelvePoolResearchFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('twelvepool-research').hidden,false);
+ assert.equal($('fourpool-v2-research').hidden,false);
+ assert.match($('fourpool-v2-date').textContent,/03:05:00 UTC/);
+ assert.match($('twelvepool-date').textContent,/03:23:00 UTC/);
+ assert.equal($('fourpool-v2-parity').textContent,'24 / 24 routes · 32 / 32 unique exact legs');
+ assert.equal($('twelvepool-coverage').textContent,'288 / 304 quoted · 16 unavailable');
+ assert.match($('twelvepool-scope').textContent,/12 pools · 3 tokens · 100\/500 pip tiers/);
+ assert.match($('twelvepool-scope').textContent,/0 unsearched/);
+ assert.equal($('twelvepool-small').textContent,'152 / 152 · best gross −0.001744 USDC');
+ assert.equal($('twelvepool-large').textContent,'136 / 152 · best gross −0.626362 USDC');
+ assert.equal($('twelvepool-two-hop').textContent,'24 / 24 at $1,000');
+ assert.equal($('twelvepool-three-hop').textContent,'112 / 128 at $1,000');
+ assert.equal($('twelvepool-unavailable').textContent,'4 keys · 16 affected $1,000 triangles');
+ assert.equal($('twelvepool-reads').textContent,'405 origin · 313 new quotes · 32 prior same-hash seeds · 535 hits');
+ assert.equal($('twelvepool-pacing').textContent,'Passed · 520 ms ≥ 500 ms required');
+ assert.equal($('twelvepool-positive').textContent,'0 / 0 / 0');
+ assert.match($('twelvepool-costs').textContent,/5 bps fee · assumed 0.05 USDC gas reserve/);
+ assert.match($('twelvepool-costs').textContent,/Full local arithmetic parity is not verified/);
+ assert.match(html,/Unavailable quote paths are not zero returns or unsearched paths/);
+ renderResearchProgress(older,root);assert.equal($('twelvepool-research').hidden,true);assert.equal($('fourpool-v2-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('twelvepool-')&&id!=='twelvepool-research'&&id!=='twelvepool-title')assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);
+ assert.equal($('twelvepool-research').hidden,true);assert.equal($('research-progress').hidden,true);assert.equal($('twelvepool-coverage').textContent,'');
+});
+
+const twelvePoolLocalFixture=()=>({
+ asOfUtc:'2026-12-31T03:40:00Z',historicalBlocks:1,stateOriginReads:226,preflightOriginReads:89,stateGetterOriginReads:137,preflightMinObservedMs:520,stateMinObservedMs:520,requiredPaceMs:500,strictPacingPassed:true,newStateEntries:8,totalReviewedStateEntries:12,retainedRows:304,exactRows:204,localWithheldRows:84,directUnavailableRows:16,mismatchRows:0,actualUniqueQuotedLegs:341,exactLegs:303,localWithheldLegs:38,unknownBitmapWordLegs:38,mismatchLegs:0,directUnavailableKeys:4,directUnavailableBothWithheld:4,localQuotesWithoutDirect:0,uniqueLocalQuotes:287,cacheHits:479,localQuotedRows:204,localWithheldTotalRows:100,localUnsearchedRows:0,currentVerified:false,executable:false
+});
+test('twelve-pool later local comparison is optional and preserves quote-only facts, bounded omissions and zero mismatch claims',async()=>{
+ const older={...await priorTwelveFixture(),twelvePoolResearch:twelvePoolResearchFixture()},p={...older,twelvePoolLocalResearch:twelvePoolLocalFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ const d=await readOperationsReview();assert.equal(validateOperationsReview({...d,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(buildRows({...d,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.holdout.quotedRows,144);assert.equal(p.fourPoolV2Research.localMatchedRoutes,24);assert.equal(p.twelvePoolResearch.quotedRows,288);assert.equal(p.twelvePoolResearch.localParityVerified,false);
+ const mutations=[
+  x=>x.asOfUtc='2026-12-31T03:23:00Z',x=>x.historicalBlocks=2,x=>x.stateOriginReads++,x=>x.preflightOriginReads++,x=>x.stateGetterOriginReads++,x=>x.preflightMinObservedMs=499,x=>x.stateMinObservedMs=499,x=>x.strictPacingPassed=false,x=>x.newStateEntries=9,x=>x.totalReviewedStateEntries=11,
+  x=>x.retainedRows++,x=>x.exactRows++,x=>x.localWithheldRows--,x=>x.directUnavailableRows--,x=>x.mismatchRows=1,x=>x.actualUniqueQuotedLegs--,x=>x.exactLegs++,x=>x.localWithheldLegs--,x=>x.unknownBitmapWordLegs=37,x=>x.mismatchLegs=1,
+  x=>x.directUnavailableKeys--,x=>x.directUnavailableBothWithheld--,x=>x.localQuotesWithoutDirect=1,x=>x.uniqueLocalQuotes=0,x=>x.cacheHits=0,x=>x.localQuotedRows++,x=>x.localWithheldTotalRows--,x=>x.localUnsearchedRows=1,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1',x=>delete x.unknownBitmapWordLegs
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.twelvePoolLocalResearch);assert.throws(()=>validateResearchProgress(x));}
+ const missing=structuredClone(p);delete missing.twelvePoolResearch;assert.throws(()=>validateResearchProgress(missing));
+ assert.throws(()=>validateResearchProgress({...p,twelvePoolLocalResearch:null}));
+});
+test('later twelve-pool local lane shows exact and withheld rows and legs, never turns unknown bitmap into successful parity',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older={...await priorTwelveFixture(),twelvePoolResearch:twelvePoolResearchFixture()},p={...older,twelvePoolLocalResearch:twelvePoolLocalFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('twelvepool-local-research').hidden,false);
+ assert.equal($('twelvepool-research').hidden,false);
+ assert.match($('twelvepool-date').textContent,/03:23:00 UTC/);assert.match($('twelvepool-local-date').textContent,/03:40:00 UTC/);
+ assert.equal($('twelvepool-coverage').textContent,'288 / 304 quoted · 16 unavailable');
+ assert.match($('twelvepool-costs').textContent,/Full local arithmetic parity is not verified/);
+ assert.equal($('twelvepool-local-parity').textContent,'204 / 304 retained routes exact · 0 mismatches');
+ assert.match($('twelvepool-local-state').textContent,/8 new pool-state entries · 12 total reviewed. 226 origin reads \(89 preflight, 137 state\). Strict pacing passed: 520 \/ 520 ms ≥ 500 ms required/);
+ assert.equal($('twelvepool-local-routes').textContent,'204 exact · 84 local-only withheld · 16 direct unavailable');
+ assert.equal($('twelvepool-local-legs').textContent,'303 / 341 exact · 38 withheld (unknown bitmap word) · 0 mismatches');
+ assert.equal($('twelvepool-local-clipped').textContent,'4 / 4 withheld by both · 0 local quotes without direct comparison');
+ assert.equal($('twelvepool-local-computations').textContent,'287 unique · 479 cache hits');
+ assert.equal($('twelvepool-local-coverage').textContent,'100 total withheld routes · 0 unsearched. The earlier quote-only checkpoint is unchanged.');
+ assert.match(html,/Missing bitmap words cause deliberate abstention: no zero substitution/);
+ assert.match(html,/Exact matches cover only evaluated quotes, not the entire planned scope/);
+ renderResearchProgress(older,root);assert.equal($('twelvepool-local-research').hidden,true);assert.equal($('twelvepool-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('twelvepool-local-')&&id!=='twelvepool-local-research'&&id!=='twelvepool-local-title')assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);
+ assert.equal($('twelvepool-local-research').hidden,true);assert.equal($('research-progress').hidden,true);assert.equal($('twelvepool-local-parity').textContent,'');
+});
+
+const crossFamilyResearchFixture=()=>({
+ asOfUtc:'2026-12-31T03:28:00Z',historicalBlocks:1,pools:5,originReads:79,independentDirectViews:25,plannedRoutes:20,quotedRoutes:20,nonV3Routes:18,grossPositive:0,feePositive:0,assumedReservePositive:0,bestGrossUsdcUnits:'-2046',bestNonV3GrossUsdcUnits:'-5336',loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',newAeroFeeObservations:5,newAeroFeeBps:30,newAeroExactDirectLegs:5,newAeroUsageRefs:8,sourceBytecodeEquivalence:false,mixedVenueLocalParityVerified:false,currentVerified:false,executable:false
+});
+const priorCrossFamilyFixture=async()=>({...await priorTwelveFixture(),twelvePoolResearch:twelvePoolResearchFixture(),twelvePoolLocalResearch:{...twelvePoolLocalFixture(),asOfUtc:'2026-12-31T03:27:00Z'}});
+test('cross-family historical sample is optional and rejects unsupported route counts, profits and mixed-family local parity',async()=>{
+ const older=await priorCrossFamilyFixture(),p={...older,crossFamilyResearch:crossFamilyResearchFixture()};
+ assert.equal(validateResearchProgress(older),older);assert.equal(validateResearchProgress(p),p);
+ const d=await readOperationsReview();assert.equal(validateOperationsReview({...d,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(buildRows({...d,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.holdout.quotedRows,144);assert.equal(p.twelvePoolResearch.quotedRows,288);assert.equal(p.twelvePoolLocalResearch.exactRows,204);
+ const mutations=[
+  x=>x.asOfUtc='2026-12-31T03:27:00Z',x=>x.historicalBlocks=2,x=>x.pools=6,x=>x.originReads=24,x=>x.independentDirectViews=0,x=>x.plannedRoutes++,x=>x.quotedRoutes--,x=>x.nonV3Routes--,
+  x=>x.grossPositive=1,x=>x.feePositive=1,x=>x.assumedReservePositive=1,x=>x.bestGrossUsdcUnits='0',x=>x.bestNonV3GrossUsdcUnits='-1000',x=>x.loanFeeBps=10001,x=>x.assumedGasReserveUsdcUnits='-50',
+  x=>x.newAeroFeeObservations--,x=>x.newAeroFeeBps=10001,x=>x.newAeroExactDirectLegs--,x=>x.newAeroUsageRefs--,x=>x.sourceBytecodeEquivalence=true,x=>x.mixedVenueLocalParityVerified=true,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1'
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.crossFamilyResearch);assert.throws(()=>validateResearchProgress(x));}
+ const missing=structuredClone(p);delete missing.twelvePoolLocalResearch;assert.throws(()=>validateResearchProgress(missing));
+ assert.throws(()=>validateResearchProgress({...p,crossFamilyResearch:null}));
+});
+test('cross-family lane shows historical direct quotes, scoped new Aero formula parity and separate economics',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older=await priorCrossFamilyFixture(),p={...older,crossFamilyResearch:crossFamilyResearchFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('crossfamily-research').hidden,false);
+ assert.equal($('twelvepool-local-research').hidden,false);
+ assert.match($('twelvepool-local-date').textContent,/03:27:00 UTC/);assert.match($('crossfamily-date').textContent,/03:28:00 UTC/);
+ assert.equal($('twelvepool-local-parity').textContent,'204 / 304 retained routes exact · 0 mismatches');
+ assert.equal($('crossfamily-coverage').textContent,'20 / 20 ordered $10 routes · 18 involving non-V3');
+ assert.match($('crossfamily-scope').textContent,/5 observed pool identities/);
+ assert.match($('crossfamily-scope').textContent,/Uniswap V3, PancakeSwap V3, legacy Aerodrome, Uniswap V2 and new Aero/);
+ assert.equal($('crossfamily-best').textContent,'−0.002046 USDC');
+ assert.equal($('crossfamily-nonv3-best').textContent,'−0.005336 USDC');
+ assert.equal($('crossfamily-positive').textContent,'0 / 0 / 0');
+ assert.equal($('crossfamily-reads').textContent,'79 origin reads · 25 unique direct views');
+ assert.equal($('crossfamily-aero-fee').textContent,'5 distinct input/context reads · 30 bps');
+ assert.equal($('crossfamily-aero-parity').textContent,'5 unique exact views · 8 route leg references');
+ assert.match($('crossfamily-limits').textContent,/Historical Aave fee reference 5 bps · assumed 0.05 USDC gas reserve/);
+ assert.match($('crossfamily-limits').textContent,/source-bytecode equivalence and mixed-venue local parity are not established/);
+ assert.match(html,/does not establish local parity for legacy Aero or V2/);
+ renderResearchProgress(older,root);assert.equal($('crossfamily-research').hidden,true);assert.equal($('twelvepool-local-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('crossfamily-')&&id!=='crossfamily-research'&&id!=='crossfamily-title')assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);
+ assert.equal($('crossfamily-research').hidden,true);assert.equal($('research-progress').hidden,true);assert.equal($('crossfamily-coverage').textContent,'');
+});

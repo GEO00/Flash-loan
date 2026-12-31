@@ -138,3 +138,57 @@ test('subsequent four-pool V2 parity matches earlier direct quotes without infla
  assert.equal(review.executable,false);
  assert.equal(review.metrics.realizedProfit,null);
 });
+test('twelve-pool direct cohort preserves clipped rows as unavailable and same-hash seed provenance',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.twelvePoolResearch,{asOfUtc:'2026-12-31T03:23:00Z',historicalBlocks:1,pools:12,tokens:3,feePips:[100,500],plannedRows:304,quotedRows:288,unavailableRows:16,clippedUniqueQuoteKeys:4,unsearchedRows:0,incomplete:false,
+  tenPlanned:152,tenQuoted:152,thousandPlanned:152,thousandQuoted:136,thousandTwoHopPlanned:24,thousandTwoHopQuoted:24,thousandThreeHopPlanned:128,thousandThreeHopQuoted:112,
+  originReads:405,newQuoteReads:313,priorQuoteSeeds:32,cacheHits:535,minObservedPaceMs:520,grossPositive:0,feePositive:0,assumedReservePositive:0,
+  bestTenGrossUsdcUnits:'-1744',bestThousandGrossUsdcUnits:'-626362',loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',historicalLoanReference:true,localParityVerified:false,currentVerified:false,executable:false});
+ assert.equal(r.asOfUtc,'2026-12-31T01:51:00Z');
+ assert.equal(r.wethEventResearch.asOfUtc,'2026-12-31T02:24:00Z');
+ assert.equal(r.dualStreamResearch.asOfUtc,'2026-12-31T02:54:00Z');
+ assert.equal(r.fourPoolV2Research.asOfUtc,'2026-12-31T03:00:00Z');
+ assert.equal(r.fourPoolV2Research.actualRoutes,24);
+ assert.equal(r.fourPoolV2Research.localMatchedRoutes,24);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/retains clipped routes as unavailable/);
+ assert.match(r.notice,/direct-quote evidence only, not local model parity or present loan capacity/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
+test('later twelve-pool local comparison retains unknown bitmap abstentions and unavailable direct quote keys',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.twelvePoolLocalResearch,{asOfUtc:'2026-12-31T03:27:00Z',historicalBlocks:1,stateOriginReads:226,preflightOriginReads:89,stateGetterOriginReads:137,preflightMinObservedMs:520,stateMinObservedMs:520,requiredPaceMs:500,strictPacingPassed:true,newStateEntries:8,totalReviewedStateEntries:12,
+  retainedRows:304,exactRows:204,localWithheldRows:84,directUnavailableRows:16,mismatchRows:0,actualUniqueQuotedLegs:341,exactLegs:303,localWithheldLegs:38,unknownBitmapWordLegs:38,mismatchLegs:0,
+  directUnavailableKeys:4,directUnavailableBothWithheld:4,localQuotesWithoutDirect:0,uniqueLocalQuotes:287,cacheHits:479,localQuotedRows:204,localWithheldTotalRows:100,localUnsearchedRows:0,currentVerified:false,executable:false});
+ assert.equal(r.twelvePoolResearch.asOfUtc,'2026-12-31T03:23:00Z');
+ assert.equal(r.twelvePoolResearch.localParityVerified,false);
+ assert.equal(r.twelvePoolResearch.plannedRows,304);
+ assert.equal(r.twelvePoolResearch.quotedRows,288);
+ assert.equal(r.twelvePoolResearch.unavailableRows,16);
+ assert.equal(r.fourPoolV2Research.localMatchedRoutes,24);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/unknown-bitmap abstentions rather than extrapolating/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});
+test('cross-family direct research keeps new Aero fee contexts deduplicated and combined parity withheld',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.crossFamilyResearch,{asOfUtc:'2026-12-31T03:28:00Z',historicalBlocks:1,pools:5,originReads:79,independentDirectViews:25,plannedRoutes:20,quotedRoutes:20,nonV3Routes:18,
+  grossPositive:0,feePositive:0,assumedReservePositive:0,bestGrossUsdcUnits:'-2046',bestNonV3GrossUsdcUnits:'-5336',loanFeeBps:5,assumedGasReserveUsdcUnits:'50000',
+  newAeroFeeObservations:5,newAeroFeeBps:30,newAeroExactDirectLegs:5,newAeroUsageRefs:8,sourceBytecodeEquivalence:false,mixedVenueLocalParityVerified:false,currentVerified:false,executable:false});
+ assert.equal(r.twelvePoolLocalResearch.asOfUtc,'2026-12-31T03:27:00Z');
+ assert.equal(r.twelvePoolLocalResearch.exactRows,204);
+ assert.equal(r.twelvePoolResearch.asOfUtc,'2026-12-31T03:23:00Z');
+ assert.equal(r.twelvePoolResearch.quotedRows,288);
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.match(r.notice,/five unique new Aero fee\/amount\/context matches are not combined route parity/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});

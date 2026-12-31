@@ -45,3 +45,21 @@ test('scope, bad pacing, partial journal, missing header, and independently chan
  assert.throws(()=>buildMultipoolStatePlan(j.slice(0,-1)),/preflight_contract_failed/);
  const s=buildMultipoolStatePlan(j),state=inspectMultipoolState(j,fixture(s,{changedRuntime:d.pools[0].poolId}));assert.equal(state.observed[0].status,'unavailable');assert.equal(state.observed[0].snapshot,null);
 });
+import {deriveMultipoolStage,collectMultipoolStage} from '../v3-multipool-state-runner.mjs';
+import {buildV3MarketScope} from '../v3-market-scope.mjs';
+import {keccak256} from 'ethers';
+function syntheticQuote(plan){
+ const topology=buildV3MarketScope(plan.scopeId),poolMeta=Object.fromEntries(topology.pools.map(p=>[p.poolId,{venue:p.venue,feePips:p.feePips,token0:p.token0,token1:p.token1,runtimeKeccak256:keccak256('0x6000'),tickSpacing:p.feePips===100?1:10}]));
+ return {status:'observed',executable:false,currentVerified:false,canonicalRecheckMatched:true,head:plan.head,rows:topology.rows,poolMeta};
+}
+test('injected runner stops on failure and does not substitute source runtime, synthetic only',async()=>{
+ const plan=buildMultipoolPreflightPlan(),quote=syntheticQuote(plan),r=fixture(plan);
+ let t=Date.parse('2026-12-31T03:00:00Z'),n=0;
+ const good=await collectMultipoolStage({stage:'preflight',quote,read:async req=>r[n++].result,wait:async ms=>{t+=ms},now:()=>t});
+ assert.equal(good.status,'observed');assert.equal(good.requests,89);assert.equal(good.decoded.strictPacingPassed,true);
+ n=0;t=Date.parse('2026-12-31T03:00:00Z');
+ const failed=await collectMultipoolStage({stage:'preflight',quote,read:async req=>{n++;if(n===7)throw Object.assign(Error('test_stop'),{safeCode:'test_stop'});return r[n-1].result;},wait:async ms=>{t+=ms},now:()=>t});
+ assert.equal(failed.requests,7);assert.equal(failed.status,'partial_or_unavailable');assert.equal(failed.decoded.observed.filter(x=>x.snapshot!==null).length,0);
+ const wrong=structuredClone(quote);wrong.poolMeta[plan.pools[0].poolId].runtimeKeccak256=keccak256('0x6001');
+ assert.throws(()=>deriveMultipoolStage({stage:'state',quote:wrong,preflightJournal:good.journal}),/quote_state_runtime_or_spacing_mismatch/);
+});

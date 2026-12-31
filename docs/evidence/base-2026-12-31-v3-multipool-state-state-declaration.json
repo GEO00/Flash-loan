@@ -1,0 +1,2346 @@
+{
+  "schemaVersion": 2,
+  "stage": "state",
+  "provider": "alchemy_base_mainnet_api_key",
+  "quoteRawSHA256": "ba5ad17787147ade9d86b7a183c503d8d233d939ff0de9f440ba214c03c21ab5",
+  "quoteJournalSHA256": "66d883c75c7219a89d50bbb8a464a5dea767d480e0452ef9056c0015031538c6",
+  "quoteDeclarationSHA256": "af83636d8109e799770436468ea322ee1c1668eff31e47dba8fd5669212c423b",
+  "preflightRawSHA256": "67b88906eb1c3198a9d9e08035b9b092a9380e89c175c01e7c143787b6ac5247",
+  "preflightJournalSHA256": "7fc134dec8cca9798506c9e0a677642bf0903f8e42a585bd241f042510512911",
+  "purePlanSHA256": "5f681925ed908cdff28222d95604c711a2618825d7920c32a92c4e643badecae",
+  "runnerSHA256": "34519cc7233dad2f4a3bd2934800477de9a4826487fb64fcf5b2493a9307577f",
+  "plan": {
+    "schemaVersion": 2,
+    "stage": "state",
+    "topologySHA256": "44eb16dea6df53cb1b271ea700363141aacd7c9062c72ed4b0baa60040b22060",
+    "scopeId": "weth-cbbtc-usdc-common-low-fees-v2",
+    "sourceRegistrySHA256": "cf800fc31ab9735fe125bfc387e40511794628bdff726ea3cbfe36d997cd0701",
+    "head": {
+      "number": "77474371",
+      "hash": "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723",
+      "parentHash": "0xe2c128d9f0713c896fdddc8f9fefc44dace4e50cfcea21c41b3009c4e3c11b9c",
+      "timestampSeconds": 1798685249
+    },
+    "assets": [
+      {
+        "symbol": "USDC",
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "decimals": 6
+      },
+      {
+        "symbol": "WETH",
+        "address": "0x4200000000000000000000000000000000000006",
+        "decimals": 18
+      },
+      {
+        "symbol": "cbBTC",
+        "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "decimals": 8
+      }
+    ],
+    "pools": [
+      {
+        "poolId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+        "venue": "pancakeswap-v3",
+        "feePips": 500,
+        "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+        "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+        "lens": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+        "precision": [
+          6,
+          8
+        ],
+        "historicalRegistration": {
+          "block": "77189766",
+          "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+          "status": "registered"
+        },
+        "retainedQuotedLegOccurrences": 1,
+        "priorTickSpacing": null,
+        "priorTickSpacingEvidence": [],
+        "requiredSpacingChecks": [
+          "pool.tickSpacing()",
+          "factory feeAmountTickSpacing(fee) where supported by verified ABI"
+        ],
+        "pricingApproval": false
+      },
+      {
+        "poolId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+        "venue": "uniswap-v3",
+        "feePips": 100,
+        "token0": "0x4200000000000000000000000000000000000006",
+        "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+        "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+        "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+        "precision": [
+          18,
+          8
+        ],
+        "historicalRegistration": {
+          "block": "77189766",
+          "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+          "status": "registered"
+        },
+        "retainedQuotedLegOccurrences": 0,
+        "priorTickSpacing": null,
+        "priorTickSpacingEvidence": [],
+        "requiredSpacingChecks": [
+          "pool.tickSpacing()",
+          "factory feeAmountTickSpacing(fee) where supported by verified ABI"
+        ],
+        "pricingApproval": false
+      },
+      {
+        "poolId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1",
+        "venue": "uniswap-v3",
+        "feePips": 500,
+        "token0": "0x4200000000000000000000000000000000000006",
+        "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+        "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+        "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+        "precision": [
+          18,
+          8
+        ],
+        "historicalRegistration": {
+          "block": "77189766",
+          "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+          "status": "registered"
+        },
+        "retainedQuotedLegOccurrences": 0,
+        "priorTickSpacing": null,
+        "priorTickSpacingEvidence": [],
+        "requiredSpacingChecks": [
+          "pool.tickSpacing()",
+          "factory feeAmountTickSpacing(fee) where supported by verified ABI"
+        ],
+        "pricingApproval": false
+      },
+      {
+        "poolId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+        "venue": "pancakeswap-v3",
+        "feePips": 100,
+        "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+        "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+        "lens": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+        "precision": [
+          6,
+          8
+        ],
+        "historicalRegistration": {
+          "block": "77189766",
+          "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+          "status": "registered"
+        },
+        "retainedQuotedLegOccurrences": 24,
+        "priorTickSpacing": null,
+        "priorTickSpacingEvidence": [],
+        "requiredSpacingChecks": [
+          "pool.tickSpacing()",
+          "factory feeAmountTickSpacing(fee) where supported by verified ABI"
+        ],
+        "pricingApproval": false
+      },
+      {
+        "poolId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3",
+        "venue": "pancakeswap-v3",
+        "feePips": 100,
+        "token0": "0x4200000000000000000000000000000000000006",
+        "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+        "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+        "lens": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+        "precision": [
+          18,
+          8
+        ],
+        "historicalRegistration": {
+          "block": "77189766",
+          "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+          "status": "registered"
+        },
+        "retainedQuotedLegOccurrences": 36,
+        "priorTickSpacing": null,
+        "priorTickSpacingEvidence": [],
+        "requiredSpacingChecks": [
+          "pool.tickSpacing()",
+          "factory feeAmountTickSpacing(fee) where supported by verified ABI"
+        ],
+        "pricingApproval": false
+      },
+      {
+        "poolId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029",
+        "venue": "pancakeswap-v3",
+        "feePips": 500,
+        "token0": "0x4200000000000000000000000000000000000006",
+        "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+        "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+        "lens": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+        "precision": [
+          18,
+          8
+        ],
+        "historicalRegistration": {
+          "block": "77189766",
+          "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+          "status": "registered"
+        },
+        "retainedQuotedLegOccurrences": 0,
+        "priorTickSpacing": null,
+        "priorTickSpacingEvidence": [],
+        "requiredSpacingChecks": [
+          "pool.tickSpacing()",
+          "factory feeAmountTickSpacing(fee) where supported by verified ABI"
+        ],
+        "pricingApproval": false
+      },
+      {
+        "poolId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+        "venue": "uniswap-v3",
+        "feePips": 100,
+        "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+        "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+        "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+        "precision": [
+          6,
+          8
+        ],
+        "historicalRegistration": {
+          "block": "77189766",
+          "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+          "status": "registered"
+        },
+        "retainedQuotedLegOccurrences": 1,
+        "priorTickSpacing": null,
+        "priorTickSpacingEvidence": [],
+        "requiredSpacingChecks": [
+          "pool.tickSpacing()",
+          "factory feeAmountTickSpacing(fee) where supported by verified ABI"
+        ],
+        "pricingApproval": false
+      },
+      {
+        "poolId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+        "venue": "uniswap-v3",
+        "feePips": 500,
+        "token0": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "token1": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+        "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+        "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+        "precision": [
+          6,
+          8
+        ],
+        "historicalRegistration": {
+          "block": "77189766",
+          "hash": "0x2dc52ed7d37dc820ef69f7b2cf5bf65bced2ab52a5e02f39ce05476bf7e183b0",
+          "status": "registered"
+        },
+        "retainedQuotedLegOccurrences": 1,
+        "priorTickSpacing": null,
+        "priorTickSpacingEvidence": [],
+        "requiredSpacingChecks": [
+          "pool.tickSpacing()",
+          "factory feeAmountTickSpacing(fee) where supported by verified ABI"
+        ],
+        "pricingApproval": false
+      }
+    ],
+    "bindings": [
+      {
+        "venue": "pancakeswap-v3",
+        "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+        "lens": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796"
+      },
+      {
+        "venue": "uniswap-v3",
+        "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+        "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d"
+      }
+    ],
+    "words": {
+      "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62": [
+        -26,
+        -25,
+        -24
+      ],
+      "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa": [
+        -1035,
+        -1034,
+        -1033
+      ],
+      "0x7aea2e8a3843516afa07293a10ac8e49906dabd1": [
+        -105,
+        -104,
+        -103
+      ],
+      "0xb94b22332abf5f89877a14cc88f2abc48c34b3df": [
+        -245,
+        -244,
+        -243
+      ],
+      "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3": [
+        -1035,
+        -1034,
+        -1033
+      ],
+      "0xd974d59e30054cf1abeded0c9947b0d8baf90029": [
+        -105,
+        -104,
+        -103
+      ],
+      "0xe9e25e35aa99a2a60155010802b81a25c45ba185": [
+        -245,
+        -244,
+        -243
+      ],
+      "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef": [
+        -26,
+        -25,
+        -24
+      ]
+    },
+    "bounds": {
+      "preflightReads": 89,
+      "maximumStateReads": 137,
+      "paceMs": 520,
+      "minimumObservedPaceMs": 500,
+      "maxResponseBytes": 600000,
+      "timeoutMs": 12000,
+      "retries": 0
+    },
+    "schedule": [
+      {
+        "id": 1,
+        "method": "eth_chainId",
+        "params": [],
+        "role": "chain",
+        "scopeId": "global",
+        "fn": null,
+        "expected": null
+      },
+      {
+        "id": 2,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x49e2a43",
+          false
+        ],
+        "role": "header",
+        "scopeId": "global",
+        "fn": null,
+        "expected": null
+      },
+      {
+        "id": 3,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "data": "0x313ce567"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "precision",
+        "scopeId": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "fn": "decimals",
+        "expected": 6
+      },
+      {
+        "id": 4,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x4200000000000000000000000000000000000006",
+            "data": "0x313ce567"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "precision",
+        "scopeId": "0x4200000000000000000000000000000000000006",
+        "fn": "decimals",
+        "expected": 18
+      },
+      {
+        "id": 5,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+            "data": "0x313ce567"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "precision",
+        "scopeId": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "fn": "decimals",
+        "expected": 8
+      },
+      {
+        "id": 6,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+            "data": "0x074b2e43"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "premium",
+        "scopeId": "global",
+        "fn": "FLASHLOAN_PREMIUM_TOTAL",
+        "expected": null
+      },
+      {
+        "id": 7,
+        "method": "eth_getCode",
+        "params": [
+          "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_runtime",
+        "scopeId": "pancakeswap-v3",
+        "fn": null,
+        "expected": null
+      },
+      {
+        "id": 8,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+            "data": "0x22afcccb0000000000000000000000000000000000000000000000000000000000000064"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "factory_spacing",
+        "scopeId": "pancakeswap-v3:100",
+        "fn": "feeAmountTickSpacing",
+        "expected": null
+      },
+      {
+        "id": 9,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+            "data": "0x22afcccb00000000000000000000000000000000000000000000000000000000000001f4"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "factory_spacing",
+        "scopeId": "pancakeswap-v3:500",
+        "fn": "feeAmountTickSpacing",
+        "expected": null
+      },
+      {
+        "id": 10,
+        "method": "eth_getCode",
+        "params": [
+          "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_runtime",
+        "scopeId": "uniswap-v3",
+        "fn": null,
+        "expected": null
+      },
+      {
+        "id": 11,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+            "data": "0x22afcccb0000000000000000000000000000000000000000000000000000000000000064"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "factory_spacing",
+        "scopeId": "uniswap-v3:100",
+        "fn": "feeAmountTickSpacing",
+        "expected": null
+      },
+      {
+        "id": 12,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+            "data": "0x22afcccb00000000000000000000000000000000000000000000000000000000000001f4"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "factory_spacing",
+        "scopeId": "uniswap-v3:500",
+        "fn": "feeAmountTickSpacing",
+        "expected": null
+      },
+      {
+        "id": 13,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+            "data": "0x1698ee82000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf00000000000000000000000000000000000000000000000000000000000001f4"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "registration",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+        "fn": "getPool",
+        "expected": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62"
+      },
+      {
+        "id": 14,
+        "method": "eth_getCode",
+        "params": [
+          "0x26e263efdc91f0d3279E2Ec2Bd58A7Ca5C2fCE62",
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_runtime",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+        "fn": null,
+        "expected": null
+      },
+      {
+        "id": 15,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x26e263efdc91f0d3279E2Ec2Bd58A7Ca5C2fCE62",
+            "data": "0xc45a0155"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+        "fn": "factory",
+        "expected": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865"
+      },
+      {
+        "id": 16,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x26e263efdc91f0d3279E2Ec2Bd58A7Ca5C2fCE62",
+            "data": "0x0dfe1681"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+        "fn": "token0",
+        "expected": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      },
+      {
+        "id": 17,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x26e263efdc91f0d3279E2Ec2Bd58A7Ca5C2fCE62",
+            "data": "0xd21220a7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+        "fn": "token1",
+        "expected": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      },
+      {
+        "id": 18,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x26e263efdc91f0d3279E2Ec2Bd58A7Ca5C2fCE62",
+            "data": "0xddca3f43"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+        "fn": "fee",
+        "expected": 500
+      },
+      {
+        "id": 19,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x26e263efdc91f0d3279E2Ec2Bd58A7Ca5C2fCE62",
+            "data": "0xd0c93a7c"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+        "fn": "tickSpacing",
+        "expected": null
+      },
+      {
+        "id": 20,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x26e263efdc91f0d3279E2Ec2Bd58A7Ca5C2fCE62",
+            "data": "0x3850c7bd"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "slot",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+        "fn": "slot0",
+        "expected": null
+      },
+      {
+        "id": 21,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x26e263efdc91f0d3279E2Ec2Bd58A7Ca5C2fCE62",
+            "data": "0x1a686502"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "liquidity",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+        "fn": "liquidity",
+        "expected": null
+      },
+      {
+        "id": 22,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x26e263efdc91f0d3279E2Ec2Bd58A7Ca5C2fCE62",
+            "data": "0x540d4918"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lm_pool",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62",
+        "fn": "lmPool",
+        "expected": null
+      },
+      {
+        "id": 23,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x26e263efdc91f0d3279E2Ec2Bd58A7Ca5C2fCE62",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62:-26",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 24,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+            "data": "0x351fb47800000000000000000000000026e263efdc91f0d3279e2ec2bd58a7ca5c2fce62ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62:-26",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 25,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x26e263efdc91f0d3279E2Ec2Bd58A7Ca5C2fCE62",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62:-25",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 26,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+            "data": "0x351fb47800000000000000000000000026e263efdc91f0d3279e2ec2bd58a7ca5c2fce62ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62:-25",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 27,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x26e263efdc91f0d3279E2Ec2Bd58A7Ca5C2fCE62",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe8"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62:-24",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 28,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+            "data": "0x351fb47800000000000000000000000026e263efdc91f0d3279e2ec2bd58a7ca5c2fce62ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe8"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0x26e263efdc91f0d3279e2ec2bd58a7ca5c2fce62:-24",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 29,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+            "data": "0x1698ee820000000000000000000000004200000000000000000000000000000000000006000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf0000000000000000000000000000000000000000000000000000000000000064"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "registration",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+        "fn": "getPool",
+        "expected": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa"
+      },
+      {
+        "id": 30,
+        "method": "eth_getCode",
+        "params": [
+          "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_runtime",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+        "fn": null,
+        "expected": null
+      },
+      {
+        "id": 31,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+            "data": "0xc45a0155"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+        "fn": "factory",
+        "expected": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD"
+      },
+      {
+        "id": 32,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+            "data": "0x0dfe1681"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+        "fn": "token0",
+        "expected": "0x4200000000000000000000000000000000000006"
+      },
+      {
+        "id": 33,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+            "data": "0xd21220a7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+        "fn": "token1",
+        "expected": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      },
+      {
+        "id": 34,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+            "data": "0xddca3f43"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+        "fn": "fee",
+        "expected": 100
+      },
+      {
+        "id": 35,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+            "data": "0xd0c93a7c"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+        "fn": "tickSpacing",
+        "expected": null
+      },
+      {
+        "id": 36,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+            "data": "0x3850c7bd"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "slot",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+        "fn": "slot0",
+        "expected": null
+      },
+      {
+        "id": 37,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+            "data": "0x1a686502"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "liquidity",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa",
+        "fn": "liquidity",
+        "expected": null
+      },
+      {
+        "id": 38,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+            "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf5"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1035",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 39,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+            "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf5"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1035",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 40,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+            "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf6"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1034",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 41,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+            "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf6"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1034",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 42,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x4c1e404a013bF1917fAf2dBF5E5cEf3E9Bafb5aa",
+            "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1033",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 43,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+            "data": "0x351fb4780000000000000000000000004c1e404a013bf1917faf2dbf5e5cef3e9bafb5aafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0x4c1e404a013bf1917faf2dbf5e5cef3e9bafb5aa:-1033",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 44,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+            "data": "0x1698ee820000000000000000000000004200000000000000000000000000000000000006000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf00000000000000000000000000000000000000000000000000000000000001f4"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "registration",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1",
+        "fn": "getPool",
+        "expected": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1"
+      },
+      {
+        "id": 45,
+        "method": "eth_getCode",
+        "params": [
+          "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1",
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_runtime",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1",
+        "fn": null,
+        "expected": null
+      },
+      {
+        "id": 46,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1",
+            "data": "0xc45a0155"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1",
+        "fn": "factory",
+        "expected": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD"
+      },
+      {
+        "id": 47,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1",
+            "data": "0x0dfe1681"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1",
+        "fn": "token0",
+        "expected": "0x4200000000000000000000000000000000000006"
+      },
+      {
+        "id": 48,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1",
+            "data": "0xd21220a7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1",
+        "fn": "token1",
+        "expected": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      },
+      {
+        "id": 49,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1",
+            "data": "0xddca3f43"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1",
+        "fn": "fee",
+        "expected": 500
+      },
+      {
+        "id": 50,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1",
+            "data": "0xd0c93a7c"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1",
+        "fn": "tickSpacing",
+        "expected": null
+      },
+      {
+        "id": 51,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1",
+            "data": "0x3850c7bd"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "slot",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1",
+        "fn": "slot0",
+        "expected": null
+      },
+      {
+        "id": 52,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1",
+            "data": "0x1a686502"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "liquidity",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1",
+        "fn": "liquidity",
+        "expected": null
+      },
+      {
+        "id": 53,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff97"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1:-105",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 54,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+            "data": "0x351fb4780000000000000000000000007aea2e8a3843516afa07293a10ac8e49906dabd1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff97"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1:-105",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 55,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff98"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1:-104",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 56,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+            "data": "0x351fb4780000000000000000000000007aea2e8a3843516afa07293a10ac8e49906dabd1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff98"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1:-104",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 57,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff99"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1:-103",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 58,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+            "data": "0x351fb4780000000000000000000000007aea2e8a3843516afa07293a10ac8e49906dabd1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff99"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0x7aea2e8a3843516afa07293a10ac8e49906dabd1:-103",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 59,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+            "data": "0x1698ee82000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf0000000000000000000000000000000000000000000000000000000000000064"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "registration",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+        "fn": "getPool",
+        "expected": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df"
+      },
+      {
+        "id": 60,
+        "method": "eth_getCode",
+        "params": [
+          "0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df",
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_runtime",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+        "fn": null,
+        "expected": null
+      },
+      {
+        "id": 61,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df",
+            "data": "0xc45a0155"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+        "fn": "factory",
+        "expected": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865"
+      },
+      {
+        "id": 62,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df",
+            "data": "0x0dfe1681"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+        "fn": "token0",
+        "expected": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      },
+      {
+        "id": 63,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df",
+            "data": "0xd21220a7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+        "fn": "token1",
+        "expected": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      },
+      {
+        "id": 64,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df",
+            "data": "0xddca3f43"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+        "fn": "fee",
+        "expected": 100
+      },
+      {
+        "id": 65,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df",
+            "data": "0xd0c93a7c"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+        "fn": "tickSpacing",
+        "expected": null
+      },
+      {
+        "id": 66,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df",
+            "data": "0x3850c7bd"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "slot",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+        "fn": "slot0",
+        "expected": null
+      },
+      {
+        "id": 67,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df",
+            "data": "0x1a686502"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "liquidity",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+        "fn": "liquidity",
+        "expected": null
+      },
+      {
+        "id": 68,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df",
+            "data": "0x540d4918"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lm_pool",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df",
+        "fn": "lmPool",
+        "expected": null
+      },
+      {
+        "id": 69,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0b"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df:-245",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 70,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+            "data": "0x351fb478000000000000000000000000b94b22332abf5f89877a14cc88f2abc48c34b3dfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0b"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df:-245",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 71,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0c"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df:-244",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 72,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+            "data": "0x351fb478000000000000000000000000b94b22332abf5f89877a14cc88f2abc48c34b3dfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0c"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df:-244",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 73,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xb94b22332ABf5f89877A14Cc88f2aBC48c34B3Df",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0d"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df:-243",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 74,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+            "data": "0x351fb478000000000000000000000000b94b22332abf5f89877a14cc88f2abc48c34b3dfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0d"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xb94b22332abf5f89877a14cc88f2abc48c34b3df:-243",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 75,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+            "data": "0x1698ee820000000000000000000000004200000000000000000000000000000000000006000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf0000000000000000000000000000000000000000000000000000000000000064"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "registration",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3",
+        "fn": "getPool",
+        "expected": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3"
+      },
+      {
+        "id": 76,
+        "method": "eth_getCode",
+        "params": [
+          "0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3",
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_runtime",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3",
+        "fn": null,
+        "expected": null
+      },
+      {
+        "id": 77,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3",
+            "data": "0xc45a0155"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3",
+        "fn": "factory",
+        "expected": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865"
+      },
+      {
+        "id": 78,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3",
+            "data": "0x0dfe1681"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3",
+        "fn": "token0",
+        "expected": "0x4200000000000000000000000000000000000006"
+      },
+      {
+        "id": 79,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3",
+            "data": "0xd21220a7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3",
+        "fn": "token1",
+        "expected": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      },
+      {
+        "id": 80,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3",
+            "data": "0xddca3f43"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3",
+        "fn": "fee",
+        "expected": 100
+      },
+      {
+        "id": 81,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3",
+            "data": "0xd0c93a7c"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3",
+        "fn": "tickSpacing",
+        "expected": null
+      },
+      {
+        "id": 82,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3",
+            "data": "0x3850c7bd"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "slot",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3",
+        "fn": "slot0",
+        "expected": null
+      },
+      {
+        "id": 83,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3",
+            "data": "0x1a686502"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "liquidity",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3",
+        "fn": "liquidity",
+        "expected": null
+      },
+      {
+        "id": 84,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3",
+            "data": "0x540d4918"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lm_pool",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3",
+        "fn": "lmPool",
+        "expected": null
+      },
+      {
+        "id": 85,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3",
+            "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf5"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3:-1035",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 86,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+            "data": "0x351fb478000000000000000000000000c211e1f853a898bd1302385ccde55f33a8c4b3f3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf5"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3:-1035",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 87,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3",
+            "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf6"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3:-1034",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 88,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+            "data": "0x351fb478000000000000000000000000c211e1f853a898bd1302385ccde55f33a8c4b3f3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf6"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3:-1034",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 89,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xC211e1f853A898Bd1302385CCdE55f33a8C4B3f3",
+            "data": "0x5339c296fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3:-1033",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 90,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+            "data": "0x351fb478000000000000000000000000c211e1f853a898bd1302385ccde55f33a8c4b3f3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xc211e1f853a898bd1302385ccde55f33a8c4b3f3:-1033",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 91,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+            "data": "0x1698ee820000000000000000000000004200000000000000000000000000000000000006000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf00000000000000000000000000000000000000000000000000000000000001f4"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "registration",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029",
+        "fn": "getPool",
+        "expected": "0xd974d59e30054cf1abeded0c9947b0d8baf90029"
+      },
+      {
+        "id": 92,
+        "method": "eth_getCode",
+        "params": [
+          "0xd974D59e30054cf1aBedeD0C9947B0D8Baf90029",
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_runtime",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029",
+        "fn": null,
+        "expected": null
+      },
+      {
+        "id": 93,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xd974D59e30054cf1aBedeD0C9947B0D8Baf90029",
+            "data": "0xc45a0155"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029",
+        "fn": "factory",
+        "expected": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865"
+      },
+      {
+        "id": 94,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xd974D59e30054cf1aBedeD0C9947B0D8Baf90029",
+            "data": "0x0dfe1681"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029",
+        "fn": "token0",
+        "expected": "0x4200000000000000000000000000000000000006"
+      },
+      {
+        "id": 95,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xd974D59e30054cf1aBedeD0C9947B0D8Baf90029",
+            "data": "0xd21220a7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029",
+        "fn": "token1",
+        "expected": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      },
+      {
+        "id": 96,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xd974D59e30054cf1aBedeD0C9947B0D8Baf90029",
+            "data": "0xddca3f43"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029",
+        "fn": "fee",
+        "expected": 500
+      },
+      {
+        "id": 97,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xd974D59e30054cf1aBedeD0C9947B0D8Baf90029",
+            "data": "0xd0c93a7c"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029",
+        "fn": "tickSpacing",
+        "expected": null
+      },
+      {
+        "id": 98,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xd974D59e30054cf1aBedeD0C9947B0D8Baf90029",
+            "data": "0x3850c7bd"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "slot",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029",
+        "fn": "slot0",
+        "expected": null
+      },
+      {
+        "id": 99,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xd974D59e30054cf1aBedeD0C9947B0D8Baf90029",
+            "data": "0x1a686502"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "liquidity",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029",
+        "fn": "liquidity",
+        "expected": null
+      },
+      {
+        "id": 100,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xd974D59e30054cf1aBedeD0C9947B0D8Baf90029",
+            "data": "0x540d4918"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lm_pool",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029",
+        "fn": "lmPool",
+        "expected": null
+      },
+      {
+        "id": 101,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xd974D59e30054cf1aBedeD0C9947B0D8Baf90029",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff97"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029:-105",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 102,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+            "data": "0x351fb478000000000000000000000000d974d59e30054cf1abeded0c9947b0d8baf90029ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff97"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029:-105",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 103,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xd974D59e30054cf1aBedeD0C9947B0D8Baf90029",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff98"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029:-104",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 104,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+            "data": "0x351fb478000000000000000000000000d974d59e30054cf1abeded0c9947b0d8baf90029ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff98"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029:-104",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 105,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xd974D59e30054cf1aBedeD0C9947B0D8Baf90029",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff99"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029:-103",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 106,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+            "data": "0x351fb478000000000000000000000000d974d59e30054cf1abeded0c9947b0d8baf90029ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff99"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xd974d59e30054cf1abeded0c9947b0d8baf90029:-103",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 107,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+            "data": "0x1698ee82000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf0000000000000000000000000000000000000000000000000000000000000064"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "registration",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+        "fn": "getPool",
+        "expected": "0xe9e25e35aa99a2a60155010802b81a25c45ba185"
+      },
+      {
+        "id": 108,
+        "method": "eth_getCode",
+        "params": [
+          "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_runtime",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+        "fn": null,
+        "expected": null
+      },
+      {
+        "id": 109,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+            "data": "0xc45a0155"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+        "fn": "factory",
+        "expected": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD"
+      },
+      {
+        "id": 110,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+            "data": "0x0dfe1681"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+        "fn": "token0",
+        "expected": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      },
+      {
+        "id": 111,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+            "data": "0xd21220a7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+        "fn": "token1",
+        "expected": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      },
+      {
+        "id": 112,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+            "data": "0xddca3f43"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+        "fn": "fee",
+        "expected": 100
+      },
+      {
+        "id": 113,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+            "data": "0xd0c93a7c"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+        "fn": "tickSpacing",
+        "expected": null
+      },
+      {
+        "id": 114,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+            "data": "0x3850c7bd"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "slot",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+        "fn": "slot0",
+        "expected": null
+      },
+      {
+        "id": 115,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+            "data": "0x1a686502"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "liquidity",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185",
+        "fn": "liquidity",
+        "expected": null
+      },
+      {
+        "id": 116,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0b"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-245",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 117,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+            "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0b"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-245",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 118,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0c"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-244",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 119,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+            "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0c"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-244",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 120,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xE9e25E35aa99A2A60155010802b81A25C45bA185",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0d"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-243",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 121,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+            "data": "0x351fb478000000000000000000000000e9e25e35aa99a2a60155010802b81a25c45ba185ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0d"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xe9e25e35aa99a2a60155010802b81a25c45ba185:-243",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 122,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+            "data": "0x1698ee82000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf00000000000000000000000000000000000000000000000000000000000001f4"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "registration",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+        "fn": "getPool",
+        "expected": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef"
+      },
+      {
+        "id": 123,
+        "method": "eth_getCode",
+        "params": [
+          "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef",
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_runtime",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+        "fn": null,
+        "expected": null
+      },
+      {
+        "id": 124,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef",
+            "data": "0xc45a0155"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+        "fn": "factory",
+        "expected": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD"
+      },
+      {
+        "id": 125,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef",
+            "data": "0x0dfe1681"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+        "fn": "token0",
+        "expected": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      },
+      {
+        "id": 126,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef",
+            "data": "0xd21220a7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+        "fn": "token1",
+        "expected": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+      },
+      {
+        "id": 127,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef",
+            "data": "0xddca3f43"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+        "fn": "fee",
+        "expected": 500
+      },
+      {
+        "id": 128,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef",
+            "data": "0xd0c93a7c"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "pool_identity",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+        "fn": "tickSpacing",
+        "expected": null
+      },
+      {
+        "id": 129,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef",
+            "data": "0x3850c7bd"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "slot",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+        "fn": "slot0",
+        "expected": null
+      },
+      {
+        "id": 130,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef",
+            "data": "0x1a686502"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "liquidity",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+        "fn": "liquidity",
+        "expected": null
+      },
+      {
+        "id": 131,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef:-26",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 132,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+            "data": "0x351fb478000000000000000000000000fbb6eed8e7aa03b138556eedaf5d271a5e1e43efffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe6"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef:-26",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 133,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef:-25",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 134,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+            "data": "0x351fb478000000000000000000000000fbb6eed8e7aa03b138556eedaf5d271a5e1e43efffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe7"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef:-25",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 135,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef",
+            "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe8"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "bitmap",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef:-24",
+        "fn": "tickBitmap",
+        "expected": null
+      },
+      {
+        "id": 136,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+            "data": "0x351fb478000000000000000000000000fbb6eed8e7aa03b138556eedaf5d271a5e1e43efffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe8"
+          },
+          "0x5ba3eda65d650e85b9ed583aa0afa25197d7b9ce46252034ce55227ee3d05723"
+        ],
+        "role": "lens_word",
+        "scopeId": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef:-24",
+        "fn": "getPopulatedTicksInWord",
+        "expected": null
+      },
+      {
+        "id": 137,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x49e2a43",
+          false
+        ],
+        "role": "header",
+        "scopeId": "global",
+        "fn": null,
+        "expected": null
+      }
+    ],
+    "quoteSourceSHA256": null,
+    "networkAuthorized": false,
+    "currentVerified": false,
+    "executable": false,
+    "preflightJournalSHA256": "3a47fab459386b7867e656090c5e4ca5c4653c75f1c846f09f421ca3c5aafe69",
+    "preflightUnavailable": []
+  },
+  "executable": false,
+  "currentVerified": false
+}

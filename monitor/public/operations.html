@@ -216,6 +216,57 @@
                     <p class="progress-copy" id="fourpool-v2-limits"></p>
                     <p class="progress-copy">One fixed historical block. A later model comparison, not a change to the earlier 100-pip-only checkpoint. No current market eligibility, production readiness or permission to trade is established.</p>
                 </section>
+                <section class="fourpool-v2 twelvepool" id="twelvepool-research" aria-labelledby="twelvepool-title" hidden>
+                    <div class="eyebrow">SEPARATE HISTORICAL ROUTE SEARCH</div>
+                    <h4 id="twelvepool-title">WETH / cbBTC / native USDC expansion</h4>
+                    <p class="progress-copy" id="twelvepool-date"></p>
+                    <strong class="v3-highlight" id="twelvepool-coverage">—</strong>
+                    <p class="progress-copy" id="twelvepool-scope"></p>
+                    <dl class="progress-results compact twelvepool-results">
+                        <div><dt>$10 principal</dt><dd id="twelvepool-small">—</dd></div>
+                        <div><dt>$1,000 principal</dt><dd id="twelvepool-large">—</dd></div>
+                        <div><dt>Two-hop routes</dt><dd id="twelvepool-two-hop">—</dd></div>
+                        <div><dt>Three-hop routes</dt><dd id="twelvepool-three-hop">—</dd></div>
+                        <div><dt>Price-limit-clipped quote keys</dt><dd id="twelvepool-unavailable">—</dd></div>
+                        <div><dt>Origin requests and cache</dt><dd id="twelvepool-reads">—</dd></div>
+                        <div><dt>Strict pacing</dt><dd id="twelvepool-pacing">—</dd></div>
+                        <div><dt>Positive routes (gross / fee / reserve)</dt><dd id="twelvepool-positive">—</dd></div>
+                    </dl>
+                    <p class="progress-copy" id="twelvepool-costs"></p>
+                    <p class="progress-copy">Unavailable quote paths are not zero returns or unsearched paths. Bounded historical scope only; no current opportunity, borrowing availability, actual execution cost or realized return.</p>
+                </section>
+                <section class="fourpool-v2 twelvepool" id="twelvepool-local-research" aria-labelledby="twelvepool-local-title" hidden>
+                    <div class="eyebrow">LATER BOUNDED LOCAL COMPARISON</div>
+                    <h4 id="twelvepool-local-title">Twelve-pool state and quote parity</h4>
+                    <p class="progress-copy" id="twelvepool-local-date"></p>
+                    <strong class="v3-highlight" id="twelvepool-local-parity">—</strong>
+                    <p class="progress-copy" id="twelvepool-local-state"></p>
+                    <dl class="progress-results compact twelvepool-results">
+                        <div><dt>Locally matched routes</dt><dd id="twelvepool-local-routes">—</dd></div>
+                        <div><dt>Actual unique quoted legs</dt><dd id="twelvepool-local-legs">—</dd></div>
+                        <div><dt>Direct price-limit-clipped keys</dt><dd id="twelvepool-local-clipped">—</dd></div>
+                        <div><dt>Local calculations</dt><dd id="twelvepool-local-computations">—</dd></div>
+                    </dl>
+                    <p class="progress-copy" id="twelvepool-local-coverage"></p>
+                    <p class="progress-copy">Missing bitmap words cause deliberate abstention: no zero substitution, no assumption of empty liquidity. Exact matches cover only evaluated quotes, not the entire planned scope. Historical evidence only, not current eligibility or permission to trade.</p>
+                </section>
+                <section class="fourpool-v2 twelvepool" id="crossfamily-research" aria-labelledby="crossfamily-title" hidden>
+                    <div class="eyebrow">SEPARATE CROSS-FAMILY HISTORICAL SAMPLE</div>
+                    <h4 id="crossfamily-title">WETH / native USDC across pool families</h4>
+                    <p class="progress-copy" id="crossfamily-date"></p>
+                    <strong class="v3-highlight" id="crossfamily-coverage">—</strong>
+                    <p class="progress-copy" id="crossfamily-scope"></p>
+                    <dl class="progress-results compact twelvepool-results">
+                        <div><dt>All routes: best gross</dt><dd id="crossfamily-best">—</dd></div>
+                        <div><dt>Non-V3 routes: best gross</dt><dd id="crossfamily-nonv3-best">—</dd></div>
+                        <div><dt>Positive (gross / fee / reserve)</dt><dd id="crossfamily-positive">—</dd></div>
+                        <div><dt>RPC evidence</dt><dd id="crossfamily-reads">—</dd></div>
+                        <div><dt>Aero fee observations</dt><dd id="crossfamily-aero-fee">—</dd></div>
+                        <div><dt>Local Aero formula parity</dt><dd id="crossfamily-aero-parity">—</dd></div>
+                    </dl>
+                    <p class="progress-copy" id="crossfamily-limits"></p>
+                    <p class="progress-copy">This does not establish local parity for legacy Aero or V2, current market eligibility, production readiness or realized profit.</p>
+                </section>
                 <p class="progress-copy">Historical samples only; no current quote evaluation, live trade, measured execution costs or realized return. Do not add these counts to previous research lanes.</p>
             </section>
             <p id="progress-notice" class="subnote progress-notice"></p>

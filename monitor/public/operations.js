@@ -63,10 +63,41 @@ function validateFourPoolV2Research(x,d){
  x.actualRoutes!==d.broaderRows||x.localMatchedRoutes!==x.actualRoutes||x.uniqueDirectLegs!==d.broaderUniqueQuoteCalls||x.localExactUniqueLegs!==x.uniqueDirectLegs||!positiveInteger(x.fee100Legs)||!positiveInteger(x.fee500Legs)||x.fee100Legs+x.fee500Legs!==x.uniqueDirectLegs||
  x.abstainedLegs!==0||x.mismatchLegs!==0||x.uniqueLocalQuotes!==x.uniqueDirectLegs||x.uniqueLocalQuotes+x.cacheHits!==2*x.actualRoutes||x.grossPositive!==0||x.currentVerified!==false||x.executable!==false)throw Error('Invalid full four-pool V2 research evidence');
 }
+// Wider three-asset route search is quote-only evidence, distinct from prior arithmetic parity.
+function validateTwelvePoolResearch(x,f){
+ const counts=['historicalBlocks','pools','tokens','plannedRows','quotedRows','unavailableRows','clippedUniqueQuoteKeys','unsearchedRows','tenPlanned','tenQuoted','thousandPlanned','thousandQuoted','thousandTwoHopPlanned','thousandTwoHopQuoted','thousandThreeHopPlanned','thousandThreeHopQuoted','originReads','newQuoteReads','priorQuoteSeeds','cacheHits','minObservedPaceMs','grossPositive','feePositive','assumedReservePositive','loanFeeBps'];
+ if(!exactKeys(x,['asOfUtc',...counts,'feePips','incomplete','bestTenGrossUsdcUnits','bestThousandGrossUsdcUnits','assumedGasReserveUsdcUnits','historicalLoanReference','localParityVerified','currentVerified','executable'])||!utc(x.asOfUtc)||!f||Date.parse(x.asOfUtc)<=Date.parse(f.asOfUtc)||!countFields(x,counts)||
+ x.historicalBlocks!==1||x.pools!==12||x.tokens!==3||!Array.isArray(x.feePips)||x.feePips.length!==2||x.feePips[0]!==100||x.feePips[1]!==500||
+ !positiveInteger(x.plannedRows)||!positiveInteger(x.quotedRows)||x.plannedRows!==x.quotedRows+x.unavailableRows||!positiveInteger(x.unavailableRows)||!positiveInteger(x.clippedUniqueQuoteKeys)||x.clippedUniqueQuoteKeys>x.unavailableRows||x.unsearchedRows!==0||x.incomplete!==false||
+ !positiveInteger(x.tenPlanned)||x.tenPlanned!==x.thousandPlanned||x.tenQuoted!==x.tenPlanned||x.plannedRows!==x.tenPlanned+x.thousandPlanned||x.quotedRows!==x.tenQuoted+x.thousandQuoted||x.thousandPlanned!==x.thousandQuoted+x.unavailableRows||
+ x.thousandTwoHopPlanned!==24||x.thousandTwoHopQuoted!==x.thousandTwoHopPlanned||x.thousandThreeHopPlanned!==128||x.thousandThreeHopPlanned!==x.thousandThreeHopQuoted+x.unavailableRows||x.thousandTwoHopPlanned+x.thousandThreeHopPlanned!==x.thousandPlanned||x.thousandTwoHopQuoted+x.thousandThreeHopQuoted!==x.thousandQuoted||
+ !positiveInteger(x.newQuoteReads)||x.originReads<x.newQuoteReads||x.priorQuoteSeeds!==f.uniqueDirectLegs||!positiveInteger(x.cacheHits)||x.minObservedPaceMs<f.requiredPaceMs||
+ x.grossPositive!==0||x.feePositive!==0||x.assumedReservePositive!==0||!integral(x.bestTenGrossUsdcUnits)||BigInt(x.bestTenGrossUsdcUnits)>=0n||!integral(x.bestThousandGrossUsdcUnits)||BigInt(x.bestThousandGrossUsdcUnits)>=0n||
+ x.loanFeeBps>10000||!integral(x.assumedGasReserveUsdcUnits)||BigInt(x.assumedGasReserveUsdcUnits)<0n||x.historicalLoanReference!==true||x.localParityVerified!==false||x.currentVerified!==false||x.executable!==false)throw Error('Invalid twelve-pool historical search evidence');
+}
+// Later local parity preserves the direct quote-only denominator and all abstentions.
+function validateTwelvePoolLocalResearch(x,t){
+ const counts=['historicalBlocks','stateOriginReads','preflightOriginReads','stateGetterOriginReads','preflightMinObservedMs','stateMinObservedMs','requiredPaceMs','newStateEntries','totalReviewedStateEntries','retainedRows','exactRows','localWithheldRows','directUnavailableRows','mismatchRows','actualUniqueQuotedLegs','exactLegs','localWithheldLegs','unknownBitmapWordLegs','mismatchLegs','directUnavailableKeys','directUnavailableBothWithheld','localQuotesWithoutDirect','uniqueLocalQuotes','cacheHits','localQuotedRows','localWithheldTotalRows','localUnsearchedRows'];
+ if(!exactKeys(x,['asOfUtc',...counts,'strictPacingPassed','currentVerified','executable'])||!utc(x.asOfUtc)||!t||Date.parse(x.asOfUtc)<=Date.parse(t.asOfUtc)||!countFields(x,counts)||
+ x.historicalBlocks!==t.historicalBlocks||!positiveInteger(x.preflightOriginReads)||!positiveInteger(x.stateGetterOriginReads)||x.stateOriginReads!==x.preflightOriginReads+x.stateGetterOriginReads||!positiveInteger(x.requiredPaceMs)||x.preflightMinObservedMs<x.requiredPaceMs||x.stateMinObservedMs<x.requiredPaceMs||x.strictPacingPassed!==true||
+ x.totalReviewedStateEntries!==t.pools||x.newStateEntries!==x.totalReviewedStateEntries-4||
+ x.retainedRows!==t.plannedRows||x.directUnavailableRows!==t.unavailableRows||x.retainedRows!==x.exactRows+x.localWithheldRows+x.directUnavailableRows||x.exactRows+x.localWithheldRows!==t.quotedRows||!positiveInteger(x.exactRows)||!positiveInteger(x.localWithheldRows)||x.mismatchRows!==0||
+ !positiveInteger(x.actualUniqueQuotedLegs)||!positiveInteger(x.exactLegs)||!positiveInteger(x.localWithheldLegs)||x.actualUniqueQuotedLegs!==x.exactLegs+x.localWithheldLegs||x.unknownBitmapWordLegs!==x.localWithheldLegs||x.mismatchLegs!==0||x.directUnavailableKeys!==t.clippedUniqueQuoteKeys||x.directUnavailableBothWithheld!==x.directUnavailableKeys||x.localQuotesWithoutDirect!==0||
+ !positiveInteger(x.uniqueLocalQuotes)||!positiveInteger(x.cacheHits)||x.localQuotedRows!==x.exactRows||x.localWithheldTotalRows!==x.localWithheldRows+x.directUnavailableRows||x.localQuotedRows+x.localWithheldTotalRows!==x.retainedRows||x.localUnsearchedRows!==0||x.currentVerified!==false||x.executable!==false)throw Error('Invalid bounded twelve-pool local comparison evidence');
+}
+// Cross-family view evidence is a distinct fixed-scope cohort, not combined local parity.
+function validateCrossFamilyResearch(x,l){
+ const counts=['historicalBlocks','pools','originReads','independentDirectViews','plannedRoutes','quotedRoutes','nonV3Routes','grossPositive','feePositive','assumedReservePositive','loanFeeBps','newAeroFeeObservations','newAeroFeeBps','newAeroExactDirectLegs','newAeroUsageRefs'];
+ if(!exactKeys(x,['asOfUtc',...counts,'bestGrossUsdcUnits','bestNonV3GrossUsdcUnits','assumedGasReserveUsdcUnits','sourceBytecodeEquivalence','mixedVenueLocalParityVerified','currentVerified','executable'])||!utc(x.asOfUtc)||!l||Date.parse(x.asOfUtc)<=Date.parse(l.asOfUtc)||!countFields(x,counts)||
+ x.historicalBlocks!==1||x.pools!==5||x.plannedRoutes!==x.pools*(x.pools-1)||x.quotedRoutes!==x.plannedRoutes||x.nonV3Routes!==x.quotedRoutes-2||!positiveInteger(x.independentDirectViews)||x.independentDirectViews>x.originReads||
+ x.grossPositive!==0||x.feePositive!==0||x.assumedReservePositive!==0||!integral(x.bestGrossUsdcUnits)||BigInt(x.bestGrossUsdcUnits)>=0n||!integral(x.bestNonV3GrossUsdcUnits)||BigInt(x.bestNonV3GrossUsdcUnits)>BigInt(x.bestGrossUsdcUnits)||
+ x.loanFeeBps>10000||!integral(x.assumedGasReserveUsdcUnits)||BigInt(x.assumedGasReserveUsdcUnits)<0n||!positiveInteger(x.newAeroFeeObservations)||x.newAeroFeeBps>10000||x.newAeroExactDirectLegs!==x.newAeroFeeObservations||x.newAeroExactDirectLegs>x.independentDirectViews||x.newAeroUsageRefs!==2*(x.pools-1)||x.newAeroUsageRefs<x.newAeroExactDirectLegs||
+ x.sourceBytecodeEquivalence!==false||x.mixedVenueLocalParityVerified!==false||x.currentVerified!==false||x.executable!==false)throw Error('Invalid historical cross-family quote comparison');
+}
 // An independently pinned, completed read-only study, never an execution result.
 // The optional lane is validated separately so older archives remain usable.
 export function validateResearchProgress(p){
- if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[]),...(p&&Object.hasOwn(p,'wethEventResearch')?['wethEventResearch']:[]),...(p&&Object.hasOwn(p,'dualStreamResearch')?['dualStreamResearch']:[]),...(p&&Object.hasOwn(p,'fourPoolV2Research')?['fourPoolV2Research']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
+ if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[]),...(p&&Object.hasOwn(p,'wethEventResearch')?['wethEventResearch']:[]),...(p&&Object.hasOwn(p,'dualStreamResearch')?['dualStreamResearch']:[]),...(p&&Object.hasOwn(p,'fourPoolV2Research')?['fourPoolV2Research']:[]),...(p&&Object.hasOwn(p,'twelvePoolResearch')?['twelvePoolResearch']:[]),...(p&&Object.hasOwn(p,'twelvePoolLocalResearch')?['twelvePoolLocalResearch']:[]),...(p&&Object.hasOwn(p,'crossFamilyResearch')?['crossFamilyResearch']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
  const t=p.testCounts;
  if(!exactKeys(t,['total','monitor','localEvm','legacy','sourceTree'])||!['total','monitor','localEvm','legacy'].every(k=>number(t[k]))||!positiveInteger(t.total)||t.monitor+t.localEvm+t.legacy!==t.total||typeof t.sourceTree!=='string'||!/^[0-9a-f]{40}$/.test(t.sourceTree))throw Error('Invalid research progress test checkpoint');
  const h=p.holdout;
@@ -85,6 +116,9 @@ export function validateResearchProgress(p){
  if(Object.hasOwn(p,'wethEventResearch'))validateWethEventResearch(p.wethEventResearch);
  if(Object.hasOwn(p,'dualStreamResearch'))validateDualStreamResearch(p.dualStreamResearch);
  if(Object.hasOwn(p,'fourPoolV2Research'))validateFourPoolV2Research(p.fourPoolV2Research,p.dualStreamResearch);
+ if(Object.hasOwn(p,'twelvePoolResearch'))validateTwelvePoolResearch(p.twelvePoolResearch,p.fourPoolV2Research);
+ if(Object.hasOwn(p,'twelvePoolLocalResearch'))validateTwelvePoolLocalResearch(p.twelvePoolLocalResearch,p.twelvePoolResearch);
+ if(Object.hasOwn(p,'crossFamilyResearch'))validateCrossFamilyResearch(p.crossFamilyResearch,p.twelvePoolLocalResearch);
  return p;
 }
 export function validateOperationsReview(d){
@@ -181,8 +215,14 @@ export function renderResearchProgress(progress,root=document){
  const clearDual=()=>{$('dual-stream-research').hidden=true;for(const id of dualIds)put(id,'');};
  const fourPoolIds=['fourpool-v2-date','fourpool-v2-parity','fourpool-v2-legs','fourpool-v2-state','fourpool-v2-computations','fourpool-v2-limits'];
  const clearFourPool=()=>{$('fourpool-v2-research').hidden=true;for(const id of fourPoolIds)put(id,'');};
+ const twelveIds=['twelvepool-date','twelvepool-coverage','twelvepool-scope','twelvepool-small','twelvepool-large','twelvepool-two-hop','twelvepool-three-hop','twelvepool-unavailable','twelvepool-reads','twelvepool-pacing','twelvepool-positive','twelvepool-costs'];
+ const clearTwelve=()=>{$('twelvepool-research').hidden=true;for(const id of twelveIds)put(id,'');};
+ const twelveLocalIds=['twelvepool-local-date','twelvepool-local-parity','twelvepool-local-state','twelvepool-local-routes','twelvepool-local-legs','twelvepool-local-clipped','twelvepool-local-computations','twelvepool-local-coverage'];
+ const clearTwelveLocal=()=>{$('twelvepool-local-research').hidden=true;for(const id of twelveLocalIds)put(id,'');};
+ const crossFamilyIds=['crossfamily-date','crossfamily-coverage','crossfamily-scope','crossfamily-best','crossfamily-nonv3-best','crossfamily-positive','crossfamily-reads','crossfamily-aero-fee','crossfamily-aero-parity','crossfamily-limits'];
+ const clearCrossFamily=()=>{$('crossfamily-research').hidden=true;for(const id of crossFamilyIds)put(id,'');};
  if(progress===undefined){
-  clearEventQuote();clearV3();clearWeth();clearDual();clearFourPool();
+  clearEventQuote();clearV3();clearWeth();clearDual();clearFourPool();clearTwelve();clearTwelveLocal();clearCrossFamily();
   section.hidden=true;$('holdout-samples').replaceChildren();
   for(const id of ['progress-as-of','holdout-coverage','holdout-note','holdout-gross','holdout-net-positive','holdout-zero-fee','holdout-best-net','holdout-cost-basis','head-cadence','head-p95','head-received','head-contiguous','head-gaps','head-note','head-window','event-note','event-old-quote','progress-tests','progress-test-detail','progress-notice'])put(id,'');
   $('holdout-best-net').className='';return;
@@ -292,6 +332,51 @@ export function renderResearchProgress(progress,root=document){
   put('fourpool-v2-computations',x.uniqueLocalQuotes+' unique local quote computations · '+x.cacheHits+' cache hits');
   put('fourpool-v2-limits',x.grossPositive+' gross-positive routes; no execution or cost measurement.');
   $('fourpool-v2-research').hidden=false;
+ }
+ clearTwelve();
+ if(p.twelvePoolResearch){
+  const x=p.twelvePoolResearch;
+  put('twelvepool-date','Separate evidence checkpoint · '+applyDate(x.asOfUtc));
+  put('twelvepool-coverage',x.quotedRows+' / '+x.plannedRows+' quoted · '+x.unavailableRows+' unavailable');
+  put('twelvepool-scope',x.pools+' pools · '+x.tokens+' tokens · '+x.feePips.join('/')+' pip tiers · one fixed historical block. Completed bounded search: '+x.unsearchedRows+' unsearched.');
+  put('twelvepool-small',x.tenQuoted+' / '+x.tenPlanned+' · best gross '+money(x.bestTenGrossUsdcUnits));
+  put('twelvepool-large',x.thousandQuoted+' / '+x.thousandPlanned+' · best gross '+money(x.bestThousandGrossUsdcUnits));
+  put('twelvepool-two-hop',x.thousandTwoHopQuoted+' / '+x.thousandTwoHopPlanned+' at $1,000');
+  put('twelvepool-three-hop',x.thousandThreeHopQuoted+' / '+x.thousandThreeHopPlanned+' at $1,000');
+  put('twelvepool-unavailable',x.clippedUniqueQuoteKeys+' keys · '+x.unavailableRows+' affected $1,000 triangles');
+  put('twelvepool-reads',x.originReads+' origin · '+x.newQuoteReads+' new quotes · '+x.priorQuoteSeeds+' prior same-hash seeds · '+x.cacheHits+' hits');
+  put('twelvepool-pacing','Passed · '+x.minObservedPaceMs+' ms ≥ '+p.fourPoolV2Research.requiredPaceMs+' ms required');
+  put('twelvepool-positive',x.grossPositive+' / '+x.feePositive+' / '+x.assumedReservePositive);
+  put('twelvepool-costs','Historical Aave reference '+x.loanFeeBps+' bps fee · assumed '+money(x.assumedGasReserveUsdcUnits)+' gas reserve. Full local arithmetic parity is not verified for this sample.');
+  $('twelvepool-research').hidden=false;
+ }
+ clearTwelveLocal();
+ if(p.twelvePoolLocalResearch){
+  const x=p.twelvePoolLocalResearch;
+  put('twelvepool-local-date','Separate evidence checkpoint · '+applyDate(x.asOfUtc));
+  put('twelvepool-local-parity',x.exactRows+' / '+x.retainedRows+' retained routes exact · '+x.mismatchRows+' mismatches');
+  put('twelvepool-local-state',x.newStateEntries+' new pool-state entries · '+x.totalReviewedStateEntries+' total reviewed. '+x.stateOriginReads+' origin reads ('+x.preflightOriginReads+' preflight, '+x.stateGetterOriginReads+' state). Strict pacing passed: '+x.preflightMinObservedMs+' / '+x.stateMinObservedMs+' ms ≥ '+x.requiredPaceMs+' ms required.');
+  put('twelvepool-local-routes',x.localQuotedRows+' exact · '+x.localWithheldRows+' local-only withheld · '+x.directUnavailableRows+' direct unavailable');
+  put('twelvepool-local-legs',x.exactLegs+' / '+x.actualUniqueQuotedLegs+' exact · '+x.unknownBitmapWordLegs+' withheld (unknown bitmap word) · '+x.mismatchLegs+' mismatches');
+  put('twelvepool-local-clipped',x.directUnavailableBothWithheld+' / '+x.directUnavailableKeys+' withheld by both · '+x.localQuotesWithoutDirect+' local quotes without direct comparison');
+  put('twelvepool-local-computations',x.uniqueLocalQuotes+' unique · '+x.cacheHits+' cache hits');
+  put('twelvepool-local-coverage',x.localWithheldTotalRows+' total withheld routes · '+x.localUnsearchedRows+' unsearched. The earlier quote-only checkpoint is unchanged.');
+  $('twelvepool-local-research').hidden=false;
+ }
+ clearCrossFamily();
+ if(p.crossFamilyResearch){
+  const x=p.crossFamilyResearch;
+  put('crossfamily-date','Separate evidence checkpoint · '+applyDate(x.asOfUtc));
+  put('crossfamily-coverage',x.quotedRoutes+' / '+x.plannedRoutes+' ordered $10 routes · '+x.nonV3Routes+' involving non-V3');
+  put('crossfamily-scope',x.pools+' observed pool identities: Uniswap V3, PancakeSwap V3, legacy Aerodrome, Uniswap V2 and new Aero. One fixed historical block.');
+  put('crossfamily-best',money(x.bestGrossUsdcUnits));
+  put('crossfamily-nonv3-best',money(x.bestNonV3GrossUsdcUnits));
+  put('crossfamily-positive',x.grossPositive+' / '+x.feePositive+' / '+x.assumedReservePositive);
+  put('crossfamily-reads',x.originReads+' origin reads · '+x.independentDirectViews+' unique direct views');
+  put('crossfamily-aero-fee',x.newAeroFeeObservations+' distinct input/context reads · '+x.newAeroFeeBps+' bps');
+  put('crossfamily-aero-parity',x.newAeroExactDirectLegs+' unique exact views · '+x.newAeroUsageRefs+' route leg references');
+  put('crossfamily-limits','Historical Aave fee reference '+x.loanFeeBps+' bps · assumed '+money(x.assumedGasReserveUsdcUnits)+' gas reserve. Local new Aero formula only; source-bytecode equivalence and mixed-venue local parity are not established. Actual borrowing availability and execution costs remain unknown.');
+  $('crossfamily-research').hidden=false;
  }
  put('progress-tests',String(t.total));put('progress-test-detail',t.monitor+' monitor · '+t.localEvm+' local EVM · '+t.legacy+' legacy. Tree '+t.sourceTree.slice(0,8)+'. Tests are not a security audit.');
  put('progress-notice',p.notice);section.hidden=false;

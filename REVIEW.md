@@ -1316,3 +1316,82 @@ the mismatch; all intended mutations now rejected.
 
 Build and 590 automated checks passed (505 monitor, 69 local EVM,
 16 legacy; no failures/skips). No profitable candidate or execution.
+
+### Actual twelve-pool and cross-family historical evaluation
+
+At the preselected canonical block 77,474,371, direct view reads
+accounted for all 304 planned rows across 152 ordered three-token
+and two-token paths at $10 and $1,000. 288 quoted, all gross-negative;
+16 unavailable because of four distinct price-limit-clipped quote keys,
+0 unsearched. 405 origin reads, 32 exact same-hash reused quote seeds,
+535 cache hits; minimum observed pacing 520 ms. Best gross at $10:
+−0.001744 USDC; at $1,000: −0.626362, or −1.126362 after the historical
+5 bps Aave premium and −1.176362 with the assumed $0.05 gas reserve.
+Historical Aave reference capacity 21,766,013.520072 USDC is not a
+current borrowing commitment.
+
+Separately, all eight additional pool-state identities were acquired
+(226 origin reads, 89 preflight/137 state; strict pacing passed).
+The local candidate matched 204/304 retained routes exactly; 84
+withheld due to incomplete local bitmap coverage and 16 directly
+unavailable; 303/341 actual distinct quoted legs exactly matched,
+38 unknown-bitmap abstentions, and zero mismatches. The four unique
+directly unavailable legs were also withheld locally. This is a
+comparison of the same historical cohort, not new quotes or a proven
+complete liquidity curve. See V3_12POOL_DIRECT_REVIEW.md and
+QUOTE_LATENCY_DESIGN.md for source hashes, commands and limitations.
+
+A separate actual five-family scope at that same block covered all
+20 ordered $10 WETH/native-USDC paths, including 18 involving non-V3
+pools (Uni V3, Pancake V3, legacy Aero, Uni V2, new Aero).
+79/79 reads including 25 direct views; 20/20 quoted and all gross
+negative; best gross −0.002046 USDC overall, −0.005336 among routes
+using non-V3. Five unique effective 30-bps new-Aero context-specific
+fee/output observations matched exact local formula; this does not
+establish local mixed-route parity, legacy/V2 source equivalence,
+present borrow liquidity, actual gas cost or execution.
+
+The owner-only archived operations dashboard shows these distinct
+cohorts at 03:23, 03:27 and 03:28 UTC on 31 December; desktop browser
+render inspected, no mobile visual claim. Projection SHA256
+242f86dbc312c0dd5e14e20038860dc7c8e7ab4288e988cc8562e5bf66011bfa.
+Private Site version 7 succeeded; dashboard is not a live monitor.
+
+Integrated build checked 223 JS source/test files and five existing
+runtime dependency boundaries. 616 automated checks passed (531
+monitor, 69 local EVM, 16 legacy, no failures/skips). No real trade,
+current profitable candidate, execution or realized profit.
+
+### Event-selected cross-family temporal sample
+
+A distinct 5-pool read-only WSS observation returned ten consecutive
+canonical headers (ten hashes reconstructed), six matching pool log
+notifications in 5.681 seconds, and both unsubscribe acknowledgements.
+The chronologically first two nonempty heads after subscription setup
+were frozen before quote discovery: 77,486,951 and 77,486,952.
+No quotes influenced their selection. At those exact historical
+hashes, all 80 planned route-size rows (20 ordered paths × 2 sizes
+× 2 heads) returned gross-negative results. 218/218 RPC reads,
+100/100 direct views, both final canonical checks, and 36/36 prior
+observed runtime fingerprints matched; min pacing 520 ms,
+141.930 sec acquisition. Twenty unique contextual new Aero fee/amount
+comparisons matched direct observations. Best gross at $10:
+−0.001918 and −0.001633 USDC; at $1,000: −1.062826 and −1.040164
+USDC, respectively. After the observed historical 5 bps reference
+premium and assumed $0.05 reserve all remain negative. This cannot
+establish actual gas, current borrowing or profitability. The two
+freshly selected event-bearing blocks were historical by quote
+completion, not current execution signals.
+
+Offline independent receipt replay and synthetic negative-path tests
+passed (19/19 combined cross-family checks, included in total below).
+See CROSS_FAMILY_TEMPORAL_RESEARCH.md for frozen block/hash scope,
+actual read counts, source limits and replay command. The archive
+dashboard version 7 shows the earlier fixed-block cohort, not these
+subsequent observations.
+
+Final integrated temporal checkpoint: build passed, 229 monitor
+source/test syntax files and five runtime boundaries checked;
+628 automated checks passed (543 monitor including the 19 cross-family,
+69 local EVM, 16 legacy, zero failures/skips). These counts replace no
+earlier evidence denominator. Main and real-execution gates unchanged.
