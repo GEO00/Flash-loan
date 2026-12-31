@@ -35,7 +35,7 @@ test('actual event-triggered quote receipts replay all exact-hash calls, prices 
 });
 test('unavailable or changed factory, malformed ABI, recheck mismatch cannot yield a quote',async()=>{
  const t=a.attempts[0],rows=a.journal.filter(r=>r.attempt===0);
- for(const [changed,newResult,exp] of [[0,'0x'+'0'.repeat(64),/registration_changed/],[2,'0x',/invalid_contract_result/],[7,{...rows[7].result,hash:'0x'+'f'.repeat(64)},/canonical_recheck_mismatch/]]){
+ for(const [changed,newResult,exp] of [[0,'0x'+'0'.repeat(64),/registration_changed/],[2,'0x',/invalid_contract_result/],[7,{...rows[7].result,hash:'0x'+'f'.repeat(64)},/canonical_recheck_mismatch/],[7,{...rows[7].result,timestamp:'0x'+(BigInt(rows[7].result.timestamp)+1n).toString(16)},/canonical_recheck_mismatch/]]){
   let i=0;await assert.rejects(readFixedPath(t.head,async()=>{const n=i++;return n===changed?newResult:rows[n].result;}),exp);
   if(changed!==7)assert.equal(i,5);else assert.equal(i,8);
  }
@@ -49,22 +49,24 @@ test('transport fixture keeps one path in flight, stops on provider error, unsub
  const {EventEmitter}=await import('node:events');
  // Use contiguous synthetic identities for this transport-only fixture,
  // reusing the actual fixed-path ABI bytes on each selected head.
- const rawHead=(n)=>({number:'0x'+(100+n).toString(16),hash:'0x'+(100+n).toString(16).padStart(64,'0'),parentHash:'0x'+(99+n).toString(16).padStart(64,'0'),timestamp:'0x'+Math.floor(Date.now()/1000).toString(16)});
+ const fixtureEpoch=Math.floor(Date.now()/1000);
+ const rawHead=(n)=>({number:'0x'+(100+n).toString(16),hash:'0x'+(100+n).toString(16).padStart(64,'0'),parentHash:'0x'+(99+n).toString(16).padStart(64,'0'),timestamp:'0x'+fixtureEpoch.toString(16)});
  class FakeSocket extends EventEmitter {
   constructor({fail}){super();this.fail=fail;this.calls=[];this.data=0;this.readyState=1;this.timers=[];queueMicrotask(()=>this.emit('open'));}
   msg(m){this.emit('message',Buffer.from(JSON.stringify({jsonrpc:'2.0',...m})));}
   send(b){const m=JSON.parse(b);this.calls.push(m);queueMicrotask(()=>{
    if(m.method==='eth_chainId')this.msg({id:m.id,result:'0x2105'});
    else if(m.method==='eth_subscribe'){this.msg({id:m.id,result:'0x123'});
-    for(let i=0;i<3;i++)this.timers.push(setTimeout(()=>this.msg({method:'eth_subscription',params:{subscription:'0x123',result:rawHead(i)}}),5+50*i));
+    this.queueHead(0);
    }else if(m.method==='eth_unsubscribe')this.msg({id:m.id,result:true});
    else{
     const i=this.data++,n=i%8,k=Math.floor(i/8);const rows=a.journal.filter(r=>r.attempt===0);
     if(this.fail&&i===0)this.msg({id:m.id,error:{code:-32005,message:'sensitive provider text omitted'}});
-    else this.msg({id:m.id,result:n===7?rawHead(k):rows[n].result});
+    else {this.msg({id:m.id,result:n===7?rawHead(k):rows[n].result});if(n===7&&k<2)this.queueHead(k+1);}
    }
   });}
-  terminate(){this.readyState=3;for(const t of this.timers)clearTimeout(t);this.emit('close');}
+  queueHead(i){this.timers.push(setImmediate(()=>this.msg({method:'eth_subscription',params:{subscription:'0x123',result:rawHead(i)}})));}
+  terminate(){this.readyState=3;for(const t of this.timers)clearImmediate(t);this.emit('close');}
  }
  for(const fail of [false,true]){
   let s;const r=await sampleEventQuote('wss://base-mainnet.g.alchemy.com/v2/test-fixture-key',{socketFactory:()=>s=new FakeSocket({fail})});

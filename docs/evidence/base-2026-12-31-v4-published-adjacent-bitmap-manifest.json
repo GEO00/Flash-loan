@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "profile": "v4_published_adjacent_directional_bitmap_v1",
+  "source": {
+    "bitmapArchive": {
+      "prefix": "base-2026-12-31-v4-published-bitmap-",
+      "manifest": "740d66a9b3243c298bc25ca6b40098fa10383d8a3a1a43c84de0e3fd9f604132",
+      "rg": "082c2a9be2520580ed408cf0c7af8df3e37813add02c25e1701884d34ab7e2dd",
+      "rr": "ad14dead88e7a909513b093859c8d3a7e29b834c501218f79003605e4a8a367c",
+      "jg": "be436914bb61bb2f40a2f802130fa7feac6bb202345c2500f0e46e274e7545bb",
+      "jr": "6aa7b2d3c4f613e7f81f9fa9ac477013f3b7946110540ccf3d0a594c9f0302ee"
+    },
+    "priorProof": {
+      "bitmapManifestSHA256": "740d66a9b3243c298bc25ca6b40098fa10383d8a3a1a43c84de0e3fd9f604132",
+      "bitmapRequests": 11,
+      "emptyInitialEthUsdtWordAtBothHeads": true,
+      "adjacentWordOnly": true
+    },
+    "stateViewSourceArchiveURL": "https://sourcify.dev/server/v2/contract/8453/0xa3c0c9b65bad0b08107aa264b0f3db444b867a71?fields=all",
+    "stateViewSourceArchiveSHA256": "188b9917730ab7ac6c82428b15a86cffef291ae16073c6f0cd0bb7327265df4e",
+    "observerSHA256": "5260058778b44872ad68facb83da83abf2aeb1744223736f602098571738eafa",
+    "runnerSHA256": "f82ff687dc0131642101addf85fa044a1e96b99fc70cbaec4b16a30f9c9f228b"
+  },
+  "chainId": 8453,
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T11:32:00.000Z",
+  "endUtc": "2026-12-31T11:45:00.000Z",
+  "limits": {
+    "maxOriginReads": 7,
+    "paceMs": 545,
+    "minPaceMs": 535,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 180000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 12582912,
+    "maxJournalBytes": 6291456
+  },
+  "heads": {
+    "parent": {
+      "numberHex": "0x1db0b86",
+      "hash": "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde",
+      "parentHash": "0x31fbcb8b15712bbbe5eb6b7b2b7aa30366f84bf93780c50b1b030db2a4f5ce7c",
+      "timestamp": "0x684073ef"
+    },
+    "event": {
+      "numberHex": "0x1db0b87",
+      "hash": "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d",
+      "parentHash": "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde",
+      "timestamp": "0x684073f1"
+    }
+  },
+  "stateView": "0xa3c0c9b65bad0b08107aa264b0f3db444b867a71",
+  "words": [
+    {
+      "poolId": "0xf400d527c07b3c8d4fcb50069af1fe705b5ce826555004c73ba2376c8c250ff0",
+      "word": -194,
+      "tickSpacing": 4,
+      "zeroForOne": true
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "parent_pre",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1db0b86",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "event_pre",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1db0b87",
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "role": "tick_bitmap",
+      "headRole": "parent",
+      "poolId": "0xf400d527c07b3c8d4fcb50069af1fe705b5ce826555004c73ba2376c8c250ff0",
+      "word": -194,
+      "tickSpacing": 4,
+      "zeroForOne": true,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xa3c0c9b65bad0b08107aa264b0f3db444b867a71",
+          "data": "0x1c7ccb4cf400d527c07b3c8d4fcb50069af1fe705b5ce826555004c73ba2376c8c250ff0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff3e"
+        },
+        "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde"
+      ]
+    },
+    {
+      "id": 5,
+      "role": "tick_bitmap",
+      "headRole": "event",
+      "poolId": "0xf400d527c07b3c8d4fcb50069af1fe705b5ce826555004c73ba2376c8c250ff0",
+      "word": -194,
+      "tickSpacing": 4,
+      "zeroForOne": true,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xa3c0c9b65bad0b08107aa264b0f3db444b867a71",
+          "data": "0x1c7ccb4cf400d527c07b3c8d4fcb50069af1fe705b5ce826555004c73ba2376c8c250ff0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff3e"
+        },
+        "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d"
+      ]
+    },
+    {
+      "id": 6,
+      "role": "parent_post",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1db0b86",
+        false
+      ]
+    },
+    {
+      "id": 7,
+      "role": "event_post",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1db0b87",
+        false
+      ]
+    }
+  ],
+  "policy": "Exactly two adjacent ETH/USDT bitmap words, both word −194; no liquidity-net reads or dynamic calls. Both final headers required. Set bits are observed bitmap entries, not complete tick state or tradable liquidity.",
+  "tickLiquidityRead": false,
+  "completeTickCoverage": false,
+  "headerConsensusIndependentlyVerified": false,
+  "localQuoteParityVerified": false,
+  "actualConsumedInputVerified": false,
+  "settlementVerified": false,
+  "profitDetermined": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

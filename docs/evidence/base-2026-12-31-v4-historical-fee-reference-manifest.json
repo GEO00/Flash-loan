@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "profile": "v4_historical_fee_reference_v1",
+  "source": {
+    "priorForkCostProjectorSHA256": "1b57c858d3129a4126d55b36f321581578b2898bea3abdf2cbc2169243941a96",
+    "priorInputs": {
+      "parent": {
+        "result": "4440d1b4aa0f40e697090051d5005b78ab8b70adf6c9f99a79b3b00225771430",
+        "journal": "0f16f550a60b109720dad09455020482a4c61c27a71fe16b03c171b46cebf083"
+      },
+      "event": {
+        "result": "9f0ba6730235ead6ee73f5b5c339345d8749a77e0f57f435c89081213b52fbc1",
+        "journal": "e9f6deeaa54f60ffdbbc235c6259db71ca50f1a4816b270a90c2ed316d7503fc"
+      },
+      "cost": {
+        "prefix": "base-2026-12-31-v4-published-cost-reference-",
+        "manifest": "8adb3d3adbff8b61fbd5ad3387b27526552ae6995c5ed02d3d07262213fbe010",
+        "result": "8a35307a92a03eafbd8aa15fa8e80f4b5315c765b6b659a614a7b8b201fbca45",
+        "rawResult": "9758ec2cac1ee3d4cd84f9b1830eb88a4ee47db235d0c42c6207700fcf9470dd",
+        "journal": "8ab2587e47398cf92b5b5c6080fc4f61d2e7d8f85e0cabca793db564db248cd1",
+        "rawJournal": "78f9f9f10e6dfa0ed679fc3871536a8adecc09690b5cd2c3b20f0c17850eb788"
+      },
+      "published": {
+        "file": "base-2026-12-31-published-arb-cases-result.json.gz",
+        "result": "92ec626112d4e0bf31ff47bfc0c9d3b07393a8a23b8a6add88c321c76a32ee0c",
+        "rawResult": "e180f3b080dce8fd8bf0260346472eea5431a0a6eb72752b6c8e5bef8ab6e5eb"
+      }
+    },
+    "priorReportSHA256": "58c3efb0db2c9d2d1574949373ffd69261c103f2fe84b2fb2e9cd51d152717d0",
+    "observerSHA256": "fb17276e0f48b13dd58a1af054c86aeaf18cd0cbf56ad8db27147a6e2d07aefd",
+    "runnerSHA256": "d9286352ac187125c4b9d6abaa2ebd15295b55b957504cae7cfa7295dd7a2059",
+    "officialSource": {
+      "baseIsthmusActivation": "https://docs.base.org/upgrades/isthmus/overview",
+      "baseDerivation": "https://docs.base.org/upgrades/isthmus/derivation",
+      "baseContractAddresses": "https://docs.base.org/specifications/reference/base-contracts",
+      "fjordFeeMethod": "https://specs.optimism.io/protocol/fjord/predeploys.html",
+      "isthmusFeeMethod": "https://specs.optimism.io/protocol/isthmus/predeploys.html",
+      "documentedActivationTimestamp": "1746806401",
+      "documentedImplementationBuildCommit": "9436dba8c4c906e36675f5922e57d1b55582889e",
+      "documentedImplementationRuntimeKeccak256": "0x4d195a9d7caf9fb6d4beaf80de252c626c853afd5868c4f4f8d19c9d301c2679"
+    }
+  },
+  "chainId": 8453,
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2026-12-31T11:35:00.000Z",
+  "endUtc": "2026-12-31T11:50:00.000Z",
+  "limits": {
+    "maxOriginReads": 22,
+    "paceMs": 545,
+    "minPaceMs": 535,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 180000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 12582912,
+    "maxJournalBytes": 6291456
+  },
+  "heads": {
+    "event": {
+      "numberHex": "0x1db0b87",
+      "hash": "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d",
+      "parentHash": "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde",
+      "timestampSeconds": "1749054449",
+      "baseFeeWei": "2401255"
+    },
+    "parent": {
+      "numberHex": "0x1db0b86",
+      "hash": "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde",
+      "parentHash": "0x31fbcb8b15712bbbe5eb6b7b2b7aa30366f84bf93780c50b1b030db2a4f5ce7c",
+      "timestampSeconds": "1749054447",
+      "baseFeeWei": "2415544"
+    }
+  },
+  "proxy": "0x420000000000000000000000000000000000000f",
+  "implementation": "0x93e57a196454cb919193fa9946f14943cf733845",
+  "implementationSlot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+  "expectedImplementationRuntimeKeccak256": "0x4d195a9d7caf9fb6d4beaf80de252c626c853afd5868c4f4f8d19c9d301c2679",
+  "assumedUnsignedBytes": 128,
+  "gasUnits": {
+    "parent": [
+      "367916",
+      "367923",
+      "367900"
+    ],
+    "event": [
+      "367942",
+      "367923"
+    ]
+  },
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "event_pre",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1db0b87",
+        false
+      ],
+      "headRole": "event"
+    },
+    {
+      "id": 3,
+      "role": "parent_pre",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1db0b86",
+        false
+      ],
+      "headRole": "parent"
+    },
+    {
+      "id": 4,
+      "role": "proxy_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x420000000000000000000000000000000000000f",
+        "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde"
+      ],
+      "headRole": "parent"
+    },
+    {
+      "id": 5,
+      "role": "implementation_slot",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x420000000000000000000000000000000000000f",
+        "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde"
+      ],
+      "headRole": "parent"
+    },
+    {
+      "id": 6,
+      "role": "implementation_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x93e57a196454cb919193fa9946f14943cf733845",
+        "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde"
+      ],
+      "headRole": "parent"
+    },
+    {
+      "id": 7,
+      "role": "fjord_flag",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x420000000000000000000000000000000000000f",
+          "data": "0x960e3a23"
+        },
+        "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde"
+      ],
+      "headRole": "parent"
+    },
+    {
+      "id": 8,
+      "role": "isthmus_flag",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x420000000000000000000000000000000000000f",
+          "data": "0xb54501bc"
+        },
+        "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde"
+      ],
+      "headRole": "parent"
+    },
+    {
+      "id": 9,
+      "role": "l1_upper_bound",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x420000000000000000000000000000000000000f",
+          "data": "0xf1c7a58b0000000000000000000000000000000000000000000000000000000000000080"
+        },
+        "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde"
+      ],
+      "headRole": "parent",
+      "assumedUnsignedBytes": 128
+    },
+    {
+      "id": 10,
+      "role": "operator_fee",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x420000000000000000000000000000000000000f",
+          "data": "0x275aedd20000000000000000000000000000000000000000000000000000000000059d2c"
+        },
+        "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde"
+      ],
+      "headRole": "parent",
+      "gasUnits": "367916"
+    },
+    {
+      "id": 11,
+      "role": "operator_fee",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x420000000000000000000000000000000000000f",
+          "data": "0x275aedd20000000000000000000000000000000000000000000000000000000000059d33"
+        },
+        "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde"
+      ],
+      "headRole": "parent",
+      "gasUnits": "367923"
+    },
+    {
+      "id": 12,
+      "role": "operator_fee",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x420000000000000000000000000000000000000f",
+          "data": "0x275aedd20000000000000000000000000000000000000000000000000000000000059d1c"
+        },
+        "0xa7ee105f94222e924af644e2566a4f5672e397ea658a531f7203100cc2916fde"
+      ],
+      "headRole": "parent",
+      "gasUnits": "367900"
+    },
+    {
+      "id": 13,
+      "role": "proxy_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x420000000000000000000000000000000000000f",
+        "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d"
+      ],
+      "headRole": "event"
+    },
+    {
+      "id": 14,
+      "role": "implementation_slot",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x420000000000000000000000000000000000000f",
+        "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d"
+      ],
+      "headRole": "event"
+    },
+    {
+      "id": 15,
+      "role": "implementation_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x93e57a196454cb919193fa9946f14943cf733845",
+        "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d"
+      ],
+      "headRole": "event"
+    },
+    {
+      "id": 16,
+      "role": "fjord_flag",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x420000000000000000000000000000000000000f",
+          "data": "0x960e3a23"
+        },
+        "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d"
+      ],
+      "headRole": "event"
+    },
+    {
+      "id": 17,
+      "role": "isthmus_flag",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x420000000000000000000000000000000000000f",
+          "data": "0xb54501bc"
+        },
+        "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d"
+      ],
+      "headRole": "event"
+    },
+    {
+      "id": 18,
+      "role": "l1_upper_bound",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x420000000000000000000000000000000000000f",
+          "data": "0xf1c7a58b0000000000000000000000000000000000000000000000000000000000000080"
+        },
+        "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d"
+      ],
+      "headRole": "event",
+      "assumedUnsignedBytes": 128
+    },
+    {
+      "id": 19,
+      "role": "operator_fee",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x420000000000000000000000000000000000000f",
+          "data": "0x275aedd20000000000000000000000000000000000000000000000000000000000059d46"
+        },
+        "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d"
+      ],
+      "headRole": "event",
+      "gasUnits": "367942"
+    },
+    {
+      "id": 20,
+      "role": "operator_fee",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x420000000000000000000000000000000000000f",
+          "data": "0x275aedd20000000000000000000000000000000000000000000000000000000000059d33"
+        },
+        "0x88108204fa53dba1359f1ce2a8c38de2dc710d8b22d7c31ef02a97347de4cb6d"
+      ],
+      "headRole": "event",
+      "gasUnits": "367923"
+    },
+    {
+      "id": 21,
+      "role": "event_post",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1db0b87",
+        false
+      ],
+      "headRole": "event"
+    },
+    {
+      "id": 22,
+      "role": "parent_post",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x1db0b86",
+        false
+      ],
+      "headRole": "parent"
+    }
+  ],
+  "policy": "Exact historical proxy and slot, documented implementation runtime fingerprint and true fork flags before fee calls. Proxy bytes retained and matched across heads but source equivalence unknown. 128 is an unsigned-byte scenario input, not measured transaction length. Fee upper bound is a size-based reference; operator getter uses actual local gas, not actual public execution fee. Both terminal headers required. No raw signed bytes, quote, transaction or live profit.",
+  "proxySourceRuntimeVerified": false,
+  "independentSourceRecompiled": false,
+  "headerConsensusIndependentlyVerified": false,
+  "feedFreshnessVerified": false,
+  "actualUnsignedTxByteLengthVerified": false,
+  "actualRouteL1FeeVerified": false,
+  "actualRouteOperatorFeeVerified": false,
+  "actualAllInCostVerified": false,
+  "actualLiveProfitDetermined": false,
+  "candidateEligible": false,
+  "executable": false,
+  "currentVerified": false
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "scope": "disposable local fork setup and mining compatibility, not on-chain transaction",
+  "failedStartupAttempts": [
+    {"head":"parent","upstreamReads":0,"auditByteLength":0,"auditSHA256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","status":"local_startup_refused","localBenchmarkStarted":false},
+    {"head":"parent","upstreamReads":0,"auditByteLength":0,"auditSHA256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","status":"local_chain_id_request_refused","localBenchmarkStarted":false}
+  ],
+  "rootCauseEvidence": [
+    "Exact Anvil running against offline mock and archived historical header: fixed no-argument metadata may omit params or set null; private AccountInfo optimization can be refused with -32601; exact blockHash-only context must be pinned.",
+    "Two independent offline timer regressions reproduce early wake stopping before the next origin. Actual parent attempt retained nine observed upstream reads and no local deployment receipt; exact specific original trigger is not independently observed.",
+    "Actual event attempt retained 58 observed upstream reads; local receipt retrieval refused. Exact local offline Anvil test reproduced immediate receipt lookup before mined-block membership causing an upstream request (blocked). Guarded deterministic local mining reproduced receipt success without upstream receipt call."
+  ],
+  "paceOriginalSourceSHA256": "b7867aaf762b850947537694c8e8067d23effb80a2a2048049a31c062f719b3a",
+  "paceOriginalSourceGzipSHA256": "f38c23faf979d3b2c5de04ed2c86de64b736e893c9b9614f751f5582b2c3c51e",
+  "paceRecoverySourceSHA256": "5f813697cc86b4171e077843870c8fcb2b32f5ab05832f0ac8d6b960682522bf",
+  "originalRunnerSHA256": "8935e8452910c5759f3b457404335f6549f189016971243b1df4facc62d165e7",
+  "recoveryRunnerSHA256": "329f96b481f8b5b8607f12b7eb300fada8435188746f18bbf17d136fde90c1a3",
+  "recovery": "Seven actual local historical fork cycle receipts, each balance-verified and reverted to snapshot; failures retained separately. No real keys, funds or external transactions."
+}
