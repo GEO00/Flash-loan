@@ -1,0 +1,917 @@
+{
+  "schemaVersion": 1,
+  "profile": "second_candidate_altbc_nominal_historical_quotes_v1",
+  "purpose": "Exact observed WETH-input public simSwap view at two fixed historical endpoints, not transaction prestate, settlement or all-in profit.",
+  "chainId": 8453,
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2027-01-01T00:10:00.000Z",
+  "endUtc": "2027-01-01T00:40:00.000Z",
+  "limits": {
+    "maxOriginReads": 57,
+    "paceMs": 1200,
+    "minPaceMs": 1190,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 240000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 67108864,
+    "maxJournalBytes": 50331648
+  },
+  "heads": {
+    "parent": {
+      "numberHex": "0x49d77c4",
+      "hash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+      "parentHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+      "timestamp": "0x6b359e8e",
+      "transactionCount": 49,
+      "transactionIndex": 47,
+      "transactionHash": "0x7e4ecb1d12a18d85e61112207e07d7a03c2ad08851ea9397180875f434c19891",
+      "transactionListSHA256": "84ef645ff4cf36179c46ba72a18218737c2bcbcb0c4878ee4927a77c942d429d"
+    },
+    "event": {
+      "numberHex": "0x49d77c5",
+      "hash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+      "parentHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+      "timestamp": "0x6b359e8f",
+      "transactionCount": 58,
+      "transactionIndex": 39,
+      "transactionHash": "0x84574edf88403492badaffbd6ae8f426baa30f93dd610d251ae053b608673e86",
+      "transactionListSHA256": "3c6f897b8da9acee1417996030bff4de03a1049b6112cf57aefcaf16eed114a0"
+    }
+  },
+  "addresses": {
+    "pool1": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+    "pool2": "0x423a5755a53055d414dee96a286df06215fadcf7",
+    "ln": "0xa0e135f0ea5ca04b51926cce4d43ed82d2514260",
+    "lp": "0x245d352067e2a06fcdc8f8b63a0c330b2a713c70",
+    "weth": "0x4200000000000000000000000000000000000006",
+    "usdc": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+  },
+  "receiptAmounts": {
+    "pool1": {
+      "amountIn": "54170423775901593",
+      "amountOut": "86458727",
+      "lpFeeAmount": "0",
+      "protocolFeeAmount": "0"
+    },
+    "pool2": {
+      "amountIn": "233271273367671523",
+      "amountOut": "372316014",
+      "lpFeeAmount": "0",
+      "protocolFeeAmount": "0"
+    }
+  },
+  "prior": {
+    "staticReviewSHA256": "3290c68d5633d3d6c174d12c3873265803fa3dd5c02780feccccaf37c033dc10",
+    "priorSourcePins": {
+      "candidate-first-cycle-fee-reference.mjs": "10502664dcb4438947e7bf23333db9c556723621d0ac1d84e28d2a3520efc0d8",
+      "candidate-second-cycle-fee-reference.mjs": "b35e0c81e4af512227dda6a833fae0d79c397cbe88a9ea153f5363f487511ebd"
+    },
+    "receiptReferences": {
+      "parent": {
+        "transactionHash": "0x7e4ecb1d12a18d85e61112207e07d7a03c2ad08851ea9397180875f434c19891",
+        "receiptBlockHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+        "receiptExecutionGasProductWei": "1049594763096",
+        "receiptL1FeeWei": "5646702386",
+        "receiptOperatorFeeWei": null,
+        "receiptGasSubsetWei": "1055241465482",
+        "emittedResidualUsdcUnits": "2529",
+        "returnedUsdcUnits": "1501646",
+        "repaidUsdcUnits": "1499117",
+        "selectionBasis": "First fixed broad layout candidate, exact two-leg same-address transfer-cycle witness selected before oracle reads, not net outcome.",
+        "interpretation": "Receipt execution plus L1 fee subset and emitted address-layout residual only. Historical token/venue identity, token decimals, operator/private fee, payer attribution, balances, ownership, settlement and profit unverified."
+      },
+      "event": {
+        "transactionHash": "0x84574edf88403492badaffbd6ae8f426baa30f93dd610d251ae053b608673e86",
+        "receiptBlockHash": "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc",
+        "receiptExecutionGasProductWei": "6087666900000",
+        "receiptL1FeeWei": "5012206681",
+        "receiptOperatorFeeWei": null,
+        "receiptGasSubsetWei": "6092679106681",
+        "emittedResidualUsdcUnits": "17446",
+        "fundingTransferUsdcUnits": "700000000000",
+        "repaymentTransferUsdcUnits": "700000000000",
+        "forwardedResidualRecipient": "0x95b63e2a90697daa2dc2f720d938f5be103d46b4",
+        "unknownCustomEmitters": [
+          "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "0x423a5755a53055d414dee96a286df06215fadcf7"
+        ],
+        "selectionBasis": "Second fixed broad-layout candidate, exact raw financing plus forwarded residual arithmetic known before oracle reads, not prior comparison outcome.",
+        "interpretation": "Receipt execution plus L1 fee subset and emitted forwarded address-layout residual only. Two returning emitters use unclassified custom event layouts; historical token/venue identity, token decimals, operator/private fee, payer attribution, ownership, permissionless execution, balances, settlement and profit unverified."
+      }
+    }
+  },
+  "sourcePins": {
+    "observer": "24e2b3c94965cdaabc16b315a0be5933342648be3f40a9d87e75e79b694eb9c2",
+    "runner": "89770307595d06e45fe850e2d8b0b9496af4162da37031b6b5c3c9e4ae4f9906",
+    "header": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5",
+    "packageLock": "6723b7a4f9eda074a46799b2cbb34e26083a1edb0113215c6edbee6ff4de111d"
+  },
+  "poolRuntimePins": {
+    "pool1": {
+      "bytes": 23866,
+      "keccak256": "0xd7b687abaa19df885f936122a065134f4d1e8652ac07e12ab445fb3365050d0c"
+    },
+    "pool2": {
+      "bytes": 23866,
+      "keccak256": "0xea68b7d607a05e880c339a5ddcdb0205e13822c08b5be7fb3ffbfb3d9b609271"
+    }
+  },
+  "lnHypothesis": {
+    "bytes": 12398,
+    "sha256": "1fea7c9d652145072cdcf8e47887f38a4c97e32b3ad2a6c8b3590affb0917495",
+    "keccak256": "0x80d4eb6d6b3107a4bcc9d39c1a787073716511ec915bfcf69300e136fab44bb9",
+    "basis": "Independent candidate from verified exact solc 0.8.24 and pool compilation settings, self-address relocation only; separate library deployment settings unproven. Comparison is a hypothesis, not a library audit."
+  },
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "parent_pre",
+      "head": "parent",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c4",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "event_pre",
+      "head": "event",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c5",
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "role": "parent_pool1_code",
+      "head": "parent",
+      "target": "pool1",
+      "method": "eth_getCode",
+      "params": [
+        "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 5,
+      "role": "parent_pool2_code",
+      "head": "parent",
+      "target": "pool2",
+      "method": "eth_getCode",
+      "params": [
+        "0x423a5755a53055d414dee96a286df06215fadcf7",
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 6,
+      "role": "parent_ln_code",
+      "head": "parent",
+      "target": "ln",
+      "method": "eth_getCode",
+      "params": [
+        "0xa0e135f0ea5ca04b51926cce4d43ed82d2514260",
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 7,
+      "role": "parent_lp_code",
+      "head": "parent",
+      "target": "lp",
+      "method": "eth_getCode",
+      "params": [
+        "0x245d352067e2a06fcdc8f8b63a0c330b2a713c70",
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 8,
+      "role": "parent_weth_code",
+      "head": "parent",
+      "target": "weth",
+      "method": "eth_getCode",
+      "params": [
+        "0x4200000000000000000000000000000000000006",
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 9,
+      "role": "parent_usdc_code",
+      "head": "parent",
+      "target": "usdc",
+      "method": "eth_getCode",
+      "params": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 10,
+      "role": "parent_pool1_xToken",
+      "head": "parent",
+      "target": "pool1",
+      "fn": "xToken",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x088b699e"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 11,
+      "role": "parent_pool1_yToken",
+      "head": "parent",
+      "target": "pool1",
+      "fn": "yToken",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x49bfcca1"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 12,
+      "role": "parent_pool1_lpToken",
+      "head": "parent",
+      "target": "pool1",
+      "fn": "lpToken",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x5fcbd285"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 13,
+      "role": "parent_pool1_paused",
+      "head": "parent",
+      "target": "pool1",
+      "fn": "paused",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x5c975abb"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 14,
+      "role": "parent_pool1_getFeeInfo",
+      "head": "parent",
+      "target": "pool1",
+      "fn": "getFeeInfo",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x0002eab7"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 15,
+      "role": "parent_pool1_getPoolConstants",
+      "head": "parent",
+      "target": "pool1",
+      "fn": "getPoolConstants",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0xfc517a6c"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 16,
+      "role": "parent_pool1_tbc",
+      "head": "parent",
+      "target": "pool1",
+      "fn": "tbc",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0xcf62d104"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 17,
+      "role": "parent_pool1_x",
+      "head": "parent",
+      "target": "pool1",
+      "fn": "x",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x0c55699c"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 18,
+      "role": "parent_pool2_xToken",
+      "head": "parent",
+      "target": "pool2",
+      "fn": "xToken",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x088b699e"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 19,
+      "role": "parent_pool2_yToken",
+      "head": "parent",
+      "target": "pool2",
+      "fn": "yToken",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x49bfcca1"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 20,
+      "role": "parent_pool2_lpToken",
+      "head": "parent",
+      "target": "pool2",
+      "fn": "lpToken",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x5fcbd285"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 21,
+      "role": "parent_pool2_paused",
+      "head": "parent",
+      "target": "pool2",
+      "fn": "paused",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x5c975abb"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 22,
+      "role": "parent_pool2_getFeeInfo",
+      "head": "parent",
+      "target": "pool2",
+      "fn": "getFeeInfo",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x0002eab7"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 23,
+      "role": "parent_pool2_getPoolConstants",
+      "head": "parent",
+      "target": "pool2",
+      "fn": "getPoolConstants",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0xfc517a6c"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 24,
+      "role": "parent_pool2_tbc",
+      "head": "parent",
+      "target": "pool2",
+      "fn": "tbc",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0xcf62d104"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 25,
+      "role": "parent_pool2_x",
+      "head": "parent",
+      "target": "pool2",
+      "fn": "x",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x0c55699c"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 26,
+      "role": "parent_weth_decimals",
+      "head": "parent",
+      "target": "weth",
+      "fn": "decimals",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4200000000000000000000000000000000000006",
+          "data": "0x313ce567"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 27,
+      "role": "parent_usdc_decimals",
+      "head": "parent",
+      "target": "usdc",
+      "fn": "decimals",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "data": "0x313ce567"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 28,
+      "role": "parent_pool1_simSwap",
+      "head": "parent",
+      "target": "pool1",
+      "fn": "simSwap",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x296fbd20000000000000000000000000420000000000000000000000000000000000000600000000000000000000000000000000000000000000000000c073b6a27eb799"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 29,
+      "role": "parent_pool2_simSwap",
+      "head": "parent",
+      "target": "pool2",
+      "fn": "simSwap",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x296fbd200000000000000000000000004200000000000000000000000000000000000006000000000000000000000000000000000000000000000000033cbefcb96212e3"
+        },
+        "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+      ]
+    },
+    {
+      "id": 30,
+      "role": "event_pool1_code",
+      "head": "event",
+      "target": "pool1",
+      "method": "eth_getCode",
+      "params": [
+        "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 31,
+      "role": "event_pool2_code",
+      "head": "event",
+      "target": "pool2",
+      "method": "eth_getCode",
+      "params": [
+        "0x423a5755a53055d414dee96a286df06215fadcf7",
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 32,
+      "role": "event_ln_code",
+      "head": "event",
+      "target": "ln",
+      "method": "eth_getCode",
+      "params": [
+        "0xa0e135f0ea5ca04b51926cce4d43ed82d2514260",
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 33,
+      "role": "event_lp_code",
+      "head": "event",
+      "target": "lp",
+      "method": "eth_getCode",
+      "params": [
+        "0x245d352067e2a06fcdc8f8b63a0c330b2a713c70",
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 34,
+      "role": "event_weth_code",
+      "head": "event",
+      "target": "weth",
+      "method": "eth_getCode",
+      "params": [
+        "0x4200000000000000000000000000000000000006",
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 35,
+      "role": "event_usdc_code",
+      "head": "event",
+      "target": "usdc",
+      "method": "eth_getCode",
+      "params": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 36,
+      "role": "event_pool1_xToken",
+      "head": "event",
+      "target": "pool1",
+      "fn": "xToken",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x088b699e"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 37,
+      "role": "event_pool1_yToken",
+      "head": "event",
+      "target": "pool1",
+      "fn": "yToken",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x49bfcca1"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 38,
+      "role": "event_pool1_lpToken",
+      "head": "event",
+      "target": "pool1",
+      "fn": "lpToken",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x5fcbd285"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 39,
+      "role": "event_pool1_paused",
+      "head": "event",
+      "target": "pool1",
+      "fn": "paused",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x5c975abb"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 40,
+      "role": "event_pool1_getFeeInfo",
+      "head": "event",
+      "target": "pool1",
+      "fn": "getFeeInfo",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x0002eab7"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 41,
+      "role": "event_pool1_getPoolConstants",
+      "head": "event",
+      "target": "pool1",
+      "fn": "getPoolConstants",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0xfc517a6c"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 42,
+      "role": "event_pool1_tbc",
+      "head": "event",
+      "target": "pool1",
+      "fn": "tbc",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0xcf62d104"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 43,
+      "role": "event_pool1_x",
+      "head": "event",
+      "target": "pool1",
+      "fn": "x",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x0c55699c"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 44,
+      "role": "event_pool2_xToken",
+      "head": "event",
+      "target": "pool2",
+      "fn": "xToken",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x088b699e"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 45,
+      "role": "event_pool2_yToken",
+      "head": "event",
+      "target": "pool2",
+      "fn": "yToken",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x49bfcca1"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 46,
+      "role": "event_pool2_lpToken",
+      "head": "event",
+      "target": "pool2",
+      "fn": "lpToken",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x5fcbd285"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 47,
+      "role": "event_pool2_paused",
+      "head": "event",
+      "target": "pool2",
+      "fn": "paused",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x5c975abb"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 48,
+      "role": "event_pool2_getFeeInfo",
+      "head": "event",
+      "target": "pool2",
+      "fn": "getFeeInfo",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x0002eab7"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 49,
+      "role": "event_pool2_getPoolConstants",
+      "head": "event",
+      "target": "pool2",
+      "fn": "getPoolConstants",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0xfc517a6c"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 50,
+      "role": "event_pool2_tbc",
+      "head": "event",
+      "target": "pool2",
+      "fn": "tbc",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0xcf62d104"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 51,
+      "role": "event_pool2_x",
+      "head": "event",
+      "target": "pool2",
+      "fn": "x",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x0c55699c"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 52,
+      "role": "event_weth_decimals",
+      "head": "event",
+      "target": "weth",
+      "fn": "decimals",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x4200000000000000000000000000000000000006",
+          "data": "0x313ce567"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 53,
+      "role": "event_usdc_decimals",
+      "head": "event",
+      "target": "usdc",
+      "fn": "decimals",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "data": "0x313ce567"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 54,
+      "role": "event_pool1_simSwap",
+      "head": "event",
+      "target": "pool1",
+      "fn": "simSwap",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x8f905f09c0c1982b7149f35e1d23bd649a65a177",
+          "data": "0x296fbd20000000000000000000000000420000000000000000000000000000000000000600000000000000000000000000000000000000000000000000c073b6a27eb799"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 55,
+      "role": "event_pool2_simSwap",
+      "head": "event",
+      "target": "pool2",
+      "fn": "simSwap",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x423a5755a53055d414dee96a286df06215fadcf7",
+          "data": "0x296fbd200000000000000000000000004200000000000000000000000000000000000006000000000000000000000000000000000000000000000000033cbefcb96212e3"
+        },
+        "0xf2144506b01304fac79e4f82ac10c24dc3d124e41c2e18bff9cbbabacfc621dc"
+      ]
+    },
+    {
+      "id": 56,
+      "role": "parent_post",
+      "head": "parent",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c4",
+        false
+      ]
+    },
+    {
+      "id": 57,
+      "role": "event_post",
+      "head": "event",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c5",
+        false
+      ]
+    }
+  ],
+  "policy": "All 57 fixed origins; no substitute, retry, latest or alternate route. Pool exact static runtime length/Keccak and canonical config required. Linked Ln, LP and token observed code must not change between anchors. Ln candidate fingerprint comparison is not independent audit; unknown/mismatch withholds receipt-output matching qualification. Quote fees are Y units, output net of both fees. Pool expiry is not a getter; swap expiry is caller-supplied and not observed. Transaction list hashes are pinned archive summaries, not body-root proof. No execution or profit claims.",
+  "transactionPrestateVerified": false,
+  "transactionBodyRootVerified": false,
+  "tokenTransferBehaviorVerified": false,
+  "lpBehaviorVerified": false,
+  "linkedLnIndependentlyAudited": false,
+  "permissionlessExecutionVerified": false,
+  "allInProfitVerified": false,
+  "profitDetermined": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

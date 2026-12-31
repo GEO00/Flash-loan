@@ -1,0 +1,26 @@
+# Fixed second-candidate ALTBC nominal historical view protocol
+
+**Status: prepared, not acquired by implementation engineer.** Historical evidence is gated on the acquisition runner; synthetic tests never qualify as actual evidence. This is a four-quote public-view endpoint study, not a route execution benchmark.
+
+Input is the independently reviewed static source and receipt record `docs/evidence/base-2026-12-31-second-candidate-static-source-review.json`, SHA-256 `3290c68d5633d3d6c174d12c3873265803fa3dd5c02780feccccaf37c033dc10`. The two previously unclassified ALTBC pools' reviewed receipt observations are WETH-address inputs 54170423775901593 and 233271273367671523 raw units, and USDC-address outputs 86458727 and 372316014 raw units, respectively. Both emitted zero raw LP/protocol fees. No transfer settlement or profit inference follows from this comparison.
+
+## Fixed collection and validation
+
+- 57 maximum origins, immutable order: chain (1), both preheaders (2), both anchor code/config/decimal/quote groups (52), both postheaders (2). No alternate amount, pool, provider, anchor, retry or latest fallback. Start 2027-01-01 00:10 UTC; stop by 00:40 UTC or 240 seconds of elapsed acquisition, whichever comes first. 1200ms configured delay, 1190ms hard minimum from prior response completion, 12-second request cap; 600,000-byte response cap, 48 MiB raw journal, 64 MiB raw archive. Dedicated Alchemy Base HTTPS endpoint only; key never emitted.
+- Exact parent 77428676 and event-end 77428677, chain 8453, independently reconstructed header hash, parent hash, block timestamp, transaction count/order hash and selected tx index match. Transaction bodies and exact prior-transaction state are not reconstructed by these reads; transaction hash list consistency is not a transaction body-root verification.
+- On both anchors, byte length and Keccak of each pool runtime must match reviewed static reconstruction. For linked Ln, LP, WETH and USDC, require nonempty canonical code and identical length/Keccak/SHA across anchors. Observed runtime does not establish LP/token behavior, proxy implementation or source provenance. The library fingerprint is an independently compiled *hypothesis* from the exact pool compiler settings and self-address link; its separate deployment settings are not proven. The exact complete fingerprint is 12398 bytes, SHA-256 `1fea7c9d652145072cdcf8e47887f38a4c97e32b3ad2a6c8b3590affb0917495`, Keccak `0x80d4eb6d6b3107a4bcc9d39c1a787073716511ec915bfcf69300e136fab44bb9`. No metadata-stripped weaker match is used. Even on exact match, independent library audit remains false.
+- Strict canonical ABI length and round-trip encoding, exact static token/LP addresses and decimal getters (18/6), unpaused pool, fee bounds and exact constants. Curve `tbc` and `x` remain packed words, not converted prices or liquidity. The swap expiry is caller-supplied, **not** an available pool getter, and does not apply to the public simulation view. No inference about actual expiry or allowance/balance.
+- `simSwap(address,uint256)` fixed WETH amount; nominal net Y output and LP/protocol fee fields are canonical uint256, kept as decimal raw integer strings. Both fees in Y; gross before fees = net output + both fee amounts, each nonzero rate expected as floor(gross × bps / 10000) + 1. No double charging. The nominal output minus observed emitted output is descriptive only; an exact receipt-output+fee match label is withheld (null) when the exact compiled Ln hypothesis is unmatched. Neither quote nor exact nominal match proves that the route can settle, be executed at the anchor, or reproduce the intermediate state before transaction index 39.
+- All projection data withheld upon any prefix validation or final header failure; raw bounded journal remains. Permanent per-attempt lock and shared market-read exclusive lock; no automatic retries. Production runner and verifier replay full archive hashes. Fixture default and actual reader refuses fixture archives.
+
+## Reproduce offline, then independently approve actual collection
+
+```sh
+node --test monitor/test/altbc-second-candidate-historical-quotes.test.mjs
+node monitor/altbc-second-candidate-historical-quotes-runner.mjs --manifest
+sha256sum docs/evidence/base-2026-12-31-second-candidate-altbc-historical-quotes-manifest.json
+```
+
+Manifest pin `1b338fb08c53dfb502f6ec4259d29b1fd16b2bee81e38e61de573781faf2b4d0`. If independently approved, run once using the existing dedicated endpoint environment and exact manifest hash, only in the frozen window. No environment secrets in documentation or CLI arguments. The test suite's full-run fixture uses externally retained original static Sourcify code preimages and exact compiled Ln hypothesis bytes; all other runtime and config values are explicitly synthetic where not archived. These tests exercise fail-closed behavior, not historical observations. Missing external preimages skip the full positive fixture checks, never count as actual evidence.
+
+All-in costs, transaction-prestate proof, funding and actual balances, protocol-specific execution, source/runtime licensing and independent engineering audit remain separate gates. No wallet, signing, broadcasting, mainnet transaction, deployment or execution was performed in preparing this protocol.
