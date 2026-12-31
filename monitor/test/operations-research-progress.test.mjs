@@ -77,3 +77,23 @@ test('V3 checkpoint projects the actual four distinct lanes and never inflates o
  assert.equal(review.executable,false);
  assert.equal(review.metrics.realizedProfit,null);
 });
+test('WETH event, bloom, state and quote research remains separate and preserves the strict preflight exception',async()=>{
+ const r=await readResearchProgress(),review=await readOperationsReview();
+ assert.deepEqual(r.wethEventResearch,{asOfUtc:'2026-12-31T02:24:00Z',blocks:16,nonemptyBlocks:12,totalLogs:23,pancakeLogs:15,uniswapLogs:8,
+  coveredStateMatched:2,coveredStateTotal:2,qualifiedState:false,strictPreflightPassed:false,preflightGapMs:499,preflightRequiredMs:500,
+  headerResponsesRehashed:32,addressChecksExcluded:15,addressChecksPossible:17,addressChecksAligned:32,counterfactualLogReadsAvoided:4,actualLogReadsAvoided:0,
+  actualQuotePaths:8,localMatchedPaths:8,actualQuoteLegs:16,localExactLegs:16,grossPositive:0,quoteOriginRequests:33,currentVerified:false,executable:false});
+ assert.equal(r.asOfUtc,'2026-12-31T01:51:00Z');
+ assert.equal(r.testCounts.total,408);
+ assert.equal(review.counts.quotedPathSizeObservations,104);
+ assert.equal(r.holdout.quotedRows,144);
+ assert.equal(r.eventQuote.attempts,3);
+ assert.equal(r.sizeDirectionHoldout.actualPaths,8);
+ assert.equal(r.liveLocal.quotedRows,6);
+ assert.match(r.notice,/499 ms versus 500 ms/);
+ assert.match(r.notice,/numeric agreement does not qualify acquisition/);
+ assert.match(r.notice,/counterfactual only, not proof of completeness or actual savings/);
+ assert.match(r.notice,/historical and gross-only/);
+ assert.equal(review.executable,false);
+ assert.equal(review.metrics.realizedProfit,null);
+});

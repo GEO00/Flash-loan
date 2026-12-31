@@ -5,6 +5,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {assessHeaderLogScope} from './header-log-bloom.mjs';
 import {readVerifiedEvidence,RESULT_SHA} from './v3-fixed-live-logs.mjs';
 import {readVerifiedEvidence as readExtended,RESULT_SHA as EXTENDED_SHA} from './v3-nonempty-event.mjs';
+import {readVerifiedEvidence as readWeth,RESULT_SHA as WETH_SHA} from './v3-weth-event.mjs';
 function replayBloomCohort(a,{count,sourceSHA256,scope}){
  if(a.status!=='observed'||a.blocks.length!==count||a.journal.length!==1+3*count)throw Error('fixed_scope_missing');
  const headers=a.journal.filter(r=>r.method==='eth_getBlockByNumber');
@@ -25,6 +26,16 @@ function replayBloomCohort(a,{count,sourceSHA256,scope}){
 }
 export async function replayPinnedBloom(){return replayBloomCohort(await readVerifiedEvidence(),{count:5,sourceSHA256:RESULT_SHA,scope:'same five historical two-pool blocks, not new market observations'});}
 export async function replayExtendedBloom(){return replayBloomCohort(await readExtended(),{count:16,sourceSHA256:EXTENDED_SHA,scope:'same sixteen historical two-pool blocks, not new market observations'});}
+export async function replayWethBloom(){
+ const a=await readWeth();
+ const out=replayBloomCohort(a,{count:16,sourceSHA256:WETH_SHA,scope:'separate WETH/native USDC sixteen-block historical cohort, not live evidence'});
+ const poolRows=out.blocks.flatMap((block,i)=>block.rows.map(row=>({...row,providerReturnedCount:a.blocks[i].logs.filter(l=>l.address.toLowerCase()===row.address).length})));
+ return {...out,actualReturnedLogs:a.blocks.reduce((n,b)=>n+b.logCount,0),nonemptyBlocks:a.blocks.filter(b=>b.logCount>0).length,
+  possibleMembershipAddressChecks:poolRows.filter(r=>r.disposition==='may_have_logs').length,
+  possibleMembershipWithReturnedLogs:poolRows.filter(r=>r.disposition==='may_have_logs'&&r.providerReturnedCount>0).length,
+  possibleMembershipWithoutReturnedLogs:poolRows.filter(r=>r.disposition==='may_have_logs'&&r.providerReturnedCount===0).length,
+  excludedAddressWithReturnedLogs:poolRows.filter(r=>r.disposition==='excluded_by_header_bloom'&&r.providerReturnedCount>0).length};
+}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- try{if(process.argv.length!==2&&!(process.argv.length===3&&process.argv[2]==='--extended'))throw Error();console.log(JSON.stringify(await (process.argv.length===3?replayExtendedBloom():replayPinnedBloom()),null,2));}catch{console.error('Pinned V3 bloom review unavailable');process.exitCode=1;}
+ try{if(process.argv.length!==2&&!(process.argv.length===3&&['--extended','--weth'].includes(process.argv[2])))throw Error();console.log(JSON.stringify(await (process.argv[2]==='--weth'?replayWethBloom():process.argv[2]==='--extended'?replayExtendedBloom():replayPinnedBloom()),null,2));}catch{console.error('Pinned V3 bloom review unavailable');process.exitCode=1;}
 }

@@ -1182,3 +1182,34 @@ function; the hash-pinned reader remains mandatory.
 
 Build and 514 checks passed (429 monitor, 69 local EVM, 16 legacy)
 with zero failures/skips; no current or executable candidate.
+
+### WETH/native USDC nonempty event and independent quote milestone
+
+Predeclared 16 actual historical WETH blocks, 12 nonempty, 23 returned
+pool logs. First chronological Swap event crossed an initialized
+tick; the local state projection numerically matches all covered
+fields in both independently observed before/after pools. One
+strict preflight timing gap was 499 ms vs 500 ms declared; raw
+getter replay agrees but strict qualification is withheld, no retry.
+Separate direct quoter experiment paired two fixed blocks, both orders
+and $10/$1,000: 33/33 actual requests, 16/16 exact local legs and
+8/8 chained paths, no mismatch or abstention; all eight gross-negative.
+The comparison retains the preflight exception; no net/candidate.
+The 32 rehashed WETH headers contain conditional bloom negatives for
+15 of 32 address checks, with 17 possible checks corresponding to
+returned logs; 4 possible skipped scoped requests counterfactual,
+0 actual. No independent consensus or event completeness proof.
+Full compressed/raw digest replay, source and method details in
+`docs/QUOTE_LATENCY_DESIGN.md`.
+
+Separate dashboard evidence lane as of 02:24 UTC, projection
+SHA a41b3dd21f92dbaad148e4b2abea80032c5f864cc7278e111861ffb755afaccb;
+actual desktop browser rendering inspected, final unqualified-state
+badge uses warning tint. No mobile physical/visual verification.
+Previously frozen counters and date retain their denominators.
+
+Integrated build and 528 automated checks passed (443 monitor,
+69 local EVM, 16 legacy; zero failures/skips). These tests preserve
+the observed strict acquisition exception rather than count it as
+a qualifying trial. Current profitability, real-time admission and
+independent security audit remain outstanding.

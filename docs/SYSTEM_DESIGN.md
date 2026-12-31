@@ -230,3 +230,27 @@ their recorded hashes and 21/21 blocks excluded both watched addresses
 and returned empty scoped receipts. No live log reads were avoided.
 The next measured lane uses a separately declared WETH/native USDC
 pair and retains all historical observations separately.
+
+### First observed changing-pool delta (separate WETH research profile)
+
+One predeclared WETH/native USDC historical cohort had 23 actual scoped
+logs in 12/16 blocks. The first observed Pancake Swap crossed an
+initialized tick and the numerical projection matched covered fields
+of both independently acquired pre/post pools; a 499 ms preflight
+gap fails the strict 500 ms acquisition contract and is explicitly
+retained, so cohort qualification is withheld. Hash-bound header
+negative/possible memberships also agreed with all returned logs in
+this cohort. Keep research profiles fixed and immutable; consolidate
+reusable state decoders and transports only with equivalent replay,
+not by weakening source, fee, token or scope constraints.
+
+Eight exact WETH historical path/size/block rows match local graph
+arithmetic (16/16 direct quote legs); every observed gross spread
+is negative. This is a useful non-stable-pair widening of the amount
+engine, not a new current execution path. Current quote, fees, loan
+availability, security review, independent event completeness and
+strict state acquisition remain gates. Next measurement: bounded
+head + address-log stream on a separately declared active scope,
+with hash reconstruction and raw notification timing, explicit
+unknown/gap states, independent pre/post state/quote reconciliation,
+and no candidate promotion from a mere projected state.

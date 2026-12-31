@@ -1,0 +1,123 @@
+{
+  "purpose": "WETH-native USDC 100-pip two-venue fixed historical 16-block log cohort; first nonempty only eligible for independent state follow-up after full cohort",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "sourcePriorDeclarationSHA256": "650ab2cc92a4bb9f2330ae1244464a89742979f3500b407e650a3ee441f249f1",
+  "sourceStableCohortSHA256": "7d3a0b1e319bccfabc23bebb9a0486ed983844c7ff122b8eb874ed99e3062f85",
+  "anchor": {
+    "number": "77457375",
+    "hash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+    "parentHash": "0x551bbb044f5bf5efcabc5d6aa699c465e7656d3b5d2877e5ff41b421b0743bc1",
+    "timestampSeconds": 1798681850
+  },
+  "blocks": [
+    {
+      "number": "77457376",
+      "hash": "0x45cb076a4b87d6942808d7ce30027184875095366ac14863cc2b811bbbb4548d",
+      "parentHash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+      "timestampSeconds": 1798681850
+    },
+    {
+      "number": "77457377",
+      "hash": "0x6053d0dd4fd1d68e85f80fdb53f83c55e1bfc7c7c98141ba14b7fa30f6b85c9e",
+      "parentHash": "0x45cb076a4b87d6942808d7ce30027184875095366ac14863cc2b811bbbb4548d",
+      "timestampSeconds": 1798681851
+    },
+    {
+      "number": "77457378",
+      "hash": "0x88286ccf6987c58187c62d57265109f90766cea989d29913d274b8c2eca70417",
+      "parentHash": "0x6053d0dd4fd1d68e85f80fdb53f83c55e1bfc7c7c98141ba14b7fa30f6b85c9e",
+      "timestampSeconds": 1798681851
+    },
+    {
+      "number": "77457379",
+      "hash": "0xde89d1b72476173423be1daa4819d19027fab89317022be3e5c630b1f10e04bb",
+      "parentHash": "0x88286ccf6987c58187c62d57265109f90766cea989d29913d274b8c2eca70417",
+      "timestampSeconds": 1798681851
+    },
+    {
+      "number": "77457380",
+      "hash": "0xe14ea9b1bb869f0d53003fbe940fee64ee6db7d5ff27aae2ad70bdb7d22b22e0",
+      "parentHash": "0xde89d1b72476173423be1daa4819d19027fab89317022be3e5c630b1f10e04bb",
+      "timestampSeconds": 1798681851
+    },
+    {
+      "number": "77457381",
+      "hash": "0xd5cfd30069bdf0712a6339efc77f5da99d1faf89da16c1d24977b0d18c5afa5b",
+      "parentHash": "0xe14ea9b1bb869f0d53003fbe940fee64ee6db7d5ff27aae2ad70bdb7d22b22e0",
+      "timestampSeconds": 1798681851
+    },
+    {
+      "number": "77457382",
+      "hash": "0xa1474ea643f49fd506d547ddf951b1b12ef097e6fbcd57f688164448ab80b665",
+      "parentHash": "0xd5cfd30069bdf0712a6339efc77f5da99d1faf89da16c1d24977b0d18c5afa5b",
+      "timestampSeconds": 1798681852
+    },
+    {
+      "number": "77457383",
+      "hash": "0x31edf70cf1ba8b61218d2ebe1d565ac81df3d51bf2beb29076737061bcc3e221",
+      "parentHash": "0xa1474ea643f49fd506d547ddf951b1b12ef097e6fbcd57f688164448ab80b665",
+      "timestampSeconds": 1798681852
+    },
+    {
+      "number": "77457384",
+      "hash": "0xeafcae7e3d13c1a1f6a3b9ee449e1777cfc565277f93374aa7fe4e4c13fa8dc9",
+      "parentHash": "0x31edf70cf1ba8b61218d2ebe1d565ac81df3d51bf2beb29076737061bcc3e221",
+      "timestampSeconds": 1798681852
+    },
+    {
+      "number": "77457385",
+      "hash": "0x8152f42a3c38e7c0a694f98e93c1bdca9446b8aef8d3f8d113aac7aff1cd7876",
+      "parentHash": "0xeafcae7e3d13c1a1f6a3b9ee449e1777cfc565277f93374aa7fe4e4c13fa8dc9",
+      "timestampSeconds": 1798681852
+    },
+    {
+      "number": "77457386",
+      "hash": "0x12fb314437757237ffedc4c8ae69fec925dd35901414f5da016deb781d8aa0b7",
+      "parentHash": "0x8152f42a3c38e7c0a694f98e93c1bdca9446b8aef8d3f8d113aac7aff1cd7876",
+      "timestampSeconds": 1798681852
+    },
+    {
+      "number": "77457387",
+      "hash": "0x6a6d9de944adbd970bfe679f2f8bc049c7f93863b7b406453cf3bde554be019c",
+      "parentHash": "0x12fb314437757237ffedc4c8ae69fec925dd35901414f5da016deb781d8aa0b7",
+      "timestampSeconds": 1798681853
+    },
+    {
+      "number": "77457388",
+      "hash": "0x984cf405ada1d0230bdfa0cf7f616a992c78e7f5fc18e8dde13dd0450e78954e",
+      "parentHash": "0x6a6d9de944adbd970bfe679f2f8bc049c7f93863b7b406453cf3bde554be019c",
+      "timestampSeconds": 1798681853
+    },
+    {
+      "number": "77457389",
+      "hash": "0x4156b3d0a22a268dd42000e23d1f3fdef82ab99bb45a35da02786c8a1edb57d6",
+      "parentHash": "0x984cf405ada1d0230bdfa0cf7f616a992c78e7f5fc18e8dde13dd0450e78954e",
+      "timestampSeconds": 1798681853
+    },
+    {
+      "number": "77457390",
+      "hash": "0x17a3ff994afe73ad411b16971fd67c49a553ac1a1dba1f2cb63f570bb611c4ef",
+      "parentHash": "0x4156b3d0a22a268dd42000e23d1f3fdef82ab99bb45a35da02786c8a1edb57d6",
+      "timestampSeconds": 1798681853
+    },
+    {
+      "number": "77457391",
+      "hash": "0x6e6cfa9919e7918845bcfd833a8758cb7553419f8c15b330df7d928b1e0647dd",
+      "parentHash": "0x17a3ff994afe73ad411b16971fd67c49a553ac1a1dba1f2cb63f570bb611c4ef",
+      "timestampSeconds": 1798681853
+    }
+  ],
+  "addresses": [
+    "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+    "0xb4cb800910b228ed3d0834cf79d697127bbb00e5"
+  ],
+  "selection": "first nonempty ascending among complete 16, no retries or replacement",
+  "maxRequests": 49,
+  "paceMs": 500,
+  "maxLogsPerBlock": 256,
+  "maxLogDataBytes": 4096,
+  "maxResponseBytes": 600000,
+  "timeoutMs": 12000,
+  "executable": false
+}

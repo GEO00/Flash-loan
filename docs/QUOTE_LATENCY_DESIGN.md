@@ -353,3 +353,94 @@ header filter and passed 100 additional randomized byte-index/bit
 membership checks, plus its five targeted tests. The counterfactual
 count is skipped log RPCs, not net RPC or latency savings: header
 reads might still be necessary. No external security audit.
+
+### First actual moving-state WETH/native USDC validation
+
+The new profile selects the same two 100-pip venue families on WETH
+(token0, 18 decimals) and native USDC (token1, 6 decimals) because the
+pair was registered and all four size rows existed at each of three
+prior predeclared holdout blocks; not selected for profitability.
+Addresses: Pancake 0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38,
+Uni 0xb4cb800910b228ed3d0834cf79d697127bbb00e5.
+Predeclared same sixteen blocks as the extended stable pair comparison,
+all address-scoped logs retained, first nonempty chronological block
+only selected. 49 actual reads, 23 logs in twelve of sixteen blocks,
+15 Pancake and 8 Uni observations. No claim of future activity or
+comparative liquidity. Reconstructed all 32 pre/post provider headers
+and tested 32 pool address memberships: 17 may-have and each had
+returned logs; 15 excluded and none had returned logs. Four complete
+block scopes excluded. Counterfactual skipped scoped reads = 4,
+actual skipped = 0; no provider completeness or current validity
+claim. Derived bloom report SHA
+0586d50b31155b38546526500f3cead0b30943321afa072233466eea42eb5845.
+
+First nonempty block 77,457,376, predecessor 77,457,375. Preflight
+27 independent fixed getter reads established 18/6 decimals, tier
+100, spacing 1, initial tick −202305, registered pool identities and
+observed loan premium 5 bps. Freeze each pool's active word ±1:
+[-792,-791,-790], then 77 independently acquired pre/post reads
+(including exact canonical checks and code hashes). First actual
+Pancake Swap crosses tick −202305→−202304; raw amount0
+−418161491179515364, amount1 +685293479; active liquidity
+193437746128660058→193438527497956757, sqrtPriceX96
+3207045688871118856358016→3207326342478038262603977.
+Projection reproduced all covered fields of both independently
+observed snapshots (2/2, zero differing fields). Uni's covered
+fields also matched. This is historical numerical reconciliation.
+
+**Strict pacing exception:** request 20 in the anchor preflight
+recorded 499 ms after previous completion, one millisecond below
+the predeclared 500 ms. Preserve the raw bytes; strict replay of
+that phase correctly fails, separate raw getter replay agrees.
+Event and state acquisition strict replay pass (minimum 500 ms).
+153 actual requests across stages, elapsed 30.884 / 18.705 /
+48.876 s. The result records coveredAmountStateMatched=true,
+coveredFieldsVerified=false, preflightStrictReplayPassed=false
+and the exact violating request. No rerun or label change to
+suppress the discrepancy. Future paced reads add measured margin.
+Neither live freshness, provider completeness, source equivalence,
+execution, nor strict cohort qualification is demonstrated.
+
+Exact retained per-stage result raw SHA values:
+event 5b48bc93e3425c51c22ecff49ca8f86192d0777c55634f36b4806ebef718675b,
+preflight c567b25b6f073ef2d5e07e1b9a92f4b6a05f39d53af93c98abc4ce578f5136e9,
+state 6543d6ad87d359f37d0174a670f1a812983618dbe78692adfbf94dd2a1b5c07f,
+reconciliation 3ac84ca0210e654239fbd39135e1c797ecf97bf3becfb37ce9a19beed82e2abb.
+Seven large JSON/journal originals stored as deterministic gzip
+(412 KiB vs 2.1 MiB; verify compressed and exact decoded SHA and length).
+No raw duplicate committed. `npm run --silent v3:bloom-weth-review`
+replays the exact header/log cohort without network.
+
+### Independent quote checkpoint for the WETH profile
+
+Before any quoter read, declare both exact WETH state blocks, both
+ordered venue routes and principal $10 and $1,000 (6→18→6 raw units
+across each route); no outcome-dependent selection. In total 33/33
+actual origin reads, 2/2 header rechecks, factory registrations and
+decimals reverified and quoter runtime hashes consistent across
+the blocks. No code/source equivalence claim. The run took 22.232 s
+with min 520 ms post-completion gap. Exact local arithmetic matched
+16/16 observed legs (raw out amount, final sqrt price and initialized
+tick count; consumed full input), 8/8 chained paths, 0 abstentions
+or mismatches. The separate state preflight's 499 ms exception is
+carried through; `unqualifiedAcquisitionParity=false`.
+
+All eight actual paths were gross negative. In USDC, Pancake→Uni
+and Uni→Pancake respectively:
+- 77,457,375: $10 −0.001453 / −0.002725; $1,000 −1.025446 / −1.152547.
+- 77,457,376: $10 −0.003203 / −0.000976; $1,000 −1.200121 / −0.977733.
+
+Historical 5 bps observed Aave premium implies an additional
+counterfactual $0.005/$0.50 at these principal sizes before unmeasured
+gas; current lender availability, net return and execution remain
+unverified. Fee reference not a borrow promise. No candidate or trade.
+These are distinct actual quote rows, not additions to earlier
+triangle/holdout denominators.
+
+Declaration SHA6c807db95cd426bf36d1a9b31748df4aef7bd78d0b554d10dfffc3a97060c006,
+result raw SHA8fde49dbb0d751c7e55538158b03f7c1043dc68dddb14bbdfd2b9c18f8b1a5b8,
+journal raw SHA6eb174bf6a17e3dc4cf80bda079c241ba31e0e422960aa75e90dff081ba720a2;
+comparison SHAdfdb0805be3d3d76413b4cec26843fc04b37a2b9887847ee403c6380f5a530f3.
+Bounded gzip checked raw and compressed bytes, no duplicate large archive.
+Offline `npm run --silent v3:weth-review` reconstructs direct quotes and
+independent state, including the explicit pace exception.

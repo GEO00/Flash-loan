@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {addressBloomIndices,assessHeaderLogScope,reconstructHeaderHash} from '../header-log-bloom.mjs';
 import {readVerifiedEvidence} from '../v3-fixed-live-logs.mjs';
-import {replayPinnedBloom,replayExtendedBloom} from '../v3-bloom-replay.mjs';
+import {replayPinnedBloom,replayExtendedBloom,replayWethBloom} from '../v3-bloom-replay.mjs';
 const archived=await readVerifiedEvidence();
 const b=archived.blocks[0],header=archived.journal[1].result,addresses=archived.journal[2].params[0].address;
 const evaluate=(h=header,expectedHead=b.head,scope=addresses,observedLogs=b.logs)=>assessHeaderLogScope({header:h,expectedHead,addresses:scope,observedLogs});
@@ -55,5 +55,18 @@ test('extended actual stablecoin cohort: 32 raw headers, 32 pool checks, all 16 
  assert.equal(out.skippedLogReadsCounterfactualOnly,16);
  const frozen=readFileSync(new URL('../../docs/evidence/base-2026-12-31-v3-header-bloom-extended-reconciliation.json',import.meta.url));
  assert.equal(createHash('sha256').update(frozen).digest('hex'),'ce1bed33b01f1863f2a7a9de7200161fdb3dbc5d69bf3f2ded683f3ea954ebd1');
+ assert.deepEqual(JSON.parse(frozen),out);
+});
+test('actual WETH nonempty cohort provides positive and negative bloom cross-checks',async()=>{
+ const out=await replayWethBloom();
+ assert.equal(out.verifiedHeaderResponses,32);
+ assert.equal(out.scopedBlocks,16);assert.equal(out.nonemptyBlocks,12);assert.equal(out.actualReturnedLogs,23);
+ assert.equal(out.addressChecks,32);assert.equal(out.excludedAddresses,15);
+ assert.equal(out.possibleMembershipAddressChecks,17);assert.equal(out.possibleMembershipWithReturnedLogs,17);
+ assert.equal(out.possibleMembershipWithoutReturnedLogs,0);assert.equal(out.excludedAddressWithReturnedLogs,0);
+ assert.equal(out.excludedBlocks,4);assert.equal(out.skippedLogReadsCounterfactualOnly,4);assert.equal(out.actualLogReadsSkipped,0);
+ assert.equal(out.currentVerified,false);assert.equal(out.executable,false);
+ const frozen=readFileSync(new URL('../../docs/evidence/base-2026-12-31-v3-header-bloom-weth-reconciliation.json',import.meta.url));
+ assert.equal(createHash('sha256').update(frozen).digest('hex'),'0586d50b31155b38546526500f3cead0b30943321afa072233466eea42eb5845');
  assert.deepEqual(JSON.parse(frozen),out);
 });

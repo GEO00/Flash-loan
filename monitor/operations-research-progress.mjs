@@ -18,7 +18,14 @@ export const RESEARCH_ARCHIVES=Object.freeze([
  {name:'base-2026-12-31-v3-local-state-result.json.gz',sha:'81c6c2cda5d7e8f309ded73d00cbd0d77d026bee0b673b27cd875bd0f4e182c1',rawSha:'a7517f2e2277513bb5c51da663a6864dcd0072d6edf497e3805c9218e27fa886'},
  {name:'base-2026-12-31-v3-local-holdout-result.json',sha:'72fcaf7df74f73bdae37c70b34a6e537b926e370322f79c1b844a525be0aacaa'},
  {name:'base-2026-12-31-v3-state-aggregate-result.json.gz',sha:'a5a453f0334d740a5101bb308910785126293850b731e4f0969ec4238b45a73d',rawSha:'6362084717c789b57b009dc5d0b427ef1bf3370eb9d14c41dc06978ea523cca2'},
- {name:'base-2026-12-31-v3-live-state-trial-result.json.gz',sha:'fb19b30f36f2998c425dbf38b54e5ff992603fde7d2872f636fee9c25e8dcf97',rawSha:'9584db3ab2da19a609576d12efc469e84d9e8c4bae3618c2372ae1d6292077ea'}
+ {name:'base-2026-12-31-v3-live-state-trial-result.json.gz',sha:'fb19b30f36f2998c425dbf38b54e5ff992603fde7d2872f636fee9c25e8dcf97',rawSha:'9584db3ab2da19a609576d12efc469e84d9e8c4bae3618c2372ae1d6292077ea'},
+ {name:'base-2026-12-31-v3-weth-event-result.json.gz',sha:'429c584942c8352f74a78703711b0cf08bf9cf39c5099dafd9cce89417ea12d4',rawSha:'5b48bc93e3425c51c22ecff49ca8f86192d0777c55634f36b4806ebef718675b'},
+ {name:'base-2026-12-31-v3-weth-preflight-result.json.gz',sha:'5ddbfa84865a66dedbec541a58a7e9d50baae60aed47690d9b629d60d88ac533',rawSha:'c567b25b6f073ef2d5e07e1b9a92f4b6a05f39d53af93c98abc4ce578f5136e9'},
+ {name:'base-2026-12-31-v3-weth-state-result.json.gz',sha:'8e36ece8eb6660b90f4c0aa1549cc73a39fbc7a791d71942f8e0a3a5769f718b',rawSha:'6543d6ad87d359f37d0174a670f1a812983618dbe78692adfbf94dd2a1b5c07f'},
+ {name:'base-2026-12-31-v3-weth-reconciliation.json.gz',sha:'2e3fa8ca516734434ae81aeb5a252895cabf670c25d00ebccb804a61fa75fcfe',rawSha:'3ac84ca0210e654239fbd39135e1c797ecf97bf3becfb37ce9a19beed82e2abb'},
+ {name:'base-2026-12-31-v3-header-bloom-weth-reconciliation.json',sha:'0586d50b31155b38546526500f3cead0b30943321afa072233466eea42eb5845'},
+ {name:'base-2026-12-31-weth-v3-quoter-result.json.gz',sha:'32edcd5533b42c1386935811e33611855158727b7d4827aa85dd37db7627b1bf',rawSha:'8fde49dbb0d751c7e55538158b03f7c1043dc68dddb14bbdfd2b9c18f8b1a5b8'},
+ {name:'base-2026-12-31-weth-v3-quoter-comparison.json',sha:'dfdb0805be3d3d76413b4cec26843fc04b37a2b9887847ee403c6380f5a530f3'}
 ].map(Object.freeze));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const requireEvidence=(ok)=>{if(!ok)throw Error('Research progress evidence invalid or unavailable');};
@@ -316,17 +323,113 @@ function projectLiveLocal(a){
  requireEvidence(positiveCandidates===a.positiveCandidates);
  return {attempts:a.attempts.length,completed,dataReads:a.journal.length,originRequests:a.requests,quotedRows,supersededRows,sameHeadRows,durationMs,localOnly:true,observedCurrentQuoter:false,positiveCandidates};
 }
+// Independent WETH/native-USDC historical cohort. A numeric match does
+// not cure the recorded acquisition-policy exception or prove current state.
+function projectWethEvent(event,preflight,state,reconciliation,bloom,quoter,comparison){
+ const pools=['0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38','0xb4cb800910b228ed3d0834cf79d697127bbb00e5'];
+ const headMatches=(a,b)=>a?.number===b?.number&&a?.hash===b?.hash&&a?.parentHash===b?.parentHash&&a?.timestampSeconds===b?.timestampSeconds;
+ const eventSHA=RESEARCH_ARCHIVES[12].rawSha;
+ for(const a of [event,preflight,state,quoter]){
+  requireEvidence(a.status==='observed'&&a.failure===null&&a.executable===false&&Array.isArray(a.journal)&&a.journal.length===a.requests&&iso(a.finishedAt));
+ }
+ requireEvidence(event.blocks.length===16&&event.requests===49&&preflight.requests===27&&state.requests===77&&
+  preflight.sourceArchiveSHA256===eventSHA&&state.sourceArchiveSHA256===eventSHA&&bloom.sourceResultSHA256===eventSHA&&
+  reconciliation.source==='fixed_historical_weth_event_cohort'&&reconciliation.executable===false&&reconciliation.currentVerified===false&&
+  reconciliation.providerCompletenessProven===false&&reconciliation.sourceBytecodeEquivalence===false&&
+  reconciliation.preflightStrictReplayPassed===false&&reconciliation.coveredFieldsVerified===false&&
+  reconciliation.preflightGetterReconstructionMatched===true&&reconciliation.coveredAmountStateMatched===true&&
+  reconciliation.preflightRequests===preflight.requests&&reconciliation.stateRequests===state.requests&&
+  state.snapshots.length===2&&preflight.snapshots.length===1&&headMatches(preflight.snapshots[0].head,state.snapshots[0].head)&&
+  state.snapshots[1].head.number===event.selected&&state.snapshots[0].head.hash===state.snapshots[1].head.parentHash);
+ let totalLogs=0,nonemptyBlocks=0,pancakeLogs=0,uniswapLogs=0,headerResponsesRehashed=0,addressChecksExcluded=0,addressChecksPossible=0,addressChecksAligned=0,counterfactualLogReadsAvoided=0;
+ requireEvidence(bloom.scopedBlocks===event.blocks.length&&bloom.blocks.length===event.blocks.length&&bloom.executable===false&&bloom.currentVerified===false&&bloom.actualLogReadsSkipped===0);
+ for(const [i,b] of event.blocks.entries()){
+  requireEvidence(b.canonicalRecheckMatched===true&&Array.isArray(b.logs)&&b.logs.length===b.logCount&&
+   (!i||(b.head.parentHash===event.blocks[i-1].head.hash&&BigInt(b.head.number)-BigInt(event.blocks[i-1].head.number)===1n)));
+  const addresses=new Set();totalLogs+=b.logs.length;if(b.logs.length)nonemptyBlocks++;
+  for(const log of b.logs){
+   const a=log.address.toLowerCase();requireEvidence(pools.includes(a)&&log.blockHash===b.head.hash&&log.removed===false);
+   addresses.add(a);if(a===pools[0])pancakeLogs++;else uniswapLogs++;
+  }
+  const r=bloom.blocks[i];
+  requireEvidence(headMatches(r.block,b.head)&&r.prePostHeaderReconstructed===true&&r.headerHashReconstructed===true&&
+   r.returnedLogCount===b.logs.length&&r.currentVerified===false&&r.executable===false&&r.headerConsensusIndependentlyVerified===false&&
+   r.providerLogCompletenessProven===false&&r.poolStateUnchangedProven===false&&r.rows.length===2);
+  headerResponsesRehashed+=2;let excluded=0;const seen=new Set();
+  for(const row of r.rows){
+   requireEvidence(pools.includes(row.address)&&!seen.has(row.address));seen.add(row.address);
+   if(row.disposition==='excluded_by_header_bloom'){requireEvidence(!addresses.has(row.address)&&row.missingBits.length>0);excluded++;addressChecksExcluded++;}
+   else{requireEvidence(row.disposition==='may_have_logs'&&addresses.has(row.address)&&row.missingBits.length===0);addressChecksPossible++;}
+   addressChecksAligned++;
+  }
+  requireEvidence(r.allScopedAddressesExcluded===(excluded===2));
+  if(excluded===2)counterfactualLogReadsAvoided++;
+ }
+ requireEvidence(event.blocks.find(b=>b.logs.length).head.number===event.selected&&reconciliation.selected===event.selected&&
+  reconciliation.logBlocks===event.blocks.length&&reconciliation.totalLogs===totalLogs&&reconciliation.nonemptyBlocks===nonemptyBlocks&&
+  bloom.actualReturnedLogs===totalLogs&&bloom.nonemptyBlocks===nonemptyBlocks&&bloom.verifiedHeaderResponses===headerResponsesRehashed&&
+  bloom.addressChecks===addressChecksAligned&&bloom.excludedAddresses===addressChecksExcluded&&bloom.possibleMembershipAddressChecks===addressChecksPossible&&
+  bloom.possibleMembershipWithReturnedLogs===addressChecksPossible&&bloom.possibleMembershipWithoutReturnedLogs===0&&bloom.excludedAddressWithReturnedLogs===0&&
+  bloom.skippedLogReadsCounterfactualOnly===counterfactualLogReadsAvoided&&bloom.excludedBlocks===counterfactualLogReadsAvoided);
+ const c=reconciliation.comparison;
+ requireEvidence(c.status==='covered_amount_state_matches'&&c.independentAcquisitionAttested===false&&c.currentVerified===false&&c.executable===false&&
+  c.rows.length===2&&c.rows.every(r=>pools.includes(r.poolAddress)&&r.matched===true&&r.differingFields.length===0));
+ const coveredStateMatched=c.rows.filter(r=>r.matched).length,coveredStateTotal=c.rows.length;
+ const p=reconciliation.preflightPaceViolations;
+ requireEvidence(p.length===1&&p[0].id===20&&p[0].requiredMs===500&&
+  Date.parse(preflight.journal[19].startedAt)-Date.parse(preflight.journal[18].finishedAt)===p[0].gapMs&&p[0].gapMs<p[0].requiredMs&&
+  comparison.preflightStrictReplayPassed===false&&JSON.stringify(comparison.preflightPaceViolations)===JSON.stringify(p)&&
+  comparison.status==='numeric_comparison_with_preflight_pace_exception'&&comparison.stateProjectionCoveredAmountMatched===true&&
+  comparison.quoteArchiveSHA256===RESEARCH_ARCHIVES[17].rawSha&&comparison.unqualifiedAcquisitionParity===false&&comparison.providerCompletenessProven===false&&
+  comparison.currentVerified===false&&comparison.sourceBytecodeEquivalence===false&&comparison.executable===false&&
+  quoter.sourceBytecodeEquivalence===false&&quoter.requests===33&&quoter.blocks.length===2&&comparison.blocks.length===2);
+ let actualQuotePaths=0,localMatchedPaths=0,actualQuoteLegs=0,localExactLegs=0,grossPositive=0;const quoteKeys=new Set();
+ for(const [i,block] of quoter.blocks.entries()){
+  const cBlock=comparison.blocks[i];
+  requireEvidence(headMatches(block.head,state.snapshots[i].head)&&headMatches(cBlock.head,block.head)&&block.canonicalRecheckMatched===true&&
+   block.rows.length===4&&cBlock.rows.length===4&&cBlock.routeCoverage.quotedRows===4);
+  for(const [j,row] of block.rows.entries()){
+   const cRow=cBlock.rows[j],key=JSON.stringify([block.head.hash,row.principalUnits,row.order]);
+   requireEvidence(!quoteKeys.has(key)&&uint(row.principalUnits)&&uint(row.returnedUnits)&&row.executable===false&&
+    cRow.executable===false&&cRow.status==='exact_numeric_parity'&&cRow.principalUnits===row.principalUnits&&
+    JSON.stringify(cRow.order)===JSON.stringify(row.order)&&cRow.actualReturnedUnits===row.returnedUnits&&cRow.localReturnedUnits===row.returnedUnits&&
+    row.legs.length===2&&cRow.legs.length===2&&row.legs[0].amountInUnits===row.principalUnits&&row.legs[1].amountInUnits===row.legs[0].amountOutUnits&&
+    row.legs[1].amountOutUnits===row.returnedUnits);
+   quoteKeys.add(key);
+   const gross=BigInt(row.returnedUnits)-BigInt(row.principalUnits);
+   requireEvidence(row.grossUsdcUnits===String(gross)&&cRow.actualGrossUsdcUnits===String(gross)&&cRow.localGrossUsdcUnits===String(gross));
+   actualQuotePaths++;localMatchedPaths++;if(gross>0n)grossPositive++;
+   for(const [k,leg] of row.legs.entries()){
+    const cl=cRow.legs[k];
+    requireEvidence(cl.status==='exact_numeric_parity'&&cl.executable===false&&cl.local.executable===false&&cl.local.status==='quoted'&&
+     cl.poolAddress===leg.poolAddress&&cl.amountInUnits===leg.amountInUnits&&cl.local.consumedInputUnits===leg.amountInUnits&&
+     cl.actual.amountOutUnits===leg.amountOutUnits&&cl.actual.finalSqrtPriceX96===leg.sqrtPriceX96After&&cl.actual.initializedTicksCrossed===leg.initializedTicksCrossed&&
+     cl.local.amountOutUnits===leg.amountOutUnits&&cl.local.finalSqrtPriceX96===leg.sqrtPriceX96After&&cl.local.initializedTicksCrossed===leg.initializedTicksCrossed);
+    actualQuoteLegs++;localExactLegs++;
+   }
+  }
+ }
+ const q=comparison.coverage;
+ requireEvidence(q.rows===actualQuotePaths&&q.exactRows===localMatchedPaths&&q.legs===actualQuoteLegs&&q.exactLegs===localExactLegs&&
+  q.grossPositiveRows===grossPositive&&q.abstainedRows===0&&q.mismatchRows===0&&q.abstainedLegs===0&&q.mismatchLegs===0);
+ return {asOfUtc:'2026-12-31T02:24:00Z',blocks:event.blocks.length,nonemptyBlocks,totalLogs,pancakeLogs,uniswapLogs,
+  coveredStateMatched,coveredStateTotal,qualifiedState:reconciliation.coveredFieldsVerified,strictPreflightPassed:reconciliation.preflightStrictReplayPassed,
+  preflightGapMs:p[0].gapMs,preflightRequiredMs:p[0].requiredMs,headerResponsesRehashed,addressChecksExcluded,addressChecksPossible,addressChecksAligned,
+  counterfactualLogReadsAvoided,actualLogReadsAvoided:bloom.actualLogReadsSkipped,actualQuotePaths,localMatchedPaths,actualQuoteLegs,localExactLegs,grossPositive,
+  quoteOriginRequests:quoter.requests,currentVerified:false,executable:false};
+}
 // Supplied bytes still require exact, fixed SHA-256 identity. The exported seam
 // supports offline integrity tests without changing files or weakening pinning.
 export function projectResearchProgress(bytes){
  requireEvidence(Array.isArray(bytes)&&bytes.length===RESEARCH_ARCHIVES.length);
- const [declaration,first,second,third,heads,events,eventQuote,benchmark,state,sizeHoldout,aggregate,liveLocal]=RESEARCH_ARCHIVES.map((s,i)=>parseArchive(bytes[i],s));
+ const [declaration,first,second,third,heads,events,eventQuote,benchmark,state,sizeHoldout,aggregate,liveLocal,wethEvent,wethPreflight,wethState,wethReconciliation,wethBloom,wethQuoter,wethComparison]=RESEARCH_ARCHIVES.map((s,i)=>parseArchive(bytes[i],s));
  return {
   asOfUtc:'2026-12-31T01:51:00Z',
   testCounts:{total:408,monitor:323,localEvm:69,legacy:16,sourceTree:'2568a15aa1610ee358624bed538d8547a3ef2b97'},
   holdout:projectHoldout(declaration,[first,second,third]),headStream:projectHeadStream(heads),eventRead:projectEventRead(events),eventQuote:projectEventQuote(eventQuote),
   localV3:projectLocalV3(benchmark,state),sizeDirectionHoldout:projectSizeDirectionHoldout(sizeHoldout,state),aggregateState:projectAggregateState(aggregate,state),liveLocal:projectLiveLocal(liveLocal),
-  notice:'Fixed historical research only; the three-block holdout denominator is separate from the original 104 triangle observations. Aave loan fees are observed at sampled blocks; the gas reserve is assumed, not measured. Zero-fee results are counterfactual. Head-stream timing is a bounded receipt cadence observation, not network latency, finality, quote freshness or a live feed. Filtered log reads are not proof of completeness. All three bounded event-triggered exact quotes were already superseded by observed heads at completion. V3 arithmetic timings reuse historical snapshots, the eight size/direction paths include one earlier control at the same block, aggregate getters are not a source-bytecode-equivalence proof, and the six bounded live local rows have no current-quoter comparison and were superseded at completion. These are separate evidence lanes, not additive market counts. No live scanning, execution or realized profit; test counts describe the earlier verified 408-test checkpoint only.'
+  wethEventResearch:projectWethEvent(wethEvent,wethPreflight,wethState,wethReconciliation,wethBloom,wethQuoter,wethComparison),
+  notice:'Fixed historical research only; the three-block holdout denominator is separate from the original 104 triangle observations. Aave loan fees are observed at sampled blocks; the gas reserve is assumed, not measured. Zero-fee results are counterfactual. Head-stream timing is a bounded receipt cadence observation, not network latency, finality, quote freshness or a live feed. Filtered log reads are not proof of completeness. All three bounded event-triggered exact quotes were already superseded by observed heads at completion. V3 arithmetic timings reuse historical snapshots, the eight size/direction paths include one earlier control at the same block, aggregate getters are not a source-bytecode-equivalence proof, and the six bounded live local rows have no current-quoter comparison and were superseded at completion. These are separate evidence lanes, not additive market counts. The separate WETH event/state/quote cohort retains the strict preflight timing exception (499 ms versus 500 ms); numeric agreement does not qualify acquisition. Bloom exclusions and avoided reads are counterfactual only, not proof of completeness or actual savings. WETH quotes are historical and gross-only, without current verification, net profit or execution. No live scanning, execution or realized profit; test counts describe the earlier verified 408-test checkpoint only.'
  };
 }
 export async function readResearchProgress(){

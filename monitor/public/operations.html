@@ -144,6 +144,36 @@
                 </div>
                 <p class="progress-copy">These denominators are separate from the pinned-block paths, fixed historical holdout and earlier event-triggered exact quotes above. Do not add them together.</p>
             </section>
+            <section class="v3-research weth-research" id="weth-event-research" aria-labelledby="weth-title" hidden>
+                <div class="section-head"><div><div class="eyebrow">SEPARATE HISTORICAL EVENT COHORT</div><h3 id="weth-title">WETH / native USDC event research</h3><p id="weth-date"></p></div><span class="tag warning">UNQUALIFIED STATE</span></div>
+                <div class="v3-grid">
+                    <div>
+                        <div class="eyebrow">OBSERVED POOL EVENTS</div>
+                        <strong class="v3-highlight" id="weth-logs">—</strong>
+                        <dl class="progress-results compact"><div><dt>Blocks containing scoped logs</dt><dd id="weth-blocks">—</dd></div><div><dt>Logs by venue</dt><dd id="weth-venues">—</dd></div></dl>
+                        <p class="progress-copy">Actual returned logs from two specified historical pools; not a live feed.</p>
+                    </div>
+                    <div>
+                        <div class="eyebrow">FIRST EVENT STATE RECONCILIATION</div>
+                        <strong class="v3-highlight" id="weth-state">—</strong>
+                        <dl class="progress-results compact"><div><dt>Strict preflight pacing exception</dt><dd id="weth-preflight">—</dd></div></dl>
+                        <p class="weth-caution">Numerical agreement does not qualify projected state: strict preflight failed. Not execution-ready.</p>
+                    </div>
+                    <div>
+                        <div class="eyebrow">SCOPED HEADER BLOOM RECONCILIATION</div>
+                        <strong class="v3-highlight"><span id="weth-header-count">—</span> header response hashes reconstructed</strong>
+                        <dl class="progress-results compact"><div><dt>Pool address checks</dt><dd id="weth-addresses">—</dd></div><div><dt>Aligned address checks</dt><dd id="weth-aligned">—</dd></div><div><dt>Potential log requests avoided</dt><dd id="weth-counterfactual">—</dd></div><div><dt>Actual log requests avoided</dt><dd id="weth-actual-avoided">—</dd></div></dl>
+                        <p class="progress-copy">Exact scoped exclusions only. No proof of independently verified consensus, provider log completeness or unchanged pool state.</p>
+                    </div>
+                    <div>
+                        <div class="eyebrow">HISTORICAL QUOTE COMPARISON</div>
+                        <strong class="v3-highlight"><span id="weth-paths">—</span> exact local paths</strong>
+                        <dl class="progress-results compact"><div><dt>Exact local legs</dt><dd id="weth-legs">—</dd></div><div><dt>Quote origin requests</dt><dd id="weth-requests">—</dd></div><div><dt>Gross-positive paths</dt><dd id="weth-positive">—</dd></div></dl>
+                        <p class="progress-copy">Current-state validity, execution and realized returns are not verified.</p>
+                    </div>
+                </div>
+                <p class="progress-copy">This cohort is separate from the earlier historical paths, holdouts, event quotes and local V3 studies. Potential skipped requests are counterfactual, not measured savings.</p>
+            </section>
             <p id="progress-notice" class="subnote progress-notice"></p>
         </section>
         <section class="panel" id="routes">

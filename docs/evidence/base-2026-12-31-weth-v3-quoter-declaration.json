@@ -1,0 +1,71 @@
+{
+  "purpose": "Independent fixed historical WETH/native USDC 100-pip direct QuoterV2 comparison for 8 ordered path-size-block rows; local model parity added separately from independently acquired states, not used for selection.",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "sourcePoolRegistrySHA256": "cf800fc31ab9735fe125bfc387e40511794628bdff726ea3cbfe36d997cd0701",
+  "sourceHeadsGzipSHA256": "fb19b30f36f2998c425dbf38b54e5ff992603fde7d2872f636fee9c25e8dcf97",
+  "sourceHeadsRawSHA256": "9584db3ab2da19a609576d12efc469e84d9e8c4bae3618c2372ae1d6292077ea",
+  "heads": [
+    {
+      "number": "77457375",
+      "hash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+      "parentHash": "0x551bbb044f5bf5efcabc5d6aa699c465e7656d3b5d2877e5ff41b421b0743bc1",
+      "timestampSeconds": 1798681850
+    },
+    {
+      "number": "77457376",
+      "hash": "0x45cb076a4b87d6942808d7ce30027184875095366ac14863cc2b811bbbb4548d",
+      "parentHash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+      "timestampSeconds": 1798681850
+    }
+  ],
+  "usdc": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "weth": "0x4200000000000000000000000000000000000006",
+  "units": {
+    "USDC": 6,
+    "WETH": 18
+  },
+  "feePips": 100,
+  "feePercent": "0.01%",
+  "venues": [
+    {
+      "venue": "pancakeswap-v3",
+      "pool": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997"
+    },
+    {
+      "venue": "uniswap-v3",
+      "pool": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a"
+    }
+  ],
+  "principalUsdUnits": [
+    "10000000",
+    "1000000000"
+  ],
+  "routeOrders": [
+    [
+      "pancakeswap-v3",
+      "uniswap-v3"
+    ],
+    [
+      "uniswap-v3",
+      "pancakeswap-v3"
+    ]
+  ],
+  "sources": [
+    "https://developers.uniswap.org/docs/protocols/v3/deployments/v3-base-deployments",
+    "https://developer.pancakeswap.finance/contracts/v3/addresses",
+    "https://github.com/Uniswap/v3-periphery/blob/main/contracts/interfaces/IQuoterV2.sol",
+    "https://raw.githubusercontent.com/pancakeswap/pancake-v3-contracts/main/projects/v3-periphery/contracts/interfaces/IQuoterV2.sol"
+  ],
+  "readPlan": "Chain once; each fixed block: before header, exact-hash both factory registrations, exact-hash both token decimals, exact-hash both quoter runtime code nonempty and stable across target blocks, then 2 fixed principal amounts \u00d7 2 ordered routes \u00d7 2 sequential actual QuoterV2 calls at exact hash with exact chained first output (6\u219218\u21926); after number/hash header recheck. 33 max origin requests, serial 520ms wait after completion, require observed >=500ms gap, no retry/replacements/fallback. Direct quote observation independent of local state or results; code presence/stability does not establish source bytecode equivalence. No net/profit/execution claim. Local snapshot comparison only after independently verified same-block state and code identities are available; unknown bitmap/code mismatch withheld.",
+  "maxRequests": 33,
+  "paceMs": 520,
+  "maxResponseBytes": 600000,
+  "timeoutMs": 12000,
+  "boundary": "read-only historical exact-input quote observations; not a swap, no wallet, signing, spending, deployment, state override or production trading.",
+  "minimumObservedPaceMs": 500
+}

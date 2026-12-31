@@ -22,7 +22,9 @@
     "v3:live-review": "node v3-live-state-trial-replay.mjs",
     "v3:delta-review": "node v3-state-delta-replay.mjs",
     "v3:bloom-review": "node v3-bloom-replay.mjs",
-    "v3:bloom-extended-review": "node v3-bloom-replay.mjs --extended"
+    "v3:bloom-extended-review": "node v3-bloom-replay.mjs --extended",
+    "v3:bloom-weth-review": "node v3-bloom-replay.mjs --weth",
+    "v3:weth-review": "node weth-v3-quoter-compare.mjs"
   },
   "dependencies": {
     "ethers": "6.18.0",

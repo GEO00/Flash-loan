@@ -271,3 +271,58 @@ test('V3 lane shows compute separately from acquisition and abstention, clears o
  renderResearchProgress(p,root);renderResearchProgress(undefined,root);
  assert.equal($('v3-research').hidden,true);assert.equal($('research-progress').hidden,true);assert.equal($('v3-local-rows').textContent,'');
 });
+
+const wethEventResearchFixture=()=>({
+ asOfUtc:'2026-12-31T02:24:00Z',blocks:16,nonemptyBlocks:12,totalLogs:23,pancakeLogs:15,uniswapLogs:8,coveredStateMatched:2,coveredStateTotal:2,qualifiedState:false,strictPreflightPassed:false,preflightGapMs:499,preflightRequiredMs:500,headerResponsesRehashed:32,addressChecksExcluded:15,addressChecksPossible:17,addressChecksAligned:32,counterfactualLogReadsAvoided:4,actualLogReadsAvoided:0,actualQuotePaths:8,localMatchedPaths:8,actualQuoteLegs:16,localExactLegs:16,grossPositive:0,quoteOriginRequests:33,currentVerified:false,executable:false
+});
+test('WETH event cohort is optional, independently dated and rejects unsupported state, count, execution and savings claims',async()=>{
+ const older={...await progressFixture(),...v3ResearchFixture()},p={...older,wethEventResearch:wethEventResearchFixture()};
+ assert.equal(validateResearchProgress(older),older);
+ assert.equal(validateResearchProgress(p),p);
+ assert.ok(Date.parse(p.wethEventResearch.asOfUtc)>Date.parse(p.asOfUtc));
+ const d=await readOperationsReview();
+ assert.equal(validateOperationsReview({...d,researchProgress:p}).counts.quotedPathSizeObservations,104);
+ assert.equal(buildRows({...d,researchProgress:p}).reduce((n,r)=>n+r.quotedCycles,0),104);
+ assert.equal(p.holdout.quotedRows,144);assert.equal(p.localV3.parityLegs,6);
+ const mutations=[
+  x=>x.asOfUtc='2026-02-30T02:24:00Z',x=>x.blocks++,x=>x.nonemptyBlocks=17,x=>x.totalLogs++,x=>x.pancakeLogs++,x=>x.coveredStateMatched--,
+  x=>x.qualifiedState=true,x=>x.strictPreflightPassed=true,x=>x.preflightGapMs=500,x=>x.preflightRequiredMs=499,x=>x.headerResponsesRehashed--,
+  x=>x.addressChecksExcluded++,x=>x.addressChecksAligned--,x=>x.counterfactualLogReadsAvoided=5,x=>x.actualLogReadsAvoided=4,
+  x=>x.localMatchedPaths--,x=>x.actualQuoteLegs--,x=>x.localExactLegs--,x=>x.grossPositive=1,x=>x.quoteOriginRequests=0,x=>x.currentVerified=true,x=>x.executable=true,x=>x.profit='1',x=>delete x.strictPreflightPassed
+ ];
+ for(const mutate of mutations){const x=structuredClone(p);mutate(x.wethEventResearch);assert.throws(()=>validateResearchProgress(x));}
+ assert.throws(()=>validateResearchProgress({...p,wethEventResearch:null}));
+});
+test('WETH lane preserves failure and scoped bloom limitations, separate date, measured vs hypothetical requests and clears stale data',async()=>{
+ class Node{constructor(){this.textContent='';this.children=[];this.hidden=false;this.className='';}append(...nodes){this.children.push(...nodes);}replaceChildren(...nodes){this.children=[...nodes];}}
+ const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const $=id=>{assert.ok(ids.has(id),id);return ids.get(id);},root={getElementById:$,createElement:()=>new Node()};
+ const older={...await progressFixture(),...v3ResearchFixture()},p={...older,wethEventResearch:wethEventResearchFixture()};
+ renderResearchProgress(p,root);
+ assert.equal($('weth-event-research').hidden,false);
+ assert.equal($('v3-research').hidden,false);
+ assert.equal($('holdout-coverage').textContent,'144 / 144');
+ assert.match($('weth-date').textContent,/02:24:00 UTC/);
+ assert.doesNotMatch($('progress-as-of').textContent,/02:24:00/);
+ assert.equal($('weth-logs').textContent,'23 returned logs');
+ assert.equal($('weth-blocks').textContent,'12 / 16');
+ assert.equal($('weth-venues').textContent,'15 PancakeSwap · 8 Uniswap');
+ assert.equal($('weth-state').textContent,'2 / 2 pools matched numerically');
+ assert.equal($('weth-preflight').textContent,'499 ms < 500 ms required');
+ assert.equal($('weth-header-count').textContent,'32');
+ assert.equal($('weth-addresses').textContent,'15 excluded · 17 possible');
+ assert.equal($('weth-aligned').textContent,'32');
+ assert.equal($('weth-counterfactual').textContent,'4');
+ assert.equal($('weth-actual-avoided').textContent,'0');
+ assert.equal($('weth-paths').textContent,'8 / 8');
+ assert.equal($('weth-legs').textContent,'16 / 16');
+ assert.equal($('weth-positive').textContent,'0');
+ assert.equal($('weth-requests').textContent,'33');
+ assert.match(html,/strict preflight failed. Not execution-ready/);
+ assert.match(html,/No proof of independently verified consensus, provider log completeness or unchanged pool state/);
+ assert.match(html,/Potential skipped requests are counterfactual, not measured savings/);
+ renderResearchProgress(older,root);assert.equal($('weth-event-research').hidden,true);assert.equal($('v3-research').hidden,false);
+ for(const [id,node] of ids)if(id.startsWith('weth-')&&id!=='weth-event-research'&&id!=='weth-title')assert.equal(node.textContent,'');
+ renderResearchProgress(p,root);renderResearchProgress(undefined,root);
+ assert.equal($('weth-event-research').hidden,true);assert.equal($('research-progress').hidden,true);assert.equal($('weth-logs').textContent,'');
+});

@@ -1,0 +1,40 @@
+{
+  "purpose": "WETH-native USDC historical independent preflight exact-hash state getters, non-executable",
+  "sourceArchive": "base-2026-12-31-v3-weth-event-result.json",
+  "sourceArchiveSha256": "5b48bc93e3425c51c22ecff49ca8f86192d0777c55634f36b4806ebef718675b",
+  "provider": "alchemy_base_mainnet_api_key",
+  "chainId": 8453,
+  "blocks": [
+    {
+      "number": "77457375",
+      "hash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+      "parentHash": "0x551bbb044f5bf5efcabc5d6aa699c465e7656d3b5d2877e5ff41b421b0743bc1",
+      "timestampSeconds": 1798681850
+    }
+  ],
+  "token0": "0x4200000000000000000000000000000000000006",
+  "token1": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "aave": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+  "fee": 100,
+  "pools": [
+    {
+      "venue": "pancakeswap-v3",
+      "pool": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+      "factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "lens": "0x9a489505a00cE272eAa5e07Dba6491314CaE3796",
+      "bitmapWords": []
+    },
+    {
+      "venue": "uniswap-v3",
+      "pool": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      "lens": "0x0CdeE061c75D43c82520eD998C23ac2991c9ac6d",
+      "bitmapWords": []
+    }
+  ],
+  "maxReads": 27,
+  "paceMs": 500,
+  "maxResponseBytes": 600000,
+  "timeoutMs": 12000,
+  "executable": false
+}

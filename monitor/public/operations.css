@@ -46,3 +46,6 @@ main{padding:0 30px 24px;max-width:1600px;margin:auto;width:100%;min-width:0}.to
 .v3-grid>div{min-width:0;border-top:1px solid var(--line);padding-top:10px}
 .v3-highlight{display:block;font-size:17px;line-height:1.5;font-weight:650;letter-spacing:-.25px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:5px}
 @media(max-width:700px){.v3-grid{grid-template-columns:minmax(0,1fr);gap:10px}.v3-highlight{font-size:16px}.v3-research .section-head{flex-wrap:wrap}.v3-research .progress-results dt{font-size:12px}.v3-research .progress-copy{font-size:12px}}
+
+.weth-caution{font-size:12px;line-height:1.5;color:var(--ink);margin:6px 0 10px;padding-left:9px;border-left:2px solid #e9b969}
+.weth-research .v3-highlight{overflow-wrap:anywhere}

@@ -34,10 +34,19 @@ function validateV3Research(p){
  const vk=['attempts','completed','dataReads','originRequests','quotedRows','supersededRows','sameHeadRows','positiveCandidates'];
  if(!exactKeys(v,[...vk,'durationMs','localOnly','observedCurrentQuoter'])||!countFields(v,vk)||!positiveInteger(v.attempts)||!positiveInteger(v.completed)||v.completed>v.attempts||!positiveInteger(v.dataReads)||v.originRequests<v.dataReads||!positiveInteger(v.quotedRows)||v.supersededRows!==v.quotedRows||v.sameHeadRows!==0||v.positiveCandidates!==0||!Array.isArray(v.durationMs)||v.durationMs.length!==v.completed||!v.durationMs.every(x=>milliseconds(x)&&x>0)||v.localOnly!==true||v.observedCurrentQuoter!==false)throw Error('Invalid bounded local quote evidence');
 }
+// This later cohort has its own timestamp; the older research checkpoint is unchanged.
+function validateWethEventResearch(w){
+ const counts=['blocks','nonemptyBlocks','totalLogs','pancakeLogs','uniswapLogs','coveredStateMatched','coveredStateTotal','preflightGapMs','preflightRequiredMs','headerResponsesRehashed','addressChecksExcluded','addressChecksPossible','addressChecksAligned','counterfactualLogReadsAvoided','actualLogReadsAvoided','actualQuotePaths','localMatchedPaths','actualQuoteLegs','localExactLegs','grossPositive','quoteOriginRequests'];
+ if(!exactKeys(w,['asOfUtc',...counts,'qualifiedState','strictPreflightPassed','currentVerified','executable'])||!utc(w.asOfUtc)||!countFields(w,counts)||
+ !positiveInteger(w.blocks)||!positiveInteger(w.nonemptyBlocks)||w.nonemptyBlocks>w.blocks||w.totalLogs<w.nonemptyBlocks||w.totalLogs!==w.pancakeLogs+w.uniswapLogs||
+ !positiveInteger(w.coveredStateTotal)||w.coveredStateMatched!==w.coveredStateTotal||w.qualifiedState!==false||w.strictPreflightPassed!==false||!positiveInteger(w.preflightGapMs)||w.preflightGapMs>=w.preflightRequiredMs||
+ w.headerResponsesRehashed!==2*w.blocks||w.addressChecksAligned!==2*w.blocks||w.addressChecksAligned!==w.addressChecksExcluded+w.addressChecksPossible||w.counterfactualLogReadsAvoided!==w.blocks-w.nonemptyBlocks||2*w.counterfactualLogReadsAvoided>w.addressChecksExcluded||w.actualLogReadsAvoided!==0||
+ !positiveInteger(w.actualQuotePaths)||w.actualQuoteLegs!==2*w.actualQuotePaths||w.localMatchedPaths!==w.actualQuotePaths||w.localExactLegs!==w.actualQuoteLegs||w.grossPositive!==0||!positiveInteger(w.quoteOriginRequests)||w.currentVerified!==false||w.executable!==false)throw Error('Invalid WETH event research evidence');
+}
 // An independently pinned, completed read-only study, never an execution result.
 // The optional lane is validated separately so older archives remain usable.
 export function validateResearchProgress(p){
- if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
+ if(!exactKeys(p,['asOfUtc','testCounts','holdout','headStream','eventRead','notice',...(p&&Object.hasOwn(p,'eventQuote')?['eventQuote']:[]),...(p&&v3Keys.some(k=>Object.hasOwn(p,k))?v3Keys:[]),...(p&&Object.hasOwn(p,'wethEventResearch')?['wethEventResearch']:[])])||!utc(p.asOfUtc)||!nonempty(p.notice))throw Error('Invalid research progress envelope');
  const t=p.testCounts;
  if(!exactKeys(t,['total','monitor','localEvm','legacy','sourceTree'])||!['total','monitor','localEvm','legacy'].every(k=>number(t[k]))||!positiveInteger(t.total)||t.monitor+t.localEvm+t.legacy!==t.total||typeof t.sourceTree!=='string'||!/^[0-9a-f]{40}$/.test(t.sourceTree))throw Error('Invalid research progress test checkpoint');
  const h=p.holdout;
@@ -53,6 +62,7 @@ export function validateResearchProgress(p){
   if(!exactKeys(q,['attempts','completed','superseded','sameLatestObservedHead','durationMs','grossUsdcUnits','estimatedNetUsdcUnits','assumedGasReserveUsdcUnits','loanFeeBps','startedAt','finishedAt'])||!positiveInteger(q.attempts)||q.attempts>100||!positiveInteger(q.completed)||q.completed>q.attempts||q.superseded!==q.completed||q.sameLatestObservedHead!==0||!Array.isArray(q.durationMs)||q.durationMs.length!==q.completed||!q.durationMs.every(v=>milliseconds(v)&&v>0)||!integral(q.grossUsdcUnits)||BigInt(q.grossUsdcUnits)>0n||!integral(q.estimatedNetUsdcUnits)||!integral(q.assumedGasReserveUsdcUnits)||BigInt(q.assumedGasReserveUsdcUnits)<0n||!integral(q.loanFeeBps)||BigInt(q.loanFeeBps)<0n||BigInt(q.loanFeeBps)>10000n||BigInt(q.estimatedNetUsdcUnits)>BigInt(q.grossUsdcUnits)-BigInt(q.assumedGasReserveUsdcUnits)||!utc(q.startedAt)||!utc(q.finishedAt)||Date.parse(q.startedAt)>=Date.parse(q.finishedAt)||Date.parse(q.finishedAt)>Date.parse(p.asOfUtc))throw Error('Invalid bounded event-triggered quote evidence');
  }
  if(v3Keys.some(k=>Object.hasOwn(p,k)))validateV3Research(p);
+ if(Object.hasOwn(p,'wethEventResearch'))validateWethEventResearch(p.wethEventResearch);
  return p;
 }
 export function validateOperationsReview(d){
@@ -143,8 +153,10 @@ export function renderResearchProgress(progress,root=document){
  const clearEventQuote=()=>{$('event-quote').hidden=true;for(const id of ['event-quote-superseded','event-quote-note','event-quote-same-head','event-quote-duration','event-quote-gross','event-quote-net','event-quote-costs','event-quote-window'])put(id,'');$('event-quote-net').className='';$('event-quote-gross').className='';};
  const v3Ids=['v3-compute','v3-parity','v3-pools','v3-recorded','v3-holdout','v3-holdout-paths','v3-holdout-legs','v3-holdout-mismatch','v3-holdout-gross','v3-state-reads','v3-state-getters','v3-state-duration','v3-local-attempts','v3-local-requests','v3-local-rows','v3-local-duration','v3-local-positive'];
  const clearV3=()=>{$('v3-research').hidden=true;for(const id of v3Ids)put(id,'');};
+ const wethIds=['weth-date','weth-logs','weth-blocks','weth-venues','weth-state','weth-preflight','weth-header-count','weth-addresses','weth-aligned','weth-counterfactual','weth-actual-avoided','weth-paths','weth-legs','weth-positive','weth-requests'];
+ const clearWeth=()=>{$('weth-event-research').hidden=true;for(const id of wethIds)put(id,'');};
  if(progress===undefined){
-  clearEventQuote();clearV3();
+  clearEventQuote();clearV3();clearWeth();
   section.hidden=true;$('holdout-samples').replaceChildren();
   for(const id of ['progress-as-of','holdout-coverage','holdout-note','holdout-gross','holdout-net-positive','holdout-zero-fee','holdout-best-net','holdout-cost-basis','head-cadence','head-p95','head-received','head-contiguous','head-gaps','head-note','head-window','event-note','event-old-quote','progress-tests','progress-test-detail','progress-notice'])put(id,'');
   $('holdout-best-net').className='';return;
@@ -201,6 +213,26 @@ export function renderResearchProgress(progress,root=document){
   put('v3-local-duration',v.durationMs.join(' / ')+' ms');
   put('v3-local-positive',String(v.positiveCandidates));
   $('v3-research').hidden=false;
+ }
+ clearWeth();
+ if(p.wethEventResearch){
+  const x=p.wethEventResearch;
+  put('weth-date','Separate evidence checkpoint · '+applyDate(x.asOfUtc));
+  put('weth-logs',x.totalLogs+' returned logs');
+  put('weth-blocks',x.nonemptyBlocks+' / '+x.blocks);
+  put('weth-venues',x.pancakeLogs+' PancakeSwap · '+x.uniswapLogs+' Uniswap');
+  put('weth-state',x.coveredStateMatched+' / '+x.coveredStateTotal+' pools matched numerically');
+  put('weth-preflight',x.preflightGapMs+' ms < '+x.preflightRequiredMs+' ms required');
+  put('weth-header-count',String(x.headerResponsesRehashed));
+  put('weth-addresses',x.addressChecksExcluded+' excluded · '+x.addressChecksPossible+' possible');
+  put('weth-aligned',String(x.addressChecksAligned));
+  put('weth-counterfactual',String(x.counterfactualLogReadsAvoided));
+  put('weth-actual-avoided',String(x.actualLogReadsAvoided));
+  put('weth-paths',x.localMatchedPaths+' / '+x.actualQuotePaths);
+  put('weth-legs',x.localExactLegs+' / '+x.actualQuoteLegs);
+  put('weth-positive',String(x.grossPositive));
+  put('weth-requests',String(x.quoteOriginRequests));
+  $('weth-event-research').hidden=false;
  }
  put('progress-tests',String(t.total));put('progress-test-detail',t.monitor+' monitor · '+t.localEvm+' local EVM · '+t.legacy+' legacy. Tree '+t.sourceTree.slice(0,8)+'. Tests are not a security audit.');
  put('progress-notice',p.notice);section.hidden=false;

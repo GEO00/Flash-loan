@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "source": "independent_weth_quoter_vs_fixed_state_arithmetic",
+  "quoteArchiveSHA256": "8fde49dbb0d751c7e55538158b03f7c1043dc68dddb14bbdfd2b9c18f8b1a5b8",
+  "stateSource": "replayed_independent_WETH_state_with_recorded_preflight_timing_disposition",
+  "status": "numeric_comparison_with_preflight_pace_exception",
+  "preflightStrictReplayPassed": false,
+  "preflightPaceViolations": [
+    {
+      "id": 20,
+      "gapMs": 499,
+      "requiredMs": 500
+    }
+  ],
+  "stateProjectionCoveredAmountMatched": true,
+  "blocks": [
+    {
+      "head": {
+        "number": "77457375",
+        "hash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+        "parentHash": "0x551bbb044f5bf5efcabc5d6aa699c465e7656d3b5d2877e5ff41b421b0743bc1",
+        "timestampSeconds": 1798681850
+      },
+      "routeCoverage": {
+        "distinctPoolPaths": 2,
+        "declaredAmounts": 2,
+        "possiblePathSizeRows": 4,
+        "attemptedRows": 4,
+        "quotedRows": 4,
+        "unavailableRows": 0,
+        "unsearchedRows": 0,
+        "uniqueQuoteCalls": 8,
+        "cacheHits": 0,
+        "maximumPaths": 4,
+        "maximumQuoteCalls": 8
+      },
+      "rows": [
+        {
+          "principalUnits": "10000000",
+          "order": [
+            "pancakeswap-v3",
+            "uniswap-v3"
+          ],
+          "actualReturnedUnits": "9998547",
+          "actualGrossUsdcUnits": "-1453",
+          "localReturnedUnits": "9998547",
+          "localGrossUsdcUnits": "-1453",
+          "status": "exact_numeric_parity",
+          "legs": [
+            {
+              "venue": "pancakeswap-v3",
+              "poolAddress": "0x72AB388E2E2F6FaceF59E3C3FA2C4E29011c2D38",
+              "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amountInUnits": "10000000",
+              "actual": {
+                "amountOutUnits": "6102459236211855",
+                "finalSqrtPriceX96": "3207049784257943996557928",
+                "initializedTicksCrossed": 1
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "6102459236211855",
+                "finalSqrtPriceX96": "3207049784257943996557928",
+                "finalTick": -202305,
+                "initializedTicksCrossed": 1,
+                "consumedInputUnits": "10000000",
+                "reasonCodes": [
+                  "amount_arithmetic_only",
+                  "lm_pool_hooks_not_validated"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            },
+            {
+              "venue": "uniswap-v3",
+              "poolAddress": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+              "tokenIn": "0x4200000000000000000000000000000000000006",
+              "amountInUnits": "6102459236211855",
+              "actual": {
+                "amountOutUnits": "9998547",
+                "finalSqrtPriceX96": "3207123258154735342066678",
+                "initializedTicksCrossed": 0
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "9998547",
+                "finalSqrtPriceX96": "3207123258154735342066678",
+                "finalTick": -202305,
+                "initializedTicksCrossed": 0,
+                "consumedInputUnits": "6102459236211855",
+                "reasonCodes": [
+                  "amount_arithmetic_only"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            }
+          ],
+          "routeStatus": "local_amount_estimate_only",
+          "routeReasonCodes": [
+            "actual_quoter_unverified_at_snapshot",
+            "loan_availability_unknown",
+            "execution_cost_unknown",
+            "freshness_not_assessed"
+          ],
+          "executable": false
+        },
+        {
+          "principalUnits": "10000000",
+          "order": [
+            "uniswap-v3",
+            "pancakeswap-v3"
+          ],
+          "actualReturnedUnits": "9997275",
+          "actualGrossUsdcUnits": "-2725",
+          "localReturnedUnits": "9997275",
+          "localGrossUsdcUnits": "-2725",
+          "status": "exact_numeric_parity",
+          "legs": [
+            {
+              "venue": "uniswap-v3",
+              "poolAddress": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+              "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amountInUnits": "10000000",
+              "actual": {
+                "amountOutUnits": "6102032291774573",
+                "finalSqrtPriceX96": "3207172153398166427238157",
+                "initializedTicksCrossed": 0
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "6102032291774573",
+                "finalSqrtPriceX96": "3207172153398166427238157",
+                "finalTick": -202305,
+                "initializedTicksCrossed": 0,
+                "consumedInputUnits": "10000000",
+                "reasonCodes": [
+                  "amount_arithmetic_only"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            },
+            {
+              "venue": "pancakeswap-v3",
+              "poolAddress": "0x72AB388E2E2F6FaceF59E3C3FA2C4E29011c2D38",
+              "tokenIn": "0x4200000000000000000000000000000000000006",
+              "amountInUnits": "6102032291774573",
+              "actual": {
+                "amountOutUnits": "9997275",
+                "finalSqrtPriceX96": "3207041594190784905371495",
+                "initializedTicksCrossed": 1
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "9997275",
+                "finalSqrtPriceX96": "3207041594190784905371495",
+                "finalTick": -202305,
+                "initializedTicksCrossed": 1,
+                "consumedInputUnits": "6102032291774573",
+                "reasonCodes": [
+                  "amount_arithmetic_only",
+                  "lm_pool_hooks_not_validated"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            }
+          ],
+          "routeStatus": "local_amount_estimate_only",
+          "routeReasonCodes": [
+            "actual_quoter_unverified_at_snapshot",
+            "loan_availability_unknown",
+            "execution_cost_unknown",
+            "freshness_not_assessed"
+          ],
+          "executable": false
+        },
+        {
+          "principalUnits": "1000000000",
+          "order": [
+            "pancakeswap-v3",
+            "uniswap-v3"
+          ],
+          "actualReturnedUnits": "998974554",
+          "actualGrossUsdcUnits": "-1025446",
+          "localReturnedUnits": "998974554",
+          "localGrossUsdcUnits": "-1025446",
+          "status": "exact_numeric_parity",
+          "legs": [
+            {
+              "venue": "pancakeswap-v3",
+              "poolAddress": "0x72AB388E2E2F6FaceF59E3C3FA2C4E29011c2D38",
+              "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amountInUnits": "1000000000",
+              "actual": {
+                "amountOutUnits": "610168783431848837",
+                "finalSqrtPriceX96": "3207455226451324308596263",
+                "initializedTicksCrossed": 2
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "610168783431848837",
+                "finalSqrtPriceX96": "3207455226451324308596263",
+                "finalTick": -202303,
+                "initializedTicksCrossed": 2,
+                "consumedInputUnits": "1000000000",
+                "reasonCodes": [
+                  "amount_arithmetic_only",
+                  "lm_pool_hooks_not_validated"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            },
+            {
+              "venue": "uniswap-v3",
+              "poolAddress": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+              "tokenIn": "0x4200000000000000000000000000000000000006",
+              "amountInUnits": "610168783431848837",
+              "actual": {
+                "amountOutUnits": "998974554",
+                "finalSqrtPriceX96": "3204705150466680504115229",
+                "initializedTicksCrossed": 0
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "998974554",
+                "finalSqrtPriceX96": "3204705150466680504115229",
+                "finalTick": -202320,
+                "initializedTicksCrossed": 0,
+                "consumedInputUnits": "610168783431848837",
+                "reasonCodes": [
+                  "amount_arithmetic_only"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            }
+          ],
+          "routeStatus": "local_amount_estimate_only",
+          "routeReasonCodes": [
+            "actual_quoter_unverified_at_snapshot",
+            "loan_availability_unknown",
+            "execution_cost_unknown",
+            "freshness_not_assessed"
+          ],
+          "executable": false
+        },
+        {
+          "principalUnits": "1000000000",
+          "order": [
+            "uniswap-v3",
+            "pancakeswap-v3"
+          ],
+          "actualReturnedUnits": "998847453",
+          "actualGrossUsdcUnits": "-1152547",
+          "localReturnedUnits": "998847453",
+          "localGrossUsdcUnits": "-1152547",
+          "status": "exact_numeric_parity",
+          "legs": [
+            {
+              "venue": "uniswap-v3",
+              "poolAddress": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+              "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amountInUnits": "1000000000",
+              "actual": {
+                "amountOutUnits": "609743071950571302",
+                "finalSqrtPriceX96": "3209592522750675641305181",
+                "initializedTicksCrossed": 0
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "609743071950571302",
+                "finalSqrtPriceX96": "3209592522750675641305181",
+                "finalTick": -202289,
+                "initializedTicksCrossed": 0,
+                "consumedInputUnits": "1000000000",
+                "reasonCodes": [
+                  "amount_arithmetic_only"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            },
+            {
+              "venue": "pancakeswap-v3",
+              "poolAddress": "0x72AB388E2E2F6FaceF59E3C3FA2C4E29011c2D38",
+              "tokenIn": "0x4200000000000000000000000000000000000006",
+              "amountInUnits": "609743071950571302",
+              "actual": {
+                "amountOutUnits": "998847453",
+                "finalSqrtPriceX96": "3206636601254252104262820",
+                "initializedTicksCrossed": 3
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "998847453",
+                "finalSqrtPriceX96": "3206636601254252104262820",
+                "finalTick": -202308,
+                "initializedTicksCrossed": 3,
+                "consumedInputUnits": "609743071950571302",
+                "reasonCodes": [
+                  "amount_arithmetic_only",
+                  "lm_pool_hooks_not_validated"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            }
+          ],
+          "routeStatus": "local_amount_estimate_only",
+          "routeReasonCodes": [
+            "actual_quoter_unverified_at_snapshot",
+            "loan_availability_unknown",
+            "execution_cost_unknown",
+            "freshness_not_assessed"
+          ],
+          "executable": false
+        }
+      ]
+    },
+    {
+      "head": {
+        "number": "77457376",
+        "hash": "0x45cb076a4b87d6942808d7ce30027184875095366ac14863cc2b811bbbb4548d",
+        "parentHash": "0xfc7e5a747a8fbe2d31c2c284ec929c32451c40a0a996a4e699427256339c7b5b",
+        "timestampSeconds": 1798681850
+      },
+      "routeCoverage": {
+        "distinctPoolPaths": 2,
+        "declaredAmounts": 2,
+        "possiblePathSizeRows": 4,
+        "attemptedRows": 4,
+        "quotedRows": 4,
+        "unavailableRows": 0,
+        "unsearchedRows": 0,
+        "uniqueQuoteCalls": 8,
+        "cacheHits": 0,
+        "maximumPaths": 4,
+        "maximumQuoteCalls": 8
+      },
+      "rows": [
+        {
+          "principalUnits": "10000000",
+          "order": [
+            "pancakeswap-v3",
+            "uniswap-v3"
+          ],
+          "actualReturnedUnits": "9996797",
+          "actualGrossUsdcUnits": "-3203",
+          "localReturnedUnits": "9996797",
+          "localGrossUsdcUnits": "-3203",
+          "status": "exact_numeric_parity",
+          "legs": [
+            {
+              "venue": "pancakeswap-v3",
+              "poolAddress": "0x72AB388E2E2F6FaceF59E3C3FA2C4E29011c2D38",
+              "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amountInUnits": "10000000",
+              "actual": {
+                "amountOutUnits": "6101391305520647",
+                "finalSqrtPriceX96": "3207330437848320630458272",
+                "initializedTicksCrossed": 1
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "6101391305520647",
+                "finalSqrtPriceX96": "3207330437848320630458272",
+                "finalTick": -202304,
+                "initializedTicksCrossed": 1,
+                "consumedInputUnits": "10000000",
+                "reasonCodes": [
+                  "amount_arithmetic_only",
+                  "lm_pool_hooks_not_validated"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            },
+            {
+              "venue": "uniswap-v3",
+              "poolAddress": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+              "tokenIn": "0x4200000000000000000000000000000000000006",
+              "amountInUnits": "6101391305520647",
+              "actual": {
+                "amountOutUnits": "9996797",
+                "finalSqrtPriceX96": "3207123262432940964401450",
+                "initializedTicksCrossed": 0
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "9996797",
+                "finalSqrtPriceX96": "3207123262432940964401450",
+                "finalTick": -202305,
+                "initializedTicksCrossed": 0,
+                "consumedInputUnits": "6101391305520647",
+                "reasonCodes": [
+                  "amount_arithmetic_only"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            }
+          ],
+          "routeStatus": "local_amount_estimate_only",
+          "routeReasonCodes": [
+            "actual_quoter_unverified_at_snapshot",
+            "loan_availability_unknown",
+            "execution_cost_unknown",
+            "freshness_not_assessed"
+          ],
+          "executable": false
+        },
+        {
+          "principalUnits": "10000000",
+          "order": [
+            "uniswap-v3",
+            "pancakeswap-v3"
+          ],
+          "actualReturnedUnits": "9999024",
+          "actualGrossUsdcUnits": "-976",
+          "localReturnedUnits": "9999024",
+          "localGrossUsdcUnits": "-976",
+          "status": "exact_numeric_parity",
+          "legs": [
+            {
+              "venue": "uniswap-v3",
+              "poolAddress": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+              "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amountInUnits": "10000000",
+              "actual": {
+                "amountOutUnits": "6102032291774573",
+                "finalSqrtPriceX96": "3207172153398166427238157",
+                "initializedTicksCrossed": 0
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "6102032291774573",
+                "finalSqrtPriceX96": "3207172153398166427238157",
+                "finalTick": -202305,
+                "initializedTicksCrossed": 0,
+                "consumedInputUnits": "10000000",
+                "reasonCodes": [
+                  "amount_arithmetic_only"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            },
+            {
+              "venue": "pancakeswap-v3",
+              "poolAddress": "0x72AB388E2E2F6FaceF59E3C3FA2C4E29011c2D38",
+              "tokenIn": "0x4200000000000000000000000000000000000006",
+              "amountInUnits": "6102032291774573",
+              "actual": {
+                "amountOutUnits": "9999024",
+                "finalSqrtPriceX96": "3207322247097552384857223",
+                "initializedTicksCrossed": 1
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "9999024",
+                "finalSqrtPriceX96": "3207322247097552384857223",
+                "finalTick": -202304,
+                "initializedTicksCrossed": 1,
+                "consumedInputUnits": "6102032291774573",
+                "reasonCodes": [
+                  "amount_arithmetic_only",
+                  "lm_pool_hooks_not_validated"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            }
+          ],
+          "routeStatus": "local_amount_estimate_only",
+          "routeReasonCodes": [
+            "actual_quoter_unverified_at_snapshot",
+            "loan_availability_unknown",
+            "execution_cost_unknown",
+            "freshness_not_assessed"
+          ],
+          "executable": false
+        },
+        {
+          "principalUnits": "1000000000",
+          "order": [
+            "pancakeswap-v3",
+            "uniswap-v3"
+          ],
+          "actualReturnedUnits": "998799879",
+          "actualGrossUsdcUnits": "-1200121",
+          "localReturnedUnits": "998799879",
+          "localGrossUsdcUnits": "-1200121",
+          "status": "exact_numeric_parity",
+          "legs": [
+            {
+              "venue": "pancakeswap-v3",
+              "poolAddress": "0x72AB388E2E2F6FaceF59E3C3FA2C4E29011c2D38",
+              "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amountInUnits": "1000000000",
+              "actual": {
+                "amountOutUnits": "610062011183922757",
+                "finalSqrtPriceX96": "3207735870488555981079561",
+                "initializedTicksCrossed": 3
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "610062011183922757",
+                "finalSqrtPriceX96": "3207735870488555981079561",
+                "finalTick": -202301,
+                "initializedTicksCrossed": 3,
+                "consumedInputUnits": "1000000000",
+                "reasonCodes": [
+                  "amount_arithmetic_only",
+                  "lm_pool_hooks_not_validated"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            },
+            {
+              "venue": "uniswap-v3",
+              "poolAddress": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+              "tokenIn": "0x4200000000000000000000000000000000000006",
+              "amountInUnits": "610062011183922757",
+              "actual": {
+                "amountOutUnits": "998799879",
+                "finalSqrtPriceX96": "3204705577559120322917633",
+                "initializedTicksCrossed": 0
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "998799879",
+                "finalSqrtPriceX96": "3204705577559120322917633",
+                "finalTick": -202320,
+                "initializedTicksCrossed": 0,
+                "consumedInputUnits": "610062011183922757",
+                "reasonCodes": [
+                  "amount_arithmetic_only"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            }
+          ],
+          "routeStatus": "local_amount_estimate_only",
+          "routeReasonCodes": [
+            "actual_quoter_unverified_at_snapshot",
+            "loan_availability_unknown",
+            "execution_cost_unknown",
+            "freshness_not_assessed"
+          ],
+          "executable": false
+        },
+        {
+          "principalUnits": "1000000000",
+          "order": [
+            "uniswap-v3",
+            "pancakeswap-v3"
+          ],
+          "actualReturnedUnits": "999022267",
+          "actualGrossUsdcUnits": "-977733",
+          "localReturnedUnits": "999022267",
+          "localGrossUsdcUnits": "-977733",
+          "status": "exact_numeric_parity",
+          "legs": [
+            {
+              "venue": "uniswap-v3",
+              "poolAddress": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+              "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "amountInUnits": "1000000000",
+              "actual": {
+                "amountOutUnits": "609743071950571302",
+                "finalSqrtPriceX96": "3209592522750675641305181",
+                "initializedTicksCrossed": 0
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "609743071950571302",
+                "finalSqrtPriceX96": "3209592522750675641305181",
+                "finalTick": -202289,
+                "initializedTicksCrossed": 0,
+                "consumedInputUnits": "1000000000",
+                "reasonCodes": [
+                  "amount_arithmetic_only"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            },
+            {
+              "venue": "pancakeswap-v3",
+              "poolAddress": "0x72AB388E2E2F6FaceF59E3C3FA2C4E29011c2D38",
+              "tokenIn": "0x4200000000000000000000000000000000000006",
+              "amountInUnits": "609743071950571302",
+              "actual": {
+                "amountOutUnits": "999022267",
+                "finalSqrtPriceX96": "3206917169342595642764536",
+                "initializedTicksCrossed": 2
+              },
+              "local": {
+                "status": "quoted",
+                "amountOutUnits": "999022267",
+                "finalSqrtPriceX96": "3206917169342595642764536",
+                "finalTick": -202306,
+                "initializedTicksCrossed": 2,
+                "consumedInputUnits": "609743071950571302",
+                "reasonCodes": [
+                  "amount_arithmetic_only",
+                  "lm_pool_hooks_not_validated"
+                ],
+                "executable": false
+              },
+              "status": "exact_numeric_parity",
+              "executable": false
+            }
+          ],
+          "routeStatus": "local_amount_estimate_only",
+          "routeReasonCodes": [
+            "actual_quoter_unverified_at_snapshot",
+            "loan_availability_unknown",
+            "execution_cost_unknown",
+            "freshness_not_assessed"
+          ],
+          "executable": false
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "rows": 8,
+    "exactRows": 8,
+    "abstainedRows": 0,
+    "mismatchRows": 0,
+    "legs": 16,
+    "exactLegs": 16,
+    "abstainedLegs": 0,
+    "mismatchLegs": 0,
+    "grossPositiveRows": 0
+  },
+  "unqualifiedAcquisitionParity": false,
+  "providerCompletenessProven": false,
+  "sourceBytecodeEquivalence": false,
+  "currentVerified": false,
+  "executable": false,
+  "notice": "Historical numeric comparison only; preflight timing violation is retained. No complete state, current quote, net profit, cost, loan availability, or execution proof."
+}
