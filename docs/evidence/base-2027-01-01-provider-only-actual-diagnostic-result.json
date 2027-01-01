@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "actual_provider_transport_only",
+  "attemptedOrigins": 1,
+  "actualTransportVerified": true,
+  "chainIdentityMatched": true,
+  "reason": null,
+  "diagnostic": null,
+  "externalTransactionsSent": 0,
+  "actualForkVerified": false,
+  "settlementVerified": false,
+  "executionAdmitted": false,
+  "retryAllowed": false
+}

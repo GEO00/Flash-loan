@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "profile": "provider_only_platform_managed_transport_independent_review_v1",
+  "reviewedAtUtc": "2027-01-01T03:21:55.059Z",
+  "approvedStartUtc": "2027-01-01T03:25:00.000Z",
+  "approvedEndUtc": "2027-01-01T03:45:00.000Z",
+  "ownerApprovalReceiptSHA256": "110fb3af341cc6ba9b74bb486522e0f787eb559efcc0192c082b9d8db3569f61",
+  "oneReadOnlyAuthorized": true,
+  "sourceSanctionVerified": true,
+  "managedEnvironmentAliasesVerified": true,
+  "caMetadataAndPinVerified": true,
+  "noTLSBypassVerified": true,
+  "nodeBinaryVerified": true,
+  "independentReviewComplete": true,
+  "approvedMethod": "eth_chainId",
+  "nodePin": {
+    "bytes": 129068136,
+    "sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd"
+  },
+  "publicNonsecretCAPin": {
+    "bytes": 1309,
+    "sha256": "7fa2d7d439db8bfa7c191457e61af5e3f4eb412314eb148766ac09e93786e4c3"
+  }
+}
