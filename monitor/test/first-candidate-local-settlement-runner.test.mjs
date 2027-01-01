@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Interface,getCreateAddress} from 'ethers';
 import {reconstructHeaderHash} from '../header-log-bloom.mjs';
-import {FIXED,EXECUTION_ADMISSION_ENABLED,buildPlan,validateAdmission,validateWrite,validateMinedEnvelope,validateSettlement,materializeOwnerRuntime,listenerOwned,localCost,orchestrateOne,PROBE_PIN,DENIM,decodeDenimParentState,expectedDenimSystemState,expectedSystemDeposits,validateDenimMembership,validateSystemDeposits,v4BitmapSlot,v4TickSlot,readActualUsdcBinding,readApprovedV4Binding,readApprovedDenimBinding,FUTURE_WITNESS_MANIFESTS,validateActualLocalHeader,assertLocalActorExclusions,readDenimSystemState} from '../first-candidate-local-settlement-runner.mjs';
+import {FIXED,EXECUTION_ADMISSION_ENABLED,buildPlan,validateAdmission,validateWrite,validateMinedEnvelope,validateSettlement,materializeOwnerRuntime,listenerOwned,localCost,orchestrateOne,PROBE_PIN,DENIM,decodeDenimParentState,expectedDenimSystemState,expectedSystemDeposits,validateDenimMembership,validateSystemDeposits,v4BitmapSlot,v4TickSlot,readActualUsdcBinding,readApprovedV4Binding,readApprovedDenimBinding,FUTURE_WITNESS_MANIFESTS,validateActualLocalHeader,assertLocalActorExclusions,readDenimSystemState,readActualV4Binding,ACTUAL_V4_PIN,FEE_ACCOUNT_ADDRESSES,reconcileLocalFees} from '../first-candidate-local-settlement-runner.mjs';
 const owner='0x'+'11'.repeat(20),probe=getCreateAddress({from:owner,nonce:0}),h='0x'+'aa'.repeat(32),b='0x'+'bb'.repeat(32);
 const E=new Interface(['event Transfer(address indexed from,address indexed to,uint256 value)']);
 const S=new Interface(['event SettlementObserved(uint256 inputUsdc,uint256 intermediateAxis,uint256 returnedUsdc,uint256 residualUsdc)']);
@@ -26,7 +26,7 @@ function good(){
  ]};
  return {before,after,receipt,owner,probe};
 }
-test('offline actual archive replay verifies frozen parent and scope without settlement',()=>{const p=buildPlan();assert.equal(p.parentHeader.hash,FIXED.parentHash);assert.equal(p.codeReads.length,7);assert.equal(p.getterReads.length,15);assert.equal(p.prefixReads.length,7);assert.equal(p.nominal.gross,'3402');assert.equal(p.usdcIdentity.address,'0x2ce6311ddae708829bc0784c967b7d77d19fd779');assert.equal(p.localSettlementReady,false);assert.equal(p.allInProfitDetermined,false)});
+test('offline actual archive replay verifies frozen parent and scope without settlement',()=>{const p=buildPlan();assert.equal(p.parentHeader.hash,FIXED.parentHash);assert.equal(p.codeReads.length,7);assert.equal(p.getterReads.length,15);assert.equal(p.prefixReads.length,7);assert.equal(p.nominal.gross,'3402');assert.equal(p.v4Identity.conditionalNominalOutput,'1502519');assert.equal(p.usdcIdentity.address,'0x2ce6311ddae708829bc0784c967b7d77d19fd779');assert.equal(p.localSettlementReady,false);assert.equal(p.allInProfitDetermined,false)});
 test('closed executable revision and incomplete fixture admission refuse',()=>{assert.equal(EXECUTION_ADMISSION_ENABLED,false);const raw=Buffer.from('{}');assert.throws(()=>validateAdmission({},'0'.repeat(64),raw),/manifest_not_exactly_pinned/)});
 test('actual owner runtime patch offsets are fixed',()=>{const x=materializeOwnerRuntime('0x'+'00'.repeat(PROBE_PIN.runtimeBytes),owner);for(const o of PROBE_PIN.ownerOffsets)assert.equal(x.slice(2+2*o,2+2*(o+32)),'0'.repeat(24)+owner.slice(2));assert.throws(()=>materializeOwnerRuntime('0x'+'00'.repeat(PROBE_PIN.runtimeBytes),owner,[0]))});
 test('synthetic success requires event and exact balance movement and never establishes profit',()=>{const result=validateSettlement(good());assert.equal(result.status,'observed_local_settlement');assert.equal(result.settlement.residualUsdcRaw,'3402');assert.equal(result.cost.senderNativeDebitWei,'20000');assert.equal(result.allInProfitDetermined,false);assert.equal(result.productionEligible,false)});
@@ -92,4 +92,28 @@ test('each injected system-state observation refuses a nonempty system sender be
  const calls=[],t={read:async(method,params)=>{calls.push({method,params});return '0x01'}};
  await assert.rejects(readDenimSystemState(t),/denim_system_sender_code_nonempty/);
  assert.deepEqual(calls,[{method:'eth_getCode',params:[DENIM.sender,'latest']}]);
+});
+
+test('actual V4 fixed source archive replays both exact bitmap words without crossing or inferred tick access',()=>{
+ const out=readActualV4Binding();
+ assert.equal(out.archiveResultSHA256,ACTUAL_V4_PIN.rr);assert.equal(out.conditionalNominalOutput,'1502519');assert.deepEqual(out.v4BitmapReads.map(x=>x.position),[-1180,-1181]);assert.deepEqual(out.v4TickReads,[]);assert.equal(out.v4BitmapReads[1].expected,'0x'+'0'.repeat(64));assert.equal(out.v4ParentRaw.slot0,'0x000000000064000000fb64100000000000000000000004a1ef73b74f1b58c077');
+ const {manifest,rg,rr,jg,jr}=ACTUAL_V4_PIN;assert.deepEqual(readApprovedV4Binding({manifest,rg,rr,jg,jr}),out);
+});
+const feeVaultIdentity={bytes:2055,sha256:'5dcd6f463e4a502836560cbd1e7e4dd3eb37d3282b1c14f70bb31ff8c35ca112',keccak:'0x1f958654ab06a152993e7a0ae7b6dbb0d4b19265cc9337b8789fe1353bd9dc35'};
+function feeFixture(){
+ const before=Object.fromEntries(Object.entries(FEE_ACCOUNT_ADDRESSES).map(([k,address])=>[k,{address,codeIdentity:k==='local_beneficiary'?{code:'0x'}:feeVaultIdentity,nonce:'0',balanceWei:'1000',feeCreditObserved:false}]));
+ const after=structuredClone(before);after.base_fee_vault.balanceWei='3000';after.l1_fee_vault.balanceWei='1100';after.operator_fee_vault.balanceWei='1050';
+ return {before,after,cost:{senderNativeDebitWei:'2150',gasProductWei:'2000'},receipt:{gasUsed:'0x64',effectiveGasPrice:'0x14',l1Fee:'0x64'},localBaseFee:'0x14'};
+}
+test('synthetic exact four fee-account credits reconcile actual local owner debit without inferring missing receipt/historical fields',()=>{
+ const x=feeFixture(),out=reconcileLocalFees(x);
+ assert.equal(out.feeAccountDeltasWei.base_fee_vault,'2000');assert.equal(out.feeAccountDeltasWei.l1_fee_vault,'100');assert.equal(out.feeAccountDeltasWei.operator_fee_vault,'50');assert.equal(out.localReceiptL1FeeWei,'100');assert.equal(out.localReceiptOperatorFeeWei,null);assert.equal(out.unallocatedNativeDebitWei,'0');assert.equal(out.historicalL1FeeDetermined,false);assert.equal(out.allInBaseCostDetermined,false);
+});
+test('synthetic fee accounting rejects wrong beneficiary, code/nonce, negative/mismatched vault credits or unexplained owner debit',()=>{
+ for(const mutate of [x=>x.after.local_beneficiary.balanceWei='1001',x=>x.after.base_fee_vault.balanceWei='2999',x=>x.after.l1_fee_vault.balanceWei='999',x=>x.after.operator_fee_vault.balanceWei='1049',x=>x.after.operator_fee_vault.nonce='1',x=>x.after.operator_fee_vault.codeIdentity.bytes=2059,x=>x.cost.senderNativeDebitWei='2151',x=>x.receipt.operatorFee='0x33',x=>x.receipt.l1Fee='0x65',x=>x.localBaseFee='0x13']){const x=feeFixture();mutate(x);assert.throws(()=>reconcileLocalFees(x));}
+});
+
+test('amended fixed 35-origin system manifest supersedes old 23 and cannot accept it even with distinct invented digests',()=>{
+ const p=FUTURE_WITNESS_MANIFESTS.denim;assert.equal(p.requests,35);assert.equal(p.manifest,'9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528');
+ for(const manifest of [p.supersededManifest,p.supersededAmendment])assert.throws(()=>readApprovedDenimBinding({manifest,rg:'ab'.repeat(32),rr:'cd'.repeat(32),jg:'ef'.repeat(32),jr:'01'.repeat(32)}),/actual_witness_digest_approval_missing/);
 });

@@ -100,3 +100,46 @@ Offline actual archived replay totals 99 retained origins (93 original plus 6 US
 Independent review: exact archive-binding disabled revision 19/19 offline tests passed. Actual USDC result parsed and typed values bound; future V4 and Denim source-specific readers require the known manifest and four approved raw/gzip digests, canonical paths, complete actual scope and strict typed field agreement. Child header/miner and type2 receipt fee checks are added. Before enabling, tighten mixed-case generated-account/miner exclusions, disallow the actual system implementations/admin/predeploy/depositor addresses for all generated actors, and verify empty system sender code on each local state check. Runtime and actual witness gates remain closed.
 
 The three follow-up actor exclusions and empty system-sender runtime checks were implemented and independently verified (21/21 offline checks). All owner, probe and miner identities are normalized/distinct and exclude fixed or actual historical system/token/proxy/admin/original actor addresses. Each system-state read checks empty depositor code first. Runtime remains disabled until exact historical V4/system/fee-account witnesses, finite source scope and local miner semantics are qualified.
+
+## Actual V4 and amended fee-account binding (disabled)
+
+The prior canonical revision is recoverable in commit 328453e3ee6a3ebd3b4e890c6a0c00b9ab25326a.
+
+# First-candidate settlement — actual V4 parent binding and source-qualified fee accounting
+
+**Disabled preparatory revision.** No provider requests, signing, fork, local send, deployment, or transaction in this implementation lane. The user-approved single local test still cannot start until independent system/proxy/local semantics gates genuinely clear. No trading candidate is admitted.
+
+## Actual newly retained archive
+
+The fixed 8-origin V4 parent state observation is now complete and independently replayed using the original source-specific reader. Exact digests:
+
+| Artifact | SHA256 |
+|---|---|
+| Manifest | f323612db0d552a56cab9ea7783b13dfca3a4b7562ad995adb96410a579f7bbb |
+| Result gzip | 0e8a620f6042056698edf531943a2e6bc074d24cb1e5c475f81b3d3255d94a2a |
+| Result raw | be910f2eab1bfb75adf7ca42337ed9f5fa647d6d41a5ea77be09abe0c2bb0a82 |
+| Journal gzip | 2d11624d73d6d3afc25cf382c2b8ec0a3382b5f6f15e688cafce19c6870847f6 |
+| Journal raw | a21c97381754821ec804754d392ed70b1e0fc993f1144e2a04e7d7af7f7e462c |
+
+The fixed actual parent slot0 is `0x000000000064000000fb64100000000000000000000004a1ef73b74f1b58c077`, liquidity `0x000000000000000000000000000000000000000000000000057a9a3f6a08b1fd`. Bitmap -1180 at slot `0x86ab2846120d635d8ea948b9efd3140b04f43eca7f3d402e90c17bad30249742` equals `0x0000000000001000000000000000000000000000000000000000000000000000`; -1181 at `0x2e0ea85783aa43336416a3ea46227d161948b9779b94a20985e5c214124a9c49` equals zero. Strict conditional one-word no initialized/word-boundary crossing, prior nominal output 1,502,519 raw USDC matches, not settlement. No inferred tick reads. Root's finite proxy separately admits active input-side feeGrowth storage only when actually reviewed; no other-side fee growth or protocol-fee-key widening.
+
+V4 now has an immutable actual archive pin, not free caller digests. Admission must still match those exact approved digests. Combined existing actual archive replays total 107 retained origins (93 initial + 6 USDC + 8 V4), no new origin traffic here.
+
+## Fee and beneficiary source qualification
+
+Pinned Anvil/OP source sets local block beneficiary zero by default; source historical miner is not automatically the local beneficiary. The local miner scope is exact zero address and native/code/nonce witness only, no broad account list. Future actual local `eth_coinbase` and reconstructed child header miner must both match zero before/after mining and at restoration. Fixed local `--gas-price 5000000` policy and zero priority remain independent of historical costs.
+
+The independently frozen 35-origin system manifest supersedes the earlier 23-origin manifest. Exact manifest SHA256 9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528; source af63cbeca757b467721ae399e66664fbc36f04f8cc8639652870e52dac98d284; runner b8593d7566b990996c2a700878854a9332408c64f09ffb825f5d1e028470f8aa; public source pins edf86ea076cd3f5c5cb38a7efd2ccd5ade75c84593aba26b2d5c0e0aa8aba638. No actual result/journal yet. Both old manifests 08908af8… (23 scope) and 6040d9d2… (superseded 35 amendment, never run) are prohibited. Required source-qualified account roles are base fee vault 0x4200000000000000000000000000000000000019, L1 fee vault 0x420000000000000000000000000000000000001a, operator fee vault 0x420000000000000000000000000000000000001b, zero address local beneficiary. The exact official Base genesis proxy runtime is 2,055 bytes (not the unrelated 2,059-byte proxy), SHA256 5dcd6f463e4a502836560cbd1e7e4dd3eb37d3282b1c14f70bb31ff8c35ca112 and Keccak 0x1f958654ab06a152993e7a0ae7b6dbb0d4b19265cc9337b8789fe1353bd9dc35; actual parent witness must verify all three, exact zero beneficiary empty code, and actual account nonces and balances. Fresh generated owner/probe cannot alias these addresses.
+
+The future local reader takes exact scoped account snapshots before deployment, after deployment, after attempt and after snapshot restoration. Require code identity and nonce unchanged; nonnegative credits. Base-vault delta equals user gasUsed × local base fee; zero beneficiary delta equals user gasUsed × (effective gas price − base fee), zero under fixed priority policy; actual owner native debit must equal user gas×effective price plus L1 and operator vault balance credits. Mandatory deposit gas stays separate. Any observed receipt fee fields must agree with credits; absent L1/operator receipt fields remain null. Reconciliation names local account deltas only, not historical fee components or inferred real-market all-in cost. Unallocated debit must be zero, otherwise withhold. These checks are source-qualified logic, not actual local accounting.
+
+## Reproduction and pending evidence
+
+```sh
+node monitor/first-candidate-local-settlement-runner.mjs --plan
+node --test monitor/test/first-candidate-local-settlement-runner.test.mjs
+```
+
+Prior actual USDC and V4 archives are replayed offline. All remaining fee/system cases are synthetic boundary fixtures or source-derived conditional logic until the independently reviewed 35-origin actual source archive exists. Old 23-origin system manifest cannot authorize a run. The runner remains hard disabled even after compatible archives; no actual local startup, deposit RPC shape, header behavior, fee accounting, full state fidelity, profitability or execution eligibility established.
+
+The final actual V4/archive/fee-account runner revision passed 25/25 independent offline checks. It now hard-pins both actual token/pool witnesses and the exact amended 35-origin system manifest, rejects both superseded proposals, and compares typed actual system/fee-account archive projections before admission. Local fee-vault/zero-beneficiary account balance deltas must reconcile with native owner debit and gas product; missing receipt fee fields stay unknown, not historical all-in profit. Execution remains disabled. A separately reviewed exact startup/window is required after actual system prerequisite and finite policy qualify.
