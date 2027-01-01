@@ -18,3 +18,53 @@ One integrated offline `node --test monitor/test/*.test.mjs` run begun 03:10 UTC
 1. Verify the corrected dedicated provider-only network route with exactly one owner-approved chain-identity read, independently reviewed source/CA pins and no retries; retain its actual outcome. Any new local control requires fresh specific authorization and new scope.
 2. Qualify real fee, plugin/hook and raw state for a source-eligible broader graph; first chronological event, not hindsight selection, with exact state freshness.
 3. Measure actual cost-adjusted economics, coverage/recall with an independently qualified denominator and realistic inclusion/latency; market-wide recall and any demonstrated executable positive net remain unknown.
+
+## Subsequent verified checkpoint, 03:59 UTC
+
+- The separately owner-approved, exact one-read provider check succeeded with
+  strict Base chain identity 8453; both former one-time approvals are consumed.
+  The local control remains terminal and all original execution gates hard
+  false. See [actual diagnostic result](PROVIDER_ONLY_ACTUAL_DIAGNOSTIC_RESULT.md)
+  and [offline successor continuity](SUCCESSOR_MANAGED_UPSTREAM_TRANSPORT_DESIGN.md).
+  This is not a fork or settlement result.
+- [Fixed seven-receipt fee frontier](BASE_FIXED_COHORT_COST_FRONTIER_ACTUAL.md)
+  derives exact conditional integer fee ceilings for four retained receipt
+  comparisons (three withheld, zero economic ground truth). Observed fee
+  subsets consume 55.76–82.96% of conditional residuals. One case's emitted
+  financing and swap-spend denominators differ sharply; no extrapolated
+  capacity or verified profit follows.
+- [Qualification frontier](SAME_ANCHOR_QUALIFICATION_FRONTIER.md) enumerates
+  1,024 subsets of ten active pool identities. A four-address bundle contains
+  the 12 two-leg topology paths, while the smallest two-address bundle
+  contains two paths with raw-state evidence. All 62 are still withheld.
+- [Smallest bundle coordinate gap](AERO_SMALLEST_BUNDLE_COORDINATE_GAP_ACTUAL.md):
+  conventional descriptive historical coordinate ratio +30.277810 bps;
+  conditional proportional-friction break-even 30.186412 bps. The four
+  archived Basic view contexts have 31 bps, but this is not a transferable
+  fee or an actual finite quote, rejection or profit finding.
+- [Actual event chronology](AERO_SMALLEST_BUNDLE_EVENT_CHRONOLOGY_ACTUAL.md):
+  103 returned swaps in 82 distinct observed blocks, four cross-pool blocks,
+  no same-transaction cross-pool groups. Two-pool same-hash sampling at
+  observed event blocks is 164 planned cells versus 2,000 regular cells
+  (91.8% reduction in nominal sample cells only). No actual RPC savings,
+  state continuity, market-wide completeness or economic persistence claimed.
+
+### Verification scope
+
+Integrated offline monitor command (environment stripped of provider variables)
+completed at review tree `8d5c76e6d4919479ac2f3e94d56cb9fff3e6f98f`
+(remote commit `c0fc403059646545a831ff539802e0298cfccd51`): **1,749 passed,
+0 failed, 11 optional skipped, 1,760 total**, 505.300 seconds. Optional local
+source/preimage fixtures were unavailable and not counted as passes. The
+subsequent coordinate-gap and event-chronology change set (remote
+`3f0256a7a757b7097ce9aa25b6cdb3cc3aa80d4f`, tree
+`eea64cd2733aa4c2effdd444837fb3fbd08736c2`) separately passed six new actual
+archive-backed tests, 8.040 seconds. These were **not** in the preceding full
+suite. No additional live/RPC/local-fork check or other test family rerun.
+
+Prefer qualification and chronological state measurement of a fixed small
+pair over widening the pool registry or re-reading prior terminal studies.
+A new exact historical state scope remains subject to source and independent
+review, fixed transport, and the applicable fresh authorization; no retry
+of the consumed diagnostic or local test. Actual all-in net, true transaction
+prestate, inclusion, and live execution remain unverified.
