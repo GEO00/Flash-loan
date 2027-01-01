@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Interface,getCreateAddress} from 'ethers';
 import {reconstructHeaderHash} from '../header-log-bloom.mjs';
-import {FIXED,EXECUTION_ADMISSION_ENABLED,buildPlan,validateAdmission,validateWrite,validateMinedEnvelope,validateSettlement,materializeOwnerRuntime,listenerOwned,localCost,orchestrateOne,PROBE_PIN,DENIM,decodeDenimParentState,expectedDenimSystemState,expectedSystemDeposits,validateDenimMembership,validateSystemDeposits,v4BitmapSlot,v4TickSlot,readActualUsdcBinding,readApprovedV4Binding,readApprovedDenimBinding,FUTURE_WITNESS_MANIFESTS,validateActualLocalHeader} from '../first-candidate-local-settlement-runner.mjs';
+import {FIXED,EXECUTION_ADMISSION_ENABLED,buildPlan,validateAdmission,validateWrite,validateMinedEnvelope,validateSettlement,materializeOwnerRuntime,listenerOwned,localCost,orchestrateOne,PROBE_PIN,DENIM,decodeDenimParentState,expectedDenimSystemState,expectedSystemDeposits,validateDenimMembership,validateSystemDeposits,v4BitmapSlot,v4TickSlot,readActualUsdcBinding,readApprovedV4Binding,readApprovedDenimBinding,FUTURE_WITNESS_MANIFESTS,validateActualLocalHeader,assertLocalActorExclusions,readDenimSystemState} from '../first-candidate-local-settlement-runner.mjs';
 const owner='0x'+'11'.repeat(20),probe=getCreateAddress({from:owner,nonce:0}),h='0x'+'aa'.repeat(32),b='0x'+'bb'.repeat(32);
 const E=new Interface(['event Transfer(address indexed from,address indexed to,uint256 value)']);
 const S=new Interface(['event SettlementObserved(uint256 inputUsdc,uint256 intermediateAxis,uint256 returnedUsdc,uint256 residualUsdc)']);
@@ -80,4 +80,16 @@ test('local child header and coinbase reconstruction fails closed on wrong miner
  const p=buildPlan().parentHeader,miner='0x'+'77'.repeat(20),synthetic={...p,miner,number:'0x49d77c4',timestamp:'0x'+FIXED.deployTimestamp.toString(16),parentHash:p.hash};
  synthetic.hash=reconstructHeaderHash(synthetic);assert.equal(validateActualLocalHeader(synthetic,miner),true);
  assert.throws(()=>validateActualLocalHeader(synthetic,owner));assert.throws(()=>validateActualLocalHeader({...synthetic,requestsHash:undefined},miner));assert.throws(()=>validateActualLocalHeader({...synthetic,gasUsed:'0x1'},miner));
+});
+
+test('all generated actors reject case-normalized aliases and bound historical protocol/admin/implementation identities',()=>{
+ const upper=a=>'0x'+a.slice(2).toUpperCase(),usdc=readActualUsdcBinding(),denimCodeBindings=[{proxy:DENIM.l1Block,implementation:'0x3ba4007f5c922fbb33c454b41ea7a1f11e83df2c',admin:'0x4200000000000000000000000000000000000018'},{proxy:DENIM.baseTime,implementation:'0xc0d3c0d3c0d3c0d3c0d3c0d3c0d3c0d3c0d30030',admin:'0x4200000000000000000000000000000000000018'}],scope={owner,probe,miner:'0x'+'bb'.repeat(20),usdc,denimCodeBindings};
+ assert.equal(assertLocalActorExclusions(scope),true);
+ for(const role of ['owner','probe','miner'])for(const denied of [DENIM.sender,DENIM.l1Block,DENIM.baseTime,usdc.address,usdc.admin,...denimCodeBindings.flatMap(b=>[b.proxy,b.implementation,b.admin])])assert.throws(()=>assertLocalActorExclusions({...scope,[role]:upper(denied)}),/local_actor_alias_or_protocol_address/);
+ assert.throws(()=>assertLocalActorExclusions({...scope,miner:upper(probe)}),/local_actor_alias_or_protocol_address/);
+});
+test('each injected system-state observation refuses a nonempty system sender before any more reads',async()=>{
+ const calls=[],t={read:async(method,params)=>{calls.push({method,params});return '0x01'}};
+ await assert.rejects(readDenimSystemState(t),/denim_system_sender_code_nonempty/);
+ assert.deepEqual(calls,[{method:'eth_getCode',params:[DENIM.sender,'latest']}]);
 });

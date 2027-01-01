@@ -186,7 +186,8 @@ export function expectedDenimSystemState(parentState,ordinal){
  ok(seq<(1n<<64n),'denim_sequence_overflow');
  return {l1:{...parentState.l1,'3':patchLow(parentState.l1['3'],64,seq)},baseTime:patchLow(parentState.baseTime,16,phase),systemNonce:hx(qty(parentState.systemNonce)+2n*BigInt(ordinal)),systemNative:parentState.systemNative};
 }
-async function readDenimSystemState(t){
+export async function readDenimSystemState(t){
+ ok(await t.read('eth_getCode',[DENIM.sender,'latest'])==='0x','denim_system_sender_code_nonempty');
  const l1={};
  for(const s of L1_SLOTS)l1[s]=await t.read('eth_getStorageAt',[DENIM.l1Block,mword(s),'latest']);
  return {l1,baseTime:await t.read('eth_getStorageAt',[DENIM.baseTime,mword(0),'latest']),systemNonce:await t.read('eth_getTransactionCount',[DENIM.sender,'latest']),systemNative:await t.read('eth_getBalance',[DENIM.sender,'latest'])};
@@ -362,6 +363,12 @@ function validatePool(pool,expected,txHash){
   ok(record(tx)&&hash(txHash)&&tx.hash===txHash&&sameAddress(sender,expected.from)&&sameAddress(tx.from,expected.from)&&
    (expected.to===undefined?tx.to===null:sameAddress(tx.to,expected.to))&&tx.input===expected.data&&tx.nonce===expected.nonce&&BigInt(nonce)===qty(expected.nonce)&&tx.value==='0x0'&&tx.gas===expected.gas&&tx.maxFeePerGas===FIXED.maxFee&&tx.maxPriorityFeePerGas===FIXED.priority&&qty(tx.chainId)===31337n,'local_pending_envelope_mismatch');}
 }
+export function assertLocalActorExclusions({owner,probe,miner,usdc,denimCodeBindings}){
+ ok(nonzeroAddress(owner)&&nonzeroAddress(probe)&&address(miner)&&record(usdc)&&address(usdc.address)&&address(usdc.admin)&&Array.isArray(denimCodeBindings)&&denimCodeBindings.length===2&&denimCodeBindings.every(b=>record(b)&&address(b.proxy)&&address(b.implementation)&&address(b.admin)),'local_actor_binding_missing');
+ const actors=[owner,probe,miner].map(lower),excluded=[...ORIGINAL_ACTORS,...Object.values(FIXED).filter(address),DENIM.sender,DENIM.l1Block,DENIM.baseTime,usdc.address,usdc.admin,...denimCodeBindings.flatMap(b=>[b.proxy,b.implementation,b.admin])].map(lower);
+ ok(new Set(actors).size===3&&actors.every(a=>!excluded.includes(a)),'local_actor_alias_or_protocol_address');
+ return true;
+}
 export function validateAdmission(m,approvedSha,raw,now=Date.now()){
  ok(Buffer.isBuffer(raw)&&sha(raw)===approvedSha&&digest(approvedSha)&&eq(JSON.parse(raw.toString()),m),'manifest_not_exactly_pinned');
  // No current manifest qualifies; future revision must carry the external independent
@@ -383,7 +390,8 @@ export function validateAdmission(m,approvedSha,raw,now=Date.now()){
  ok(eq(m.usdcImplementation,u)&&![u.address,u.admin].includes(lower(m.localSender))&&![u.address,u.admin].includes(lower(m.probeAddress)),'actual_usdc_admission_binding_mismatch');
  const denim=readApprovedDenimBinding(m.approvedDenimArchiveDigests),v4=readApprovedV4Binding(m.approvedV4ArchiveDigests);
  ok(eq(m.denimTypedBinding,denim)&&eq(m.v4TypedBinding,v4),'actual_archive_typed_binding_mismatch');
- ok(record(m.localProcesses)&&/^\d+$/.test(m.localProcesses.anvilStartIdentity??'')&&/^\d+$/.test(m.localProcesses.proxyStartIdentity??'')&&digest(m.localProcesses.proxyScriptSHA256)&&sha(readFileSync(file('monitor/first-candidate-parent-read-proxy.mjs')))===m.localProcesses.proxyScriptSHA256&&eq(m.localStartupFlags,DENIM.localStartupFlags)&&address(m.localMiner)&&![m.localSender,m.probeAddress,...ORIGINAL_ACTORS,...Object.values(FIXED),u.address,u.admin].includes(lower(m.localMiner))&&digest(m.minerStartupReviewSHA256)&&m.reviewArtifacts.find(a=>a.role==='miner-startup-review').sha256===m.minerStartupReviewSHA256,'denim_miner_or_startup_unreviewed');
+ ok(record(m.localProcesses)&&/^\d+$/.test(m.localProcesses.anvilStartIdentity??'')&&/^\d+$/.test(m.localProcesses.proxyStartIdentity??'')&&digest(m.localProcesses.proxyScriptSHA256)&&sha(readFileSync(file('monitor/first-candidate-parent-read-proxy.mjs')))===m.localProcesses.proxyScriptSHA256&&eq(m.localStartupFlags,DENIM.localStartupFlags)&&address(m.localMiner)&&digest(m.minerStartupReviewSHA256)&&m.reviewArtifacts.find(a=>a.role==='miner-startup-review').sha256===m.minerStartupReviewSHA256,'denim_miner_or_startup_unreviewed');
+ assertLocalActorExclusions({owner:m.localSender,probe:m.probeAddress,miner:m.localMiner,usdc:u,denimCodeBindings:denim.denimCodeBindings});
  return {owner:lower(m.localSender),probe:lower(m.probeAddress),localMiner:lower(m.localMiner),usdc:u,denimParentState:denim.denimParentState,denimWitness:denim.denimWitness,denimCodeBindings:denim.denimCodeBindings,v4ParentRaw:v4.v4ParentRaw,v4BitmapReads:v4.v4BitmapReads,v4TickReads:v4.v4TickReads,v4CoverageReviewed:v4.v4CoverageReviewed,denimArchiveResultSHA256:denim.archiveResultSHA256,v4ArchiveResultSHA256:v4.archiveResultSHA256};
 }
 async function verifyUsdc(t,u){
