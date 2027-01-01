@@ -9,15 +9,17 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import http from 'node:http';
 import {getCreateAddress} from 'ethers';
 import {PIN,PARENT,WINDOW,hypotheticalSeedFlags,verifyBinaryBytes,verifyListenerSnapshot,verifyPortsVacant,verifyProcessSnapshot,checkChildEnvironmentKeys} from './first-candidate-local-supervisor-preflight.mjs';
-import {readActualUsdcBinding,readActualV4Binding,readApprovedDenimBinding,readApprovedV4Binding,ACTUAL_V4_PIN,FUTURE_WITNESS_MANIFESTS,validateAdmission,PROBE_PIN,EXECUTION_ADMISSION_ENABLED,FIXED,DENIM} from './first-candidate-local-settlement-runner.mjs';
-import {buildProxyManifest,manifestBytes,manifestSHA256} from './first-candidate-parent-read-proxy.mjs';
+import {readActualUsdcBinding,readActualV4Binding,readFailedDenimPredecessor,readApprovedDenimBinding,readApprovedV4Binding,ACTUAL_V4_PIN,validateAdmission,PROBE_PIN,EXECUTION_ADMISSION_ENABLED,FIXED,DENIM} from './first-candidate-denim-continuation-settlement-runner.mjs';
+import {buildProxyManifest,manifestBytes,manifestSHA256,DENIM_CONTINUATION_MANIFEST} from './first-candidate-parent-read-proxy.mjs';
 export const SUPERVISOR_ENABLED=false;
+export const CONTINUATION_SETTLEMENT_RUNNER_PIN=Object.freeze({filename:'first-candidate-denim-continuation-settlement-runner.mjs',sha256:'71e5ba2371c89787832892fde379ee3557d250685a0b042d8c442bf0546a2db3'});
 const ok=(v,r)=>{if(!v)throw Error(r)},sha=b=>createHash('sha256').update(b).digest('hex'),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const exact=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&eq(Object.keys(x).sort(),keys.slice().sort());
-const digest=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),addr=x=>typeof x==='string'&&/^0x[0-9a-f]{40}$/.test(x),nonzero=x=>addr(x)&&!/^0x0{40}$/.test(x);
+const digest=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),archiveDigestTuple=x=>exact(x,['manifest','rg','rr','jg','jr'])&&Object.values(x).every(h=>digest(h)&&!/^([0-9a-f])\1{63}$/.test(h))&&new Set(Object.values(x)).size===5,addr=x=>typeof x==='string'&&/^0x[0-9a-f]{40}$/.test(x),nonzero=x=>addr(x)&&!/^0x0{40}$/.test(x);
+const ORIGINAL_FAILED_DENIM_MANIFEST='9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528';
 const ZERO='0x'+'0'.repeat(40),seedValid=x=>typeof x==='string'&&/^[1-9][0-9]{0,19}$/.test(x)&&BigInt(x)<=18446744073709551615n;
 const BASE='base-2027-01-01-first-candidate-',E=fileURLToPath(new URL('../docs/evidence/',import.meta.url)),p=n=>join(E,n);
-const PROXY=fileURLToPath(new URL('./first-candidate-parent-read-proxy.mjs',import.meta.url)),RUNNER=fileURLToPath(new URL('./first-candidate-local-settlement-runner.mjs',import.meta.url)),SELF=fileURLToPath(import.meta.url);
+const PROXY=fileURLToPath(new URL('./first-candidate-parent-read-proxy.mjs',import.meta.url)),RUNNER=fileURLToPath(new URL('./first-candidate-denim-continuation-settlement-runner.mjs',import.meta.url)),SELF=fileURLToPath(import.meta.url);
 const ANVIL=fileURLToPath(new URL('../../flash-foundry-v111-reverified/anvil-v1.11.0-pinned',import.meta.url));
 const BOOTSTRAP_RESULT=BASE+'offline-dev-bootstrap.json',SEED_FILE=join(tmpdir(),'first-candidate-offline-dev-bootstrap-20270101','one-nonsecret-dev-only-seed.txt');
 const MARKER=BASE+'local-supervisor.permanent-attempt.lock',READY=BASE+'local-supervisor-proxy-ready.json',ADMISSION=BASE+'local-supervisor-runner-admission.json',RESULT=BASE+'local-supervisor-result.json',AUDIT=BASE+'local-supervisor-proxy-audit.jsonl',JOURNAL=BASE+'local-supervisor-runner';
@@ -51,7 +53,7 @@ export function verifyForkArgv(argv,seed){
  ok(seedValid(seed)&&Array.isArray(argv)&&eq(argv,hypotheticalSeedFlags(seed).fork),'supervisor_fork_argv_mismatch');return true;
 }
 export function verifyProxyScope(m,b){
- ok(m&&m.productionProxyReady===true&&m.localSettlementReady===true&&eq(m.unresolvedDependencies,[])&&m.chainId===8453&&m.localExecutionChainId===31337&&m.parent?.hash===PARENT&&m.localSender===b.owner&&m.probeAddress===b.probe&&m.localMiner===ZERO&&m.createNonce===0,'proxy_scope_not_ready');return true;
+ ok(m&&m.productionProxyReady===true&&m.localSettlementReady===true&&eq(m.unresolvedDependencies,[])&&m.chainId===8453&&m.localExecutionChainId===31337&&m.parent?.hash===PARENT&&m.localSender===b.owner&&m.probeAddress===b.probe&&m.localMiner===ZERO&&m.createNonce===0&&m.systemWitness?.actualArchiveVerified===true&&m.systemWitness.originalMismatchPreserved===true&&m.systemWitness.combinedUniqueRoles===35&&m.systemWitness.actualContinuationOrigins===29&&m.systemWitness.archiveDigests?.manifest===DENIM_CONTINUATION_MANIFEST,'proxy_scope_not_ready');return true;
 }
 const uintString=x=>typeof x==='string'&&/^(?:0|[1-9][0-9]{0,77})$/.test(x)&&BigInt(x)<(1n<<256n);
 const signedString=x=>typeof x==='string'&&/^(?:0|-?[1-9][0-9]{0,77})$/.test(x);
@@ -102,10 +104,12 @@ export function validateRunnerExit(status){
 export function validateSupervisorApproval(a,now){
  ok(exact(a,APPROVAL_KEYS)&&a.schemaVersion===1&&a.profile==='first_candidate_local_supervisor_approval_v1','supervisor_approval_shape');
  for(const k of ['supervisorSourceSHA256','runnerSourceSHA256','proxySourceSHA256','bootstrapArtifactSHA256','proxyManifestSHA256'])ok(digest(a[k]),'supervisor_approval_digest');
+ ok(a.runnerSourceSHA256===CONTINUATION_SETTLEMENT_RUNNER_PIN.sha256,'supervisor_continuation_runner_source_required');
  ok(eq(a.anvilPin,PIN)&&exact(a.nodeExecutablePin,['sha','bytes'])&&digest(a.nodeExecutablePin.sha)&&Number.isSafeInteger(a.nodeExecutablePin.bytes)&&a.nodeExecutablePin.bytes>0,'supervisor_binary_pin');
  ok(Number.isFinite(now)&&Date.parse(a.startUtc)>=Date.parse(WINDOW.start)&&Date.parse(a.endUtc)<=Date.parse(WINDOW.end)&&now>=Date.parse(a.startUtc)&&now<Date.parse(a.endUtc),'supervisor_window');
  ok(FILE_RE.test(a.proxyManifestFilename)&&Array.isArray(a.reviewArtifacts)&&eq(a.reviewArtifacts.map(r=>r.role).sort(),REVIEW_ROLES.slice().sort())&&a.reviewArtifacts.every(r=>exact(r,['role','filename','sha256'])&&FILE_RE.test(r.filename)&&digest(r.sha256))&&new Set(a.reviewArtifacts.map(r=>r.filename)).size===REVIEW_ROLES.length,'supervisor_review_artifacts');
- for(const field of ['approvedDenimArchiveDigests','approvedV4ArchiveDigests'])ok(exact(a[field],['manifest','rg','rr','jg','jr'])&&Object.values(a[field]).every(digest),'supervisor_archive_digest_shape');
+ for(const field of ['approvedDenimArchiveDigests','approvedV4ArchiveDigests'])ok(archiveDigestTuple(a[field]),'supervisor_archive_digest_shape');
+ ok(a.approvedDenimArchiveDigests.manifest!==ORIGINAL_FAILED_DENIM_MANIFEST,'supervisor_original_partial_denim_refused');ok(a.approvedDenimArchiveDigests.manifest===DENIM_CONTINUATION_MANIFEST,'supervisor_continuation_manifest_required');
  return true;
 }
 export function assembleRunnerAdmission({approval,bootstrap,proxyManifest,proxyReady,proxyReadySHA256,proxyIdentity,anvilIdentity,usdc,denim,v4,now}){
@@ -133,14 +137,15 @@ export function validateLocalStartupRead(method,value,b,parentIdentity){
 export function buildOfflineApprovalCandidate(input={}){
  ok(input&&typeof input==='object'&&!Array.isArray(input)&&Object.keys(input).every(k=>['bootstrapArtifactSHA256','denimArchiveDigests','reviewDigests'].includes(k)),'supervisor_builder_input_scope');
  const {bootstrapArtifactSHA256=null,denimArchiveDigests=null,reviewDigests=null}=input;
- const usdc=readActualUsdcBinding(),v4=readActualV4Binding();
+ const usdc=readActualUsdcBinding(),v4=readActualV4Binding(),predecessor=readFailedDenimPredecessor();
  const approvedV4ArchiveDigests=Object.fromEntries(['manifest','rg','rr','jg','jr'].map(k=>[k,ACTUAL_V4_PIN[k]]));
  const sourcePins={supervisorSourceSHA256:sha(readFileSync(SELF)),runnerSourceSHA256:sha(readFileSync(RUNNER)),proxySourceSHA256:sha(readFileSync(PROXY))};
+ ok(sourcePins.runnerSourceSHA256===CONTINUATION_SETTLEMENT_RUNNER_PIN.sha256,'supervisor_continuation_runner_source_required');
  const pending=[];let bootstrap=null,denim=null,proxy=null,approval=null;
  if(bootstrapArtifactSHA256===null)pending.push('actual_bootstrap_artifact_digest_required');
  else {ok(digest(bootstrapArtifactSHA256),'supervisor_bootstrap_digest');bootstrap=JSON.parse(safeFile(p(BOOTSTRAP_RESULT),bootstrapArtifactSHA256));validateBootstrapArtifact(bootstrap);}
- if(denimArchiveDigests===null)pending.push('actual_denim_35_origin_digest_required');
- else {ok(exact(denimArchiveDigests,['rg','rr','jg','jr'])&&Object.values(denimArchiveDigests).every(digest),'supervisor_denim_digests');denim=readApprovedDenimBinding({manifest:FUTURE_WITNESS_MANIFESTS.denim.manifest,...denimArchiveDigests});}
+ if(denimArchiveDigests===null)pending.push('actual_denim_terminal9_plus_continuation29_combined35_roles_required');
+ else {ok(archiveDigestTuple(denimArchiveDigests)&&denimArchiveDigests.manifest===DENIM_CONTINUATION_MANIFEST,'supervisor_denim_continuation_digests');denim=readApprovedDenimBinding(denimArchiveDigests);}
  if(bootstrap){
   proxy=buildProxyManifest(bootstrap.owner,bootstrap.probe,denim?denimArchiveDigests:null);
   if(!proxy.productionProxyReady||!proxy.localSettlementReady||proxy.unresolvedDependencies.length||proxy.localWindowApproved!==true)pending.push('canonical_proxy_scope_not_ready');
@@ -157,9 +162,9 @@ export function buildOfflineApprovalCandidate(input={}){
  // and no endpoint/seed plaintext are ever accepted or materialized here.
  if(bootstrap&&denim&&proxy&&reviewArtifacts){
   const nodeRaw=readFileSync(process.execPath);
-  approval={schemaVersion:1,profile:'first_candidate_local_supervisor_approval_v1',...sourcePins,nodeExecutablePin:{sha:sha(nodeRaw),bytes:nodeRaw.length},anvilPin:PIN,startUtc:proxy.startUtc,endUtc:proxy.endUtc,bootstrapArtifactSHA256,proxyManifestFilename:CANONICAL_PROXY_MANIFEST_FILENAME,proxyManifestSHA256:manifestSHA256(proxy),approvedDenimArchiveDigests:{manifest:FUTURE_WITNESS_MANIFESTS.denim.manifest,...denimArchiveDigests},approvedV4ArchiveDigests,reviewArtifacts};
+  approval={schemaVersion:1,profile:'first_candidate_local_supervisor_approval_v1',...sourcePins,nodeExecutablePin:{sha:sha(nodeRaw),bytes:nodeRaw.length},anvilPin:PIN,startUtc:proxy.startUtc,endUtc:proxy.endUtc,bootstrapArtifactSHA256,proxyManifestFilename:CANONICAL_PROXY_MANIFEST_FILENAME,proxyManifestSHA256:manifestSHA256(proxy),approvedDenimArchiveDigests:denimArchiveDigests,approvedV4ArchiveDigests,reviewArtifacts};
  }
- return {schemaVersion:1,profile:'first_candidate_local_supervisor_offline_approval_candidate_v1',admitted:false,pending,sourcePins,actualUsdcIdentity:usdc,actualV4Binding:v4,actualDenimBinding:denim,bootstrapPublicActor:bootstrap?validateBootstrapArtifact(bootstrap):null,proxyManifest:proxy,proxyManifestSHA256:proxy?manifestSHA256(proxy):null,proxyManifestBytes:proxy?manifestBytes(proxy).toString('utf8'):null,staticApprovalCandidate:approval,staticApprovalCandidateSHA256:approval?sha(encode(approval)):null,staticApprovalCandidateBytes:approval?encode(approval).toString('utf8'):null};
+ return {schemaVersion:1,profile:'first_candidate_local_supervisor_offline_approval_candidate_v1',admitted:false,pending,sourcePins,actualUsdcIdentity:usdc,actualV4Binding:v4,actualDenimPredecessor:predecessor,actualDenimBinding:denim,bootstrapPublicActor:bootstrap?validateBootstrapArtifact(bootstrap):null,proxyManifest:proxy,proxyManifestSHA256:proxy?manifestSHA256(proxy):null,proxyManifestBytes:proxy?manifestBytes(proxy).toString('utf8'):null,staticApprovalCandidate:approval,staticApprovalCandidateSHA256:approval?sha(encode(approval)):null,staticApprovalCandidateBytes:approval?encode(approval).toString('utf8'):null};
 }
 function safeFile(path,expectedSHA,max=16*1024*1024){
  const s=lstatSync(path);ok(s.isFile()&&!s.isSymbolicLink()&&s.size<=max,'supervisor_file_type');const raw=readFileSync(path);ok(sha(raw)===expectedSHA,'supervisor_file_pin');return raw;
@@ -312,7 +317,7 @@ async function runtime(approvalFile,approvalSHA){
  writeExclusive(p(RESULT),encode(result));process.stdout.write(JSON.stringify(result)+'\n');if(failure)process.exitCode=1;
 }
 if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
- if(process.argv.length===3&&process.argv[2]==='--plan')process.stdout.write(JSON.stringify({enabled:SUPERVISOR_ENABLED,runnerEnabled:EXECUTION_ADMISSION_ENABLED,noLaunch:true,parent:PARENT,proxyPort:38551,localPort:38552,seedFlags:redactedSeedFlags(),requiresIndependentReview:true})+'\n');
+ if(process.argv.length===3&&process.argv[2]==='--plan')process.stdout.write(JSON.stringify({enabled:SUPERVISOR_ENABLED,runnerEnabled:EXECUTION_ADMISSION_ENABLED,runner:CONTINUATION_SETTLEMENT_RUNNER_PIN,denimContinuationManifest:DENIM_CONTINUATION_MANIFEST,noLaunch:true,parent:PARENT,proxyPort:38551,localPort:38552,seedFlags:redactedSeedFlags(),requiresIndependentReview:true})+'\n');
  else if(process.argv.length===5&&process.argv[2]==='--run'&&digest(process.argv[4]))runtime(process.argv[3],process.argv[4]).catch(()=>{console.error('local_supervisor_unavailable');process.exitCode=1;});
  else process.exitCode=1;
 }

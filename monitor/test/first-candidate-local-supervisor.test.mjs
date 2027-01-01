@@ -1,19 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {readApprovedDenimBinding,readFailedDenimPredecessor,ACTUAL_DENIM_PARTIAL_PIN,FUTURE_WITNESS_MANIFESTS,EXECUTION_ADMISSION_ENABLED} from '../first-candidate-denim-continuation-settlement-runner.mjs';
 import {getCreateAddress} from 'ethers';
-import {SUPERVISOR_ENABLED,redactedSeedFlags,validateBootstrapArtifact,verifyProxyReady,verifyProxyScope,verifyProxyPostflight,minimumProxyOrigins,validateRunnerExit,validateRunnerOutput,screenChildStdout,buildOfflineApprovalCandidate,verifyForkArgv,validateSupervisorApproval,assembleRunnerAdmission,validateLocalStartupRead} from '../first-candidate-local-supervisor.mjs';
+import {SUPERVISOR_ENABLED,CONTINUATION_SETTLEMENT_RUNNER_PIN,redactedSeedFlags,validateBootstrapArtifact,verifyProxyReady,verifyProxyScope,verifyProxyPostflight,minimumProxyOrigins,validateRunnerExit,validateRunnerOutput,screenChildStdout,buildOfflineApprovalCandidate,verifyForkArgv,validateSupervisorApproval,assembleRunnerAdmission,validateLocalStartupRead} from '../first-candidate-local-supervisor.mjs';
 import {PIN,PARENT,WINDOW,hypotheticalSeedFlags} from '../first-candidate-local-supervisor-preflight.mjs';
-const d='1'.repeat(64),r='2'.repeat(64),owner='0x'+'a'.repeat(40),probe=getCreateAddress({from:owner,nonce:0}).toLowerCase(),nodePin={sha:d,bytes:100};
+const d='1'.repeat(64),r='34'.repeat(32),owner='0x'+'a'.repeat(40),probe=getCreateAddress({from:owner,nonce:0}).toLowerCase(),nodePin={sha:d,bytes:100};
 const bootstrap={schemaVersion:1,profile:'first_candidate_nonsecret_dev_bootstrap_v1',source:'actual_disposable_nonfork_local_account_only',owner,probe,createNonce:0,seedSHA256:d,readCount:7,localChainId:31337,noTransactions:true,noSigning:true,actualForkVerified:false,settlementVerified:false,executionAdmitted:false};
-const proxyManifest={productionProxyReady:true,localSettlementReady:true,unresolvedDependencies:[],chainId:8453,localExecutionChainId:31337,parent:{hash:PARENT},localSender:owner,probeAddress:probe,localMiner:'0x'+'0'.repeat(40),createNonce:0,freshAccountPreflight:{required:true,methods:['eth_getCode','eth_getTransactionCount','eth_getBalance'],addresses:[owner,probe]}};
+const proxyManifest={productionProxyReady:true,localSettlementReady:true,unresolvedDependencies:[],chainId:8453,localExecutionChainId:31337,parent:{hash:PARENT},localSender:owner,probeAddress:probe,localMiner:'0x'+'0'.repeat(40),createNonce:0,systemWitness:{actualArchiveVerified:true,originalMismatchPreserved:true,combinedUniqueRoles:35,actualContinuationOrigins:29,archiveDigests:{manifest:'cdc95426f8b7fb0126eff92d024c5da10b32eda3291f2697d4ee2f1d8b947a08'}},freshAccountPreflight:{required:true,methods:['eth_getCode','eth_getTransactionCount','eth_getBalance'],addresses:[owner,probe]}};
 const proxyReady={ready:true,port:38551,parent:PARENT,manifestSHA256:d};
 const roles=['source-review','finite-proxy-review','usdc-runtime-witness','denim-system-witness','v4-state-bitmap-witness','miner-startup-review'];
-const pins={manifest:d,rg:d,rr:r,jg:d,jr:d};
-const approval={schemaVersion:1,profile:'first_candidate_local_supervisor_approval_v1',supervisorSourceSHA256:d,runnerSourceSHA256:d,proxySourceSHA256:d,nodeExecutablePin:nodePin,anvilPin:PIN,startUtc:WINDOW.start,endUtc:WINDOW.end,bootstrapArtifactSHA256:d,proxyManifestFilename:'base-2027-01-01-first-candidate-proxy-manifest.json',proxyManifestSHA256:d,approvedDenimArchiveDigests:pins,approvedV4ArchiveDigests:pins,reviewArtifacts:roles.map(role=>({role,filename:'base-2027-01-01-first-candidate-'+role+'.json',sha256:d}))};
+const continuation='cdc95426f8b7fb0126eff92d024c5da10b32eda3291f2697d4ee2f1d8b947a08';
+const pins={manifest:continuation,rg:'23'.repeat(32),rr:r,jg:'45'.repeat(32),jr:'56'.repeat(32)};
+const v4Pins={...pins,manifest:'67'.repeat(32)};
+const approval={schemaVersion:1,profile:'first_candidate_local_supervisor_approval_v1',supervisorSourceSHA256:d,runnerSourceSHA256:CONTINUATION_SETTLEMENT_RUNNER_PIN.sha256,proxySourceSHA256:d,nodeExecutablePin:nodePin,anvilPin:PIN,startUtc:WINDOW.start,endUtc:WINDOW.end,bootstrapArtifactSHA256:d,proxyManifestFilename:'base-2027-01-01-first-candidate-proxy-manifest.json',proxyManifestSHA256:d,approvedDenimArchiveDigests:pins,approvedV4ArchiveDigests:v4Pins,reviewArtifacts:roles.map(role=>({role,filename:'base-2027-01-01-first-candidate-'+role+'.json',sha256:d}))};
 const pid=(n,p)=>({pid:n,uid:1000,startTicks:'123',exeDev:'7',exeInode:String(n+100),exeBytes:p.bytes,exeSHA256:p.sha});
 const input={approval,bootstrap,proxyManifest,proxyReady,proxyReadySHA256:d,proxyIdentity:pid(101,nodePin),anvilIdentity:pid(102,PIN),usdc:{archiveResultSHA256:r},denim:{archiveResultSHA256:r},v4:{archiveResultSHA256:r},now:Date.parse(WINDOW.start)+1};
 test('disabled supervisor assembles only fixed seed-redacted manifest from externally supplied fixture inputs',()=>{
  assert.equal(SUPERVISOR_ENABLED,false);assert.equal(validateSupervisorApproval(approval,input.now),true);
+ for(const field of ['approvedDenimArchiveDigests','approvedV4ArchiveDigests'])for(const patch of [{rg:'0'.repeat(64)},{rr:approval[field].rg},{jr:approval[field].manifest}])assert.throws(()=>validateSupervisorApproval({...approval,[field]:{...approval[field],...patch}},input.now),/supervisor_archive_digest_shape/);
  const a=assembleRunnerAdmission(input);
  assert.equal(a.localSender,owner);assert.equal(a.probeAddress,probe);assert.equal(a.createNonce,0);assert.equal(a.parent.hash,PARENT);assert.equal(a.localSeedSHA256,d);
  assert.equal(a.localStartupFlags.at(-1),'<nonsecret-seed-redacted>');assert.deepEqual(a.localStartupFlags,redactedSeedFlags());assert.equal(a.reviewArtifacts.length,7);
@@ -44,9 +50,9 @@ test('exact endpoint key segment and nonzero/signaled runner exit are refused',(
 test('offline approval builder independently verifies actual USDC/V4 and honestly withholds absent bootstrap/Denim/independent review',()=>{
  const a=buildOfflineApprovalCandidate();
  assert.equal(a.admitted,false);assert.ok(a.actualUsdcIdentity.archiveResultSHA256);assert.ok(a.actualV4Binding.archiveResultSHA256);
- assert.equal(a.actualDenimBinding,null);assert.equal(a.proxyManifest,null);assert.equal(a.staticApprovalCandidate,null);
- assert.ok(a.pending.includes('actual_denim_35_origin_digest_required'));assert.ok(a.pending.includes('actual_bootstrap_artifact_digest_required'));assert.ok(a.pending.includes('execution_revision_not_admitted'));
- assert.throws(()=>buildOfflineApprovalCandidate({denimArchiveDigests:{rg:'bad'}}));assert.throws(()=>buildOfflineApprovalCandidate({proxyManifest:{}}),/supervisor_builder_input_scope/);
+ assert.equal(a.actualDenimBinding,null);assert.equal(a.actualDenimPredecessor.requests,9);assert.equal(a.actualDenimPredecessor.actualSystemWitnessComplete,false);assert.equal(a.sourcePins.runnerSourceSHA256,CONTINUATION_SETTLEMENT_RUNNER_PIN.sha256);assert.equal(a.proxyManifest,null);assert.equal(a.staticApprovalCandidate,null);
+ assert.ok(a.pending.includes('actual_denim_terminal9_plus_continuation29_combined35_roles_required'));assert.ok(a.pending.includes('actual_bootstrap_artifact_digest_required'));assert.ok(a.pending.includes('execution_revision_not_admitted'));
+ assert.throws(()=>buildOfflineApprovalCandidate({denimArchiveDigests:{rg:'bad'}}));for(const patch of [{rr:'f'.repeat(64)},{jr:pins.rg}])assert.throws(()=>buildOfflineApprovalCandidate({denimArchiveDigests:{...pins,...patch}}),/supervisor_denim_continuation_digests/);assert.throws(()=>buildOfflineApprovalCandidate({denimArchiveDigests:{...pins,manifest:'9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528'}}),/supervisor_denim_continuation_digests/);assert.throws(()=>buildOfflineApprovalCandidate({proxyManifest:{}}),/supervisor_builder_input_scope/);
 });
 
 test('escaped secrets in JSON values, keys and overwritten duplicate keys are withheld',()=>{
@@ -68,4 +74,20 @@ test('strict final runner result schema distinguishes observed settlement, rever
  assert.throws(()=>validateRunnerOutput({...withheld,settlement:observed.settlement}));
  assert.throws(()=>validateRunnerOutput({...withheld,failure:null}));
  assert.throws(()=>validateRunnerOutput({...revert,settlement:observed.settlement}));
+});
+
+test('exact distinct continuation runner pin matches proxy continuation tuple; actual old partial alone refused',()=>{
+ const h=f=>createHash('sha256').update(readFileSync(new URL(f,import.meta.url))).digest('hex');
+ assert.equal(h('../first-candidate-denim-continuation-settlement-runner.mjs'),CONTINUATION_SETTLEMENT_RUNNER_PIN.sha256);
+ assert.equal(h('../first-candidate-local-settlement-runner.mjs'),'5b7ad0789e5cd8f04e58b58e5d9710543423a0c158e3687c38861762bd9ce683');
+ assert.equal(EXECUTION_ADMISSION_ENABLED,false);assert.equal(SUPERVISOR_ENABLED,false);
+ assert.equal(FUTURE_WITNESS_MANIFESTS.denim.manifest,continuation);assert.equal(FUTURE_WITNESS_MANIFESTS.denim.requests,29);
+ const prior=readFailedDenimPredecessor();assert.equal(prior.requests,9);assert.equal(prior.failure.reason,'implementation_slot_mismatch');assert.equal(prior.actualSystemWitnessComplete,false);
+ const old=Object.fromEntries(['manifest','rg','rr','jg','jr'].map(k=>[k,ACTUAL_DENIM_PARTIAL_PIN[k]]));
+ assert.throws(()=>readApprovedDenimBinding(old),/actual_witness_digest_approval_missing/);
+ assert.throws(()=>validateSupervisorApproval({...approval,runnerSourceSHA256:h('../first-candidate-local-settlement-runner.mjs')},input.now),/supervisor_continuation_runner_source_required/);
+ // Exact manifest and unique digest tuple passes the new runner's schema and
+ // reaches the fixed archive requirement; missing/incorrect bytes still refuse.
+ const newTuple={manifest:continuation,rg:'23'.repeat(32),rr:'34'.repeat(32),jg:'45'.repeat(32),jr:'56'.repeat(32)};
+ assert.throws(()=>readApprovedDenimBinding(newTuple),/ENOENT|gzip_digest|archive_digest/);
 });
