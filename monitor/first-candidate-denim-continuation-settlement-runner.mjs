@@ -79,6 +79,12 @@ function verifyCorrectedL1BlockOfficialPins(){
  ok(sha(raw)===p.officialSourcePinSHA256&&official.historicalParentHash===FIXED.parentHash&&official.expected.implementationAddress===p.implementation&&official.expected.runtimeBytes===p.bytes&&official.expected.runtimeSHA256===p.sha256&&official.expected.runtimeKeccak===p.keccak,'denim_corrected_official_runtime_pin_mismatch');
  return p;
 }
+export const ACTUAL_DENIM_FINAL_PIN=Object.freeze({
+ prefix:'base-2027-01-01-parent-denim-beneficiary-completion',manifest:'92b903190c6f70b4635c65517f315002e0676b3d1492d23a4f9d790d5c7adffc',
+ rg:'7665e231f04f639726780367bc3ed5de5ad5dd61f4677d03a659804684e89693',rr:'b65ca28d89a0cc81a4ba8eed19b4c450dfcbe6098f5cdc11ec5c6e7af78670d3',
+ jg:'ac3c9196937f3c3e93d98d67146c60f1cdf90bff386fdd42db09634284dae9d4',jr:'3882c6a07e77aa735a3c2b76a7b095d6746f29108e1506514360d8ccaa2d9acd'
+});
+const ACTUAL_FINAL_APPROVAL=Object.freeze(Object.fromEntries(['manifest','rg','rr','jg','jr'].map(k=>[k,ACTUAL_DENIM_FINAL_PIN[k]])));
 export function readFailedDenimContinuationPredecessor(){
  readFailedDenimPredecessor();
  const a=readPinned(ACTUAL_DENIM_CONTINUATION_PARTIAL_PIN,replayDenimContinuation),failed=a.journal.at(-1),x=a.projection;
@@ -177,7 +183,7 @@ export function reconcileLocalFees({before,after,cost,receipt,localBaseFee}){
 }
 function bindCombinedDenimProjection(a,p){
  const x=a.projection,r=x?.combinedProjectionRows,c=x?.conditionalSystemDeposits;
- ok(a.fixture===false&&a.sourceType==='historical_denim_parent_final_balance_completion'&&a.status==='observed_historical_final_completion_reference_only'&&a.failure===null&&a.requests===5&&a.parent?.hash===FIXED.parentHash&&x?.canonicalRecheckMatched===true&&x.plannedNewOrigins===5&&x.rawRetainedNewOrigins===5&&x.firstOriginalTerminalOrigins===9&&x.secondContinuationTerminalOrigins===27&&x.uniqueOriginalRolesCombined===35&&x.priorMismatchesPreserved===true&&r&&c&&r.system_sender_code.code==='0x'&&r.l1_block_implementation_slot.address==='0x8bde8f549f56d405f07e1aa15df9e1fc69839881'&&r.l1_block_implementation_slot.word==='0x0000000000000000000000008bde8f549f56d405f07e1aa15df9e1fc69839881','denim_combined_actual_parent_witness_unavailable');
+ ok(a.fixture===false&&a.executionAdmitted===false&&a.systemDepositsExecuted===false&&a.localFeeAccountingExecuted===false&&a.actualSystemDepositIdentityVerified===false&&a.storageProofVerified===false&&a.transactionPrestateVerified===false&&a.settlementVerified===false&&a.allInProfitVerified===false&&a.executable===false&&a.sourceType==='historical_denim_parent_final_balance_completion'&&a.status==='observed_historical_final_completion_reference_only'&&a.failure===null&&a.requests===5&&a.parent?.hash===FIXED.parentHash&&x?.canonicalRecheckMatched===true&&x.plannedNewOrigins===5&&x.rawRetainedNewOrigins===5&&x.firstOriginalTerminalOrigins===9&&x.secondContinuationTerminalOrigins===27&&x.uniqueOriginalRolesCombined===35&&x.priorMismatchesPreserved===true&&r&&c&&r.system_sender_code.code==='0x'&&r.l1_block_implementation_slot.address==='0x8bde8f549f56d405f07e1aa15df9e1fc69839881'&&r.l1_block_implementation_slot.word==='0x0000000000000000000000008bde8f549f56d405f07e1aa15df9e1fc69839881','denim_combined_actual_parent_witness_unavailable');
  const denimParentState={l1:Object.fromEntries(L1_SLOTS.map(n=>[n,r['l1_word_'+n].word])),baseTime:r.base_time_word_0.word,systemNonce:hx(BigInt(r.system_sender_nonce.nonce)),systemNative:hx(BigInt(r.system_sender_balance.balanceWei))};
  const denimWitness=decodeDenimParentState(denimParentState);
  const corrected=verifyCorrectedL1BlockOfficialPins();ok(r.l1_block_bound_code.bytes===corrected.bytes&&r.l1_block_bound_code.sha256===corrected.sha256&&r.l1_block_bound_code.keccak===corrected.keccak,'denim_corrected_l1block_runtime_mismatch');
@@ -196,9 +202,11 @@ function bindCombinedDenimProjection(a,p){
 export function readApprovedDenimBinding(approval){
  readFailedDenimContinuationPredecessor();
  const p=strictApprovedDigests(approval,'denim');
+ ok(['manifest','rg','rr','jg','jr'].every(k=>p[k]===ACTUAL_DENIM_FINAL_PIN[k]),'denim_actual_final_archive_pin_mismatch');
  ok(sha(readFileSync(file('monitor/base-parent-denim-beneficiary-completion.mjs')))===p.source&&sha(readFileSync(file('monitor/base-parent-denim-beneficiary-completion-runner.mjs')))===p.runner&&sha(readFileSync(evidence('base-2027-01-01-denim-zero-beneficiary-source-pins.json')))===p.publicPins,'denim_final_completion_source_pin_mismatch');
  const a=readPinned(p,replayDenimFinalCompletion);return bindCombinedDenimProjection(a,p);
 }
+export function readActualDenimBinding(){return readApprovedDenimBinding(ACTUAL_FINAL_APPROVAL)}
 export function verifyParentHeader(actual,expected){
  ok(actual&&expected&&actual.hash===FIXED.parentHash&&actual.parentHash===FIXED.parentPreviousHash&&actual.stateRoot===FIXED.parentStateRoot&&
   qty(actual.number)===BigInt(FIXED.parentNumber)&&qty(actual.timestamp)===BigInt(FIXED.parentTimestamp)&&qty(actual.baseFeePerGas)===BigInt(FIXED.parentBaseFeeWei)&&
@@ -215,13 +223,13 @@ export function buildPlan(){
  const codeReads=codes.map(k=>materializeRead(row(q.journal,k))),getterReads=identityGetters.map(k=>materializeRead(row(q.journal,k))),prefixReads=stateGetters.map(k=>materializeRead(row(p.journal,k)));
  ok(codeReads.length===7&&getterReads.length===15&&prefixReads.length===7,'archive_scope_mismatch');
  const nominal=q.projection.anchors.parent;ok(nominal.v3.amountOut==='19709117344370735360'&&nominal.v4Chained.amountOut==='1502519'&&nominal.v4Chained.nominalOutputMinusRequestedV3InputRaw==='3402','archived_quote_changed');
- const usdcIdentity=readActualUsdcBinding(),v4Identity=readActualV4Binding(),denimPredecessor=readFailedDenimPredecessor(),denimContinuationPredecessor=readFailedDenimContinuationPredecessor();
- return {schemaVersion:1,scope:'local_historical_settlement_research_only',usdcIdentity,v4Identity,denimPredecessor,denimContinuationPredecessor,fixed:FIXED,denimSourceAssumptions:DENIM,archivePins:PINS,probePin:PROBE_PIN,
+ const usdcIdentity=readActualUsdcBinding(),v4Identity=readActualV4Binding(),denimPredecessor=readFailedDenimPredecessor(),denimContinuationPredecessor=readFailedDenimContinuationPredecessor(),denimIdentity=readActualDenimBinding();
+ return {schemaVersion:1,scope:'local_historical_settlement_research_only',usdcIdentity,v4Identity,denimPredecessor,denimContinuationPredecessor,denimIdentity,actualHistoricalPrerequisiteWitnessesReplayed:true,fixed:FIXED,denimSourceAssumptions:DENIM,archivePins:PINS,probePin:PROBE_PIN,
   parentHeader:parent,codeReads,getterReads,prefixReads,v4RawStorage:V4_STORAGE,
   nominal:{input:'1499117',axis:'19709117344370735360',returned:'1502519',gross:'3402',basis:'archived_parent_nominal_not_settlement'},
   historicalEvent:{emittedReturned:'1501646',emittedPaid:'1499117',emittedResidual:'2529',basis:'prior_receipt_event_not_this_probe_cost'},
   oldFeeReferenceBasis:'event_end_only_not_parent_or_local_cost',productionEligible:false,allInProfitDetermined:false,
-  actualParentStateRead:false,localSettlementReady:false,blockers:['Denim_original_actual_scope_failed_origin9_and_continuation_failed_origin27_final_completion_unqualified','Denim_mandatory_two_deposit_actual_local_behavior_unverified','actual_V4_storage_witness_observed_no_transaction_or_settlement_proof','actual_USDC_proxy_behavior_and_token_transfer_unverified','local_miner_startup_and_source_identity_unreviewed','approved_OP_binary_and_source_header_semantics_required','independently_reviewed_finite_lazy_state_proxy_required','fresh_generated_local_actor_seed_bootstrap_and_exact_approval_manifest_required','tentative_local_window_not_approved']};
+  actualParentStateRead:false,localSettlementReady:false,blockers:['Denim_actual_combined35_parent_identity_and_account_witnesses_replayed_not_local_startup','Denim_mandatory_two_deposit_actual_local_behavior_unverified','actual_V4_storage_witness_observed_no_transaction_or_settlement_proof','actual_USDC_proxy_behavior_and_token_transfer_unverified','local_miner_startup_and_source_identity_unreviewed','approved_OP_binary_and_source_header_semantics_required','independently_reviewed_finite_lazy_state_proxy_required','fresh_generated_local_actor_seed_bootstrap_and_exact_approval_manifest_required','tentative_local_window_not_approved']};
 }
 export function materializeOwnerRuntime(template,owner,offsets=PROBE_PIN.ownerOffsets){
  ok(hex(template)&&nonzeroAddress(owner)&&Array.isArray(offsets)&&eq(offsets,PROBE_PIN.ownerOffsets),'owner_runtime_material_invalid');
@@ -460,6 +468,17 @@ export function assertLocalActorExclusions({owner,probe,miner,usdc,denimCodeBind
  ok(new Set(actors).size===3&&actors.every(a=>!excluded.includes(a)),'local_actor_alias_or_protocol_address');
  return true;
 }
+export function validatePublicBootstrapForAdmission(bootstrap,raw,admission){
+ const keys=['schemaVersion','profile','source','owner','probe','createNonce','seedSHA256','readCount','localChainId','noTransactions','noSigning','actualForkVerified','settlementVerified','executionAdmitted'];
+ const pin=x=>digest(x)&&!/^([0-9a-f])\1{63}$/.test(x);
+ ok(Buffer.isBuffer(raw)&&record(admission)&&pin(admission.bootstrapArtifactSHA256)&&sha(raw)===admission.bootstrapArtifactSHA256&&eq(JSON.parse(raw.toString()),bootstrap)&&exact(bootstrap,keys)&&bootstrap.schemaVersion===1&&bootstrap.profile==='first_candidate_nonsecret_dev_bootstrap_v1'&&bootstrap.source==='actual_disposable_nonfork_local_account_only'&&sameAddress(bootstrap.owner,admission.localSender)&&sameAddress(bootstrap.probe,admission.probeAddress)&&sameAddress(bootstrap.probe,getCreateAddress({from:bootstrap.owner,nonce:0}))&&bootstrap.createNonce===0&&pin(bootstrap.seedSHA256)&&bootstrap.seedSHA256===admission.localSeedSHA256&&bootstrap.readCount===7&&bootstrap.localChainId===31337&&bootstrap.noTransactions===true&&bootstrap.noSigning===true&&bootstrap.actualForkVerified===false&&bootstrap.settlementVerified===false&&bootstrap.executionAdmitted===false,'public_bootstrap_admission_binding_mismatch');
+ return true;
+}
+export function validateProxyHistoricalScope(proxyManifest,admission){
+ const witness=proxyManifest?.systemWitness,readyScope=proxyManifest?.readyScopeWitness;
+ ok(record(proxyManifest)&&record(admission)&&proxyManifest.startupPredecessorAdmitted===false&&proxyManifest.storageProofCryptographicallyVerified===false&&proxyManifest.localWindowApproved===true&&proxyManifest.startUtc===admission.startUtc&&proxyManifest.endUtc===admission.endUtc&&proxyManifest.systemScopeDerivedFromActual===true&&witness?.actualArchiveVerified===true&&witness.priorMismatchesPreserved===true&&witness.firstTerminalOrigins===9&&witness.secondTerminalOrigins===27&&witness.actualFinalCompletionOrigins===5&&witness.combinedUniqueRoles===35&&witness.zeroBeneficiaryNonce==='0x8'&&['rg','rr','jg','jr'].every(k=>witness.archiveDigests?.[k]===ACTUAL_DENIM_FINAL_PIN[k])&&readyScope?.readinessDigests?.bootstrapArtifactSHA256===admission.bootstrapArtifactSHA256&&digest(readyScope?.readinessDigests?.scopeApprovalArtifactSHA256)&&readyScope.readinessDigests.scopeApprovalArtifactSHA256!==admission.bootstrapArtifactSHA256,'proxy_actual_historical_scope_binding_mismatch');
+ return true;
+}
 export function validateAdmission(m,approvedSha,raw,now=Date.now()){
  ok(Buffer.isBuffer(raw)&&sha(raw)===approvedSha&&digest(approvedSha)&&eq(JSON.parse(raw.toString()),m),'manifest_not_exactly_pinned');
  // No current manifest qualifies; future revision must carry the external independent
@@ -477,6 +496,8 @@ export function validateAdmission(m,approvedSha,raw,now=Date.now()){
  const proxyBytes=readFileSync(evidence(m.proxyManifestFilename)),proxyManifest=JSON.parse(proxyBytes);
  ok(sha(proxyBytes)===m.proxyManifestSHA256&&proxyManifest.chainId===8453&&proxyManifest.localExecutionChainId===31337&&proxyManifest.parent?.hash===FIXED.parentHash&&proxyManifest.productionProxyReady===true&&proxyManifest.localSettlementReady===true&&Array.isArray(proxyManifest.unresolvedDependencies)&&proxyManifest.unresolvedDependencies.length===0&&sameAddress(proxyManifest.localSender,m.localSender)&&sameAddress(proxyManifest.probeAddress,m.probeAddress)&&address(proxyManifest.localMiner)&&sameAddress(proxyManifest.localMiner,m.localMiner),'proxy_manifest_admission_scope_mismatch');
  ok(record(ready)&&ready.ready===true&&ready.port===FIXED.proxyPort&&ready.parent===FIXED.parentHash&&digest(m.proxyManifestSHA256)&&ready.manifestSHA256===m.proxyManifestSHA256&&digest(proof.reviewArtifactSHA256)&&m.reviewArtifacts.find(a=>a.role==='source-review').sha256===proof.reviewArtifactSHA256,'proxy_ready_proof_mismatch');
+ validateProxyHistoricalScope(proxyManifest,m);
+ const bootstrapRaw=readFileSync(evidence('base-2027-01-01-first-candidate-offline-dev-bootstrap.json'));validatePublicBootstrapForAdmission(JSON.parse(bootstrapRaw.toString()),bootstrapRaw,m);
  const u=readActualUsdcBinding();
  ok(eq(m.usdcImplementation,u)&&![u.address,u.admin].includes(lower(m.localSender))&&![u.address,u.admin].includes(lower(m.probeAddress)),'actual_usdc_admission_binding_mismatch');
  const denim=readApprovedDenimBinding(m.approvedDenimArchiveDigests),v4=readApprovedV4Binding(m.approvedV4ArchiveDigests);
@@ -598,7 +619,7 @@ function localTransport(admission,scope,compiled,emit){
 export const EXECUTION_ADMISSION_ENABLED=false;
 async function cli(argv){
  if(eq(argv,['--plan'])){
-  const p=buildPlan();console.log(JSON.stringify({status:'offline_plan_verified_denim_source_research',parent:p.fixed.parentHash,denimSourceAssumptions:{parentPhase:p.denimSourceAssumptions.parentPhase,sourceCommit:p.denimSourceAssumptions.sourceCommit,localStartupFlags:p.denimSourceAssumptions.localStartupFlags,expectedLocalTestBalanceWei:p.denimSourceAssumptions.expectedLocalTestBalanceWei,tentativeLocalWindow:p.denimSourceAssumptions.tentativeLocalWindow,childTimestamps:[FIXED.deployTimestamp,FIXED.attemptTimestamp]},codeReads:p.codeReads.length,getterReads:p.getterReads.length,prefixReads:p.prefixReads.length,nominal:p.nominal,actualUsdcIdentity:p.usdcIdentity,actualV4Identity:p.v4Identity,actualDenimPartial:p.denimPredecessor,actualDenimContinuationPartial:p.denimContinuationPredecessor,blockers:p.blockers,localSettlementReady:false},null,2));return;
+  const p=buildPlan();console.log(JSON.stringify({status:'offline_plan_verified_denim_source_research',parent:p.fixed.parentHash,denimSourceAssumptions:{parentPhase:p.denimSourceAssumptions.parentPhase,sourceCommit:p.denimSourceAssumptions.sourceCommit,localStartupFlags:p.denimSourceAssumptions.localStartupFlags,expectedLocalTestBalanceWei:p.denimSourceAssumptions.expectedLocalTestBalanceWei,tentativeLocalWindow:p.denimSourceAssumptions.tentativeLocalWindow,childTimestamps:[FIXED.deployTimestamp,FIXED.attemptTimestamp]},codeReads:p.codeReads.length,getterReads:p.getterReads.length,prefixReads:p.prefixReads.length,nominal:p.nominal,actualUsdcIdentity:p.usdcIdentity,actualV4Identity:p.v4Identity,actualDenimPartial:p.denimPredecessor,actualDenimContinuationPartial:p.denimContinuationPredecessor,actualDenimCombined:{archiveResultSHA256:p.denimIdentity.archiveResultSHA256,uniqueOriginalRolesCombined:p.denimIdentity.uniqueOriginalRolesCombined,priorMismatchesPreserved:p.denimIdentity.priorMismatchesPreserved,feeAccounts:p.denimIdentity.feeAccounts,systemSequence:p.denimIdentity.denimWitness.sequence,parentPhase:p.denimIdentity.denimWitness.parentPhase,actualHistoricalPrerequisiteWitnessesReplayed:p.actualHistoricalPrerequisiteWitnessesReplayed},blockers:p.blockers,localSettlementReady:false},null,2));return;
  }
  if(argv[0]==='--run'){
   ok(EXECUTION_ADMISSION_ENABLED,'local_execution_revision_not_admitted');
