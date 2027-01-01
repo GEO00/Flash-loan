@@ -61,3 +61,40 @@ node --test monitor/test/first-candidate-local-settlement-runner.test.mjs
 Actual offline replay of 93 existing origins is unchanged (7 runtime/15 getter/7 prefix role projections). Other checks are synthetic fixtures or source-derived synthetic envelopes, not actual execution. Fixture coverage includes missing/extra/reordered/reverted deposits, wrong source hash/recipient, missing nonce version, nonzero mint/fee, invalid gas, unknown logs, wrong chain, incorrect state phase/default/saturation and V4 key bounds. The exact typed deposit hash derivation reproduced the two pinned BaseTime source hashes; no claim about actual local generated transaction hashes is made. All-in historical cost and net return remain unknown.
 
 Independent review of the Denim-aware revision and integrated test run cleared the **disabled preparatory scope** only. The actual runner admission must parse and cross-check the archived USDC, system and V4 witness values against their supplied decoded fields and exact frozen word scope, not rely on a digest string, readiness boolean, or arbitrary extra bitmap/tick inputs. Independently establish real proxy startup/process identity and actual local generated deposit RPC envelope shape, including parent-specific phase/timestamps and child-header verification where supported; verify the user receipt's type and effective base-fee/priority policy. Bind reviewed local miner/coinbase and any system startup account reads. Failure is a withheld result, never a fallback. No actual local execution was permitted by this revision.
+
+## Actual archive binding revision (disabled)
+
+The previous Denim-aware revision remains recoverable in commit 96a1da29b644ea1f43c881b636c232552324061b.
+
+# First-candidate settlement — actual archive binding revision (disabled)
+
+V3 replaces caller-provided identity and state descriptions with exact independently replayed historical archive projections. It does not make the local attempt eligible. No new origin requests, provider calls, fork, deployment, transaction, signing, or live access occurred in this implementation lane.
+
+## Actual evidence consumed
+
+The previously observed six-origin USDC identity archive is complete and replayed through its source-specific `readVerifiedEvidence` implementation. Fixed archive manifest SHA256 `565976253df77ab87da71a75b87532fc341db5f221cde2723179af9c10380076`; raw result `ee4ff1faea152c789383c3af0ca0f0352d0d138921b954fa8a807d1ea45d734a`; gzip result `bf8946a9c49d4bcdca9e7049cd012aea789a04df8acd294dc7c6c630724d3f41`; raw journal `67ae7c875b7fa09deaccd55dedd61ad5131d03ebe4a906032afc5919919e7af3`; gzip journal `6adea17b1af5235087455dd9c5713f200358236a5b9661c1574b8305a83eff51`.
+
+Derived actual parent identity: USDC 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913; implementation 0x2ce6311ddae708829bc0784c967b7d77d19fd779 at legacy slot 0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3; admin 0x4fc7850364958d97b4d3f5a08f79db2493f8ca44 at legacy slot 0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b. Implementation 23,464 bytes, exact SHA256 dcb3b7ca28662970d0a7cdad420e529fb837d7bf8a246b1a680c20e153db79e8, Keccak 0x11b75a237997ab8328f65b2d5a55c10f0346d0a175741ed42ddf4f2c66b9e873. Prior proxy runtime 1,852 bytes SHA256 98d785fcb1bf847f287adc2310759fd94cc13e754b974bc72131382e8266f607, Keccak 0xa6705a10bb756b5dea144591118be77d7af0c3eee3bf2dfe2583dcb0364fefab. Full actual source-specific replay checks the previous exact parent and event archive, proxy runtime witness and independently pinned source metadata. This provides identity, not transfer behavior or storage-proof verification.
+
+The runner derives these fields itself from fixed filenames, pinned digests and typed projection. At any future qualified local parent/pre/post stage it compares both exact legacy slots and both runtime code byte lengths, SHA256 and Keccak. Admin and implementation cannot be the generated owner/probe.
+
+## Pending actual evidence readers
+
+- V4 fixed 8-origin manifest SHA256 f323612db0d552a56cab9ea7783b13dfca3a4b7562ad995adb96410a579f7bbb. Only fixed archive prefix `base-2027-01-01-first-v4-parent-state` accepted; explicitly frozen approval must provide its four distinct gzip/raw result/journal digests. Source-specific canonical replay rejects fixtures, mismatched actual archive, wrong scope or absent observations. Typed projection requires actual state, complete canonical recheck, exact slot0/liquidity, bitmap positions -1180/-1181 only, strict one-word no initialized/word-boundary crossing and nominal match, hook start identity. No actual tick reads are admitted and no dynamic key widening is permitted.
+- Denim fixed 23-origin manifest SHA256 08908af86e61e113e038159c3c9d88aaf3d38d5d7ebbfcd0727e023bcd1cb660. Only fixed prefix `base-2027-01-01-parent-denim-system-identity`, independently frozen gzip/raw result/journal digests; source-specific replay rejects fixture, missing and mismatched data. Typed projection derives actual L1 slots including legacy overhead slot5, BaseTime phase, system sender nonce/balance/code, predeploy admin/implementation and exact runtime identities; independent source-derived conditional child transaction descriptions are compared to runner's own derived deposit envelope hashes, nonces, data and phase/sequence. No actual local deposit is implied.
+- At this revision both actual V4/Denim archives were absent. No placeholder digest, synthetic archive, or free caller coverage flag can substitute. The runner compares any admission-supplied typed bindings to the independently computed bindings; its executable admission remains false even if later archives exist.
+
+## Local semantics still blocked
+
+The reviewed exact startup flags retain fixed local gas-price 5,000,000 wei and one newly generated actor. Miner/coinbase identity and any associated bounded account read are unqualified; the future independently reviewed proxy manifest must bind the same exact miner and actual startup artifact. No broad account allowlist is proposed. Local child header reconstruction uses the exact pinned header layout and exact reviewed miner. If Anvil omits a required property or hashes a different supported layout, withhold rather than silently fallback. User type-2 receipt at index2 must satisfy zero-priority effective gas price equal to child base fee; mandatory system receipts remain separate and never count as user gas. Actual local Anvil deposit serialization, timestamp behavior, miner behavior, fee accounting and complete source state remain unverified.
+
+## Reproduction
+
+```sh
+node monitor/first-candidate-local-settlement-runner.mjs --plan
+node --test monitor/test/first-candidate-local-settlement-runner.test.mjs
+```
+
+Offline actual archived replay totals 99 retained origins (93 original plus 6 USDC), no new origin traffic. Synthetic fixtures verify only code boundaries and exact source-derived math; no claim of real settlement, execution, market opportunity, current price or net profit. `--run` remains closed before reading manifests or touching a socket.
+
+Independent review: exact archive-binding disabled revision 19/19 offline tests passed. Actual USDC result parsed and typed values bound; future V4 and Denim source-specific readers require the known manifest and four approved raw/gzip digests, canonical paths, complete actual scope and strict typed field agreement. Child header/miner and type2 receipt fee checks are added. Before enabling, tighten mixed-case generated-account/miner exclusions, disallow the actual system implementations/admin/predeploy/depositor addresses for all generated actors, and verify empty system sender code on each local state check. Runtime and actual witness gates remain closed.

@@ -11,6 +11,11 @@ import {readVerifiedEvidence as replayQuote} from './candidate-first-hooked-nomi
 import {readVerifiedEvidence as replayPrefix} from './base-first-v3-prefix-state-runner.mjs';
 import {readVerifiedEvidence as replayFee} from './candidate-first-cycle-fee-reference-runner.mjs';
 import {reconstructHeaderHash} from './header-log-bloom.mjs';
+import {readVerifiedEvidence as replayUsdc} from './base-parent-usdc-identity-runner.mjs';
+import {readVerifiedEvidence as replayDenim} from './base-parent-denim-system-identity-runner.mjs';
+import {readVerifiedEvidence as replayV4Parent} from './base-first-v4-parent-state-runner.mjs';
+import {WORDS as APPROVED_V4_WORDS} from './base-first-v4-parent-state.mjs';
+
 
 const ROOT=new URL('../',import.meta.url),file=n=>new URL(n,ROOT),evidence=n=>file('docs/evidence/'+n);
 const ok=(x,r)=>{if(!x)throw Error(r)},sha=x=>createHash('sha256').update(x).digest('hex'),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -53,6 +58,8 @@ const coder=AbiCoder.defaultAbiCoder();
 const TOPIC=Object.freeze({transfer:ERC.getEvent('Transfer').topicHash,approval:ERC.getEvent('Approval').topicHash,v3:V3.getEvent('Swap').topicHash,v4:V4.getEvent('Swap').topicHash,settlement:PROBE.getEvent('SettlementObserved').topicHash});
 export const V4_STORAGE=Object.freeze({slot0:keccak256(coder.encode(['bytes32','uint256'],[FIXED.poolId,6])),liquidity:toBeHex(BigInt(keccak256(coder.encode(['bytes32','uint256'],[FIXED.poolId,6])))+3n,32)});
 
+export const ACTUAL_USDC_PIN=Object.freeze({prefix:'base-2027-01-01-parent-usdc-identity',manifest:'565976253df77ab87da71a75b87532fc341db5f221cde2723179af9c10380076',rg:'bf8946a9c49d4bcdca9e7049cd012aea789a04df8acd294dc7c6c630724d3f41',rr:'ee4ff1faea152c789383c3af0ca0f0352d0d138921b954fa8a807d1ea45d734a',jg:'6adea17b1af5235087455dd9c5713f200358236a5b9661c1574b8305a83eff51',jr:'67ae7c875b7fa09deaccd55dedd61ad5131d03ebe4a906032afc5919919e7af3'});
+export const FUTURE_WITNESS_MANIFESTS=Object.freeze({denim:{prefix:'base-2027-01-01-parent-denim-system-identity',manifest:'08908af86e61e113e038159c3c9d88aaf3d38d5d7ebbfcd0727e023bcd1cb660',requests:23},v4:{prefix:'base-2027-01-01-first-v4-parent-state',manifest:'f323612db0d552a56cab9ea7783b13dfca3a4b7562ad995adb96410a579f7bbb',requests:8}});
 function readPinned(p,replay){
  const f=n=>evidence(p.prefix+'-'+n);ok(sha(readFileSync(f('manifest.json')))===p.manifest,'prior_manifest_changed');
  return replay(f('result.json.gz'),p.rg,p.rr,f('journal.jsonl.gz'),p.jg,p.jr);
@@ -67,6 +74,40 @@ function materializeRead(r){
  const params=[...r.params.slice(0,-1),'latest'];
  if(r.method==='eth_getCode')return {role:r.role,method:r.method,params,expectedCodeHash:rawHash(r.result),expectedCodeBytes:(r.result.length-2)/2};
  ok(hex(r.result),'invalid_archive_result');return {role:r.role,method:r.method,params,expected:lower(r.result)};
+}
+// Fixed actual archive proof, not a caller-supplied implementation or digest.
+export function readActualUsdcBinding(){
+ const a=readPinned(ACTUAL_USDC_PIN,replayUsdc),m=JSON.parse(readFileSync(evidence(ACTUAL_USDC_PIN.prefix+'-manifest.json'),'utf8')),r=a.projection?.projectionRows;
+ ok(a.fixture===false&&a.sourceType==='historical_parent_usdc_identity_reference'&&a.status==='observed_historical_identity_reference_only'&&a.requests===6&&a.failure===null&&a.projection?.canonicalRecheckMatched===true&&a.parent?.hash===FIXED.parentHash&&m.proxy===FIXED.usdc,'actual_usdc_archive_not_complete');
+ const binding={slot:m.legacySlots.implementation,address:r.implementation_slot.implementation,word:r.implementation_slot.word,adminSlot:m.legacySlots.admin,admin:r.admin_slot.admin,adminWord:r.admin_slot.word,runtimeKeccak:r.bound_implementation_code.keccak,runtimeBytes:r.bound_implementation_code.bytes,runtimeSHA256:r.bound_implementation_code.sha256,proxyKeccak:m.parentAndEventProxyRuntime.keccak,proxyBytes:m.parentAndEventProxyRuntime.bytes,proxySHA256:m.parentAndEventProxyRuntime.sha256,archiveResultSHA256:ACTUAL_USDC_PIN.rr,archiveManifestSHA256:ACTUAL_USDC_PIN.manifest};
+ ok(binding.address===m.implementation&&nonzeroAddress(binding.admin)&&binding.word==='0x'+'0'.repeat(24)+binding.address.slice(2)&&binding.adminWord==='0x'+'0'.repeat(24)+binding.admin.slice(2)&&eq(r.bound_implementation_code,m.candidateImplementationRuntime),'actual_usdc_projection_binding_mismatch');
+ return binding;
+}
+function strictApprovedDigests(approval,kind){
+ const base=FUTURE_WITNESS_MANIFESTS[kind];ok(base&&exact(approval,['manifest','rg','rr','jg','jr'])&&approval.manifest===base.manifest&&['rg','rr','jg','jr'].every(k=>digest(approval[k])&&!/^([0-9a-f])\1{63}$/.test(approval[k]))&&new Set(Object.values(approval)).size===5,'actual_witness_digest_approval_missing');
+ return {...base,...approval};
+}
+export function readApprovedV4Binding(approval){
+ const p=strictApprovedDigests(approval,'v4'),a=readPinned(p,replayV4Parent),x=a.projection;
+ ok(a.fixture===false&&a.sourceType==='historical_v4_parent_storage_prerequisite'&&a.status==='complete_historical_observation'&&a.failure===null&&a.requests===p.requests&&x?.canonicalRecheckMatched===true&&x.actualHistoricalParentStorageEvidence===true&&x.fixtureStorageValues===false&&x.parentHash===FIXED.parentHash&&x.localStoragePathCompatible===true&&x.path?.strictOneWordNoCrossing===true&&x.path?.conditionalNominal?.priorNominalMatches===true&&eq(APPROVED_V4_WORDS,[-1180,-1181]),'v4_actual_no_crossing_witness_unavailable');
+ const v4ParentRaw={slot0:x.slot0.raw,liquidity:x.liquidity.raw},v4BitmapReads=APPROVED_V4_WORDS.map(position=>({position,slot:v4BitmapSlot(position),expected:x.bitmap[String(position)].raw}));
+ ok(hash(v4ParentRaw.slot0)&&hash(v4ParentRaw.liquidity)&&v4BitmapReads.every(b=>hash(b.expected))&&eq(Object.keys(x.bitmap).sort(),APPROVED_V4_WORDS.map(String).sort())&&word(x.hookStart.raw)===BigInt(FIXED.hookStart),'v4_actual_projection_binding_mismatch');
+ return {v4ParentRaw,v4BitmapReads,v4TickReads:[],v4CoverageReviewed:true,archiveResultSHA256:p.rr,archiveManifestSHA256:p.manifest};
+}
+export function readApprovedDenimBinding(approval){
+ const p=strictApprovedDigests(approval,'denim'),a=readPinned(p,replayDenim),x=a.projection,r=x?.projectionRows,c=x?.conditionalSystemDeposits;
+ ok(a.fixture===false&&a.sourceType==='historical_parent_denim_system_identity_reference'&&a.status==='observed_historical_identity_reference_only'&&a.failure===null&&a.requests===23&&a.parent?.hash===FIXED.parentHash&&x?.canonicalRecheckMatched===true&&r&&c&&r.system_sender_code.code==='0x','denim_actual_parent_witness_unavailable');
+ const denimParentState={l1:Object.fromEntries(L1_SLOTS.map(n=>[n,r['l1_word_'+n].word])),baseTime:r.base_time_word_0.word,systemNonce:hx(BigInt(r.system_sender_nonce.nonce)),systemNative:hx(BigInt(r.system_sender_balance.balanceWei))};
+ const denimWitness=decodeDenimParentState(denimParentState);
+ const denimCodeBindings=[['l1_block',DENIM.l1Block],['base_time',DENIM.baseTime]].map(([name,proxy])=>({proxy,implementation:r[name+'_implementation_slot'].address,implementationWord:r[name+'_implementation_slot'].word,admin:r[name+'_admin_slot'].address,adminWord:r[name+'_admin_slot'].word,proxyKeccak:r[name+'_proxy_code'].keccak,proxyBytes:r[name+'_proxy_code'].bytes,proxySHA256:r[name+'_proxy_code'].sha256,implementationKeccak:r[name+'_bound_code'].keccak,implementationBytes:r[name+'_bound_code'].bytes,implementationSHA256:r[name+'_bound_code'].sha256,archiveResultSHA256:p.rr}));
+ const generated=c.generatedConditionalDeposits;
+ ok(Array.isArray(generated)&&generated.length===2,'denim_actual_projection_missing');
+ for(let j=1;j<=2;j++){
+  const expected=expectedSystemDeposits(denimWitness,j),g=generated[j-1],next=expectedDenimSystemState(denimParentState,j);
+  ok(g.localExecutionVerified===false&&g.blockNumber===FIXED.parentNumber+j&&g.localExpectedTimestampSeconds===[FIXED.deployTimestamp,FIXED.attemptTimestamp][j-1]&&g.localExpectedMillisPart===Number(word(next.baseTime)&65535n)&&String(qty(next.systemNonce))===g.expectedSystemSenderNonceAfter&&String(qty(next.systemNative))===g.expectedSystemSenderNativeBalanceWei&&Array.isArray(g.transactions)&&g.transactions.length===2,'denim_actual_projection_child_mismatch');
+  for(let i=0;i<2;i++){const t=g.transactions[i],e=expected[i];ok(t.executed===false&&t.transactionIndex===i&&t.conditionalTransactionHash===e.hash&&t.sourceHash===e.sourceHash&&t.input===e.input&&t.from===e.from&&t.to===e.to&&t.type===e.type&&t.gas===e.gas&&t.mint===e.mint&&t.value===e.value&&t.isSystemTx===false&&t.expectedPreDepositNonce===String(qty(e.expectedNonce))&&t.expectedReceiptVersion===1,'denim_actual_projection_deposit_mismatch');}
+ }
+ return {denimParentState,denimWitness,denimCodeBindings,archiveResultSHA256:p.rr,archiveManifestSHA256:p.manifest};
 }
 export function verifyParentHeader(actual,expected){
  ok(actual&&expected&&actual.hash===FIXED.parentHash&&actual.parentHash===FIXED.parentPreviousHash&&actual.stateRoot===FIXED.parentStateRoot&&
@@ -84,12 +125,13 @@ export function buildPlan(){
  const codeReads=codes.map(k=>materializeRead(row(q.journal,k))),getterReads=identityGetters.map(k=>materializeRead(row(q.journal,k))),prefixReads=stateGetters.map(k=>materializeRead(row(p.journal,k)));
  ok(codeReads.length===7&&getterReads.length===15&&prefixReads.length===7,'archive_scope_mismatch');
  const nominal=q.projection.anchors.parent;ok(nominal.v3.amountOut==='19709117344370735360'&&nominal.v4Chained.amountOut==='1502519'&&nominal.v4Chained.nominalOutputMinusRequestedV3InputRaw==='3402','archived_quote_changed');
- return {schemaVersion:1,scope:'local_historical_settlement_research_only',fixed:FIXED,denimSourceAssumptions:DENIM,archivePins:PINS,probePin:PROBE_PIN,
+ const usdcIdentity=readActualUsdcBinding();
+ return {schemaVersion:1,scope:'local_historical_settlement_research_only',usdcIdentity,fixed:FIXED,denimSourceAssumptions:DENIM,archivePins:PINS,probePin:PROBE_PIN,
   parentHeader:parent,codeReads,getterReads,prefixReads,v4RawStorage:V4_STORAGE,
   nominal:{input:'1499117',axis:'19709117344370735360',returned:'1502519',gross:'3402',basis:'archived_parent_nominal_not_settlement'},
   historicalEvent:{emittedReturned:'1501646',emittedPaid:'1499117',emittedResidual:'2529',basis:'prior_receipt_event_not_this_probe_cost'},
   oldFeeReferenceBasis:'event_end_only_not_parent_or_local_cost',productionEligible:false,allInProfitDetermined:false,
-  actualParentStateRead:false,localSettlementReady:false,blockers:['Denim_actual_parent_system_predeploy_identity_storage_nonce_witness_required','Denim_mandatory_two_deposit_actual_local_behavior_unverified','exact_actual_parent_V4_slot_bitmap_tick_witness_required','exact_USDC_implementation_source_and_runtime_binding_required','approved_OP_binary_and_source_header_semantics_required','independently_reviewed_finite_lazy_state_proxy_required','fresh_generated_local_actor_and_exact_approval_manifest_required']};
+  actualParentStateRead:false,localSettlementReady:false,blockers:['Denim_actual_parent_system_predeploy_identity_storage_nonce_witness_required','Denim_mandatory_two_deposit_actual_local_behavior_unverified','exact_actual_parent_V4_slot_bitmap_tick_witness_required','actual_USDC_proxy_behavior_and_token_transfer_unverified','local_miner_startup_and_source_identity_unreviewed','approved_OP_binary_and_source_header_semantics_required','independently_reviewed_finite_lazy_state_proxy_required','fresh_generated_local_actor_and_exact_approval_manifest_required']};
 }
 export function materializeOwnerRuntime(template,owner,offsets=PROBE_PIN.ownerOffsets){
  ok(hex(template)&&nonzeroAddress(owner)&&Array.isArray(offsets)&&eq(offsets,PROBE_PIN.ownerOffsets),'owner_runtime_material_invalid');
@@ -124,8 +166,8 @@ function depositEnvelope(source,to,input,nonce){
  return {type:DENIM.depositType,from:DENIM.sender,to,sourceHash:source,input,mint:'0x0',value:'0x0',gas:DENIM.depositGas,isSystemTx:false,hash:keccak256(encoded),expectedNonce:hx(nonce)};
 }
 function sliceWord(w,start,end){ok(hash(w),'invalid_system_storage_word');return BigInt('0x'+w.slice(2+2*start,2+2*end))}
-const L1_SLOTS=['0','1','2','3','4','7','8'];
-const EIP1967_IMPL='0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
+const L1_SLOTS=['0','1','2','3','4','5','7','8'];
+const EIP1967_IMPL='0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc',EIP1967_ADMIN='0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103';
 const OP_WITNESS_ADDRESSES=[DENIM.l1Block,DENIM.baseTime];
 export function decodeDenimParentState(state){
  ok(record(state)&&exact(state.l1,L1_SLOTS)&&Object.values(state.l1).every(hash)&&hash(state.baseTime)&&qty(state.systemNonce)>=0n&&qty(state.systemNative)>=0n,'denim_parent_system_state_missing');
@@ -152,8 +194,8 @@ async function readDenimSystemState(t){
 async function verifyDenimCodeBindings(t,bindings){
  ok(Array.isArray(bindings)&&bindings.length===2&&eq(bindings.map(b=>lower(b.proxy)),OP_WITNESS_ADDRESSES),'denim_code_witness_missing');
  for(const b of bindings){
-  const code=await t.read('eth_getCode',[b.proxy,'latest']),slot=await t.read('eth_getStorageAt',[b.proxy,EIP1967_IMPL,'latest']),impl=await t.read('eth_getCode',[b.implementation,'latest']);
-  ok(nonzeroAddress(b.implementation)&&b.implementationWord==='0x'+'0'.repeat(24)+lower(b.implementation).slice(2)&&slot===b.implementationWord&&hex(code)&&hex(impl)&&rawHash(code)===b.proxyKeccak&&rawHash(impl)===b.implementationKeccak&&(code.length-2)/2===b.proxyBytes&&(impl.length-2)/2===b.implementationBytes&&digest(b.sourceSHA256),'denim_historical_code_mismatch');
+  const code=await t.read('eth_getCode',[b.proxy,'latest']),slot=await t.read('eth_getStorageAt',[b.proxy,EIP1967_IMPL,'latest']),admin=await t.read('eth_getStorageAt',[b.proxy,EIP1967_ADMIN,'latest']),impl=await t.read('eth_getCode',[b.implementation,'latest']);
+  ok(nonzeroAddress(b.implementation)&&b.implementationWord==='0x'+'0'.repeat(24)+lower(b.implementation).slice(2)&&slot===b.implementationWord&&admin===b.adminWord&&sameAddress(b.admin,'0x4200000000000000000000000000000000000018')&&hex(code)&&hex(impl)&&rawHash(code)===b.proxyKeccak&&rawHash(impl)===b.implementationKeccak&&(code.length-2)/2===b.proxyBytes&&(impl.length-2)/2===b.implementationBytes&&sha(Buffer.from(code.slice(2),'hex'))===b.proxySHA256&&sha(Buffer.from(impl.slice(2),'hex'))===b.implementationSHA256&&digest(b.archiveResultSHA256),'denim_historical_code_mismatch');
  }
 }
 export function expectedSystemDeposits(witness,ordinal){
@@ -192,10 +234,10 @@ export function v4TickSlot(tick,offset=0){
 }
 async function verifyV4BitmapWitness(t,scope){
  const reads=scope.v4BitmapReads,ticks=scope.v4TickReads;
- ok(Array.isArray(reads)&&reads.length>0&&reads.length<=16&&new Set(reads.map(x=>x.position)).size===reads.length,'v4_actual_bitmap_witness_missing');
+ ok(Array.isArray(reads)&&eq(reads.map(x=>x.position),APPROVED_V4_WORDS),'v4_actual_bitmap_witness_missing');
  for(const x of reads){ok(record(x)&&x.slot===v4BitmapSlot(x.position)&&hash(x.expected),'v4_bitmap_scope_invalid');
   const actual=await t.read('eth_call',[{to:FIXED.manager,data:V4.encodeFunctionData('extsload',[x.slot])},'latest']);ok(lower(actual)===lower(x.expected),'v4_bitmap_witness_mismatch');}
- ok(Array.isArray(ticks)&&ticks.length<=48&&new Set(ticks.map(x=>x.slot)).size===ticks.length&&scope.v4CoverageReviewed===true,'v4_actual_tick_witness_unreviewed');
+ ok(Array.isArray(ticks)&&ticks.length===0&&scope.v4CoverageReviewed===true,'v4_actual_tick_witness_unreviewed');
  for(const x of ticks){ok(record(x)&&x.slot===v4TickSlot(x.tick,x.offset)&&hash(x.expected),'v4_tick_scope_invalid');const actual=await t.read('eth_call',[{to:FIXED.manager,data:V4.encodeFunctionData('extsload',[x.slot])},'latest']);ok(lower(actual)===lower(x.expected),'v4_tick_witness_mismatch');}
 }
 const ACTOR_ROLES=['owner','probe','v3','manager','hook'];
@@ -204,6 +246,10 @@ const ORIGINAL_ACTORS=['0xae5ec713342b07ede21643615309a3f776776593','0x563203867
 const ALLOWANCE_KEYS=['axis_v3','axis_manager','usdc_v3','usdc_manager'];
 const value=x=>{ok(typeof x==='string'&&/^\d+$/.test(x),'invalid_state_decimal');return BigInt(x)};
 function roleAddresses(owner,probe){return {owner,probe,v3:FIXED.v3,manager:FIXED.manager,hook:FIXED.hook}}
+export function validateActualLocalHeader(after,localMiner){
+ ok(address(localMiner)&&sameAddress(after?.miner,localMiner)&&hash(after?.hash)&&reconstructHeaderHash(after)===after.hash,'denim_local_header_or_miner_unqualified');
+ return true;
+}
 export function validateMinedEnvelope({before,after,receipt,transaction,expected,txHash,timestamp,expectedDeposits}){
  ok(hash(txHash)&&record(receipt)&&record(transaction)&&record(before)&&record(after),'missing_local_receipt');
  validateDenimMembership(before,after,txHash,timestamp,expectedDeposits);
@@ -211,7 +257,7 @@ export function validateMinedEnvelope({before,after,receipt,transaction,expected
   (expected.to===undefined?transaction.to===null:sameAddress(transaction.to,expected.to))&&transaction.input===expected.data&&transaction.nonce===expected.nonce&&qty(transaction.chainId)===31337n&&
   qty(transaction.value)===0n&&transaction.gas===FIXED.maxGas&&transaction.maxFeePerGas===FIXED.maxFee&&transaction.maxPriorityFeePerGas===FIXED.priority&&qty(transaction.type)===2n,'local_transaction_identity_mismatch');
  ok(receipt.transactionHash===txHash&&receipt.blockHash===after.hash&&receipt.blockNumber===after.number&&qty(receipt.transactionIndex)===2n&&sameAddress(receipt.from,expected.from)&&
-  (expected.to===undefined?receipt.to===null:sameAddress(receipt.to,expected.to))&&['0x0','0x1'].includes(receipt.status)&&qty(receipt.gasUsed)>0n&&qty(receipt.gasUsed)<=qty(FIXED.maxGas)&&qty(receipt.effectiveGasPrice)<=qty(FIXED.maxFee)&&Array.isArray(receipt.logs),'local_receipt_identity_mismatch');
+  (expected.to===undefined?receipt.to===null:sameAddress(receipt.to,expected.to))&&receipt.type==='0x2'&&['0x0','0x1'].includes(receipt.status)&&qty(receipt.gasUsed)>0n&&qty(receipt.gasUsed)<=qty(FIXED.maxGas)&&qty(receipt.effectiveGasPrice)<=qty(FIXED.maxFee)&&qty(receipt.effectiveGasPrice)===qty(after.baseFeePerGas)&&Array.isArray(receipt.logs),'local_receipt_identity_mismatch');
  let last=-1n;
  for(const log of receipt.logs){ok(record(log)&&address(log.address)&&Array.isArray(log.topics)&&log.topics.every(hash)&&hex(log.data)&&log.transactionHash===txHash&&log.blockHash===after.hash&&log.blockNumber===after.number&&qty(log.transactionIndex)===2n&&log.removed===false&&qty(log.logIndex)>last,'local_log_identity_mismatch');last=qty(log.logIndex);}
  return true;
@@ -326,18 +372,23 @@ export function validateAdmission(m,approvedSha,raw,now=Date.now()){
  ok(Number.isFinite(now)&&Number.isFinite(Date.parse(m.startUtc))&&Number.isFinite(Date.parse(m.endUtc))&&Date.parse(m.startUtc)>=Date.parse('2027-01-01T01:45:00Z')&&Date.parse(m.endUtc)<=Date.parse('2027-01-01T02:15:00Z')&&now>=Date.parse(m.startUtc)&&now<Date.parse(m.endUtc),'approved_window_closed');
  const proof=m.independentReview;
  ok(record(proof)&&proof.sourceReview===true&&proof.opBinaryReview===true&&proof.finiteProxyReview===true&&proof.usdcRuntimeReview===true&&proof.storageScopeReview===true&&digest(proof.reviewArtifactSHA256)&&m.probeSourceSHA256===PROBE_PIN.sourceSHA&&m.probeCreationKeccak===PROBE_PIN.creationHash&&eq(m.anvilPin,ANVIL_PIN),'independent_review_incomplete');
- const requiredArtifactNames=['source-review','finite-proxy-review','usdc-runtime-witness','denim-system-witness','v4-state-bitmap-witness','proxy-ready'];
+ const requiredArtifactNames=['source-review','finite-proxy-review','usdc-runtime-witness','denim-system-witness','v4-state-bitmap-witness','miner-startup-review','proxy-ready'];
  ok(Array.isArray(m.reviewArtifacts)&&eq(m.reviewArtifacts.map(a=>a.role).sort(),requiredArtifactNames.sort())&&m.reviewArtifacts.every(a=>digest(a.sha256)&&typeof a.filename==='string'&&/^base-2027-01-01-first-candidate-[a-z0-9.-]+$/.test(a.filename)&&sha(readFileSync(evidence(a.filename)))===a.sha256),'independent_pinned_artifact_missing');
  const readyArtifact=m.reviewArtifacts.find(a=>a.role==='proxy-ready'),ready=JSON.parse(readFileSync(evidence(readyArtifact.filename),'utf8'));
+ ok(typeof m.proxyManifestFilename==='string'&&/^base-2027-01-01-first-candidate-[a-z0-9.-]+$/.test(m.proxyManifestFilename)&&digest(m.proxyManifestSHA256),'proxy_manifest_not_pinned');
+ const proxyBytes=readFileSync(evidence(m.proxyManifestFilename)),proxyManifest=JSON.parse(proxyBytes);
+ ok(sha(proxyBytes)===m.proxyManifestSHA256&&proxyManifest.chainId===8453&&proxyManifest.localExecutionChainId===31337&&proxyManifest.parent?.hash===FIXED.parentHash&&proxyManifest.productionProxyReady===true&&proxyManifest.localSettlementReady===true&&Array.isArray(proxyManifest.unresolvedDependencies)&&proxyManifest.unresolvedDependencies.length===0&&sameAddress(proxyManifest.localSender,m.localSender)&&sameAddress(proxyManifest.probeAddress,m.probeAddress)&&address(proxyManifest.localMiner)&&sameAddress(proxyManifest.localMiner,m.localMiner),'proxy_manifest_admission_scope_mismatch');
  ok(record(ready)&&ready.ready===true&&ready.port===FIXED.proxyPort&&ready.parent===FIXED.parentHash&&digest(m.proxyManifestSHA256)&&ready.manifestSHA256===m.proxyManifestSHA256&&digest(proof.reviewArtifactSHA256)&&m.reviewArtifacts.find(a=>a.role==='source-review').sha256===proof.reviewArtifactSHA256,'proxy_ready_proof_mismatch');
- const u=m.usdcImplementation;
- ok(record(u)&&hash(u.slot)&&nonzeroAddress(u.address)&&u.word==='0x'+'0'.repeat(24)+lower(u.address).slice(2)&&hash(u.runtimeKeccak)&&Number.isSafeInteger(u.runtimeBytes)&&u.runtimeBytes>0&&digest(u.sourceSHA256),'usdc_implementation_unbound');
- ok(record(m.localProcesses)&&/^\d+$/.test(m.localProcesses.anvilStartIdentity??'')&&/^\d+$/.test(m.localProcesses.proxyStartIdentity??'')&&digest(m.localProcesses.proxyScriptSHA256)&&sha(readFileSync(file('monitor/first-candidate-parent-read-proxy.mjs')))===m.localProcesses.proxyScriptSHA256&&eq(m.localStartupFlags,DENIM.localStartupFlags)&&record(m.denimParentState)&&record(m.denimWitness)&&eq(decodeDenimParentState(m.denimParentState),m.denimWitness)&&Array.isArray(m.denimCodeBindings)&&m.denimCodeBindings.length===2&&digest(m.denimWitnessArchiveSHA256)&&record(m.v4ParentRaw)&&hash(m.v4ParentRaw.slot0)&&hash(m.v4ParentRaw.liquidity)&&digest(m.v4ParentWitnessArchiveSHA256)&&Array.isArray(m.v4BitmapReads)&&m.v4BitmapReads.length>0&&m.v4BitmapReads.length<=16&&m.v4BitmapReads.every(x=>x.slot===v4BitmapSlot(x.position)&&hash(x.expected))&&m.v4CoverageReviewed===true&&Array.isArray(m.v4TickReads)&&m.v4TickReads.length<=48&&m.v4TickReads.every(x=>x.slot===v4TickSlot(x.tick,x.offset)&&hash(x.expected)),'denim_or_v4_actual_witness_missing');
- return {owner:lower(m.localSender),probe:lower(m.probeAddress),usdc:u,denimParentState:m.denimParentState,denimWitness:m.denimWitness,denimCodeBindings:m.denimCodeBindings,v4ParentRaw:m.v4ParentRaw,v4BitmapReads:m.v4BitmapReads,v4TickReads:m.v4TickReads,v4CoverageReviewed:m.v4CoverageReviewed};
+ const u=readActualUsdcBinding();
+ ok(eq(m.usdcImplementation,u)&&![u.address,u.admin].includes(lower(m.localSender))&&![u.address,u.admin].includes(lower(m.probeAddress)),'actual_usdc_admission_binding_mismatch');
+ const denim=readApprovedDenimBinding(m.approvedDenimArchiveDigests),v4=readApprovedV4Binding(m.approvedV4ArchiveDigests);
+ ok(eq(m.denimTypedBinding,denim)&&eq(m.v4TypedBinding,v4),'actual_archive_typed_binding_mismatch');
+ ok(record(m.localProcesses)&&/^\d+$/.test(m.localProcesses.anvilStartIdentity??'')&&/^\d+$/.test(m.localProcesses.proxyStartIdentity??'')&&digest(m.localProcesses.proxyScriptSHA256)&&sha(readFileSync(file('monitor/first-candidate-parent-read-proxy.mjs')))===m.localProcesses.proxyScriptSHA256&&eq(m.localStartupFlags,DENIM.localStartupFlags)&&address(m.localMiner)&&![m.localSender,m.probeAddress,...ORIGINAL_ACTORS,...Object.values(FIXED),u.address,u.admin].includes(lower(m.localMiner))&&digest(m.minerStartupReviewSHA256)&&m.reviewArtifacts.find(a=>a.role==='miner-startup-review').sha256===m.minerStartupReviewSHA256,'denim_miner_or_startup_unreviewed');
+ return {owner:lower(m.localSender),probe:lower(m.probeAddress),localMiner:lower(m.localMiner),usdc:u,denimParentState:denim.denimParentState,denimWitness:denim.denimWitness,denimCodeBindings:denim.denimCodeBindings,v4ParentRaw:v4.v4ParentRaw,v4BitmapReads:v4.v4BitmapReads,v4TickReads:v4.v4TickReads,v4CoverageReviewed:v4.v4CoverageReviewed,denimArchiveResultSHA256:denim.archiveResultSHA256,v4ArchiveResultSHA256:v4.archiveResultSHA256};
 }
 async function verifyUsdc(t,u){
- const slot=await t.read('eth_getStorageAt',[FIXED.usdc,u.slot,'latest']),code=await t.read('eth_getCode',[u.address,'latest']);
- ok(lower(slot)===u.word&&hex(code)&&(code.length-2)/2===u.runtimeBytes&&rawHash(code)===u.runtimeKeccak,'usdc_implementation_mismatch');
+ const slot=await t.read('eth_getStorageAt',[FIXED.usdc,u.slot,'latest']),admin=await t.read('eth_getStorageAt',[FIXED.usdc,u.adminSlot,'latest']),proxy=await t.read('eth_getCode',[FIXED.usdc,'latest']),code=await t.read('eth_getCode',[u.address,'latest']);
+ ok(lower(slot)===u.word&&lower(admin)===u.adminWord&&hex(proxy)&&(proxy.length-2)/2===u.proxyBytes&&rawHash(proxy)===u.proxyKeccak&&sha(Buffer.from(proxy.slice(2),'hex'))===u.proxySHA256&&hex(code)&&(code.length-2)/2===u.runtimeBytes&&rawHash(code)===u.runtimeKeccak&&sha(Buffer.from(code.slice(2),'hex'))===u.runtimeSHA256,'usdc_historical_identity_mismatch');
 }
 async function ensureChain(t){ok(await t.read('eth_chainId')==='0x7a69','local_chain_guard_failed')}
 async function header(t){return t.read('eth_getBlockByNumber',['latest',false])}
@@ -359,7 +410,7 @@ async function mined(t,before,tx,phase,scope,compiled,emit){
  validatePool(await t.read('txpool_content'),tx,txHash);
  await t.mine(tx,txHash);
  const after=await header(t);
- validateDenimMembership(before,after,txHash,timestamp,expectedDeposits);
+ validateDenimMembership(before,after,txHash,timestamp,expectedDeposits);validateActualLocalHeader(after,scope.localMiner);
  validatePool(await t.read('txpool_content'));
  // Only after exact mined membership; never missing-hash upstream receipt fallback.
  const observed=[];for(const d of expectedDeposits){const transaction=await t.read('eth_getTransactionByHash',[d.hash]),receipt=await t.read('eth_getTransactionReceipt',[d.hash]);observed.push({transaction,receipt});}
@@ -444,7 +495,7 @@ function localTransport(admission,scope,compiled,emit){
 export const EXECUTION_ADMISSION_ENABLED=false;
 async function cli(argv){
  if(eq(argv,['--plan'])){
-  const p=buildPlan();console.log(JSON.stringify({status:'offline_plan_verified_denim_source_research',parent:p.fixed.parentHash,denimSourceAssumptions:{parentPhase:p.denimSourceAssumptions.parentPhase,sourceCommit:p.denimSourceAssumptions.sourceCommit,localStartupFlags:p.denimSourceAssumptions.localStartupFlags,childTimestamps:[FIXED.deployTimestamp,FIXED.attemptTimestamp]},codeReads:p.codeReads.length,getterReads:p.getterReads.length,prefixReads:p.prefixReads.length,nominal:p.nominal,blockers:p.blockers,localSettlementReady:false},null,2));return;
+  const p=buildPlan();console.log(JSON.stringify({status:'offline_plan_verified_denim_source_research',parent:p.fixed.parentHash,denimSourceAssumptions:{parentPhase:p.denimSourceAssumptions.parentPhase,sourceCommit:p.denimSourceAssumptions.sourceCommit,localStartupFlags:p.denimSourceAssumptions.localStartupFlags,childTimestamps:[FIXED.deployTimestamp,FIXED.attemptTimestamp]},codeReads:p.codeReads.length,getterReads:p.getterReads.length,prefixReads:p.prefixReads.length,nominal:p.nominal,actualUsdcIdentity:p.usdcIdentity,blockers:p.blockers,localSettlementReady:false},null,2));return;
  }
  if(argv[0]==='--run'){
   ok(EXECUTION_ADMISSION_ENABLED,'local_execution_revision_not_admitted');
