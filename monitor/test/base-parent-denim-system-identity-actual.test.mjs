@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {readVerifiedEvidence} from '../base-parent-denim-system-identity-runner.mjs';
+import {buildManifest,sha,bytes,validateIdentityResult} from '../base-parent-denim-system-identity.mjs';
+const prefix = new URL('../../docs/evidence/base-2027-01-01-parent-denim-system-identity-',import.meta.url).href;
+const evidence=name=>new URL(prefix+name);
+const digests={rg:'77adefc2ef2e2dd23588e7387043939302f305dd94ace6906dd3c647f9e8f4a9',rr:'d37f1737e6fb2f14e1b912be65b419b52d05939dd4cf192cbcc21af6f8e28079',jg:'b1bfe97f0e6afad0dba06a02b93e1e360cb57d225692c8bfe8bfbdc2cd14c6a1',jr:'f2f4917e02119ed3517c891f464033fa044861e6660a5b90856852bd288139bb'};
+test('actual archived parent system identity stops at first historical implementation mismatch',()=>{
+ const m=buildManifest();assert.equal(sha(bytes(m)),'9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528');
+ const a=readVerifiedEvidence(evidence('result.json.gz'),digests.rg,digests.rr,evidence('journal.jsonl.gz'),digests.jg,digests.jr);
+ assert.equal(a.fixture,false);assert.equal(a.requests,9);assert.equal(a.status,'partial_or_unavailable');
+ assert.deepEqual(a.failure,{id:9,role:'l1_block_implementation_slot',reason:'implementation_slot_mismatch'});
+ assert.deepEqual(a.journal.map(r=>r.id),[1,2,3,4,5,6,7,8,9]);
+ assert.equal(a.journal[8].result,'0x0000000000000000000000008bde8f549f56d405f07e1aa15df9e1fc69839881');
+ assert.equal(m.addresses.l1BlockImplementation,'0x3ba4007f5c922fbb33c454b41ea7a1f11e83df2c');
+ assert.throws(()=>validateIdentityResult(9,a.journal[8].result),/implementation_slot_mismatch/);
+ assert.equal(a.projection.canonicalRecheckMatched,false);assert.equal(a.projection.projectionRows,null);assert.equal(a.projection.conditionalSystemDeposits,null);
+ for(const k of ['fullStateVerified','systemDepositsExecuted','settlementVerified','executionAdmitted','profitDetermined','candidateEligible','executable'])assert.equal(a[k],false);
+ const lock=JSON.parse(readFileSync(evidence('acquisition.lock'),'utf8'));assert.equal(lock.manifestSHA256,sha(bytes(m)));assert.ok(Date.parse(lock.startedAt)>=Date.parse(m.startUtc));assert.ok(Date.parse(lock.startedAt)<Date.parse(m.endUtc));
+});
