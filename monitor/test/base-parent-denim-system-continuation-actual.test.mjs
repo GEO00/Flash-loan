@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {readVerifiedEvidence} from '../base-parent-denim-system-continuation-runner.mjs';
+import {buildManifest,sha,bytes,validateContinuationResult} from '../base-parent-denim-system-continuation.mjs';
+const prefix=new URL('../../docs/evidence/base-2027-01-01-parent-denim-system-continuation-',import.meta.url).href;
+const evidence=n=>new URL(prefix+n);
+const digests={rg:'d13cdcd02567f8a7a9106c0a06a7c42ea39eadd4f2cbc440428cc4cdd58d8dde',rr:'e34feffe4b7bdd45057bf3ba8171ee01271111cdb7bbea531ce135bce03a396d',jg:'73a93991245b80cfddf4627209d9a91cc1578b52c3ec1073356494dc09a4bec7',jr:'6397ad5fbe0ed3bc7ebc709a3203c68dc73ea1ff4b3ea8d307c8c07cc2ec1b9d'};
+test('actual corrected historical L1Block code matches; continuation terminally stops at historical beneficiary nonce 8',()=>{
+ const m=buildManifest();assert.equal(sha(bytes(m)),'cdc95426f8b7fb0126eff92d024c5da10b32eda3291f2697d4ee2f1d8b947a08');
+ const a=readVerifiedEvidence(evidence('result.json.gz'),digests.rg,digests.rr,evidence('journal.jsonl.gz'),digests.jg,digests.jr);
+ assert.equal(a.fixture,false);assert.equal(a.requests,27);assert.equal(a.status,'partial_or_unavailable');assert.deepEqual(a.failure,{id:27,role:'local_beneficiary_nonce',reason:'beneficiary_nonce_nonzero'});
+ assert.deepEqual(a.journal.map(r=>r.id),Array.from({length:27},(_,i)=>i+1));
+ assert.equal(a.journal[2].result,m.priorTerminal.observedImplementationWord);
+ assert.deepEqual(validateContinuationResult(4,a.journal[3].result),{bytes:1813,sha256:'06059156ed7661b271c5a3c032251a415f070cfdba80dacccdf3a5ba6f02f2e8',keccak:'0x3828c878b385799d77f7a600108743e04ec8f049bfc778ecd3941c86cf0164bb'});
+ assert.equal(a.journal[13].result,'0x609bbec');assert.equal(a.journal[17].result,'0x0');assert.equal(a.journal[20].result,'0x0');assert.equal(a.journal[23].result,'0x0');
+ assert.equal(a.journal[25].result,'0x');assert.equal(a.journal[26].result,'0x8');assert.throws(()=>validateContinuationResult(27,a.journal[26].result),/beneficiary_nonce_nonzero/);
+ assert.equal(a.projection.canonicalRecheckMatched,false);assert.equal(a.projection.originalMismatchPreserved,true);assert.equal(a.projection.uniqueOriginalRolesCombined,0);assert.equal(a.projection.projectionRows,null);assert.equal(a.projection.combinedProjectionRows,null);assert.equal(a.projection.conditionalSystemDeposits,null);
+ for(const k of ['transactionPrestateVerified','fullStateVerified','systemDepositsExecuted','settlementVerified','executionAdmitted','profitDetermined','candidateEligible','executable'])assert.equal(a[k],false);
+ const lock=JSON.parse(readFileSync(evidence('acquisition.lock'),'utf8'));assert.equal(lock.manifestSHA256,sha(bytes(m)));assert.ok(Date.parse(lock.startedAt)>=Date.parse(m.startUtc));assert.ok(Date.parse(lock.startedAt)<Date.parse(m.endUtc));
+});
