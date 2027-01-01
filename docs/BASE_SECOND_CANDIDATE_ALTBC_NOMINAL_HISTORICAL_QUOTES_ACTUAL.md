@@ -33,3 +33,14 @@ node --test monitor/test/altbc-second-candidate-historical-quotes-actual.test.mj
 ```
 
 The configured credential was absent in raw/decompressed archives and lock record; original journal bytes matched the gzip decompression. The permanent attempt marker is retained. No re-acquisition. Original fixture suite passed 7/7 in its independently reviewed checkout; recovered worktree has three passing and four skipped because local optional source/compiler fixture files did not survive the cloud recovery. The actual evidence replay and dedicated actual archive test do not depend on those fixture files.
+
+### Exact metadata retrieval follow-up (Jan 1)
+
+The linked library's exact historical CID was checked through two bounded anonymous public HTTPS requests, using the [IPFS trustless gateway raw-block specification](https://specs.ipfs.tech/http-gateways/trustless-gateway/), which requires the response body hash to match the CID multihash before using its contents. Expected SHA-256 multihash digest: `430898667e04a4739e62f0c141bd2d1364b54fba9831e2da7369e599222b990c6`.
+
+| Endpoint | Final response | Response bytes | SHA-256 | Result |
+| --- | --- | ---: | --- | --- |
+| trustless-gateway.link, exact CID, format=raw | HTTP 526 HTML | 7781 | `aab4719ec3abe2914025407a8337b28c600eb60e086e7d5067b2a3a2594219ff` | Not a matching block |
+| ipfs.io, exact CID, format=raw | HTTP 301 HTML | 167 | `446a6087825fa73eadb045e5a2e9e2adf7df241b571228187728191d961dda1f` | Redirects to the already-failed endpoint; not followed |
+
+No metadata or source content was obtained, and neither body passed the digest check. This is a retrieval blocker, not proof the CID is absent or unavailable elsewhere. No further gateway hopping, source substitution, or assumption of deployment identity; the independently matching pre-CBOR prefix observation remains unchanged. Error response bodies are not distributed as source evidence.

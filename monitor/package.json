@@ -18,6 +18,8 @@
     "campaign": "node campaign.mjs",
     "triangle": "node triangle-market.mjs",
     "routes:evidence": "node route-evidence-review.mjs",
+    "historical:endpoint-admission": "node historical-endpoint-admission-review.mjs",
+    "historical:prefix-observations": "node base-candidate-prefix-observations.mjs",
     "v3:parity": "node v3-local-parity.mjs",
     "v3:live-review": "node v3-live-state-trial-replay.mjs",
     "v3:delta-review": "node v3-state-delta-replay.mjs",
