@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "profile": "first_candidate_parent_denim_system_predeploy_identity_v1",
-  "purpose": "Fixed historical parent BaseTime and Jovian L1Block proxy/implementation binding plus source-defined system deposit inputs; separate prerequisite, not local execution.",
+  "profile": "first_candidate_parent_denim_system_predeploy_identity_and_fee_accounts_v2",
+  "purpose": "Fixed historical parent BaseTime and Jovian L1Block proxy/implementation binding, native fee account identities and source-defined system deposit inputs; separate prerequisite, not local execution.",
   "chainId": 8453,
   "provider": "alchemy_base_mainnet_api_key",
   "startUtc": "2027-01-01T02:15:00.000Z",
   "endUtc": "2027-01-01T02:45:00.000Z",
   "limits": {
-    "maxOriginReads": 23,
+    "maxOriginReads": 35,
     "paceMs": 1200,
     "minPaceMs": 1190,
     "timeoutMs": 12000,
@@ -41,13 +41,13 @@
     }
   },
   "sourcePins": {
-    "./base-parent-denim-system-identity.mjs": "e4b256263d1df60f3a450ece20b8a3615351f69494b12187ddbd4235dd5cd99d",
-    "./base-parent-denim-system-identity-runner.mjs": "8688ab05acb4c80f6aba4b0385a5116c54138c462489b6876cfa2ee80242978a",
+    "./base-parent-denim-system-identity.mjs": "af63cbeca757b467721ae399e66664fbc36f04f8cc8639652870e52dac98d284",
+    "./base-parent-denim-system-identity-runner.mjs": "b8593d7566b990996c2a700878854a9332408c64f09ffb825f5d1e028470f8aa",
     "./header-log-bloom.mjs": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5",
     "./base-first-v3-prefix-state-runner.mjs": "9c56672b138073e9093072110a8b0ddc8e31425e3993a64628366bba9acf6459",
     "./base-fixed-receipt-census-runner.mjs": "8a6431bce25efea3c5442e03eb0923a6a33568f68b1173488cf79101e7082f1e",
     "../package-lock.json": "6723b7a4f9eda074a46799b2cbb34e26083a1edb0113215c6edbee6ff4de111d",
-    "../docs/evidence/base-2027-01-01-parent-denim-system-identity-public-source-pins.json": "0706e435e86253ab66721671a1ced1e6c90d49c9dbc57e3cf0c3e567a7775a80"
+    "../docs/evidence/base-2027-01-01-parent-denim-system-identity-public-source-pins.json": "edf86ea076cd3f5c5cb38a7efd2ccd5ade75c84593aba26b2d5c0e0aa8aba638"
   },
   "addresses": {
     "baseTime": "0x4200000000000000000000000000000000000030",
@@ -55,10 +55,14 @@
     "l1Block": "0x4200000000000000000000000000000000000015",
     "l1BlockImplementation": "0x3ba4007f5c922fbb33c454b41ea7a1f11e83df2c",
     "proxyAdmin": "0x4200000000000000000000000000000000000018",
-    "systemDepositor": "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001"
+    "systemDepositor": "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+    "baseFeeVault": "0x4200000000000000000000000000000000000019",
+    "l1FeeVault": "0x420000000000000000000000000000000000001a",
+    "operatorFeeVault": "0x420000000000000000000000000000000000001b",
+    "localDefaultBeneficiary": "0x0000000000000000000000000000000000000000"
   },
   "expectedHashes": {
-    "proxy": "0xfa8c9db6c6cab7108dea276f4cd09d575674eb0852c0fa3187e59e98ef977998",
+    "proxy": "0x1f958654ab06a152993e7a0ae7b6dbb0d4b19265cc9337b8789fe1353bd9dc35",
     "baseTimeImplementation": "0x9c4c8a497a69d0b8f2ba67be0bee7a1373186055978c3be6ec3068e0ec27f32a",
     "l1BlockImplementation": "0x5f885ca815d2cf27a203123e50b8ae204fdca910b6995d90b2d7700cbb9240d1"
   },
@@ -335,6 +339,150 @@
     },
     {
       "id": 23,
+      "role": "base_fee_vault_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x4200000000000000000000000000000000000019",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "role": "base_fee_vault_nonce",
+      "method": "eth_getTransactionCount",
+      "params": [
+        "0x4200000000000000000000000000000000000019",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "role": "base_fee_vault_balance",
+      "method": "eth_getBalance",
+      "params": [
+        "0x4200000000000000000000000000000000000019",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "role": "l1_fee_vault_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x420000000000000000000000000000000000001a",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "role": "l1_fee_vault_nonce",
+      "method": "eth_getTransactionCount",
+      "params": [
+        "0x420000000000000000000000000000000000001a",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "role": "l1_fee_vault_balance",
+      "method": "eth_getBalance",
+      "params": [
+        "0x420000000000000000000000000000000000001a",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "role": "operator_fee_vault_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x420000000000000000000000000000000000001b",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "role": "operator_fee_vault_nonce",
+      "method": "eth_getTransactionCount",
+      "params": [
+        "0x420000000000000000000000000000000000001b",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "role": "operator_fee_vault_balance",
+      "method": "eth_getBalance",
+      "params": [
+        "0x420000000000000000000000000000000000001b",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "role": "local_beneficiary_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x0000000000000000000000000000000000000000",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "role": "local_beneficiary_nonce",
+      "method": "eth_getTransactionCount",
+      "params": [
+        "0x0000000000000000000000000000000000000000",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "role": "local_beneficiary_balance",
+      "method": "eth_getBalance",
+      "params": [
+        "0x0000000000000000000000000000000000000000",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 35,
       "role": "post_header",
       "method": "eth_getBlockByNumber",
       "params": [
@@ -343,11 +491,12 @@
       ]
     }
   ],
-  "policy": "Exactly 23 fixed origins; every mismatch terminal, no substitution/fallback. State reads fixed canonical parent. Fixed expected implementation slot equality gates bound code. No local or upstream writes. Final exact header and all observations required for source-conditional generated local deposit descriptions.",
+  "policy": "Exactly 35 fixed origins (supersedes unattempted 23-origin manifest); every mismatch terminal, no substitution/fallback. State reads fixed canonical parent. Fixed expected implementation slot equality gates bound code. No local or upstream writes. Final exact header and all observations required for source-conditional generated local deposit descriptions.",
   "transactionPrestateVerified": false,
   "fullStateVerified": false,
   "storageProofVerified": false,
   "systemDepositsExecuted": false,
+  "localFeeAccountingExecuted": false,
   "actualSystemDepositIdentityVerified": false,
   "settlementVerified": false,
   "executionAdmitted": false,

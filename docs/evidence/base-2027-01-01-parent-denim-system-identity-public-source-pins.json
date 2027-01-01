@@ -79,13 +79,78 @@
       "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/anvil/src/eth/backend/mem/bytecode/proxy.hex",
       "bytes": 4119,
       "sha256": "17f301bd8aab97aaaa0846588f85fd16b2d89857fe13e37a6d13d85a04ed02ba"
+    },
+    "fee-review-base-genesis.json": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/common/chains/res/genesis/base.json",
+      "bytes": 9037764,
+      "sha256": "3f4917647eee22e360cfba6bf04ee881019047391e0b3f2dc41a1ccaf89d606e"
+    },
+    "fee-review-isthmus.rs": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/consensus/upgrades/src/isthmus.rs",
+      "bytes": 11404,
+      "sha256": "6a80ea2568742b66ec8c80df4bcbcedcfb25694088aa16f0ecf1864b3dd12811"
+    },
+    "fee-review-basectl-denim.rs": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/infra/basectl/src/denim.rs",
+      "bytes": 86853,
+      "sha256": "db87e55daf3198555952eca10cc2b8d19052b5bbc190ec30779c6c604933918b"
+    },
+    "fee-review-handler.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/evm2-networks/b90cf83a877af2d9141a282ae493ec54ca50f0c9/crates/base/src/handler.rs",
+      "bytes": 10030,
+      "sha256": "53d2b764f358b6626499ef5c37c94e321475d32faafb2cf50c782b357b1cf9ab"
+    },
+    "fee-review-deposit.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/evm2-networks/b90cf83a877af2d9141a282ae493ec54ca50f0c9/crates/base/src/deposit.rs",
+      "bytes": 7335,
+      "sha256": "e02b0d3428ed4ce60657751a2754b44dffeb2fa22a1383095921d5816ad9d88a"
+    },
+    "fee-review-evm2-networks-Cargo.toml": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/evm2-networks/b90cf83a877af2d9141a282ae493ec54ca50f0c9/Cargo.toml",
+      "bytes": 1369,
+      "sha256": "d81589a0bf8919c754df3e5a63574ec349448f80380126d8495221d4a75b989a"
+    },
+    "fee-review-env.rs": {
+      "url": "https://raw.githubusercontent.com/alloy-rs/evm2/e25a95fb27de49d06ae9a23c4c9ee578a81504fc/crates/evm2/src/evm/env.rs",
+      "bytes": 4203,
+      "sha256": "4c2524cd1a7a70f13b628b6f37a4a8bc9f60f9d6de327c756d856932e8e6be12"
+    },
+    "fee-review-ethereum.rs": {
+      "url": "https://raw.githubusercontent.com/alloy-rs/evm2/e25a95fb27de49d06ae9a23c4c9ee578a81504fc/crates/evm2/src/ethereum/mod.rs",
+      "bytes": 67570,
+      "sha256": "28998960f885b297ee83442943c8b39213158e3a59ffeb2a96049abcd0001655"
+    },
+    "fee-review-state.rs": {
+      "url": "https://raw.githubusercontent.com/alloy-rs/evm2/e25a95fb27de49d06ae9a23c4c9ee578a81504fc/crates/evm2/src/evm/state/mod.rs",
+      "bytes": 78401,
+      "sha256": "554a798f340ed727b32a03861e166076bbc584f8498a2042e0f7355e018111d9"
+    },
+    "fee-review-account.rs": {
+      "url": "https://raw.githubusercontent.com/alloy-rs/evm2/e25a95fb27de49d06ae9a23c4c9ee578a81504fc/crates/evm2/src/evm/state/account.rs",
+      "bytes": 44664,
+      "sha256": "187a1586f455c46291eae8a812f38dfafa3247914694e270235eb5b1bda7c2d5"
+    },
+    "fee-review-anvil-env.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/anvil/src/eth/backend/env.rs",
+      "bytes": 7278,
+      "sha256": "8ddf2010b5ba4590fb6128b281d5085b4652ef9e7cf0529262a84ad9736f4926"
+    },
+    "fee-review-foundry-fork-mod.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/evm/core/src/fork/mod.rs",
+      "bytes": 16623,
+      "sha256": "f78a866bc587d49dca5500081702e31ef1b689287e47d4ae80716266a87d32d0"
+    },
+    "fee-review-foundry-block-env.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/evm/core/src/fork/block_env.rs",
+      "bytes": 3415,
+      "sha256": "ac9f4c9e73daa97ac232931a27b809173bf165949877ea492216309d053fdd73"
     }
   },
   "expected": {
-    "proxyKeccak": "0xfa8c9db6c6cab7108dea276f4cd09d575674eb0852c0fa3187e59e98ef977998",
+    "proxyKeccak": "0x1f958654ab06a152993e7a0ae7b6dbb0d4b19265cc9337b8789fe1353bd9dc35",
     "proxyRuntime": {
-      "bytes": 2059,
-      "sha256": "30ccc4ce49c00fae11d7118fc244f29a13788fb32cd4022ee69acc2f15c0e2f5"
+      "bytes": 2055,
+      "sha256": "5dcd6f463e4a502836560cbd1e7e4dd3eb37d3282b1c14f70bb31ff8c35ca112"
     },
     "baseTimeImplKeccak": "0x9c4c8a497a69d0b8f2ba67be0bee7a1373186055978c3be6ec3068e0ec27f32a",
     "baseTimeRuntime": {
@@ -97,10 +162,34 @@
       "bytes": 1813,
       "sha256": "280952724674ed1a636db84a129f732979bdd91c75c14c2576fab076a1d2a9bb"
     },
-    "l1BlockDeploymentDerivation": "fixed 32-byte constructor preamble COPY returns following 0x715-byte runtime"
+    "l1BlockDeploymentDerivation": "fixed 32-byte constructor preamble COPY returns following 0x715-byte runtime",
+    "foundryFallbackProxyRuntimeNotHistorical": {
+      "bytes": 2059,
+      "sha256": "30ccc4ce49c00fae11d7118fc244f29a13788fb32cd4022ee69acc2f15c0e2f5",
+      "keccak": "0xfa8c9db6c6cab7108dea276f4cd09d575674eb0852c0fa3187e59e98ef977998"
+    },
+    "baseGenesisGitBlobSHA1": "29b31ae3b852ad6bbf9aade8c046cd5222ee1ad4",
+    "baseGenesisProxyAddresses": [
+      "0x4200000000000000000000000000000000000015",
+      "0x4200000000000000000000000000000000000030",
+      "0x4200000000000000000000000000000000000019",
+      "0x420000000000000000000000000000000000001a",
+      "0x420000000000000000000000000000000000001b"
+    ],
+    "defaultLocalCoinbase": "0x0000000000000000000000000000000000000000",
+    "feeVaultAddresses": {
+      "baseFeeVault": "0x4200000000000000000000000000000000000019",
+      "l1FeeVault": "0x420000000000000000000000000000000000001a",
+      "operatorFeeVault": "0x420000000000000000000000000000000000001b"
+    },
+    "zeroBeneficiaryNoGenesisAllocation": true,
+    "feeSemantics": "Base nondeposit handler credits all three fee vaults, and local beneficiary even at zero priority. Deposit handler charges no fees; prewarm only marks set. Native account metadata only, no fee vault storage/implementation access. Foundry local default BlockEnv beneficiary ZERO, preserved through fork. Direct Anvil env re-export through foundry_evm_core::fork::BlockEnv uses the independently pinned Foundry block_env.rs Default Address::ZERO."
   },
   "notices": [
     "The pinned sources and static artifacts were fetched without blockchain RPC and hashed; only metadata, not raw source, retained in repository.",
-    "Expected runtime and slot identities are source-derived hypotheses. Historical, fixed canonical parent observations must match exact bytes. No fallback or replacement allowed."
-  ]
+    "Expected runtime and slot identities are source-derived hypotheses. Historical, fixed canonical parent observations must match exact bytes. No fallback or replacement allowed.",
+    "Historical expected proxy runtime supersedes Foundry fallback: official pinned Base genesis provides identical 2055-byte deployed runtime at all five fixed addresses. Foundry bundled fallback 2059-byte runtime is explicitly disallowed. Pinned Isthmus source updates operator fee-vault implementation, not proxy code. Genesis allocation is only a source identity hypothesis at this historical parent.",
+    "Official pinned genesis artifact git blob SHA1 checked independently, 9,037,764 bytes; only pins, not raw genesis, retained."
+  ],
+  "evm2CoreDependencySource": "e25a95fb27de49d06ae9a23c4c9ee578a81504fc"
 }

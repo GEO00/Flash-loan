@@ -33,7 +33,7 @@ export function mockExclusiveLock(path){
 
 
 export function validateIdentityScope(m){
- try{const fixed=buildManifest();return eq(m,fixed)&&m.requests.length===23&&m.requests.every((r,i)=>r.id===i+1&&['eth_chainId','eth_getBlockByNumber','eth_getCode','eth_getStorageAt','eth_getTransactionCount','eth_getBalance'].includes(r.method));}catch{return false;}
+ try{const fixed=buildManifest();return eq(m,fixed)&&m.requests.length===35&&m.requests.every((r,i)=>r.id===i+1&&['eth_chainId','eth_getBlockByNumber','eth_getCode','eth_getStorageAt','eth_getTransactionCount','eth_getBalance'].includes(r.method));}catch{return false;}
 }
 
 function privateTransport(endpoint,m,{fetcher=fetch,now=Date.now}={}){
@@ -42,7 +42,7 @@ function privateTransport(endpoint,m,{fetcher=fetch,now=Date.now}={}){
  // Do not retain the caller's mutable manifest, or trust the caller's
  // toJSON hook when constructing the actual wire payload.
  m=detach(fixed);
- ok(validateIdentityScope(m)&&m.requests.length===23&&m.limits.maxOriginReads===23&&m.limits.paceMs===1200&&m.limits.minPaceMs===1190&&m.limits.timeoutMs===12000&&m.limits.maxResponseBytes===600000&&m.limits.maxElapsedMs===240000&&m.limits.maxArchiveBytes===16*1024*1024&&m.limits.maxJournalBytes===12*1024*1024&&m.startUtc==='2027-01-01T02:15:00.000Z'&&m.endUtc==='2027-01-01T02:45:00.000Z'&&m.requests.every((r,i)=>r.id===i+1&&['eth_chainId','eth_getBlockByNumber','eth_getCode','eth_getStorageAt','eth_getTransactionCount','eth_getBalance'].includes(r.method)),'transport_manifest_scope');
+ ok(validateIdentityScope(m)&&m.requests.length===35&&m.limits.maxOriginReads===35&&m.limits.paceMs===1200&&m.limits.minPaceMs===1190&&m.limits.timeoutMs===12000&&m.limits.maxResponseBytes===600000&&m.limits.maxElapsedMs===240000&&m.limits.maxArchiveBytes===16*1024*1024&&m.limits.maxJournalBytes===12*1024*1024&&m.startUtc==='2027-01-01T02:15:00.000Z'&&m.endUtc==='2027-01-01T02:45:00.000Z'&&m.requests.every((r,i)=>r.id===i+1&&['eth_chainId','eth_getBlockByNumber','eth_getCode','eth_getStorageAt','eth_getTransactionCount','eth_getBalance'].includes(r.method)),'transport_manifest_scope');
  ok(typeof endpoint==='string'&&/^https:\/\/base-mainnet\.g\.alchemy\.com\/v2\/[A-Za-z0-9_-]+$/.test(endpoint),'dedicated_endpoint_required');
  let u;try{u=new URL(endpoint)}catch{throw Error('dedicated_endpoint_required')}
  ok(u.protocol==='https:'&&u.hostname==='base-mainnet.g.alchemy.com'&&!u.port&&!u.username&&!u.password&&!u.hash&&!u.search&&/^\/v2\/[A-Za-z0-9_-]+$/.test(u.pathname),'dedicated_endpoint_required');

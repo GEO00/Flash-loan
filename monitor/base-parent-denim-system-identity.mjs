@@ -8,7 +8,7 @@ import {readVerifiedEvidence as replayCensus} from './base-fixed-receipt-census-
 import {reconstructHeaderHash} from './header-log-bloom.mjs';
 export const PREFIX='base-2027-01-01-parent-denim-system-identity-';
 export const START='2027-01-01T02:15:00.000Z',END='2027-01-01T02:45:00.000Z';
-export const LIMITS=Object.freeze({maxOriginReads:23,paceMs:1200,minPaceMs:1190,timeoutMs:12000,maxElapsedMs:240000,maxResponseBytes:600000,maxArchiveBytes:16*1024*1024,maxJournalBytes:12*1024*1024});
+export const LIMITS=Object.freeze({maxOriginReads:35,paceMs:1200,minPaceMs:1190,timeoutMs:12000,maxElapsedMs:240000,maxResponseBytes:600000,maxArchiveBytes:16*1024*1024,maxJournalBytes:12*1024*1024});
 export const bytes=x=>Buffer.from(JSON.stringify(x,null,2)+'\n'),sha=x=>createHash('sha256').update(x).digest('hex'),journalBytes=j=>Buffer.from(j.map(x=>JSON.stringify(x)+'\n').join(''));
 const ok=(x,r)=>{if(!x)throw Error(r)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),clone=structuredClone;
 const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
@@ -19,6 +19,7 @@ const read=n=>readFileSync(new URL(n,import.meta.url)),E='../docs/evidence/';
 
 const BT='0x4200000000000000000000000000000000000030',BT_IMPL='0xc0d3c0d3c0d3c0d3c0d3c0d3c0d3c0d3c0d30030';
 const L1='0x4200000000000000000000000000000000000015',L1_IMPL='0x3ba4007f5c922fbb33c454b41ea7a1f11e83df2c';
+const BASE_FEE='0x4200000000000000000000000000000000000019',L1_FEE='0x420000000000000000000000000000000000001a',OP_FEE='0x420000000000000000000000000000000000001b',COINBASE='0x0000000000000000000000000000000000000000';
 const ADMIN='0x4200000000000000000000000000000000000018',SENDER='0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001';
 const SLOT_IMPL='0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc',SLOT_ADMIN='0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103';
 ok(SLOT_IMPL===toBeHex(BigInt(keccak256(toUtf8Bytes('eip1967.proxy.implementation')))-1n,32)&&SLOT_ADMIN===toBeHex(BigInt(keccak256(toUtf8Bytes('eip1967.proxy.admin')))-1n,32),'eip1967_slots');
@@ -31,8 +32,8 @@ const WITNESSES={
  census:{prefix:'base-2026-12-31-fixed-receipt-census-',manifest:'9b8cfa0a974898e6e45cf2e17db7f824d9b2861ff8eb1b55791d5872c07c01d5',rg:'dbe735125a2b446f38fad77dfdd23fc4d39e873c6ff8c33bfc83427d3e06960d',rr:'9f2bbe6a13990d9a4d5da40790afd6b6672b89923631db5b58f0135db7d22487',jg:'d353e3422254b22ab2a2247b1c453c4bef70a3cfe8230cfb5a6d93bebfa46c23',jr:'38bb3c55d7996bbeabf61d465aaa75da9d9baabe0332e929180a008a59901232'}
 };
 const SOURCE_PATH=E+PREFIX+'public-source-pins.json';
-const SOURCE_SHA='0706e435e86253ab66721671a1ced1e6c90d49c9dbc57e3cf0c3e567a7775a80';
-const PROXY_HASH='0xfa8c9db6c6cab7108dea276f4cd09d575674eb0852c0fa3187e59e98ef977998';
+const SOURCE_SHA='edf86ea076cd3f5c5cb38a7efd2ccd5ade75c84593aba26b2d5c0e0aa8aba638';
+const PROXY_HASH='0x1f958654ab06a152993e7a0ae7b6dbb0d4b19265cc9337b8789fe1353bd9dc35';
 const BT_HASH='0x9c4c8a497a69d0b8f2ba67be0bee7a1373186055978c3be6ec3068e0ec27f32a';
 const L1_HASH='0x5f885ca815d2cf27a203123e50b8ae204fdca910b6995d90b2d7700cbb9240d1';
 const codePin=x=>{ok(typeof x==='string'&&/^0x(?:[0-9a-f]{2})+$/i.test(x),'invalid_code');const b=Buffer.from(x.slice(2),'hex');return {bytes:b.length,sha256:sha(b),keccak:keccak256(x)};};
@@ -42,7 +43,7 @@ const addressWord=x=>'0x'+'0'.repeat(24)+x.slice(2);
 let prior;
 export function verifyPrior(){
  const s=read(SOURCE_PATH);ok(sha(s)===SOURCE_SHA,'public_source_pin_changed');const source=JSON.parse(s);
- ok(source.expected.proxyKeccak===PROXY_HASH&&source.expected.baseTimeImplKeccak===BT_HASH&&source.expected.l1BlockImplKeccak===L1_HASH,'public_source_pin_scope');
+ ok(source.expected.proxyKeccak===PROXY_HASH&&source.expected.baseTimeImplKeccak===BT_HASH&&source.expected.l1BlockImplKeccak===L1_HASH&&source.expected.defaultLocalCoinbase===COINBASE&&source.expected.zeroBeneficiaryNoGenesisAllocation===true&&eq(source.expected.baseGenesisProxyAddresses,[L1,BT,BASE_FEE,L1_FEE,OP_FEE])&&source.expected.baseGenesisGitBlobSHA1==='29b31ae3b852ad6bbf9aade8c046cd5222ee1ad4','public_source_pin_scope');
  for(const w of Object.values(WITNESSES))for(const [name,h] of [['manifest.json',w.manifest],['result.json.gz',w.rg],['journal.jsonl.gz',w.jg]])ok(sha(read(E+w.prefix+name))===h,'prior_archive_changed');
  if(!prior){
   const load=(w,fn)=>fn(new URL(E+w.prefix+'result.json.gz',import.meta.url),w.rg,w.rr,new URL(E+w.prefix+'journal.jsonl.gz',import.meta.url),w.jg,w.jr);
@@ -78,14 +79,19 @@ state('base_time_word_0',BT,rawSlot(0));
 add('system_sender_nonce','eth_getTransactionCount',[SENDER,ANCHOR]);
 add('system_sender_balance','eth_getBalance',[SENDER,ANCHOR]);
 code('system_sender_code',SENDER);
+for(const [name,address] of [['base_fee_vault',BASE_FEE],['l1_fee_vault',L1_FEE],['operator_fee_vault',OP_FEE],['local_beneficiary',COINBASE]]){
+ code(name+'_code',address);
+ add(name+'_nonce','eth_getTransactionCount',[address,ANCHOR]);
+ add(name+'_balance','eth_getBalance',[address,ANCHOR]);
+}
 add('post_header','eth_getBlockByNumber',[H.number,false]);
-ok(reqs.length===23,'fixed_scope_refused');
-const FALSE_FLAGS=Object.freeze({transactionPrestateVerified:false,fullStateVerified:false,storageProofVerified:false,systemDepositsExecuted:false,actualSystemDepositIdentityVerified:false,settlementVerified:false,executionAdmitted:false,allInProfitVerified:false,profitDetermined:false,currentVerified:false,candidateEligible:false,executable:false});
+ok(reqs.length===35,'fixed_scope_refused');
+const FALSE_FLAGS=Object.freeze({transactionPrestateVerified:false,fullStateVerified:false,storageProofVerified:false,systemDepositsExecuted:false,localFeeAccountingExecuted:false,actualSystemDepositIdentityVerified:false,settlementVerified:false,executionAdmitted:false,allInProfitVerified:false,profitDetermined:false,currentVerified:false,candidateEligible:false,executable:false});
 export function buildManifest(){
  const p=verifyPrior();
- return {schemaVersion:1,profile:'first_candidate_parent_denim_system_predeploy_identity_v1',purpose:'Fixed historical parent BaseTime and Jovian L1Block proxy/implementation binding plus source-defined system deposit inputs; separate prerequisite, not local execution.',chainId:8453,provider:'alchemy_base_mainnet_api_key',startUtc:START,endUtc:END,limits:clone(LIMITS),parent:clone(H),priorParentHeaderSHA256:sha(bytes(canonical(p.header))),priorArchives:clone(WITNESSES),sourcePins:Object.fromEntries(['./base-parent-denim-system-identity.mjs','./base-parent-denim-system-identity-runner.mjs','./header-log-bloom.mjs','./base-first-v3-prefix-state-runner.mjs','./base-fixed-receipt-census-runner.mjs','../package-lock.json',SOURCE_PATH].map(f=>[f,sha(read(f))])),addresses:{baseTime:BT,baseTimeImplementation:BT_IMPL,l1Block:L1,l1BlockImplementation:L1_IMPL,proxyAdmin:ADMIN,systemDepositor:SENDER},expectedHashes:{proxy:PROXY_HASH,baseTimeImplementation:BT_HASH,l1BlockImplementation:L1_HASH},expectedHistoricalPhaseFromPriorUncommittedTimestampMs:EXPECTED_PHASE,expectedSenderNonceFromPriorCommittedNextBlockDepositNonce:EXPECTED_NONCE,requests:clone(reqs),policy:'Exactly 23 fixed origins; every mismatch terminal, no substitution/fallback. State reads fixed canonical parent. Fixed expected implementation slot equality gates bound code. No local or upstream writes. Final exact header and all observations required for source-conditional generated local deposit descriptions.',...FALSE_FLAGS};
+ return {schemaVersion:1,profile:'first_candidate_parent_denim_system_predeploy_identity_and_fee_accounts_v2',purpose:'Fixed historical parent BaseTime and Jovian L1Block proxy/implementation binding, native fee account identities and source-defined system deposit inputs; separate prerequisite, not local execution.',chainId:8453,provider:'alchemy_base_mainnet_api_key',startUtc:START,endUtc:END,limits:clone(LIMITS),parent:clone(H),priorParentHeaderSHA256:sha(bytes(canonical(p.header))),priorArchives:clone(WITNESSES),sourcePins:Object.fromEntries(['./base-parent-denim-system-identity.mjs','./base-parent-denim-system-identity-runner.mjs','./header-log-bloom.mjs','./base-first-v3-prefix-state-runner.mjs','./base-fixed-receipt-census-runner.mjs','../package-lock.json',SOURCE_PATH].map(f=>[f,sha(read(f))])),addresses:{baseTime:BT,baseTimeImplementation:BT_IMPL,l1Block:L1,l1BlockImplementation:L1_IMPL,proxyAdmin:ADMIN,systemDepositor:SENDER,baseFeeVault:BASE_FEE,l1FeeVault:L1_FEE,operatorFeeVault:OP_FEE,localDefaultBeneficiary:COINBASE},expectedHashes:{proxy:PROXY_HASH,baseTimeImplementation:BT_HASH,l1BlockImplementation:L1_HASH},expectedHistoricalPhaseFromPriorUncommittedTimestampMs:EXPECTED_PHASE,expectedSenderNonceFromPriorCommittedNextBlockDepositNonce:EXPECTED_NONCE,requests:clone(reqs),policy:'Exactly 35 fixed origins (supersedes unattempted 23-origin manifest); every mismatch terminal, no substitution/fallback. State reads fixed canonical parent. Fixed expected implementation slot equality gates bound code. No local or upstream writes. Final exact header and all observations required for source-conditional generated local deposit descriptions.',...FALSE_FLAGS};
 }
-const errors=new Set(['wrong_chain','header_identity_mismatch','header_reconstruction_mismatch','implementation_slot_mismatch','admin_slot_invalid','invalid_code','invalid_quantity','invalid_storage_word','runtime_mismatch','parent_word_invalid','sender_nonce_mismatch','sender_code_nonempty','system_state_invalid','fixed_scope_refused','start_window_closed','transport_time_budget','transport_error','response_too_large','response_read_error','invalid_utf8','credential_echo_refused','malformed_json','provider_rpc_error','transport_failed','fixed_acquisition_incomplete','journal_archive_budget']);
+const errors=new Set(['wrong_chain','header_identity_mismatch','header_reconstruction_mismatch','implementation_slot_mismatch','admin_slot_invalid','invalid_code','invalid_quantity','invalid_storage_word','runtime_mismatch','parent_word_invalid','sender_nonce_mismatch','sender_code_nonempty','beneficiary_nonce_nonzero','fee_vault_nonce_invalid','system_state_invalid','fixed_scope_refused','start_window_closed','transport_time_budget','transport_error','response_too_large','response_read_error','invalid_utf8','credential_echo_refused','malformed_json','provider_rpc_error','transport_failed','fixed_acquisition_incomplete','journal_archive_budget']);
 const safe=x=>typeof x==='string'&&(errors.has(x)||/^http_[1-5][0-9]{2}$/.test(x));
 export function classifyRpcEnvelope(v,s){ok(shape(v,['jsonrpc','id','result'])&&v.jsonrpc==='2.0'&&v.id===s.id,'provider_rpc_error');return {kind:'result',result:v.result};}
 export function normalizeJournalEntry(s,r,startedAt,finishedAt){
@@ -95,7 +101,11 @@ export function normalizeJournalEntry(s,r,startedAt,finishedAt){
 function validate(s,raw){
  if(s.role==='chain'){ok(raw==='0x2105','wrong_chain');return {chainId:8453};}
  if(s.method==='eth_getBlockByNumber'){ok(raw?.number===H.number&&raw.hash===H.hash&&raw.stateRoot===H.stateRoot&&same(raw,prior.header),'header_identity_mismatch');let hash;try{hash=reconstructHeaderHash(raw)}catch{throw Error('header_reconstruction_mismatch')}ok(hash===H.hash,'header_reconstruction_mismatch');return {hash};}
- if(s.role==='system_sender_code'){ok(raw==='0x','sender_code_nonempty');return {code:'0x'};}
+ if(s.role==='system_sender_code'||s.role==='local_beneficiary_code'){ok(raw==='0x','sender_code_nonempty');return {code:'0x'};}
+ if(s.role==='local_beneficiary_nonce'){ok(uint(raw)===0n,'beneficiary_nonce_nonzero');return {nonce:'0'};}
+ if(s.role==='local_beneficiary_balance'||/^(base|l1|operator)_fee_vault_balance$/.test(s.role))return {balanceWei:String(uint(raw))};
+ if(/^(base|l1|operator)_fee_vault_nonce$/.test(s.role)){const n=uint(raw);ok(n<(1n<<64n),'fee_vault_nonce_invalid');return {nonce:String(n)};}
+ if(/^(base|l1|operator)_fee_vault_code$/.test(s.role)){const got=codePin(raw),pin=prior.source.expected.proxyRuntime;ok(got.keccak===PROXY_HASH&&got.bytes===pin.bytes&&got.sha256===pin.sha256,'runtime_mismatch');return got;}
  if(s.role==='system_sender_nonce'){ok(uint(raw)===BigInt(EXPECTED_NONCE),'sender_nonce_mismatch');return {nonce:String(uint(raw))};}
  if(s.role==='system_sender_balance')return {balanceWei:String(uint(raw))};
  if(s.role.endsWith('_admin_slot')){ok(exactWord(raw)===addressWord(ADMIN),'admin_slot_invalid');return {address:ADMIN,word:exactWord(raw)};}
@@ -131,11 +141,12 @@ function decodeAndDescribe(rows){
   const btData=concat(['0x86bdf394',padded(phase,32)]),nonce=senderNonce+2n*BigInt(j-1);
   return {blockNumber:number,localExpectedTimestampSeconds:time,localExpectedMillisPart:phase,expectedL1Sequence:String(seq),transactions:[make('l1_info',L1,hashDomain(1,concat([word(2),padded(seq,32)])),data,0,nonce),make('base_time',BT,hashDomain(3,padded(number,32)),btData,1,nonce+1n)],expectedSystemSenderNonceAfter:String(nonce+2n),expectedSystemSenderNativeBalanceWei:rows.system_sender_balance.balanceWei,localExecutionVerified:false};
  });
- return {l1Fields:fields,generatedConditionalDeposits:generated,notice:'Source-derived envelopes from fixed parent observations only, never signed or sent. Anvil may generate these during separately reviewed local execution; hash and state effects must be checked then. Local block times are proposed 200ms advancement, not actual chain replay.'};
+ const feeAccounts=Object.fromEntries([['base_fee_vault',BASE_FEE],['l1_fee_vault',L1_FEE],['operator_fee_vault',OP_FEE],['local_beneficiary',COINBASE]].map(([role,address])=>[role,{address,codeIdentity:rows[role+'_code'],...rows[role+'_nonce'],...rows[role+'_balance'],feeCreditObserved:false}]));
+ return {l1Fields:fields,generatedConditionalDeposits:generated,feeAccounts,localBeneficiarySourceExpected:COINBASE,localFeeAccountingExecuted:false,notice:'Source-derived envelopes from fixed parent observations only, never signed or sent. Anvil may generate these during separately reviewed local execution; hash and state effects must be checked then. Local block times are proposed 200ms advancement, not actual chain replay.'};
 }
 export function validateIdentityResult(id,raw){verifyPrior();const s=reqs[id-1];ok(s?.id===id,'fixed_scope_refused');return validate(s,raw);}
 function reduce(j,startedAt,finishedAt,final){
- ok(Array.isArray(j)&&j.length<=23,'journal_scope');
+ ok(Array.isArray(j)&&j.length<=35,'journal_scope');
  ok(date(startedAt)&&date(finishedAt)&&Date.parse(startedAt)>=Date.parse(START)&&Date.parse(startedAt)<Date.parse(END)&&Date.parse(finishedAt)>=Date.parse(startedAt),'archive_timing');
  const rows={};let failure=null,prev=null;
  for(let i=0;i<j.length;i++){
@@ -146,10 +157,10 @@ function reduce(j,startedAt,finishedAt,final){
  ok(en<Date.parse(END)&&en-Date.parse(startedAt)<=LIMITS.maxElapsedMs&&en-st<=LIMITS.timeoutMs,'journal_success_time_budget');ok(Buffer.byteLength(JSON.stringify(r.result))<=LIMITS.maxResponseBytes,'journal_response_cap');
  try{rows[s.role]=validate(s,r.result);}catch(e){failure={id:s.id,role:s.role,reason:safe(e.message)?e.message:'invalid_code'};}
  }
- const full=!failure&&j.length===23&&Object.keys(rows).length===23;
+ const full=!failure&&j.length===35&&Object.keys(rows).length===35;
  if(!full&&!failure&&journalBytes(j).length+LIMITS.maxResponseBytes+4096>LIMITS.maxJournalBytes)failure={id:j.length+1,role:reqs[j.length]?.role||'post_header',reason:'journal_archive_budget'};
  if(final&&!full&&!failure)failure={id:j.length+1,role:reqs[j.length]?.role||'post_header',reason:'fixed_acquisition_incomplete'};
- return {failure,next:!full&&!failure?clone(reqs[j.length]):null,projection:{canonicalRecheckMatched:full,plannedOrigins:23,rawRetainedOrigins:j.length,projectionRows:full?rows:null,conditionalSystemDeposits:full?decodeAndDescribe(rows):null,interpretation:'Observed fixed parent predeploy identities, raw storage and sender account; source-derived conditional local deposits only. No storage proof or system/local execution, settlement or profitability.'}};
+ return {failure,next:!full&&!failure?clone(reqs[j.length]):null,projection:{canonicalRecheckMatched:full,plannedOrigins:35,rawRetainedOrigins:j.length,projectionRows:full?rows:null,conditionalSystemDeposits:full?decodeAndDescribe(rows):null,interpretation:'Observed fixed parent predeploy identities, raw storage, sender and native fee accounts; source-derived conditional local deposits only. No storage proof or system/local execution, settlement or profitability.'}};
 }
 export function nextRequest(j,startedAt,finishedAt){if(!prior)verifyPrior();return reduce(j,startedAt,finishedAt,false).next;}
 function result(m,j,startedAt,finishedAt,fixture){
@@ -159,7 +170,7 @@ function result(m,j,startedAt,finishedAt,fixture){
 export async function observe(rpc,{m=buildManifest(),approvedSHA,wait=ms=>new Promise(r=>setTimeout(r,ms)),now=Date.now,onJournal=()=>{},fixture=true}={}){
  const fixed=buildManifest();ok(typeof rpc==='function'&&eq(m,fixed)&&approvedSHA===sha(bytes(fixed)),'manifest_scope');m=fixed;
  const startedAt=new Date(now()).toISOString(),j=[];ok(Date.parse(startedAt)>=Date.parse(START)&&Date.parse(startedAt)<Date.parse(END),'start_window_closed');
- for(let i=0;i<23;i++){
+ for(let i=0;i<35;i++){
  const s=nextRequest(j,startedAt,new Date(now()).toISOString());if(!s)break;if(i)await wait(LIMITS.paceMs);
  const t=now(),st=new Date(t).toISOString();if(t>=Date.parse(END)||t-Date.parse(startedAt)>=LIMITS.maxElapsedMs||j.length&&t-Date.parse(j.at(-1).finishedAt)<LIMITS.minPaceMs)break;
  let entry;try{const raw=await rpc({jsonrpc:'2.0',id:s.id,method:s.method,params:clone(s.params)}),en=now();ok(en<Date.parse(END)&&en-Date.parse(startedAt)<=LIMITS.maxElapsedMs&&en-t<=LIMITS.timeoutMs,'transport_time_budget');entry=normalizeJournalEntry(s,raw,st,new Date(en).toISOString());}
