@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {getCreateAddress,keccak256} from 'ethers';
+import {getCreateAddress,keccak256,AbiCoder,toBeHex} from 'ethers';
 import {mkdtempSync,writeFileSync,existsSync,rmSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {buildProxyManifest,manifestBytes,manifestSHA256,readParentWitness,qualifyRequest,createMockParentReadGate,originBudgetAllows,PARENT,CONTRACTS,LIMITS,START,END} from '../first-candidate-parent-read-proxy.mjs';
+import {buildProxyManifest,readFiniteSourceWitness,manifestBytes,manifestSHA256,readParentWitness,qualifyRequest,createMockParentReadGate,originBudgetAllows,PARENT,CONTRACTS,LIMITS,START,END} from '../first-candidate-parent-read-proxy.mjs';
 const sender='0x1111111111111111111111111111111111111111',probe=getCreateAddress({from:sender,nonce:0}).toLowerCase(),m=buildProxyManifest(sender,probe),w=readParentWitness();
 const endpoint='https://base-mainnet.g.alchemy.com/v2/not-real-fixture_123456789',t0=Date.parse(START)+1000;
 const q=(method,params,id=1)=>({jsonrpc:'2.0',id,method,params});
@@ -23,7 +23,7 @@ function mock({behavior=null,start=t0,sleepHook=null}={}){
  return {gate,calls,audit,advance:n=>{t+=n}};
 }
 test('frozen source and exact parent, incomplete lazy-state policy cannot claim production readiness',()=>{
- assert.equal(m.productionProxyReady,false);assert.equal(m.localSettlementReady,false);assert.ok(m.unresolvedDependencies.includes('historical_usdc_implementation_address_and_source'));assert.equal(m.startupPredecessorAdmitted,false);
+ assert.equal(m.productionProxyReady,false);assert.equal(m.localSettlementReady,false);assert.ok(m.unresolvedDependencies.includes('actual_parent_v4_slot0_liquidity_bitmap_and_conditional_path'));assert.equal(m.startupPredecessorAdmitted,false);
  assert.deepEqual(m.parent,PARENT);assert.equal(w.header.transactions.length,14);assert.equal(m.localSender,sender);assert.equal(m.probeAddress,probe);assert.equal(m.createNonce,0);assert.deepEqual(m.freshAccountPreflight.addresses,[sender,probe]);assert.match(manifestSHA256(m),/^[a-f0-9]{64}$/);
  assert.throws(()=>buildProxyManifest(CONTRACTS.axis,probe),/local_probe_scope/);assert.throws(()=>buildProxyManifest(sender,CONTRACTS.axis),/local_probe_scope/);for(const actor of m.excludedOriginalActors)assert.throws(()=>buildProxyManifest(actor,getCreateAddress({from:actor,nonce:0}).toLowerCase()),/local_probe_scope/);
  const mutated=structuredClone(m);mutated.productionProxyReady=true;
@@ -41,7 +41,8 @@ test('only exact reviewed address and storage policy, no guessed USDC slot or un
  assert.deepEqual(qualifyRequest(q('eth_getStorageAt',[CONTRACTS.axis,slot,state]),m).params,[CONTRACTS.axis,slot,state]);
  assert.deepEqual(qualifyRequest(q('eth_getProof',[CONTRACTS.axis,[slot],state]),m).params,[CONTRACTS.axis,[slot],state]);
  assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[CONTRACTS.usdc,'0x0',state]),m),/unknown_storage_key/);
- assert.throws(()=>qualifyRequest(q('eth_getCode',['0x2ce6311ddae708829bc0784c967b7d77d19fd779',state]),m),/unknown_address/);
+ assert.deepEqual(qualifyRequest(q('eth_getCode',[CONTRACTS.usdcImplementation,state]),m).params,[CONTRACTS.usdcImplementation,state]);
+ assert.throws(()=>qualifyRequest(q('eth_getCode',[m.excludedUSDCAdmin,state]),m),/unknown_address/);
  assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[CONTRACTS.manager,'0x0',state]),m),/unknown_storage_key/);
  assert.throws(()=>qualifyRequest(q('eth_getProof',[CONTRACTS.axis,[slot,slot],state]),m),/unknown_storage_key/);
  for(const method of ['eth_call','eth_sendRawTransaction','eth_sendTransaction','personal_sign','debug_traceTransaction','trace_replayTransaction','anvil_setStorageAt','anvil_impersonateAccount','evm_mine','eth_getAccountInfo','anvil_nodeInfo','eth_getTransactionByHash'])assert.throws(()=>qualifyRequest(q(method,[]),m),/method_not_allowed/);
@@ -102,7 +103,7 @@ test('stop during in-flight provider await aborts transport and withholds respon
  await x.gate.prepare();const pending=x.gate.handle(q('eth_getBalance',[CONTRACTS.v3,state]));await atFetch;
  x.gate.stop();assert.equal(signal.aborted,true);wake();assert.ok((await pending).error);assert.equal(x.calls.length,9);assert.equal(x.audit.filter(r=>r.origin===9&&r.status==='observed').length,0);assert.equal(x.audit.filter(r=>r.origin===9&&r.status==='withheld').length,1);assert.equal((await x.gate.finalize()).finalHeaderMatched,false);
 });
-const fakeProof=(address,keys=[],{codeHash=w.code[address]?.keccak256??keccak256('0x'),balance='0x0',nonce='0x0',values=[]}={})=>({address,accountProof:['0xc0'],balance,codeHash,nonce,storageHash:'0x'+'0'.repeat(64),storageProof:keys.map((key,i)=>({key,value:values[i]??'0x0',proof:['0xc0']}))});
+const fakeProof=(address,keys=[],{codeHash=m.historicalRuntimePins[address]?.keccak256??keccak256('0x'),balance='0x0',nonce='0x0',values=[]}={})=>({address,accountProof:['0xc0'],balance,codeHash,nonce,storageHash:'0x'+'0'.repeat(64),storageProof:keys.map((key,i)=>({key,value:values[i]??'0x0',proof:['0xc0']}))});
 const wrap=(r,result)=>new Response(JSON.stringify({jsonrpc:'2.0',id:r.id,result}));
 test('proof shape requires pinned code hash and AXIS implementation slot; no storage trie verification asserted',async()=>{
  const slot=m.storageKeys[CONTRACTS.axis][0],correct=fakeProof(CONTRACTS.axis,[slot],{values:[CONTRACTS.axisImplementation]});
@@ -128,4 +129,42 @@ test('mandatory fresh account preflight refuses nonempty sender before readiness
  const x=mock({behavior:r=>r.method==='eth_getCode'&&r.params[0]===sender?wrap(r,'0x6000'):undefined});
  assert.equal((await x.gate.prepare()).preflighted,false);assert.equal(x.calls.length,3);assert.equal(x.gate.state().closed,true);
  assert.equal(originBudgetAllows(238,'lazy_state'),true);assert.equal(originBudgetAllows(239,'lazy_state'),false);assert.equal(originBudgetAllows(239,'postflight_parent'),true);assert.equal(originBudgetAllows(240,'postflight_parent'),false);
+});
+
+test('actual six-origin USDC identity and finite machine-derived token/layout keys, pending manager scope remains withheld',()=>{
+ const wit=readFiniteSourceWitness(),abi=AbiCoder.defaultAbiCoder(),hash=(address,slot)=>keccak256(abi.encode(['address','uint256'],[address,BigInt(slot)]));
+ assert.equal(m.usdcHistoricalIdentity.implementation,CONTRACTS.usdcImplementation);assert.equal(m.usdcHistoricalIdentity.admin,m.excludedUSDCAdmin);
+ assert.equal(m.historicalRuntimePins[CONTRACTS.usdcImplementation].bytes,23464);assert.equal(m.historicalRuntimePins[CONTRACTS.usdcImplementation].keccak256,'0x11b75a237997ab8328f65b2d5a55c10f0346d0a175741ed42ddf4f2c66b9e873');
+ assert.equal(wit.identity.implementation,CONTRACTS.usdcImplementation);assert.deepEqual(m.derivedPolicy.tokenAccounts,[sender,probe,CONTRACTS.v3,CONTRACTS.manager,CONTRACTS.hook]);
+ const axis=m.storageKeys[CONTRACTS.axis],usdc=m.storageKeys[CONTRACTS.usdc];
+ assert.equal(axis.length,8);assert.equal(usdc.length,11);
+ for(const account of m.derivedPolicy.tokenAccounts){assert.ok(axis.includes(hash(account,m.derivedPolicy.axisNamespace)));assert.ok(usdc.includes(hash(account,9)));}
+ for(const spender of [CONTRACTS.v3,CONTRACTS.manager]){
+  assert.ok(axis.includes(hash(spender,hash(probe,BigInt(m.derivedPolicy.axisNamespace)+1n))));assert.ok(usdc.includes(hash(spender,hash(probe,10))));
+  assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[CONTRACTS.axis,hash(spender,hash(sender,BigInt(m.derivedPolicy.axisNamespace)+1n)),state]),m),/unknown_storage_key/);
+  assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[CONTRACTS.usdc,hash(spender,hash(sender,10)),state]),m),/unknown_storage_key/);
+ }
+ assert.equal(m.storageKeys[CONTRACTS.v3].length,21);assert.equal(m.storageKeys[CONTRACTS.hook].length,1);assert.equal(m.storageKeys[CONTRACTS.manager].length,2);assert.equal(m.pendingStorageKeys[CONTRACTS.manager].length,6);
+ for(const key of m.pendingStorageKeys[CONTRACTS.manager])assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[CONTRACTS.manager,key,state]),m),/unknown_storage_key/);
+ assert.ok(!m.storageKeys[CONTRACTS.factory]);assert.equal(m.productionProxyReady,false);assert.equal(m.localSettlementReady,false);assert.equal(m.storageProofCryptographicallyVerified,false);
+ assert.throws(()=>buildProxyManifest(m.excludedUSDCAdmin,getCreateAddress({from:m.excludedUSDCAdmin,nonce:0}).toLowerCase()),/local_probe_scope/);
+});
+test('USDC proxy implementation and admin raw/proof words exact, wrong values withheld',async()=>{
+ const address=CONTRACTS.usdc,keys=m.storageKeys[address].slice(0,2),values=[CONTRACTS.usdcImplementation,m.excludedUSDCAdmin];
+ const correct=fakeProof(address,keys,{values});
+ for(const [p,accepted] of [[correct,true],[{...correct,storageProof:[{...correct.storageProof[0],value:'0x1'},correct.storageProof[1]]},false],[{...correct,storageProof:[correct.storageProof[0],{...correct.storageProof[1],value:'0x1'}]},false]]){
+  const x=mock({behavior:r=>r.method==='eth_getProof'?wrap(r,p):undefined});await x.gate.prepare();const z=await x.gate.handle(q('eth_getProof',[address,keys,state]));assert.equal(!z.error,accepted);assert.equal(x.gate.state().closed,!accepted);
+ }
+ for(const [key,value] of keys.map((k,i)=>[k,values[i]])){
+  const good=mock({behavior:r=>r.method==='eth_getStorageAt'?wrap(r,toBeHex(BigInt(value),32)):undefined});await good.gate.prepare();assert.ok(!(await good.gate.handle(q('eth_getStorageAt',[address,key,state]))).error);
+  const bad=mock({behavior:r=>r.method==='eth_getStorageAt'?wrap(r,toBeHex(1,32)):undefined});await bad.gate.prepare();assert.ok((await bad.gate.handle(q('eth_getStorageAt',[address,key,state]))).error);
+ }
+});
+test('cross-proof storageHash inconsistent for same anchored account withheld, identical digest accepted',async()=>{
+ const address=CONTRACTS.axis,k=m.storageKeys[address][0],keys=[[],[k]],proof=(r,changed)=>({...fakeProof(address,r.params[1],{values:[CONTRACTS.axisImplementation]}),storageHash:'0x'+(changed&&r.params[1].length?'1':'0').repeat(64)});
+ for(const changed of [false,true]){
+  const x=mock({behavior:r=>r.method==='eth_getProof'?wrap(r,proof(r,changed)):undefined});await x.gate.prepare();
+  assert.ok(!(await x.gate.handle(q('eth_getProof',[address,keys[0],state]))).error);
+  const second=await x.gate.handle(q('eth_getProof',[address,keys[1],state]));assert.equal(!!second.error,changed);assert.equal(x.gate.state().failure,changed?'inconsistent_parent_state':null);
+ }
 });

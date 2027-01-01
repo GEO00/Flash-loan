@@ -7,6 +7,7 @@ import {readFileSync,writeFileSync,openSync,closeSync,fsyncSync,fstatSync,lstatS
 import {pathToFileURL} from 'node:url';
 import {AbiCoder,getCreateAddress,keccak256,toBeHex} from 'ethers';
 import {readVerifiedEvidence as replayNominal} from './candidate-first-hooked-nominal-quote-runner.mjs';
+import {readVerifiedEvidence as replayUSDC} from './base-parent-usdc-identity-runner.mjs';
 import {readSevenTransferObservations} from './base-seven-candidate-transfer-observations.mjs';
 import {reconstructHeaderHash} from './header-log-bloom.mjs';
 
@@ -20,16 +21,76 @@ const PREFIX='base-2027-01-01-first-candidate-parent-local-settlement-';
 export const START='2027-01-01T01:45:00.000Z',END='2027-01-01T02:15:00.000Z';
 export const LIMITS=Object.freeze({port:38551,maxReads:240,reservedPostflightOrigins:1,maxTimeMs:480000,paceMs:1200,minPaceMs:1190,timeoutMs:12000,maxResponseBytes:4*1024*1024,maxAuditBytes:4*1024*1024,maxCachedBytes:32*1024*1024,maxLocalRequests:500,maxBodyBytes:65536,maxBatch:16,maxQueued:32,maxEarlyWakes:5,maxProofKeys:16});
 export const PARENT=Object.freeze({number:'0x49d77c3',hash:'0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980',parentHash:'0xd91db0d3be8b5175eab36c2e55d821972bbd1f1e6605d3b95cc19232baa1e529',stateRoot:'0x4196fea29ff05244c6cd198f626b0bf58c2876dd82256072133cc7e40184750b',timestamp:'0x6b359e8e',baseFeePerGas:'0x4c4b40',transactionsRoot:'0x80b3c37266cabe9b7f20d5cd601f2142f2045b2be11db4b2b6a9bfe82e571366',receiptsRoot:'0xea08c0b04ef66a5b0a2efe1129217d6317ca19b2e5c36741f7de2ad5c88a33c3'});
-export const CONTRACTS=Object.freeze({v3:'0xe1bfc5ada1125718b53b2affc638ba9981f6070f',factory:'0x33128a8fc17869897dce68ed026d694621f6fdfd',manager:'0x498581ff718922c3f8e6a244956af099b2652b2b',hook:'0xb0b24b89db0dafbe43c5b40226b63a179f592880',axis:'0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea',axisImplementation:'0x24eb5084f83bea9f0eda8d53130bad9b62e08788',usdc:'0x833589fcd6edb6e08f4c7c32d4f71b54bda02913'});
+export const CONTRACTS=Object.freeze({v3:'0xe1bfc5ada1125718b53b2affc638ba9981f6070f',factory:'0x33128a8fc17869897dce68ed026d694621f6fdfd',manager:'0x498581ff718922c3f8e6a244956af099b2652b2b',hook:'0xb0b24b89db0dafbe43c5b40226b63a179f592880',axis:'0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea',axisImplementation:'0x24eb5084f83bea9f0eda8d53130bad9b62e08788',usdc:'0x833589fcd6edb6e08f4c7c32d4f71b54bda02913',usdcImplementation:'0x2ce6311ddae708829bc0784c967b7d77d19fd779'});
 const ORIGINAL_ACTORS=Object.freeze(['0xae5ec713342b07ede21643615309a3f776776593','0x563203867b12cf2405f415042db11f6fa9fb937b']);
+const USDC_ADMIN='0x4fc7850364958d97b4d3f5a08f79db2493f8ca44',USDC_IMPL_SLOT='0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3',USDC_ADMIN_SLOT='0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b';
 const AXIS_SLOT='0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc',POOL_ID='0xc19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa';
 const POOL_STORAGE_BASE=keccak256(AbiCoder.defaultAbiCoder().encode(['bytes32','uint256'],[POOL_ID,6]));
-const STORAGE_KEYS=Object.freeze({[CONTRACTS.axis]:Object.freeze([AXIS_SLOT]),[CONTRACTS.manager]:Object.freeze([POOL_STORAGE_BASE,toBeHex(BigInt(POOL_STORAGE_BASE)+3n,32)])});
-const ABSENT=['historical_usdc_implementation_address_and_source','token_balance_mapping_layouts','v3_complete_storage_layout_and_lazy_slots','v4_remaining_fee_and_bitmap_layout_slots','hook_storage_layout_and_keys','independently_qualified_startup_predecessor_header'];
+const AXIS_NAMESPACE='0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00';
+const FIRST_STATIC_PIN='d0b2bb44a2d879929f6bdf82ca679f2871faf7b7947bf36547adf54abd3fd5cc';
+const STATIC_LAYOUT_PIN='6f75e18b0d294c4d4e3a3ae58a60b8151784d710748e634fd3a8e30469b77def';
+const USDC_STATIC_PIN='6b7d18899c49c2e15e83eb265c670761459b8da4ae469072ec5d37fe1eae16ee';
+const USDC_PIN=Object.freeze({prefix:'base-2027-01-01-parent-usdc-identity-',manifest:'565976253df77ab87da71a75b87532fc341db5f221cde2723179af9c10380076',rg:'bf8946a9c49d4bcdca9e7049cd012aea789a04df8acd294dc7c6c630724d3f41',rr:'ee4ff1faea152c789383c3af0ca0f0352d0d138921b954fa8a807d1ea45d734a',jg:'6adea17b1af5235087455dd9c5713f200358236a5b9661c1574b8305a83eff51',jr:'67ae7c875b7fa09deaccd55dedd61ad5131d03ebe4a906032afc5919919e7af3'});
+const ABSENT=['actual_parent_v4_slot0_liquidity_bitmap_and_conditional_path','factory_getter_storage_layout_if_required','denim_system_startup_and_predecessor_header_if_required','independent_combined_scope_review'];
+const ABI=AbiCoder.defaultAbiCoder(),word=n=>toBeHex(BigInt(n),32),offset=(k,n)=>word(BigInt(k)+BigInt(n));
+const addressSlot=(account,slot)=>keccak256(ABI.encode(['address','uint256'],[account,BigInt(slot)]));
+const signedSlot=(type,value,slot)=>keccak256(ABI.encode([type,'uint256'],[value,BigInt(slot)]));
+const exactJSON=(u,v)=>JSON.stringify(u)===JSON.stringify(v);
 const PIN=Object.freeze({prefix:'base-2027-01-01-first-candidate-hooked-nominal-quote-',manifest:'838645ae81eef0d87a0113adb4300b5741a757795b750d654d37caf6632e7017',rg:'34651c93fd9b75957d3391099187b443585a7e841f5b5e516f7de97dab92e1ad',rr:'3e3fc48de73d0090802b4ad0c82362c18ddc854dc1ca13b5250079c8caff8eb3',jg:'c8eb018f16f89e4945ec41e0ef7e77456b36e1de84664ceafda6a0f7f690d340',jr:'43bb353f07761b62d442112ee222cfad02c99089e458f6448b356c216a82f0ab'});
-const SOURCE_PINS=Object.freeze({'./header-log-bloom.mjs':'35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5','./candidate-first-hooked-nominal-quote-runner.mjs':'a31c728d3e0dc7d1882378f54fbf8995a42918953e91e0e1065b53bf4cb5e02c','./candidate-first-hooked-nominal-quote.mjs':'fa0588a1ae2583343a5a417df5555a89802de15cb455228bc9137d726a98a1e9','./v4-identity-state.mjs':'63bac124d029fafe66206532ea342433202ff5416ab092038fc63d3f52c64d9d','./base-seven-candidate-transfer-observations.mjs':'69ce519909d40eb5b3688d364d693ae805a2018f96bc66ed86837b9bfe46c4b6'});
+const SOURCE_PINS=Object.freeze({'./header-log-bloom.mjs':'35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5','./candidate-first-hooked-nominal-quote-runner.mjs':'a31c728d3e0dc7d1882378f54fbf8995a42918953e91e0e1065b53bf4cb5e02c','./candidate-first-hooked-nominal-quote.mjs':'fa0588a1ae2583343a5a417df5555a89802de15cb455228bc9137d726a98a1e9','./v4-identity-state.mjs':'63bac124d029fafe66206532ea342433202ff5416ab092038fc63d3f52c64d9d','./base-seven-candidate-transfer-observations.mjs':'69ce519909d40eb5b3688d364d693ae805a2018f96bc66ed86837b9bfe46c4b6','./base-parent-usdc-identity.mjs':'25f9a01d5d1d02faf7969ec8295b5632ed81ff65379e88f59065daa2221d659e','./base-parent-usdc-identity-runner.mjs':'b828a615ea04d4b7c76d3763b64d3a3a192831a768b5be34f9721d257f74e25a'});
 let cached=null;
 const priorFile=s=>new URL(PIN.prefix+s,E);
+let finiteSourceCache=null;
+export function readFiniteSourceWitness(){
+ const storageFile=new URL('base-2027-01-01-first-candidate-storage-source-witness.json',E),usdcFile=new URL('base-2027-01-01-parent-usdc-identity-public-source-pins.json',E);
+ const sb=readFileSync(storageFile),ub=readFileSync(usdcFile),fb=readFileSync(new URL('base-2026-12-31-first-candidate-static-source-review.json',E));ok(sha(sb)===STATIC_LAYOUT_PIN&&sha(ub)===USDC_STATIC_PIN&&sha(fb)===FIRST_STATIC_PIN,'storage_source_digest');
+ for(const n of ['./base-parent-usdc-identity.mjs','./base-parent-usdc-identity-runner.mjs'])ok(sha(read(n))===SOURCE_PINS[n],'usdc_source_changed');
+ const f=n=>new URL(USDC_PIN.prefix+n,E);
+ for(const [n,h] of [['manifest.json',USDC_PIN.manifest],['result.json.gz',USDC_PIN.rg],['journal.jsonl.gz',USDC_PIN.jg]])ok(sha(readFileSync(f(n)))===h,'usdc_archive_digest');
+ if(!finiteSourceCache){
+  const layout=JSON.parse(sb),usdc=JSON.parse(ub),first=JSON.parse(fb),u=usdc.storageInterpretation;
+  for(const [record,origin] of [['pool','pool'],['manager','manager'],['hook','hook'],['axis','implementation']])ok(layout.records[record].responseSHA256===first.staticRecords[origin].responseSHA256&&first.staticRecords[origin].recompiledTransformedRuntimeExact===true,'layout_original_static_binding');
+  ok(layout.parentBlockHash===PARENT.hash&&layout.scope.poolId===POOL_ID&&layout.storageProofVerified===false&&layout.executable===false,'layout_scope');
+  ok(usdc.proxy.address.toLowerCase()===CONTRACTS.usdc&&usdc.implementation.address.toLowerCase()===CONTRACTS.usdcImplementation&&usdc.proxy.recompiledMatchesAfterDeclaredLibraryLinks===true&&usdc.implementation.recompiledMatchesAfterDeclaredLibraryLinks===true,'usdc_source_scope');
+  ok(u.legacyImplementationSlot===USDC_IMPL_SLOT&&u.legacyAdminSlot===USDC_ADMIN_SLOT&&u.pausedWordSlot===1&&u.pausedByteOffset===20&&u.decimalsWordSlot===6&&u.balanceMappingSlot===9&&u.balanceLowBits===255&&u.blacklistBit===255&&u.allowanceMappingSlot===10,'usdc_storage_source');
+  const cols=usdc.implementation.storageLayout;
+  for(const [name,slot,ofs] of [['pauser','1',0],['paused','1',20],['decimals','6',0],['balanceAndBlacklistStates','9',0],['allowed','10',0]])ok(cols.some(c=>c.label===name&&c.slot===slot&&c.offset===ofs),'usdc_layout_field');
+  const a=replayUSDC(f('result.json.gz'),USDC_PIN.rg,USDC_PIN.rr,f('journal.jsonl.gz'),USDC_PIN.jg,USDC_PIN.jr),r=a.projection?.projectionRows;
+  ok(a.fixture===false&&a.requests===6&&a.failure===null&&a.manifestSHA256===USDC_PIN.manifest&&a.projection.canonicalRecheckMatched===true&&r.pre_header.hash===PARENT.hash&&r.post_header.hash===PARENT.hash&&r.implementation_slot.implementation===CONTRACTS.usdcImplementation&&r.admin_slot.admin===USDC_ADMIN,'usdc_identity_actual');
+  ok(r.bound_implementation_code.bytes===usdc.implementation.runtime.bytes&&r.bound_implementation_code.keccak===usdc.implementation.runtime.keccak&&r.bound_implementation_code.sha256===usdc.implementation.runtime.sha256,'usdc_impl_actual');
+  for(const key of ['transactionPrestateVerified','tokenTransferBehaviorVerified','tokenBalancesVerified','storageProofVerified','executionAdmitted','allInProfitVerified','candidateEligible','executable'])ok(a[key]===false,'usdc_boundary');
+  finiteSourceCache={layout,usdc,first,identity:{implementation:r.implementation_slot.implementation,admin:r.admin_slot.admin,implementationWord:r.implementation_slot.word,adminWord:r.admin_slot.word,implementationRuntime:{bytes:r.bound_implementation_code.bytes,keccak256:r.bound_implementation_code.keccak}}};
+ }
+ return clone(finiteSourceCache);
+}
+function derivedStoragePolicy(sender,probe,source){
+ const l=source.layout.scope,v=l.v3,d=l.manager,x=l.axis;
+ ok(x.proxy===CONTRACTS.axis&&x.implementation===CONTRACTS.axisImplementation&&x.namespace===AXIS_NAMESPACE&&x.namespaceBalanceSlot===AXIS_NAMESPACE&&x.namespaceAllowanceSlot===offset(AXIS_NAMESPACE,1)&&x.implementationSlot===AXIS_SLOT,'axis_layout_scope');
+ const fixed=[0,1,2,3,4].map(word),obs=[246,247].map(index=>({index,key:word(index+8)}));
+ const bitmap=[-119,-118].map(n=>({word:n,key:signedSlot('int16',n,6)}));
+ const ticks=[-302100,-302090,-302080].map(tick=>({tick,keys:[0,1,2,3].map(i=>offset(signedSlot('int24',tick,5),i))}));
+ ok(exactJSON(v.fixed,fixed)&&exactJSON(v.observations,obs)&&exactJSON(v.bitmap,bitmap)&&exactJSON(v.explicitTickViewKeys,ticks),'v3_derived_keys');
+ const base=POOL_STORAGE_BASE,managerFixed=[0,1,2,3].map(i=>({offset:i,key:offset(base,i)})),mb=[-1180,-1181].map(n=>({word:n,key:signedSlot('int16',n,offset(base,5))}));
+ ok(d.poolBase===base&&exactJSON(d.fixed,managerFixed)&&d.bitmapMappingSeed===offset(base,5)&&d.tickMappingSeed===offset(base,4)&&exactJSON(d.bitmap,mb),'manager_derived_keys');
+ // Exact compiler layout places owner in slot 0 and protocolFeesAccrued in slot 1.
+ ok(source.layout.records.manager.storageLayout.storage.some(c=>c.label==='protocolFeesAccrued'&&c.slot==='1'&&c.offset===0),'manager_protocol_fee_layout');
+ const protocolFees=[CONTRACTS.axis,CONTRACTS.usdc].map(a=>addressSlot(a,1));ok(protocolFees[0]===d.protocolFeesCurrency0&&protocolFees[1]===d.protocolFeesCurrency1,'manager_protocol_fee_keys');
+ const hookKey=keccak256(ABI.encode(['bytes32','uint256'],[POOL_ID,2]));ok(l.hook.startTimestampKey===hookKey,'hook_derived_key');
+ const accounts=[sender,probe,CONTRACTS.v3,CONTRACTS.manager,CONTRACTS.hook],spenders=[CONTRACTS.v3,CONTRACTS.manager];
+ const axisBalances=accounts.map(a=>addressSlot(a,AXIS_NAMESPACE)),axisAllow=spenders.map(s=>addressSlot(s,addressSlot(probe,offset(AXIS_NAMESPACE,1))));
+ const usdcBalances=accounts.map(a=>addressSlot(a,9)),usdcAllow=spenders.map(s=>addressSlot(s,addressSlot(probe,10)));
+ const storageKeys={
+  [CONTRACTS.axis]:[AXIS_SLOT,...axisBalances,...axisAllow],
+  [CONTRACTS.usdc]:[USDC_IMPL_SLOT,USDC_ADMIN_SLOT,word(1),word(6),...usdcBalances,...usdcAllow],
+  [CONTRACTS.v3]:[...fixed,...obs.map(o=>o.key),...bitmap.map(o=>o.key),...ticks.flatMap(t=>t.keys)],
+  [CONTRACTS.manager]:[base,offset(base,3)],
+  [CONTRACTS.hook]:[hookKey]
+ };
+ const pendingStorageKeys={[CONTRACTS.manager]:[offset(base,1),offset(base,2),...mb.map(o=>o.key),...protocolFees]};
+ for(const [address,keys] of Object.entries(storageKeys))ok(Object.values(CONTRACTS).includes(address)&&new Set(keys).size===keys.length&&keys.every(s=>HASH.test(s)),'duplicate_or_invalid_keys');
+ ok(Object.values(pendingStorageKeys).flat().every(k=>HASH.test(k)&&!storageKeys[CONTRACTS.manager].includes(k)),'pending_key_scope');
+ return {storageKeys,pendingStorageKeys,derivedPolicy:{tokenAccounts:accounts,allowanceOwner:probe,allowanceSpenders:spenders,axisNamespace:AXIS_NAMESPACE,usdcBalanceSlot:9,usdcAllowanceSlot:10,usdcBlacklistBit:255,usdcPauserPausedWord:word(1),usdcDecimalsWord:word(6),managerPendingReason:'source-derived but not admitted before actual parent V4 path witness',factoryStorageKeysAdmitted:false}};
+}
 export function readParentWitness(){
  for(const [n,h] of Object.entries(SOURCE_PINS))ok(sha(read(n))===h,'prior_source_changed');
  for(const [s,h] of [['manifest.json',PIN.manifest],['result.json.gz',PIN.rg],['journal.jsonl.gz',PIN.jg]])ok(sha(readFileSync(priorFile(s)))===h,'prior_archive_changed');
@@ -58,9 +119,14 @@ export function readParentWitness(){
 }
 export function buildProxyManifest(localSender,probeAddress){
  ok(typeof localSender==='string'&&ADDR.test(localSender)&&localSender!=='0x'+'0'.repeat(40),'local_sender_scope');
- const derived=getCreateAddress({from:localSender,nonce:0}).toLowerCase();ok(probeAddress===derived&&!Object.values(CONTRACTS).includes(localSender)&&!Object.values(CONTRACTS).includes(derived)&&localSender!==derived&&!ORIGINAL_ACTORS.includes(localSender)&&!ORIGINAL_ACTORS.includes(derived),'local_probe_scope');
- const p=readParentWitness();
- return {schemaVersion:1,profile:'first_candidate_parent_local_fork_upstream_read_policy_v1',chainId:8453,localExecutionChainId:31337,provider:'alchemy_base_mainnet_api_key',startUtc:START,endUtc:END,limits:clone(LIMITS),parent:{...PARENT},priorArchive:{...PIN},priorHeaderTransactionListSHA256:p.transactionListSHA256,sourcePins:{...SOURCE_PINS,proxy:sha(read('./first-candidate-parent-read-proxy.mjs'))},localSender,probeAddress,createNonce:0,excludedOriginalActors:[...ORIGINAL_ACTORS],freshAccountPreflight:{required:true,methods:['eth_getCode','eth_getTransactionCount','eth_getBalance'],addresses:[localSender,probeAddress]},knownContracts:{...CONTRACTS},historicalRuntimePins:p.code,storageKeys:clone(STORAGE_KEYS),startupPredecessorAdmitted:false,storageProofCryptographicallyVerified:false,localMetadataOnly:['eth_blockNumber','eth_gasPrice'],unresolvedDependencies:[...ABSENT],productionProxyReady:false,localSettlementReady:false,policy:'Parent-only read gate, canonical EIP-1898 upstream state; no latest/pending/header bodies/unknown address/unknown key, no fallback. Account/code reads only for reviewed contracts and bound fresh local addresses. Finite currently witnessed keys do not cover settlement: no actual gate startup authorized by this incomplete manifest.'};
+ const derived=getCreateAddress({from:localSender,nonce:0}).toLowerCase();ok(probeAddress===derived&&!Object.values(CONTRACTS).includes(localSender)&&!Object.values(CONTRACTS).includes(derived)&&localSender!==derived&&!ORIGINAL_ACTORS.includes(localSender)&&!ORIGINAL_ACTORS.includes(derived)&&localSender!==USDC_ADMIN&&derived!==USDC_ADMIN,'local_probe_scope');
+ const p=readParentWitness(),source=readFiniteSourceWitness(),policy=derivedStoragePolicy(localSender,probeAddress,source);
+ for(const [scope,addr] of [['pool',CONTRACTS.v3],['manager',CONTRACTS.manager],['hook',CONTRACTS.hook],['implementation',CONTRACTS.axisImplementation]]){
+  const rec=source.first.staticRecords[scope];ok(rec.address.toLowerCase()===addr&&rec.runtimeBytes===p.code[addr].bytes&&rec.runtimeKeccak256===p.code[addr].keccak256,'layout_parent_runtime_binding');
+ }
+ ok(source.usdc.proxy.runtime.bytes===p.code[CONTRACTS.usdc].bytes&&source.usdc.proxy.runtime.keccak===p.code[CONTRACTS.usdc].keccak256,'usdc_parent_proxy_binding');
+ p.code[CONTRACTS.usdcImplementation]=source.identity.implementationRuntime;
+ return {schemaVersion:1,profile:'first_candidate_parent_local_fork_upstream_read_policy_v1',chainId:8453,localExecutionChainId:31337,provider:'alchemy_base_mainnet_api_key',startUtc:START,endUtc:END,limits:clone(LIMITS),parent:{...PARENT},priorArchive:{...PIN},usdcActualArchive:{...USDC_PIN},priorStaticSourceSHA256:FIRST_STATIC_PIN,staticStorageSourceSHA256:STATIC_LAYOUT_PIN,usdcStaticSourceSHA256:USDC_STATIC_PIN,usdcHistoricalIdentity:clone(source.identity),priorHeaderTransactionListSHA256:p.transactionListSHA256,sourcePins:{...SOURCE_PINS,proxy:sha(read('./first-candidate-parent-read-proxy.mjs'))},localSender,probeAddress,createNonce:0,excludedOriginalActors:[...ORIGINAL_ACTORS],excludedUSDCAdmin:USDC_ADMIN,freshAccountPreflight:{required:true,methods:['eth_getCode','eth_getTransactionCount','eth_getBalance'],addresses:[localSender,probeAddress]},knownContracts:{...CONTRACTS},historicalRuntimePins:p.code,storageKeys:clone(policy.storageKeys),pendingStorageKeys:clone(policy.pendingStorageKeys),derivedPolicy:clone(policy.derivedPolicy),startupPredecessorAdmitted:false,storageProofCryptographicallyVerified:false,localMetadataOnly:['eth_blockNumber','eth_gasPrice'],unresolvedDependencies:[...ABSENT],productionProxyReady:false,localSettlementReady:false,policy:'Parent-only read gate, canonical EIP-1898 upstream state; no latest/pending/header bodies/unknown address/unknown key, no fallback. Account/code reads only for reviewed contracts and bound fresh local addresses. Finite currently witnessed keys do not cover settlement: no actual gate startup authorized by this incomplete manifest.'};
 }
 export const manifestBytes=bytes;
 export const manifestSHA256=m=>sha(bytes(m));
@@ -99,12 +165,23 @@ function checkHeader(h,parent){
  return h&&Object.entries(PARENT).every(([k,v])=>h[k]===v)&&reconstructHeaderHash(h)===PARENT.hash&&Array.isArray(h.transactions)&&h.transactions.length===14&&h.transactions.every(x=>HASH.test(x))&&sha(Buffer.from(JSON.stringify(h.transactions)))===parent.transactionListSHA256;
 }
 const proofArray=x=>Array.isArray(x)&&x.length<=128&&x.every(s=>typeof s==='string'&&/^0x(?:[0-9a-f]{2})+$/.test(s));
+function checkKnownStorage(address,k,raw){
+ const v=BigInt(raw);
+ if(address===CONTRACTS.axis&&k===AXIS_SLOT)return v===BigInt(CONTRACTS.axisImplementation);
+ if(address===CONTRACTS.usdc){
+  if(k===USDC_IMPL_SLOT)return v===BigInt(CONTRACTS.usdcImplementation);
+  if(k===USDC_ADMIN_SLOT)return v===BigInt(USDC_ADMIN);
+  if(k===word(1))return ((v>>160n)&255n)<=1n; // observed pause flag only, not inferred permission
+  if(k===word(6))return (v&255n)===6n;
+ }
+ return true;
+}
 function checkResult(s,r,w,m){
  if(s.method==='eth_chainId')return r==='0x2105';
  if(s.method==='net_version')return r==='8453';
  if(s.expectedHeader)return checkHeader(r,w);
  if(s.method==='eth_getBalance'||s.method==='eth_getTransactionCount')return typeof r==='string'&&QUANTITY.test(r);
- if(s.method==='eth_getStorageAt')return typeof r==='string'&&HASH.test(r)&&(s.params[0]!==CONTRACTS.axis||s.params[1]!==AXIS_SLOT||r==='0x'+'0'.repeat(24)+CONTRACTS.axisImplementation.slice(2));
+ if(s.method==='eth_getStorageAt')return typeof r==='string'&&HASH.test(r)&&checkKnownStorage(s.params[0],s.params[1],r);
  if(s.method==='eth_getCode'){
   if(typeof r!=='string'||!/^0x(?:[0-9a-f]{2})*$/.test(r))return false;
   const pin=w.code[s.params[0]];return pin?pin.bytes===(r.length-2)/2&&pin.keccak256===keccak256(r):r==='0x';
@@ -113,7 +190,7 @@ function checkResult(s,r,w,m){
   if(!exact(r,['address','accountProof','balance','codeHash','nonce','storageHash','storageProof'])||r.address?.toLowerCase()!==s.params[0]||!proofArray(r.accountProof)||!QUANTITY.test(r.balance)||!HASH.test(r.codeHash)||!QUANTITY.test(r.nonce)||!HASH.test(r.storageHash)||!Array.isArray(r.storageProof)||r.storageProof.length!==s.params[1].length)return false;
   const pin=w.code[s.params[0]];if(r.codeHash!==(pin?.keccak256??keccak256('0x')))return false;
   const byKey=new Set();for(const p of r.storageProof){if(!exact(p,['key','value','proof'])||!QUANTITY.test(p.value)||!proofArray(p.proof))return false;let k;try{k=storageKey(p.key)}catch{return false;}if(byKey.has(k)||!s.params[1].includes(k))return false;byKey.add(k);
-   if(s.params[0]===CONTRACTS.axis&&k===AXIS_SLOT&&BigInt(p.value)!==BigInt(CONTRACTS.axisImplementation))return false;
+   if(!checkKnownStorage(s.params[0],k,p.value))return false;
   }
   return true; // shape/key binding only; never storage trie proof.
  }
@@ -126,7 +203,7 @@ const nowDate=t=>new Date(t).toISOString();
 export const originBudgetAllows=(used,phase)=>Number.isInteger(used)&&used>=0&&used<(phase==='postflight_parent'?LIMITS.maxReads:LIMITS.maxReads-LIMITS.reservedPostflightOrigins);
 function privateReadGate({m,endpoint,audit,fetcher=fetch,now=Date.now,sleep=ms=>new Promise(r=>setTimeout(r,ms))}){
  m=fixedManifest(m);ok(typeof endpoint==='string'&&EP.test(endpoint),'dedicated_endpoint_required');
- const key=endpoint.split('/').at(-1),w=readParentWitness(),start=now(),end=Date.parse(m.endUtc);
+ const key=endpoint.split('/').at(-1),w=readParentWitness(),start=now(),end=Date.parse(m.endUtc);w.code[CONTRACTS.usdcImplementation]=clone(m.usdcHistoricalIdentity.implementationRuntime);
  ok(Number.isSafeInteger(start)&&start>=Date.parse(m.startUtc)&&start<end,'start_window_closed');
  let origins=0,locals=0,lastFinish=null,closed=false,failure=null,preflighted=false,finishing=false,finalHeaderMatched=false,queued=0,tail=Promise.resolve(),auditSize=0;
  const cache=new Map(),observedFields=new Map();let cacheBytes=0,activeAbort=null;
@@ -191,7 +268,7 @@ function privateReadGate({m,endpoint,audit,fetcher=fetch,now=Date.now,sleep=ms=>
   else if(s.method==='eth_getCode')fields.push(['codehash',keccak256(r)]);
   else if(s.method==='eth_getStorageAt')fields.push(['storage:'+s.params[1],String(BigInt(r))]);
   else if(s.method==='eth_getProof'){
-   fields.push(['balance',String(BigInt(r.balance))],['nonce',String(BigInt(r.nonce))],['codehash',r.codeHash]);
+   fields.push(['balance',String(BigInt(r.balance))],['nonce',String(BigInt(r.nonce))],['codehash',r.codeHash],['storagehash',r.storageHash]);
    for(const p of r.storageProof)fields.push(['storage:'+storageKey(p.key),String(BigInt(p.value))]);
   }
   for(const [k,v] of fields)ok(!observedFields.has(prefix+k)||observedFields.get(prefix+k)===v,'inconsistent_parent_state');
