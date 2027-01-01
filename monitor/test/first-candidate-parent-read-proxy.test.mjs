@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {buildProxyManifest,readFiniteSourceWitness,readActualV4PathWitness,readPendingDenimPlan,readPendingDenimContinuationPlan,readActualDenimWitness,manifestBytes,manifestSHA256,readParentWitness,qualifyRequest,createMockParentReadGate,originBudgetAllows,PARENT,CONTRACTS,LIMITS,START,END} from '../first-candidate-parent-read-proxy.mjs';
+import {buildProxyManifest,readFiniteSourceWitness,readActualV4PathWitness,readPendingDenimPlan,readPendingDenimContinuationPlan,readPendingDenimFinalCompletionPlan,readFailedDenimContinuation,readActualDenimWitness,DENIM_FINAL_COMPLETION_MANIFEST,DENIM_SECOND_TERMINAL_ARCHIVE,manifestBytes,manifestSHA256,readParentWitness,qualifyRequest,createMockParentReadGate,originBudgetAllows,PARENT,CONTRACTS,LIMITS,START,END} from '../first-candidate-parent-read-proxy.mjs';
 const sender='0x1111111111111111111111111111111111111111',probe=getCreateAddress({from:sender,nonce:0}).toLowerCase(),m=buildProxyManifest(sender,probe),w=readParentWitness();
 const endpoint='https://base-mainnet.g.alchemy.com/v2/not-real-fixture_123456789',t0=Date.parse(START)+1000;
 const q=(method,params,id=1)=>({jsonrpc:'2.0',id,method,params});
@@ -208,18 +208,18 @@ test('contradicted original Denim plan only, excludes every system actor and der
  }
  assert.ok(!m.storageKeys[a.l1Block]);assert.ok(!m.storageKeys[a.baseTime]);assert.equal(m.productionProxyReady,false);assert.equal(m.localSettlementReady,false);
 });
-test('actual Denim continuation archive requires five separately supplied digests, not arbitrary admission booleans or fixture promotion',()=>{
+test('actual Denim final completion archive requires five separately supplied digests, not arbitrary admission booleans or fixture promotion',()=>{
  const fake='0'.repeat(64);
- for(const d of [undefined,{}, {rg:fake,rr:fake,jg:fake}, {rg:fake,rr:fake,jg:fake,jr:fake,ready:true}])assert.throws(()=>readActualDenimWitness(d),/denim_approved_continuation_digests_required/);
+ for(const d of [undefined,{}, {rg:fake,rr:fake,jg:fake}, {rg:fake,rr:fake,jg:fake,jr:fake,ready:true}])assert.throws(()=>readActualDenimWitness(d),/denim_approved_final_completion_digests_required/);
  // Fixed path only. Before acquisition it is missing; after acquisition a
  // wrong supplied gzip digest still fails closed. Never writes test data there.
  const digests={manifest:'12'.repeat(32),rg:'23'.repeat(32),rr:'34'.repeat(32),jg:'45'.repeat(32),jr:'56'.repeat(32)};
- for(const d of [{...digests,rg:fake},{...digests,rr:digests.rg},{...digests,jr:digests.manifest}])assert.throws(()=>readActualDenimWitness(d),/denim_approved_continuation_digests_required/);
- assert.throws(()=>readActualDenimWitness({...digests,manifest:'9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528'}),/denim_original_partial_not_admissible/);
- assert.throws(()=>readActualDenimWitness({rg:fake,rr:fake,jg:fake,jr:fake}),/denim_approved_continuation_digests_required/);
- assert.throws(()=>readActualDenimWitness(digests),/ENOENT|denim_continuation_archive_digest|denim_continuation_manifest_required/);
+ for(const d of [{...digests,rg:fake},{...digests,rr:digests.rg},{...digests,jr:digests.manifest}])assert.throws(()=>readActualDenimWitness(d),/denim_approved_final_completion_digests_required/);
+ assert.throws(()=>readActualDenimWitness({...digests,manifest:'9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528'}),/denim_partial_archives_not_admissible/);
+ assert.throws(()=>readActualDenimWitness({rg:fake,rr:fake,jg:fake,jr:fake}),/denim_approved_final_completion_digests_required/);assert.throws(()=>readActualDenimWitness(DENIM_SECOND_TERMINAL_ARCHIVE),/denim_partial_archives_not_admissible/);
+ assert.throws(()=>readActualDenimWitness(digests),/ENOENT|denim_final_completion_archive_digest|denim_final_completion_manifest_required/);
  const altered=structuredClone(m);altered.systemWitness={actualArchiveVerified:true};altered.productionProxyReady=true;assert.throws(()=>qualifyRequest(q('eth_chainId',[]),altered),/manifest_scope/);
- const attempted=structuredClone(m);attempted.systemWitness={actualArchiveVerified:true,archiveDigests:digests};assert.throws(()=>qualifyRequest(q('eth_chainId',[]),attempted),/ENOENT|denim_continuation_archive_digest|denim_continuation_manifest_required/);
+ const attempted=structuredClone(m);attempted.systemWitness={actualArchiveVerified:true,archiveDigests:digests};assert.throws(()=>qualifyRequest(q('eth_chainId',[]),attempted),/ENOENT|denim_final_completion_archive_digest|denim_final_completion_manifest_required/);
 });
 
 test('frozen continuation manifest binds corrected source and exactly 3 rechecks plus 26 unrequested roles without admission',()=>{
@@ -230,4 +230,11 @@ test('frozen continuation manifest binds corrected source and exactly 3 rechecks
  assert.equal(x.plan.addresses.l1BlockImplementation,'0x8bde8f549f56d405f07e1aa15df9e1fc69839881');assert.equal(x.plan.codePins[x.plan.addresses.l1BlockImplementation].bytes,1813);
  assert.equal(Object.hasOwn(x.plan.codePins,old.addresses.l1BlockImplementation),false);assert.equal(x.plan.actualArchiveVerified,false);
  assert.equal(m.systemWitness,null);assert.equal(m.productionProxyReady,false);assert.throws(()=>readPendingDenimContinuationPlan(old.manifestSHA256),/denim_continuation_manifest_required/);
+});
+
+test('exact terminal27 beneficiary nonce8 source and five-origin final plan remain unadmitted',()=>{
+ const second=readFailedDenimContinuation();assert.equal(second.summary.requests,27);assert.equal(second.summary.failure.reason,'beneficiary_nonce_nonzero');assert.equal(second.summary.zeroBeneficiaryNonce,'0x8');assert.equal(second.summary.zeroBeneficiaryCode,'0x');assert.equal(second.summary.actualCombinedRolesComplete,false);
+ const x=readPendingDenimFinalCompletionPlan(DENIM_FINAL_COMPLETION_MANIFEST);
+ assert.equal(x.manifest.requests.length,5);assert.equal(x.correctedRequests.length,35);assert.deepEqual(x.manifest.requests.map(r=>r.previousContinuationOrigin),[1,2,27,28,29]);assert.deepEqual(x.manifest.requests.map(r=>r.previousOrigin),[1,2,33,34,35]);assert.equal(x.plan.zeroBeneficiaryNonce,'0x8');assert.equal(x.plan.actualArchiveVerified,false);
+ assert.equal(m.systemWitness,null);assert.equal(m.productionProxyReady,false);assert.throws(()=>readPendingDenimFinalCompletionPlan(DENIM_SECOND_TERMINAL_ARCHIVE.manifest),/denim_final_completion_manifest_required/);
 });

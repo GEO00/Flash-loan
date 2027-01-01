@@ -8,11 +8,12 @@ import {join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import http from 'node:http';
 import {getCreateAddress} from 'ethers';
-import {PIN,PARENT,WINDOW,hypotheticalSeedFlags,verifyBinaryBytes,verifyListenerSnapshot,verifyPortsVacant,verifyProcessSnapshot,checkChildEnvironmentKeys} from './first-candidate-local-supervisor-preflight.mjs';
-import {readActualUsdcBinding,readActualV4Binding,readFailedDenimPredecessor,readApprovedDenimBinding,readApprovedV4Binding,ACTUAL_V4_PIN,validateAdmission,PROBE_PIN,EXECUTION_ADMISSION_ENABLED,FIXED,DENIM} from './first-candidate-denim-continuation-settlement-runner.mjs';
-import {buildProxyManifest,manifestBytes,manifestSHA256,DENIM_CONTINUATION_MANIFEST} from './first-candidate-parent-read-proxy.mjs';
+import {PIN,PARENT,hypotheticalSeedFlags,verifyBinaryBytes,verifyListenerSnapshot,verifyPortsVacant,verifyProcessSnapshot,checkChildEnvironmentKeys} from './first-candidate-local-supervisor-preflight.mjs';
+import {readActualUsdcBinding,readActualV4Binding,readFailedDenimPredecessor,readFailedDenimContinuationPredecessor,readApprovedDenimBinding,readApprovedV4Binding,ACTUAL_V4_PIN,validateAdmission,PROBE_PIN,EXECUTION_ADMISSION_ENABLED,FIXED,DENIM} from './first-candidate-denim-continuation-settlement-runner.mjs';
+import {buildProxyManifest,manifestBytes,manifestSHA256,DENIM_CONTINUATION_MANIFEST,DENIM_FINAL_COMPLETION_MANIFEST,readFailedDenimContinuation,START as PROXY_TENTATIVE_START,END as PROXY_TENTATIVE_END} from './first-candidate-parent-read-proxy.mjs';
 export const SUPERVISOR_ENABLED=false;
-export const CONTINUATION_SETTLEMENT_RUNNER_PIN=Object.freeze({filename:'first-candidate-denim-continuation-settlement-runner.mjs',sha256:'71e5ba2371c89787832892fde379ee3557d250685a0b042d8c442bf0546a2db3'});
+export const TENTATIVE_SUPERVISOR_WINDOW=Object.freeze({start:'2027-01-01T03:05:00.000Z',end:'2027-01-01T03:35:00.000Z',approved:false});
+export const CONTINUATION_SETTLEMENT_RUNNER_PIN=Object.freeze({filename:'first-candidate-denim-continuation-settlement-runner.mjs',sha256:'08985d0c04212912b08c4e6239072edd79bbcd90ffd6c1ef557da2851140e1ae'});
 const ok=(v,r)=>{if(!v)throw Error(r)},sha=b=>createHash('sha256').update(b).digest('hex'),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const exact=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&eq(Object.keys(x).sort(),keys.slice().sort());
 const digest=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),archiveDigestTuple=x=>exact(x,['manifest','rg','rr','jg','jr'])&&Object.values(x).every(h=>digest(h)&&!/^([0-9a-f])\1{63}$/.test(h))&&new Set(Object.values(x)).size===5,addr=x=>typeof x==='string'&&/^0x[0-9a-f]{40}$/.test(x),nonzero=x=>addr(x)&&!/^0x0{40}$/.test(x);
@@ -53,7 +54,7 @@ export function verifyForkArgv(argv,seed){
  ok(seedValid(seed)&&Array.isArray(argv)&&eq(argv,hypotheticalSeedFlags(seed).fork),'supervisor_fork_argv_mismatch');return true;
 }
 export function verifyProxyScope(m,b){
- ok(m&&m.productionProxyReady===true&&m.localSettlementReady===true&&eq(m.unresolvedDependencies,[])&&m.chainId===8453&&m.localExecutionChainId===31337&&m.parent?.hash===PARENT&&m.localSender===b.owner&&m.probeAddress===b.probe&&m.localMiner===ZERO&&m.createNonce===0&&m.systemWitness?.actualArchiveVerified===true&&m.systemWitness.originalMismatchPreserved===true&&m.systemWitness.combinedUniqueRoles===35&&m.systemWitness.actualContinuationOrigins===29&&m.systemWitness.archiveDigests?.manifest===DENIM_CONTINUATION_MANIFEST,'proxy_scope_not_ready');return true;
+ ok(m&&m.productionProxyReady===true&&m.localSettlementReady===true&&m.localWindowApproved===true&&m.startUtc===TENTATIVE_SUPERVISOR_WINDOW.start&&m.endUtc===TENTATIVE_SUPERVISOR_WINDOW.end&&eq(m.unresolvedDependencies,[])&&m.chainId===8453&&m.localExecutionChainId===31337&&m.parent?.hash===PARENT&&m.localSender===b.owner&&m.probeAddress===b.probe&&m.localMiner===ZERO&&m.createNonce===0&&m.systemWitness?.actualArchiveVerified===true&&m.systemWitness.priorMismatchesPreserved===true&&m.systemWitness.combinedUniqueRoles===35&&m.systemWitness.firstTerminalOrigins===9&&m.systemWitness.secondTerminalOrigins===27&&m.systemWitness.actualFinalCompletionOrigins===5&&m.systemWitness.zeroBeneficiaryNonce==='0x8'&&m.systemWitness.nativeMetadata?.[ZERO]?.nonce==='0x8'&&m.systemWitness.nativeMetadata?.[ZERO]?.codeHash==='0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470'&&m.systemWitness.archiveDigests?.manifest===DENIM_FINAL_COMPLETION_MANIFEST,'proxy_scope_not_ready');return true;
 }
 const uintString=x=>typeof x==='string'&&/^(?:0|[1-9][0-9]{0,77})$/.test(x)&&BigInt(x)<(1n<<256n);
 const signedString=x=>typeof x==='string'&&/^(?:0|-?[1-9][0-9]{0,77})$/.test(x);
@@ -106,10 +107,10 @@ export function validateSupervisorApproval(a,now){
  for(const k of ['supervisorSourceSHA256','runnerSourceSHA256','proxySourceSHA256','bootstrapArtifactSHA256','proxyManifestSHA256'])ok(digest(a[k]),'supervisor_approval_digest');
  ok(a.runnerSourceSHA256===CONTINUATION_SETTLEMENT_RUNNER_PIN.sha256,'supervisor_continuation_runner_source_required');
  ok(eq(a.anvilPin,PIN)&&exact(a.nodeExecutablePin,['sha','bytes'])&&digest(a.nodeExecutablePin.sha)&&Number.isSafeInteger(a.nodeExecutablePin.bytes)&&a.nodeExecutablePin.bytes>0,'supervisor_binary_pin');
- ok(Number.isFinite(now)&&Date.parse(a.startUtc)>=Date.parse(WINDOW.start)&&Date.parse(a.endUtc)<=Date.parse(WINDOW.end)&&now>=Date.parse(a.startUtc)&&now<Date.parse(a.endUtc),'supervisor_window');
+ ok(Number.isFinite(now)&&a.startUtc===TENTATIVE_SUPERVISOR_WINDOW.start&&a.endUtc===TENTATIVE_SUPERVISOR_WINDOW.end&&Date.parse(a.startUtc)===Date.parse(DENIM.tentativeLocalWindow.startUtc)&&Date.parse(a.endUtc)===Date.parse(DENIM.tentativeLocalWindow.endUtc)&&a.startUtc===PROXY_TENTATIVE_START&&a.endUtc===PROXY_TENTATIVE_END&&now>=Date.parse(a.startUtc)&&now<Date.parse(a.endUtc),'supervisor_window');
  ok(FILE_RE.test(a.proxyManifestFilename)&&Array.isArray(a.reviewArtifacts)&&eq(a.reviewArtifacts.map(r=>r.role).sort(),REVIEW_ROLES.slice().sort())&&a.reviewArtifacts.every(r=>exact(r,['role','filename','sha256'])&&FILE_RE.test(r.filename)&&digest(r.sha256))&&new Set(a.reviewArtifacts.map(r=>r.filename)).size===REVIEW_ROLES.length,'supervisor_review_artifacts');
  for(const field of ['approvedDenimArchiveDigests','approvedV4ArchiveDigests'])ok(archiveDigestTuple(a[field]),'supervisor_archive_digest_shape');
- ok(a.approvedDenimArchiveDigests.manifest!==ORIGINAL_FAILED_DENIM_MANIFEST,'supervisor_original_partial_denim_refused');ok(a.approvedDenimArchiveDigests.manifest===DENIM_CONTINUATION_MANIFEST,'supervisor_continuation_manifest_required');
+ ok(a.approvedDenimArchiveDigests.manifest!==ORIGINAL_FAILED_DENIM_MANIFEST&&a.approvedDenimArchiveDigests.manifest!==DENIM_CONTINUATION_MANIFEST,'supervisor_partial_denim_refused');ok(a.approvedDenimArchiveDigests.manifest===DENIM_FINAL_COMPLETION_MANIFEST,'supervisor_final_completion_manifest_required');
  return true;
 }
 export function assembleRunnerAdmission({approval,bootstrap,proxyManifest,proxyReady,proxyReadySHA256,proxyIdentity,anvilIdentity,usdc,denim,v4,now}){
@@ -117,11 +118,12 @@ export function assembleRunnerAdmission({approval,bootstrap,proxyManifest,proxyR
  ok(digest(proxyReadySHA256)&&proxyIdentity&&anvilIdentity&&proxyIdentity.pid!==anvilIdentity.pid&&proxyIdentity.uid===anvilIdentity.uid&&anvilIdentity.exeBytes===PIN.bytes&&anvilIdentity.exeSHA256===PIN.sha&&proxyIdentity.exeBytes===approval.nodeExecutablePin.bytes&&proxyIdentity.exeSHA256===approval.nodeExecutablePin.sha,'supervisor_process_pin');
  verifyProcessSnapshot(proxyIdentity,proxyIdentity);verifyProcessSnapshot(anvilIdentity,anvilIdentity);
  ok(usdc&&denim&&v4&&usdc.archiveResultSHA256&&denim.archiveResultSHA256===approval.approvedDenimArchiveDigests.rr&&v4.archiveResultSHA256===approval.approvedV4ArchiveDigests.rr,'supervisor_actual_typed_witness');
+ const beneficiary=denim.feeAccounts?.local_beneficiary;ok(beneficiary?.address===ZERO&&beneficiary.nonce==='8'&&eq(beneficiary.codeIdentity,{code:'0x'})&&beneficiary.feeCreditObserved===false,'supervisor_historical_beneficiary_nonce8_required');
  const proof=approval.reviewArtifacts.find(r=>r.role==='source-review'),miner=approval.reviewArtifacts.find(r=>r.role==='miner-startup-review');
  return {schemaVersion:1,profile:'first_candidate_exact_local_settlement_v1',productionProxyReady:true,localSettlementReady:true,unresolvedDependencies:[],chainId:8453,localExecutionChainId:31337,parent:{number:FIXED.parentNumber,hash:PARENT,stateRoot:FIXED.parentStateRoot},localSender:b.owner,probeAddress:b.probe,createNonce:0,localMiner:ZERO,startUtc:approval.startUtc,endUtc:approval.endUtc,
  independentReview:{sourceReview:true,opBinaryReview:true,finiteProxyReview:true,usdcRuntimeReview:true,storageScopeReview:true,reviewArtifactSHA256:proof.sha256},
  probeSourceSHA256:PROBE_PIN.sourceSHA,probeCreationKeccak:PROBE_PIN.creationHash,anvilPin:PIN,reviewArtifacts:[...approval.reviewArtifacts,{role:'proxy-ready',filename:READY,sha256:proxyReadySHA256}],proxyManifestFilename:approval.proxyManifestFilename,proxyManifestSHA256:approval.proxyManifestSHA256,
- usdcImplementation:usdc,approvedDenimArchiveDigests:approval.approvedDenimArchiveDigests,approvedV4ArchiveDigests:approval.approvedV4ArchiveDigests,denimTypedBinding:denim,v4TypedBinding:v4,localStartupFlags:redactedSeedFlags(),localSeedSHA256:b.seedDigest,bootstrapArtifactSHA256:approval.bootstrapArtifactSHA256,minerStartupReviewSHA256:miner.sha256,
+ usdcImplementation:usdc,approvedDenimArchiveDigests:approval.approvedDenimArchiveDigests,approvedV4ArchiveDigests:approval.approvedV4ArchiveDigests,denimTypedBinding:denim,v4TypedBinding:v4,localStartupFlags:redactedSeedFlags(),localStartupFlagsRedacted:true,localWindowApproved:proxyManifest.localWindowApproved===true,localSeedSHA256:b.seedDigest,bootstrapArtifactSHA256:approval.bootstrapArtifactSHA256,minerStartupReviewSHA256:miner.sha256,
  localProcesses:{anvilPid:anvilIdentity.pid,proxyPid:proxyIdentity.pid,anvilStartIdentity:anvilIdentity.startTicks,proxyStartIdentity:proxyIdentity.startTicks,proxyScriptSHA256:approval.proxySourceSHA256,proxyExecutablePin:approval.nodeExecutablePin}};
 }
 export function validateLocalStartupRead(method,value,b,parentIdentity){
@@ -137,15 +139,16 @@ export function validateLocalStartupRead(method,value,b,parentIdentity){
 export function buildOfflineApprovalCandidate(input={}){
  ok(input&&typeof input==='object'&&!Array.isArray(input)&&Object.keys(input).every(k=>['bootstrapArtifactSHA256','denimArchiveDigests','reviewDigests'].includes(k)),'supervisor_builder_input_scope');
  const {bootstrapArtifactSHA256=null,denimArchiveDigests=null,reviewDigests=null}=input;
- const usdc=readActualUsdcBinding(),v4=readActualV4Binding(),predecessor=readFailedDenimPredecessor();
+ const usdc=readActualUsdcBinding(),v4=readActualV4Binding(),predecessor=readFailedDenimPredecessor(),secondPredecessor=readFailedDenimContinuation().summary,runnerSecondPredecessor=readFailedDenimContinuationPredecessor();
+ ok(runnerSecondPredecessor.archiveResultSHA256===secondPredecessor.archiveDigests.rr&&runnerSecondPredecessor.requests===27&&runnerSecondPredecessor.observedZeroBeneficiaryNonce==='8'&&runnerSecondPredecessor.observedZeroBeneficiaryCode==='0x','supervisor_second_terminal_cross_binding');
  const approvedV4ArchiveDigests=Object.fromEntries(['manifest','rg','rr','jg','jr'].map(k=>[k,ACTUAL_V4_PIN[k]]));
  const sourcePins={supervisorSourceSHA256:sha(readFileSync(SELF)),runnerSourceSHA256:sha(readFileSync(RUNNER)),proxySourceSHA256:sha(readFileSync(PROXY))};
  ok(sourcePins.runnerSourceSHA256===CONTINUATION_SETTLEMENT_RUNNER_PIN.sha256,'supervisor_continuation_runner_source_required');
  const pending=[];let bootstrap=null,denim=null,proxy=null,approval=null;
  if(bootstrapArtifactSHA256===null)pending.push('actual_bootstrap_artifact_digest_required');
  else {ok(digest(bootstrapArtifactSHA256),'supervisor_bootstrap_digest');bootstrap=JSON.parse(safeFile(p(BOOTSTRAP_RESULT),bootstrapArtifactSHA256));validateBootstrapArtifact(bootstrap);}
- if(denimArchiveDigests===null)pending.push('actual_denim_terminal9_plus_continuation29_combined35_roles_required');
- else {ok(archiveDigestTuple(denimArchiveDigests)&&denimArchiveDigests.manifest===DENIM_CONTINUATION_MANIFEST,'supervisor_denim_continuation_digests');denim=readApprovedDenimBinding(denimArchiveDigests);}
+ if(denimArchiveDigests===null)pending.push('actual_denim_terminal9_plus_terminal27_plus_final5_combined35_roles_required');
+ else {ok(archiveDigestTuple(denimArchiveDigests)&&denimArchiveDigests.manifest===DENIM_FINAL_COMPLETION_MANIFEST,'supervisor_denim_final_completion_digests');denim=readApprovedDenimBinding(denimArchiveDigests);}
  if(bootstrap){
   proxy=buildProxyManifest(bootstrap.owner,bootstrap.probe,denim?denimArchiveDigests:null);
   if(!proxy.productionProxyReady||!proxy.localSettlementReady||proxy.unresolvedDependencies.length||proxy.localWindowApproved!==true)pending.push('canonical_proxy_scope_not_ready');
@@ -164,7 +167,7 @@ export function buildOfflineApprovalCandidate(input={}){
   const nodeRaw=readFileSync(process.execPath);
   approval={schemaVersion:1,profile:'first_candidate_local_supervisor_approval_v1',...sourcePins,nodeExecutablePin:{sha:sha(nodeRaw),bytes:nodeRaw.length},anvilPin:PIN,startUtc:proxy.startUtc,endUtc:proxy.endUtc,bootstrapArtifactSHA256,proxyManifestFilename:CANONICAL_PROXY_MANIFEST_FILENAME,proxyManifestSHA256:manifestSHA256(proxy),approvedDenimArchiveDigests:denimArchiveDigests,approvedV4ArchiveDigests,reviewArtifacts};
  }
- return {schemaVersion:1,profile:'first_candidate_local_supervisor_offline_approval_candidate_v1',admitted:false,pending,sourcePins,actualUsdcIdentity:usdc,actualV4Binding:v4,actualDenimPredecessor:predecessor,actualDenimBinding:denim,bootstrapPublicActor:bootstrap?validateBootstrapArtifact(bootstrap):null,proxyManifest:proxy,proxyManifestSHA256:proxy?manifestSHA256(proxy):null,proxyManifestBytes:proxy?manifestBytes(proxy).toString('utf8'):null,staticApprovalCandidate:approval,staticApprovalCandidateSHA256:approval?sha(encode(approval)):null,staticApprovalCandidateBytes:approval?encode(approval).toString('utf8'):null};
+ return {schemaVersion:1,profile:'first_candidate_local_supervisor_offline_approval_candidate_v1',admitted:false,pending,sourcePins,actualUsdcIdentity:usdc,actualV4Binding:v4,actualDenimPredecessor:predecessor,actualDenimSecondPredecessor:secondPredecessor,actualDenimBinding:denim,bootstrapPublicActor:bootstrap?validateBootstrapArtifact(bootstrap):null,proxyManifest:proxy,proxyManifestSHA256:proxy?manifestSHA256(proxy):null,proxyManifestBytes:proxy?manifestBytes(proxy).toString('utf8'):null,staticApprovalCandidate:approval,staticApprovalCandidateSHA256:approval?sha(encode(approval)):null,staticApprovalCandidateBytes:approval?encode(approval).toString('utf8'):null};
 }
 function safeFile(path,expectedSHA,max=16*1024*1024){
  const s=lstatSync(path);ok(s.isFile()&&!s.isSymbolicLink()&&s.size<=max,'supervisor_file_type');const raw=readFileSync(path);ok(sha(raw)===expectedSHA,'supervisor_file_pin');return raw;
@@ -317,7 +320,7 @@ async function runtime(approvalFile,approvalSHA){
  writeExclusive(p(RESULT),encode(result));process.stdout.write(JSON.stringify(result)+'\n');if(failure)process.exitCode=1;
 }
 if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
- if(process.argv.length===3&&process.argv[2]==='--plan')process.stdout.write(JSON.stringify({enabled:SUPERVISOR_ENABLED,runnerEnabled:EXECUTION_ADMISSION_ENABLED,runner:CONTINUATION_SETTLEMENT_RUNNER_PIN,denimContinuationManifest:DENIM_CONTINUATION_MANIFEST,noLaunch:true,parent:PARENT,proxyPort:38551,localPort:38552,seedFlags:redactedSeedFlags(),requiresIndependentReview:true})+'\n');
+ if(process.argv.length===3&&process.argv[2]==='--plan')process.stdout.write(JSON.stringify({enabled:SUPERVISOR_ENABLED,runnerEnabled:EXECUTION_ADMISSION_ENABLED,runner:CONTINUATION_SETTLEMENT_RUNNER_PIN,tentativeLocalWindow:TENTATIVE_SUPERVISOR_WINDOW,denimContinuationManifest:DENIM_CONTINUATION_MANIFEST,denimFinalCompletionManifest:DENIM_FINAL_COMPLETION_MANIFEST,noLaunch:true,parent:PARENT,proxyPort:38551,localPort:38552,seedFlags:redactedSeedFlags(),requiresIndependentReview:true})+'\n');
  else if(process.argv.length===5&&process.argv[2]==='--run'&&digest(process.argv[4]))runtime(process.argv[3],process.argv[4]).catch(()=>{console.error('local_supervisor_unavailable');process.exitCode=1;});
  else process.exitCode=1;
 }
