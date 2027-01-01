@@ -1,0 +1,1249 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "prior_exact_static_source_layout_review_no_chain_rpc",
+  "parentBlockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+  "records": {
+    "pool": {
+      "sourceRecordUrl": "https://sourcify.dev/server/v2/contract/8453/0xe1bfc5ada1125718b53b2affc638ba9981f6070f?fields=all",
+      "responseSHA256": "532445a1d0f48d69c0cc58a9864622b734879b5f8ecc602ccb1d78e6200b3652",
+      "responseBytes": 840971,
+      "matchId": "57775866",
+      "compilerVersion": "0.7.6+commit.7338295f",
+      "compilerSettings": {
+        "viaIR": false,
+        "metadata": {
+          "bytecodeHash": "ipfs",
+          "useLiteralContent": false
+        },
+        "optimizer": {
+          "runs": 800,
+          "enabled": true
+        },
+        "evmVersion": "istanbul",
+        "remappings": [
+          "@uniswap/v3-core/=lib/v3-core/",
+          "@uniswap/v3-periphery/=lib/v3-periphery/",
+          "@uniswap/lib/=lib/solidity-lib/",
+          "@openzeppelin/=lib/openzeppelin-contracts/",
+          "base64-sol/=lib/base64/",
+          "forge-std/=lib/forge-std/src/",
+          "base64/=lib/base64/",
+          "openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/",
+          "solidity-lib/=lib/solidity-lib/contracts/",
+          "v3-core/=lib/v3-core/",
+          "v3-periphery/=lib/v3-periphery/contracts/"
+        ]
+      },
+      "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool",
+      "sourceWitness": {
+        "src/v3-core/UniswapV3Pool.sol": {
+          "SHA256": "d515775b7f3ffe921dd70aca86b8bad16280fa4c122425d82b4dbea4dc564a7a",
+          "keccak256": "0x9c9de173b1401976e47a62b4049a51ee97d4928b5d2fb571c7f40fc464276bcf"
+        },
+        "src/v3-core/NoDelegateCall.sol": {
+          "SHA256": "c2b03bbf6ae73415e9f60fb2bcdad1ee9dbb3ab1f27f9b12384c44d11a5624e0",
+          "keccak256": "0xc12ceb98dc803a7d745d7e7c53175b4c5b7781dd26e6f5d233deecd8b0d0d1dc"
+        },
+        "src/v3-core/libraries/Oracle.sol": {
+          "SHA256": "a937160b3575fa6d6bc70b5b2723f9433355714a3cf5d65f2dcaa46b505d1654",
+          "keccak256": "0x82799a37c6b962a506550fd7149fcf1346d007c7bf7496d08eab1e2081185398"
+        },
+        "src/v3-core/libraries/Tick.sol": {
+          "SHA256": "804f435e2c745d8db1ce8a19450dee83f61c98910a24920ae3e20cd439dea725",
+          "keccak256": "0x473bf9fd987161de1ecf215190db4c94b50eb12ea9ebafecbc7acef1bcd79dee"
+        },
+        "src/v3-core/libraries/TickBitmap.sol": {
+          "SHA256": "bd7a17c5134f0718eb7d856ddfc58d8347d32a8f661bed53aa3ad17c9aea09ba",
+          "keccak256": "0x2035bacd76333baa4ef2bbd6423561638e1b7e97cb19be5b4d61feeea3340364"
+        }
+      },
+      "storageLayout": {
+        "types": {
+          "t_bool": {
+            "label": "bool",
+            "encoding": "inplace",
+            "numberOfBytes": "1"
+          },
+          "t_int16": {
+            "label": "int16",
+            "encoding": "inplace",
+            "numberOfBytes": "2"
+          },
+          "t_int24": {
+            "label": "int24",
+            "encoding": "inplace",
+            "numberOfBytes": "3"
+          },
+          "t_int56": {
+            "label": "int56",
+            "encoding": "inplace",
+            "numberOfBytes": "7"
+          },
+          "t_uint8": {
+            "label": "uint8",
+            "encoding": "inplace",
+            "numberOfBytes": "1"
+          },
+          "t_int128": {
+            "label": "int128",
+            "encoding": "inplace",
+            "numberOfBytes": "16"
+          },
+          "t_uint16": {
+            "label": "uint16",
+            "encoding": "inplace",
+            "numberOfBytes": "2"
+          },
+          "t_uint32": {
+            "label": "uint32",
+            "encoding": "inplace",
+            "numberOfBytes": "4"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "encoding": "inplace",
+            "numberOfBytes": "32"
+          },
+          "t_uint128": {
+            "label": "uint128",
+            "encoding": "inplace",
+            "numberOfBytes": "16"
+          },
+          "t_uint160": {
+            "label": "uint160",
+            "encoding": "inplace",
+            "numberOfBytes": "20"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "encoding": "inplace",
+            "numberOfBytes": "32"
+          },
+          "t_struct(Info)4579_storage": {
+            "label": "struct Position.Info",
+            "members": [
+              {
+                "slot": "0",
+                "type": "t_uint128",
+                "astId": 4570,
+                "label": "liquidity",
+                "offset": 0,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "1",
+                "type": "t_uint256",
+                "astId": 4572,
+                "label": "feeGrowthInside0LastX128",
+                "offset": 0,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "2",
+                "type": "t_uint256",
+                "astId": 4574,
+                "label": "feeGrowthInside1LastX128",
+                "offset": 0,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "3",
+                "type": "t_uint128",
+                "astId": 4576,
+                "label": "tokensOwed0",
+                "offset": 0,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "3",
+                "type": "t_uint128",
+                "astId": 4578,
+                "label": "tokensOwed1",
+                "offset": 16,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              }
+            ],
+            "encoding": "inplace",
+            "numberOfBytes": "128"
+          },
+          "t_struct(Info)5612_storage": {
+            "label": "struct Tick.Info",
+            "members": [
+              {
+                "slot": "0",
+                "type": "t_uint128",
+                "astId": 5597,
+                "label": "liquidityGross",
+                "offset": 0,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "0",
+                "type": "t_int128",
+                "astId": 5599,
+                "label": "liquidityNet",
+                "offset": 16,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "1",
+                "type": "t_uint256",
+                "astId": 5601,
+                "label": "feeGrowthOutside0X128",
+                "offset": 0,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "2",
+                "type": "t_uint256",
+                "astId": 5603,
+                "label": "feeGrowthOutside1X128",
+                "offset": 0,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "3",
+                "type": "t_int56",
+                "astId": 5605,
+                "label": "tickCumulativeOutside",
+                "offset": 0,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "3",
+                "type": "t_uint160",
+                "astId": 5607,
+                "label": "secondsPerLiquidityOutsideX128",
+                "offset": 7,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "3",
+                "type": "t_uint32",
+                "astId": 5609,
+                "label": "secondsOutside",
+                "offset": 27,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "3",
+                "type": "t_bool",
+                "astId": 5611,
+                "label": "initialized",
+                "offset": 31,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              }
+            ],
+            "encoding": "inplace",
+            "numberOfBytes": "128"
+          },
+          "t_struct(Slot0)140_storage": {
+            "label": "struct UniswapV3Pool.Slot0",
+            "members": [
+              {
+                "slot": "0",
+                "type": "t_uint160",
+                "astId": 127,
+                "label": "sqrtPriceX96",
+                "offset": 0,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "0",
+                "type": "t_int24",
+                "astId": 129,
+                "label": "tick",
+                "offset": 20,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "0",
+                "type": "t_uint16",
+                "astId": 131,
+                "label": "observationIndex",
+                "offset": 23,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "0",
+                "type": "t_uint16",
+                "astId": 133,
+                "label": "observationCardinality",
+                "offset": 25,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "0",
+                "type": "t_uint16",
+                "astId": 135,
+                "label": "observationCardinalityNext",
+                "offset": 27,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "0",
+                "type": "t_uint8",
+                "astId": 137,
+                "label": "feeProtocol",
+                "offset": 29,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "0",
+                "type": "t_bool",
+                "astId": 139,
+                "label": "unlocked",
+                "offset": 30,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              }
+            ],
+            "encoding": "inplace",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_int16,t_uint256)": {
+            "key": "t_int16",
+            "label": "mapping(int16 => uint256)",
+            "value": "t_uint256",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_struct(Observation)3839_storage": {
+            "label": "struct Oracle.Observation",
+            "members": [
+              {
+                "slot": "0",
+                "type": "t_uint32",
+                "astId": 3832,
+                "label": "blockTimestamp",
+                "offset": 0,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "0",
+                "type": "t_int56",
+                "astId": 3834,
+                "label": "tickCumulative",
+                "offset": 4,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "0",
+                "type": "t_uint160",
+                "astId": 3836,
+                "label": "secondsPerLiquidityCumulativeX128",
+                "offset": 11,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "0",
+                "type": "t_bool",
+                "astId": 3838,
+                "label": "initialized",
+                "offset": 31,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              }
+            ],
+            "encoding": "inplace",
+            "numberOfBytes": "32"
+          },
+          "t_struct(ProtocolFees)157_storage": {
+            "label": "struct UniswapV3Pool.ProtocolFees",
+            "members": [
+              {
+                "slot": "0",
+                "type": "t_uint128",
+                "astId": 154,
+                "label": "token0",
+                "offset": 0,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              },
+              {
+                "slot": "0",
+                "type": "t_uint128",
+                "astId": 156,
+                "label": "token1",
+                "offset": 16,
+                "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+              }
+            ],
+            "encoding": "inplace",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_int24,t_struct(Info)5612_storage)": {
+            "key": "t_int24",
+            "label": "mapping(int24 => struct Tick.Info)",
+            "value": "t_struct(Info)5612_storage",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_bytes32,t_struct(Info)4579_storage)": {
+            "key": "t_bytes32",
+            "label": "mapping(bytes32 => struct Position.Info)",
+            "value": "t_struct(Info)4579_storage",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_array(t_struct(Observation)3839_storage)65535_storage": {
+            "base": "t_struct(Observation)3839_storage",
+            "label": "struct Oracle.Observation[65535]",
+            "encoding": "inplace",
+            "numberOfBytes": "2097120"
+          }
+        },
+        "storage": [
+          {
+            "slot": "0",
+            "type": "t_struct(Slot0)140_storage",
+            "astId": 144,
+            "label": "slot0",
+            "offset": 0,
+            "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+          },
+          {
+            "slot": "1",
+            "type": "t_uint256",
+            "astId": 148,
+            "label": "feeGrowthGlobal0X128",
+            "offset": 0,
+            "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+          },
+          {
+            "slot": "2",
+            "type": "t_uint256",
+            "astId": 152,
+            "label": "feeGrowthGlobal1X128",
+            "offset": 0,
+            "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+          },
+          {
+            "slot": "3",
+            "type": "t_struct(ProtocolFees)157_storage",
+            "astId": 161,
+            "label": "protocolFees",
+            "offset": 0,
+            "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+          },
+          {
+            "slot": "4",
+            "type": "t_uint128",
+            "astId": 165,
+            "label": "liquidity",
+            "offset": 0,
+            "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+          },
+          {
+            "slot": "5",
+            "type": "t_mapping(t_int24,t_struct(Info)5612_storage)",
+            "astId": 171,
+            "label": "ticks",
+            "offset": 0,
+            "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+          },
+          {
+            "slot": "6",
+            "type": "t_mapping(t_int16,t_uint256)",
+            "astId": 177,
+            "label": "tickBitmap",
+            "offset": 0,
+            "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+          },
+          {
+            "slot": "7",
+            "type": "t_mapping(t_bytes32,t_struct(Info)4579_storage)",
+            "astId": 183,
+            "label": "positions",
+            "offset": 0,
+            "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+          },
+          {
+            "slot": "8",
+            "type": "t_array(t_struct(Observation)3839_storage)65535_storage",
+            "astId": 189,
+            "label": "observations",
+            "offset": 0,
+            "contract": "src/v3-core/UniswapV3Pool.sol:UniswapV3Pool"
+          }
+        ]
+      },
+      "transientSourceReview": []
+    },
+    "manager": {
+      "sourceRecordUrl": "https://sourcify.dev/server/v2/contract/8453/0x498581ff718922c3f8e6a244956af099b2652b2b?fields=all",
+      "responseSHA256": "e0e4e1a008c7d50c1a23a5534fcdea9207a359d41bef5f0ca16d40db493b5d55",
+      "responseBytes": 2232302,
+      "matchId": "5989434",
+      "compilerVersion": "0.8.26+commit.8a97fa7a",
+      "compilerSettings": {
+        "viaIR": true,
+        "metadata": {
+          "bytecodeHash": "none"
+        },
+        "libraries": {},
+        "optimizer": {
+          "runs": 44444444,
+          "enabled": true
+        },
+        "evmVersion": "cancun",
+        "remappings": [
+          ":@ensdomains/=lib/v4-core/node_modules/@ensdomains/",
+          ":@openzeppelin/=lib/v4-core/lib/openzeppelin-contracts/",
+          ":@openzeppelin/contracts/=lib/v4-core/lib/openzeppelin-contracts/contracts/",
+          ":@uniswap/v4-core/=lib/v4-core/",
+          ":ds-test/=lib/v4-core/lib/forge-std/lib/ds-test/src/",
+          ":erc4626-tests/=lib/v4-core/lib/openzeppelin-contracts/lib/erc4626-tests/",
+          ":forge-gas-snapshot/=lib/forge-gas-snapshot/src/",
+          ":forge-std/=lib/v4-core/lib/forge-std/src/",
+          ":hardhat/=lib/v4-core/node_modules/hardhat/",
+          ":openzeppelin-contracts/=lib/v4-core/lib/openzeppelin-contracts/",
+          ":permit2/=lib/permit2/",
+          ":solmate/=lib/v4-core/lib/solmate/",
+          ":v4-core/=lib/v4-core/src/"
+        ]
+      },
+      "contract": "lib/v4-core/src/PoolManager.sol:PoolManager",
+      "sourceWitness": {
+        "lib/v4-core/src/PoolManager.sol": {
+          "SHA256": "aee34a095506dd312ea1fdff3e60f188c4e99906527f49d07d3bdd25ceb3377a",
+          "keccak256": "0xaa234912d8bc3a54c80f3973b34823cfac88d01fe9481765b7a5925dccbc9b79"
+        },
+        "lib/v4-core/src/libraries/Pool.sol": {
+          "SHA256": "38579997b81467bf29a9792b70607d82ac6dd46c2434d8364a1a50e6b73636e9",
+          "keccak256": "0x53cd1b8791274c3599ed62fb8d2eb428bfad6cefa2002b5e684250b89e681371"
+        },
+        "lib/v4-core/src/libraries/TickBitmap.sol": {
+          "SHA256": "19b25dccfac8bd90f9d615fb182547eb7b5908a5cbf21a1c5920b92c47383cb6",
+          "keccak256": "0x6779f89e28a0b4af6e09d518caf014b7e8fc627400f5561f86fed11635b1458a"
+        },
+        "lib/v4-core/src/types/Slot0.sol": {
+          "SHA256": "378b45486644dc7e49726358e83d0e2fffdaee088d18cac1a3df00d02c3635b4",
+          "keccak256": "0x8b4912fac7e25ea680056748121113f902d56f8b2640f421d5c38d438db11c1b"
+        },
+        "lib/v4-core/src/ProtocolFees.sol": {
+          "SHA256": "bdabfbdfa0d8692ee187ffab948c295c2c6ebcc2dcf86e552fba3491309843c6",
+          "keccak256": "0x81362ef1d19670b41cefc2b6f2dc0333b6743fe39a1929edd36bd9b6a1111755"
+        },
+        "lib/v4-core/src/libraries/Lock.sol": {
+          "SHA256": "29cd41a53de22514164e638e7bc965ccf4d9f34b455b43a1a15e06a8cb86e7f1",
+          "keccak256": "0x9338be4b5695f1da5f3d3f7a3eeaf7a356c1045458289586ac0cbe9cef77c6d5"
+        },
+        "lib/v4-core/src/libraries/CurrencyDelta.sol": {
+          "SHA256": "dfbb3d232c2d52bb09c8dcbb38b4a8fd16c616b8e6bf49e6f4ee948760530f7b",
+          "keccak256": "0x80dbd898cf0f90c5c27192689b16c34edc765d6ab21b8358e3bb792c7fef238c"
+        },
+        "lib/v4-core/src/libraries/NonzeroDeltaCount.sol": {
+          "SHA256": "0ae35ca64da2527b4e1f7afa4ca10c4b65af952dc473c33b6663101e8d199f40",
+          "keccak256": "0x0666ebd5d3528d7d52c48538296367a4cff97a578cf13365c51983fae3219b87"
+        },
+        "lib/v4-core/src/libraries/CurrencyReserves.sol": {
+          "SHA256": "b38f1d3807d90bbccb865c0d96caf1ef92d6df9b69adbbe43b1d12e1241523c9",
+          "keccak256": "0x1576616129933fcdf3b684cea33cffd9c95e18fafbd2832a8c48ac3d8526d4c3"
+        },
+        "lib/v4-core/src/libraries/Hooks.sol": {
+          "SHA256": "f6012d7f627259f8f32816ee8e10b1d6244067c602a178072732bcaa32086b17",
+          "keccak256": "0x27b1c3b8aa3d07d8e3123970695745929315685a5ffaa7342c3ba3582f37fecb"
+        },
+        "lib/v4-core/src/libraries/ProtocolFeeLibrary.sol": {
+          "SHA256": "f8d96d9c8b5d12ab927b34551699bd7086750475f70254c9505e636f2cafe56a",
+          "keccak256": "0xf483001899229ab10f5a626fe1c5866134d9e965b48ce6cf55ce0d7f74f7d8ec"
+        },
+        "lib/v4-core/src/libraries/SwapMath.sol": {
+          "SHA256": "eb3971ea0ba84ff0a01f2fbe43f62f9c393121ef1724774ed3f3ab7760780e4a",
+          "keccak256": "0x6baa782ae523269c079cc763639a9b91a25fcfa1743c049c76e43741ef494bd9"
+        },
+        "lib/v4-core/src/libraries/SqrtPriceMath.sol": {
+          "SHA256": "42440c21bbab86c7eed4716b281ed5ca281cf14af8b5e06dc6dc3bc6864bcfdf",
+          "keccak256": "0xf8079fe6e3460db495451d06b1705e18f1c4075c1af96a31ad313545f7082982"
+        }
+      },
+      "storageLayout": {
+        "types": {
+          "t_bool": {
+            "label": "bool",
+            "encoding": "inplace",
+            "numberOfBytes": "1"
+          },
+          "t_int16": {
+            "label": "int16",
+            "encoding": "inplace",
+            "numberOfBytes": "2"
+          },
+          "t_int24": {
+            "label": "int24",
+            "encoding": "inplace",
+            "numberOfBytes": "3"
+          },
+          "t_int128": {
+            "label": "int128",
+            "encoding": "inplace",
+            "numberOfBytes": "16"
+          },
+          "t_address": {
+            "label": "address",
+            "encoding": "inplace",
+            "numberOfBytes": "20"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "encoding": "inplace",
+            "numberOfBytes": "32"
+          },
+          "t_uint128": {
+            "label": "uint128",
+            "encoding": "inplace",
+            "numberOfBytes": "16"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "encoding": "inplace",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_bool)": {
+            "key": "t_address",
+            "label": "mapping(address => bool)",
+            "value": "t_bool",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_struct(State)4824_storage": {
+            "label": "struct Pool.State",
+            "members": [
+              {
+                "slot": "0",
+                "type": "t_userDefinedValueType(Slot0)8906",
+                "astId": 4803,
+                "label": "slot0",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              },
+              {
+                "slot": "1",
+                "type": "t_uint256",
+                "astId": 4805,
+                "label": "feeGrowthGlobal0X128",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              },
+              {
+                "slot": "2",
+                "type": "t_uint256",
+                "astId": 4807,
+                "label": "feeGrowthGlobal1X128",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              },
+              {
+                "slot": "3",
+                "type": "t_uint128",
+                "astId": 4809,
+                "label": "liquidity",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              },
+              {
+                "slot": "4",
+                "type": "t_mapping(t_int24,t_struct(TickInfo)4799_storage)",
+                "astId": 4814,
+                "label": "ticks",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              },
+              {
+                "slot": "5",
+                "type": "t_mapping(t_int16,t_uint256)",
+                "astId": 4818,
+                "label": "tickBitmap",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              },
+              {
+                "slot": "6",
+                "type": "t_mapping(t_bytes32,t_struct(State)6387_storage)",
+                "astId": 4823,
+                "label": "positions",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              }
+            ],
+            "encoding": "inplace",
+            "numberOfBytes": "224"
+          },
+          "t_struct(State)6387_storage": {
+            "label": "struct Position.State",
+            "members": [
+              {
+                "slot": "0",
+                "type": "t_uint128",
+                "astId": 6382,
+                "label": "liquidity",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              },
+              {
+                "slot": "1",
+                "type": "t_uint256",
+                "astId": 6384,
+                "label": "feeGrowthInside0LastX128",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              },
+              {
+                "slot": "2",
+                "type": "t_uint256",
+                "astId": 6386,
+                "label": "feeGrowthInside1LastX128",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              }
+            ],
+            "encoding": "inplace",
+            "numberOfBytes": "96"
+          },
+          "t_mapping(t_int16,t_uint256)": {
+            "key": "t_int16",
+            "label": "mapping(int16 => uint256)",
+            "value": "t_uint256",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_uint256)": {
+            "key": "t_uint256",
+            "label": "mapping(uint256 => uint256)",
+            "value": "t_uint256",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_struct(TickInfo)4799_storage": {
+            "label": "struct Pool.TickInfo",
+            "members": [
+              {
+                "slot": "0",
+                "type": "t_uint128",
+                "astId": 4792,
+                "label": "liquidityGross",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              },
+              {
+                "slot": "0",
+                "type": "t_int128",
+                "astId": 4794,
+                "label": "liquidityNet",
+                "offset": 16,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              },
+              {
+                "slot": "1",
+                "type": "t_uint256",
+                "astId": 4796,
+                "label": "feeGrowthOutside0X128",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              },
+              {
+                "slot": "2",
+                "type": "t_uint256",
+                "astId": 4798,
+                "label": "feeGrowthOutside1X128",
+                "offset": 0,
+                "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+              }
+            ],
+            "encoding": "inplace",
+            "numberOfBytes": "96"
+          },
+          "t_userDefinedValueType(Slot0)8906": {
+            "label": "Slot0",
+            "encoding": "inplace",
+            "numberOfBytes": "32"
+          },
+          "t_userDefinedValueType(PoolId)8856": {
+            "label": "PoolId",
+            "encoding": "inplace",
+            "numberOfBytes": "32"
+          },
+          "t_userDefinedValueType(Currency)8556": {
+            "label": "Currency",
+            "encoding": "inplace",
+            "numberOfBytes": "20"
+          },
+          "t_mapping(t_address,t_mapping(t_address,t_bool))": {
+            "key": "t_address",
+            "label": "mapping(address => mapping(address => bool))",
+            "value": "t_mapping(t_address,t_bool)",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_bytes32,t_struct(State)6387_storage)": {
+            "key": "t_bytes32",
+            "label": "mapping(bytes32 => struct Position.State)",
+            "value": "t_struct(State)6387_storage",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_int24,t_struct(TickInfo)4799_storage)": {
+            "key": "t_int24",
+            "label": "mapping(int24 => struct Pool.TickInfo)",
+            "value": "t_struct(TickInfo)4799_storage",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_mapping(t_uint256,t_uint256))": {
+            "key": "t_address",
+            "label": "mapping(address => mapping(uint256 => uint256))",
+            "value": "t_mapping(t_uint256,t_uint256)",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_userDefinedValueType(Currency)8556,t_uint256)": {
+            "key": "t_userDefinedValueType(Currency)8556",
+            "label": "mapping(Currency => uint256)",
+            "value": "t_uint256",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_mapping(t_address,t_mapping(t_uint256,t_uint256)))": {
+            "key": "t_address",
+            "label": "mapping(address => mapping(address => mapping(uint256 => uint256)))",
+            "value": "t_mapping(t_address,t_mapping(t_uint256,t_uint256))",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_userDefinedValueType(PoolId)8856,t_struct(State)4824_storage)": {
+            "key": "t_userDefinedValueType(PoolId)8856",
+            "label": "mapping(PoolId => struct Pool.State)",
+            "value": "t_struct(State)4824_storage",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          }
+        },
+        "storage": [
+          {
+            "slot": "0",
+            "type": "t_address",
+            "astId": 10,
+            "label": "owner",
+            "offset": 0,
+            "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+          },
+          {
+            "slot": "1",
+            "type": "t_mapping(t_userDefinedValueType(Currency)8556,t_uint256)",
+            "astId": 1811,
+            "label": "protocolFeesAccrued",
+            "offset": 0,
+            "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+          },
+          {
+            "slot": "2",
+            "type": "t_address",
+            "astId": 1814,
+            "label": "protocolFeeController",
+            "offset": 0,
+            "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+          },
+          {
+            "slot": "3",
+            "type": "t_mapping(t_address,t_mapping(t_address,t_bool))",
+            "astId": 72,
+            "label": "isOperator",
+            "offset": 0,
+            "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+          },
+          {
+            "slot": "4",
+            "type": "t_mapping(t_address,t_mapping(t_uint256,t_uint256))",
+            "astId": 78,
+            "label": "balanceOf",
+            "offset": 0,
+            "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+          },
+          {
+            "slot": "5",
+            "type": "t_mapping(t_address,t_mapping(t_address,t_mapping(t_uint256,t_uint256)))",
+            "astId": 86,
+            "label": "allowance",
+            "offset": 0,
+            "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+          },
+          {
+            "slot": "6",
+            "type": "t_mapping(t_userDefinedValueType(PoolId)8856,t_struct(State)4824_storage)",
+            "astId": 657,
+            "label": "_pools",
+            "offset": 0,
+            "contract": "lib/v4-core/src/PoolManager.sol:PoolManager"
+          }
+        ]
+      },
+      "transientSourceReview": [
+        {
+          "path": "lib/v4-core/src/libraries/Lock.sol",
+          "containsTload": true,
+          "containsTstore": true
+        },
+        {
+          "path": "lib/v4-core/src/libraries/CurrencyDelta.sol",
+          "containsTload": true,
+          "containsTstore": true
+        },
+        {
+          "path": "lib/v4-core/src/libraries/NonzeroDeltaCount.sol",
+          "containsTload": true,
+          "containsTstore": true
+        },
+        {
+          "path": "lib/v4-core/src/libraries/CurrencyReserves.sol",
+          "containsTload": true,
+          "containsTstore": true
+        }
+      ]
+    },
+    "hook": {
+      "sourceRecordUrl": "https://sourcify.dev/server/v2/contract/8453/0xb0b24b89db0dafbe43c5b40226b63a179f592880?fields=all",
+      "responseSHA256": "aa676caf18cd49d04bb653aaeb3f6157d29019e48fdb60a502a6f8607b4a4e6f",
+      "responseBytes": 616047,
+      "matchId": "29494005",
+      "compilerVersion": "0.8.26+commit.8a97fa7a",
+      "compilerSettings": {
+        "viaIR": true,
+        "metadata": {
+          "appendCBOR": true,
+          "bytecodeHash": "ipfs",
+          "useLiteralContent": false
+        },
+        "optimizer": {
+          "runs": 1000000,
+          "enabled": true
+        },
+        "evmVersion": "cancun",
+        "remappings": [
+          "forge-std/=lib/v4-periphery/lib/v4-core/lib/forge-std/src/",
+          "ds-test/=lib/v4-periphery/lib/v4-core/lib/forge-std/lib/ds-test/src/",
+          "openzeppelin-contracts/=lib/infinity-universal-router/lib/infinity-periphery/lib/infinity-core/lib/openzeppelin-contracts/",
+          "solmate/=lib/v4-periphery/lib/v4-core/lib/solmate/",
+          "infinity-core/=lib/infinity-universal-router/lib/infinity-periphery/lib/infinity-core/",
+          "infinity-periphery/=lib/infinity-universal-router/lib/infinity-periphery/",
+          "infinity-universal-router/=lib/infinity-universal-router/",
+          "permit2/=lib/infinity-universal-router/lib/infinity-periphery/lib/permit2/",
+          "@uniswap/v4-core/=lib/v4-periphery/lib/v4-core/",
+          "v4-core/=lib/v4-periphery/lib/v4-core/",
+          "@uniswap/v4-periphery/=lib/v4-periphery/",
+          "v4-periphery/=lib/v4-periphery/",
+          "@openzeppelin/contracts/=lib/v4-periphery/lib/v4-core/lib/openzeppelin-contracts/contracts/",
+          "@ensdomains/=lib/v4-core/node_modules/@ensdomains/",
+          "erc4626-tests/=lib/v4-core/lib/openzeppelin-contracts/lib/erc4626-tests/",
+          "forge-gas-snapshot/=lib/v4-periphery/lib/permit2/lib/forge-gas-snapshot/src/",
+          "halmos-cheatcodes/=lib/infinity-universal-router/lib/infinity-periphery/lib/infinity-core/lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+          "hardhat/=lib/v4-core/node_modules/hardhat/",
+          "pancake-create3-factory/=lib/infinity-universal-router/lib/pancake-create3-factory/"
+        ]
+      },
+      "contract": "src/pool-v4/V4AlphaHook.sol:V4AlphaHook",
+      "sourceWitness": {
+        "src/pool-v4/V4AlphaHook.sol": {
+          "SHA256": "ab92188049f2f02a24007a16aae00972812acc0459337fe51e82575d264f16eb",
+          "keccak256": "0x556b59ca52a1db9d34df2c2c288061bee8adee9016ca71cf8f01e8178a794de8"
+        },
+        "lib/v4-periphery/src/utils/BaseHook.sol": {
+          "SHA256": "11b5cf3845e6f34974ce0a51eae87ba5f2aa9aa6ddbe8e7b42a86f578038dda5",
+          "keccak256": "0x6268607345149d912996d1c2bac693b2102304cc97c19ec4fef184d6fa390e89"
+        },
+        "lib/v4-periphery/src/base/ImmutableState.sol": {
+          "SHA256": "d3ef34f9c00fae08ec1eb24aa341d5d916c4d6d62e6c2118ef4afe9c7470fde5",
+          "keccak256": "0x1867c9fa2f9b4fa73bab0fcdc9d19ccef4eeac552273d8b84a170cd1cc90350a"
+        }
+      },
+      "storageLayout": {
+        "types": {
+          "t_address": {
+            "label": "address",
+            "encoding": "inplace",
+            "numberOfBytes": "20"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "encoding": "inplace",
+            "numberOfBytes": "32"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "encoding": "inplace",
+            "numberOfBytes": "32"
+          },
+          "t_struct(Set)1060_storage": {
+            "label": "struct EnumerableSet.Set",
+            "members": [
+              {
+                "slot": "0",
+                "type": "t_array(t_bytes32)dyn_storage",
+                "astId": 1055,
+                "label": "_values",
+                "offset": 0,
+                "contract": "src/pool-v4/V4AlphaHook.sol:V4AlphaHook"
+              },
+              {
+                "slot": "1",
+                "type": "t_mapping(t_bytes32,t_uint256)",
+                "astId": 1059,
+                "label": "_positions",
+                "offset": 0,
+                "contract": "src/pool-v4/V4AlphaHook.sol:V4AlphaHook"
+              }
+            ],
+            "encoding": "inplace",
+            "numberOfBytes": "64"
+          },
+          "t_array(t_bytes32)dyn_storage": {
+            "base": "t_bytes32",
+            "label": "bytes32[]",
+            "encoding": "dynamic_array",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_bytes32,t_uint256)": {
+            "key": "t_bytes32",
+            "label": "mapping(bytes32 => uint256)",
+            "value": "t_uint256",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_struct(AddressSet)1375_storage": {
+            "label": "struct EnumerableSet.AddressSet",
+            "members": [
+              {
+                "slot": "0",
+                "type": "t_struct(Set)1060_storage",
+                "astId": 1374,
+                "label": "_inner",
+                "offset": 0,
+                "contract": "src/pool-v4/V4AlphaHook.sol:V4AlphaHook"
+              }
+            ],
+            "encoding": "inplace",
+            "numberOfBytes": "64"
+          },
+          "t_userDefinedValueType(PoolId)4616": {
+            "label": "PoolId",
+            "encoding": "inplace",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_userDefinedValueType(PoolId)4616,t_uint256)": {
+            "key": "t_userDefinedValueType(PoolId)4616",
+            "label": "mapping(PoolId => uint256)",
+            "value": "t_uint256",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_userDefinedValueType(PoolId)4616,t_struct(AddressSet)1375_storage)": {
+            "key": "t_userDefinedValueType(PoolId)4616",
+            "label": "mapping(PoolId => struct EnumerableSet.AddressSet)",
+            "value": "t_struct(AddressSet)1375_storage",
+            "encoding": "mapping",
+            "numberOfBytes": "32"
+          }
+        },
+        "storage": [
+          {
+            "slot": "0",
+            "type": "t_address",
+            "astId": 8,
+            "label": "_owner",
+            "offset": 0,
+            "contract": "src/pool-v4/V4AlphaHook.sol:V4AlphaHook"
+          },
+          {
+            "slot": "1",
+            "type": "t_address",
+            "astId": 156,
+            "label": "_pendingOwner",
+            "offset": 0,
+            "contract": "src/pool-v4/V4AlphaHook.sol:V4AlphaHook"
+          },
+          {
+            "slot": "2",
+            "type": "t_mapping(t_userDefinedValueType(PoolId)4616,t_uint256)",
+            "astId": 5402,
+            "label": "poolStartedTimestamp",
+            "offset": 0,
+            "contract": "src/pool-v4/V4AlphaHook.sol:V4AlphaHook"
+          },
+          {
+            "slot": "3",
+            "type": "t_mapping(t_userDefinedValueType(PoolId)4616,t_struct(AddressSet)1375_storage)",
+            "astId": 5408,
+            "label": "poolOwners",
+            "offset": 0,
+            "contract": "src/pool-v4/V4AlphaHook.sol:V4AlphaHook"
+          },
+          {
+            "slot": "4",
+            "type": "t_address",
+            "astId": 5411,
+            "label": "positionManager",
+            "offset": 0,
+            "contract": "src/pool-v4/V4AlphaHook.sol:V4AlphaHook"
+          }
+        ]
+      },
+      "transientSourceReview": []
+    },
+    "axis": {
+      "sourceRecordUrl": "https://sourcify.dev/server/v2/contract/8453/0x24eb5084F83BEa9f0eda8d53130bad9b62E08788?fields=all",
+      "responseSHA256": "7a0328612de0c7c8b372a36ac79eb3f7e8d4e19d3312d9af25fcba9e39e60192",
+      "responseBytes": 689354,
+      "matchId": "43467794",
+      "compilerVersion": "0.8.28+commit.7893614a",
+      "compilerSettings": {
+        "optimizer": {
+          "runs": 200,
+          "enabled": true
+        },
+        "evmVersion": "cancun"
+      },
+      "contract": "contracts/AxisToken.sol:AxisToken",
+      "sourceWitness": {
+        "contracts/AxisToken.sol": {
+          "SHA256": "7c8dc4f729778a3936023b4a07e194d8662ef72562076bffabad0becef91cb53",
+          "keccak256": "0x0f6d1f831823ae2c51d2f9323c6ba247743ab700f4d456b4e657d97888770518"
+        },
+        "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol": {
+          "SHA256": "96832b6e848020275ca4f4ef1ba32b7d2b541dc0daf26bca19ea8d0b1b3df68e",
+          "keccak256": "0xd518def45c722a6e803e1e26e625db25e01497f672ca566cca585d234ec903b0"
+        },
+        "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol": {
+          "SHA256": "caf06b4c93bbc1d54eb772e76e949bd4a2520c535cc591d07e57cbafaf90b2fd",
+          "keccak256": "0xad316bdc3ee64a0e29773256245045dc57b92660799ff14f668f7c0da9456a9d"
+        }
+      },
+      "storageLayout": {
+        "types": null,
+        "storage": []
+      },
+      "transientSourceReview": []
+    }
+  },
+  "scope": {
+    "poolId": "0xc19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa",
+    "v3": {
+      "fixed": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "0x0000000000000000000000000000000000000000000000000000000000000003",
+        "0x0000000000000000000000000000000000000000000000000000000000000004"
+      ],
+      "observations": [
+        {
+          "index": 246,
+          "key": "0x00000000000000000000000000000000000000000000000000000000000000fe"
+        },
+        {
+          "index": 247,
+          "key": "0x00000000000000000000000000000000000000000000000000000000000000ff"
+        }
+      ],
+      "bitmap": [
+        {
+          "word": -119,
+          "key": "0xb9160f927eac41c1a8e77b2f6c1fe6efbee140242eb4895aebe5ced2e3d66e62"
+        },
+        {
+          "word": -118,
+          "key": "0xe6383a94ad32382a7bd1b1ee05d086e6bd749ae89581ad131f5b5414e7d3beb7"
+        }
+      ],
+      "explicitTickViewKeys": [
+        {
+          "tick": -302100,
+          "keys": [
+            "0x0c2e50f8d90ce3504b0c0bf8a82fcaa55f10634f1e32c42d340bf80ac19796a2",
+            "0x0c2e50f8d90ce3504b0c0bf8a82fcaa55f10634f1e32c42d340bf80ac19796a3",
+            "0x0c2e50f8d90ce3504b0c0bf8a82fcaa55f10634f1e32c42d340bf80ac19796a4",
+            "0x0c2e50f8d90ce3504b0c0bf8a82fcaa55f10634f1e32c42d340bf80ac19796a5"
+          ]
+        },
+        {
+          "tick": -302090,
+          "keys": [
+            "0xb70a58357062a97841c03ad21bc87c9391ca61276e278ff7c62594a58f3cbbb6",
+            "0xb70a58357062a97841c03ad21bc87c9391ca61276e278ff7c62594a58f3cbbb7",
+            "0xb70a58357062a97841c03ad21bc87c9391ca61276e278ff7c62594a58f3cbbb8",
+            "0xb70a58357062a97841c03ad21bc87c9391ca61276e278ff7c62594a58f3cbbb9"
+          ]
+        },
+        {
+          "tick": -302080,
+          "keys": [
+            "0x659a8ed012f039c87c0cfd6a8dc628cc16e225fbe1ee462b7e9a1f17ed85ca42",
+            "0x659a8ed012f039c87c0cfd6a8dc628cc16e225fbe1ee462b7e9a1f17ed85ca43",
+            "0x659a8ed012f039c87c0cfd6a8dc628cc16e225fbe1ee462b7e9a1f17ed85ca44",
+            "0x659a8ed012f039c87c0cfd6a8dc628cc16e225fbe1ee462b7e9a1f17ed85ca45"
+          ]
+        }
+      ],
+      "note": "Tick keys for frozen preflight getters only; swap no initialized crossing assumed conditional on prior bitmap, any new crossing withheld."
+    },
+    "manager": {
+      "poolBase": "0xa446a125276052ec378b11eacacc4812f36f5e00ab66ee87cd802ad56ce21aa5",
+      "fixed": [
+        {
+          "offset": 0,
+          "key": "0xa446a125276052ec378b11eacacc4812f36f5e00ab66ee87cd802ad56ce21aa5"
+        },
+        {
+          "offset": 1,
+          "key": "0xa446a125276052ec378b11eacacc4812f36f5e00ab66ee87cd802ad56ce21aa6"
+        },
+        {
+          "offset": 2,
+          "key": "0xa446a125276052ec378b11eacacc4812f36f5e00ab66ee87cd802ad56ce21aa7"
+        },
+        {
+          "offset": 3,
+          "key": "0xa446a125276052ec378b11eacacc4812f36f5e00ab66ee87cd802ad56ce21aa8"
+        }
+      ],
+      "bitmap": [
+        {
+          "word": -1180,
+          "key": "0x86ab2846120d635d8ea948b9efd3140b04f43eca7f3d402e90c17bad30249742"
+        },
+        {
+          "word": -1181,
+          "key": "0x2e0ea85783aa43336416a3ea46227d161948b9779b94a20985e5c214124a9c49"
+        }
+      ],
+      "bitmapMappingSeed": "0xa446a125276052ec378b11eacacc4812f36f5e00ab66ee87cd802ad56ce21aaa",
+      "tickMappingSeed": "0xa446a125276052ec378b11eacacc4812f36f5e00ab66ee87cd802ad56ce21aa9",
+      "protocolFeesCurrency0": "0xb903cb58c94638e61442af3582afd991447c37e9111d1c85b631cd8436dc7371",
+      "protocolFeesCurrency1": "0x20a26a80040e1f4598c4dcc09d192d644957f35b94d5295735d2b87b289d2653",
+      "note": "Conditional no-initialized-crossing, no persistent lock/deltas/reserves (transient). No positions/ticks/owner/operator/claims keys authorized; parent V4 bitmap state required before local fork."
+    },
+    "hook": {
+      "startTimestampKey": "0x64c5d24473a072d29bc3381c1c7933ef4a7b158c65028572b1dca291565655a8",
+      "note": "Only source-defined existing mapped start timestamp read in beforeSwap; immutable manager check; getter 1792580400 previously observed; no poolOwners/positionManager access in this branch."
+    },
+    "axis": {
+      "proxy": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+      "implementation": "0x24eb5084f83bea9f0eda8d53130bad9b62e08788",
+      "namespace": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "implementationSlot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "namespaceBalanceSlot": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00",
+      "namespaceAllowanceSlot": "0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace01",
+      "balanceRule": "keccak256(abi.encode(address account,uint256(namespace))) only finite manifest probe,V3,Manager,hook,owner",
+      "allowanceRule": "keccak256(abi.encode(address spender,uint256(keccak256(abi.encode(address probe,uint256(namespace+1)))))) only V3/Manager spender",
+      "note": "Nonzero direct transfer only balance slots; cap check only mint from zero, no access guard/pause/tax/blacklist; decimals constant 18; no initialization/permit/owner/supply keys for fixed path."
+    }
+  },
+  "unresolved": [
+    "actual parent V4 slot0/liquidity and bitmap needed; exact two predeclared words only",
+    "USDC historical implementation and source-bound storage layouts",
+    "actual provider source state proof and runtime local fork semantics",
+    "factory getter storage layout if required by local preflight; factory source runtime prior separate, not source-layout proof"
+  ],
+  "transactionPrestateVerified": false,
+  "storageProofVerified": false,
+  "settlementVerified": false,
+  "candidateEligible": false,
+  "currentVerified": false,
+  "executable": false
+}
