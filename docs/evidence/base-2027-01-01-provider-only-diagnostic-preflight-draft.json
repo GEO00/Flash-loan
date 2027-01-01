@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "profile": "provider_only_single_chain_identity_transport_diagnostic_draft_v1",
+  "enabled": false,
+  "sourcePins": {
+    "candidateSHA256": "034fd5bd38f8e15f8afb09b4014c40aa090d759f742c886d42593a59630daaed",
+    "diagnosticSHA256": "5161dafbff41176882c7c9a4093220fde9ea5f87d2488d9ea624edb9b366e494"
+  },
+  "approvalRequired": true,
+  "approvedStartUtc": null,
+  "approvedEndUtc": null,
+  "designatedHost": "base-mainnet.g.alchemy.com",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "eth_chainId",
+    "params": []
+  },
+  "expectedChainId": "0x2105",
+  "environmentKeys": [
+    "BASE_RPC_URL",
+    "HTTPS_PROXY",
+    "NODE_EXTRA_CA_CERTS",
+    "NODE_USE_ENV_PROXY"
+  ],
+  "platformCapabilityIdentity": null,
+  "approvedCAFilePin": null,
+  "permanentAttemptLock": "base-2027-01-01-provider-only-diagnostic-preflight.permanent-attempt.lock",
+  "limits": {
+    "maxOriginReads": 1,
+    "timeoutMs": 4000,
+    "maxResponseBytes": 4096,
+    "retries": 0
+  },
+  "redirectPolicy": "error",
+  "tlsVerificationRequired": true,
+  "loopbackChildren": "not_launched",
+  "blockedReasons": [
+    "fresh_owner_approval_required",
+    "actual_platform_managed_proxy_identity_not_verified",
+    "actual_permitted_CA_file_capability_not_verified",
+    "exact_sanitized_transport_launch_revision_and_window_not_reviewed"
+  ],
+  "networkAuthorized": false,
+  "actualTransportVerified": false,
+  "actualForkVerified": false,
+  "executionAdmitted": false,
+  "externalTransactionsSent": 0,
+  "retryAllowed": false
+}

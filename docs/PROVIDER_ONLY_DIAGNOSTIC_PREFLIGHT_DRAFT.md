@@ -1,0 +1,26 @@
+# Hard-disabled one-read provider transport diagnostic draft
+
+The original terminal local supervisor attempt remains untouched. This is an isolated offline candidate, not a new approved window, a retry, or a local-fork startup. The production CLI does not contain a reachable network execution path: only `--manifest` emits draft metadata; other invocations refuse. The actual platform-managed egress identity and permitted CA capability are unknown, so no credential or real environment value was inspected to complete this design.
+
+The draft source pins its own bytes and the separate diagnostic helper. Fixed one-read request: `eth_chainId`, JSON-RPC 2.0, id 1, empty parameters, exact required response `0x2105`. Only the designated Base Alchemy HTTPS host and fixed API-key path shape may be used. No redirects, no replacement endpoint, no retry, no extra request, no Anvil, no local fork, no signer, no transaction. 4-second total deadline and 4,096-byte response limit. Distinct future persistent marker: `base-2027-01-01-provider-only-diagnostic-preflight.permanent-attempt.lock`; it is not created by this draft. The fixtures exercise a distinct fixture-only basename in a dedicated owner-only, non-symlink temporary directory, pinned through an open directory descriptor, exclusive mode0600 marker creation, fsync and refusal of a second attempt. The actual permanent marker would require an independently admitted launch revision.
+
+## Proposed clean upstream child contract (not approved)
+
+Only these exact keys may be present: `BASE_RPC_URL`, `HTTPS_PROXY`, `NODE_USE_ENV_PROXY`, `NODE_EXTRA_CA_CERTS`. Node runtime must be separately pinned and reviewed. No wallet, general environment forwarding, alternative endpoint, arbitrary proxy or NO_PROXY override, custom NODE_OPTIONS, or insecure TLS settings. Do not forward the upstream capability to local children. The provider child is the only intended holder of the already-authorized Base endpoint.
+
+Require platform-managed, independently authorized HTTPS-proxy identity, noncredentialed supported scheme/host/port shape and matching private capability identity. Require NODE_USE_ENV_PROXY=1. Require a separately verified permitted CA file capability (regular file, no symlink, not group/world writable, bounded exact bytes/digest) and TLS hostname validation; never disable certificate verification or guess platform proxy/CA details. If the actual platform requires credentials in proxy routing, an unsupported shape, additional CA file, additional proxy variables or exceptions to this exact capability set, **block** and obtain independent review rather than copying the ambient environment. The environment key set, file and capability digest checks in the current code are deliberately fixture-only (fake nonsecret values and fixture path namespace); they do not qualify a real platform route.
+
+A future independently reviewed launch needs: fresh owner authorization, immutable precise UTC window, actual platform sanctioned route identity, actual permitted nonsecret CA capability and runtime pin, hardened parent-to-child launch and marker controls. The earlier terminal marker is not reusable, and the new draft's window/capability fields remain explicitly null. The future standalone handshake could show only whether this dedicated transport can reach the provider; it would establish neither local startup, settlement, nor profitability.
+
+## Offline tests
+
+```sh
+node monitor/provider-only-transport-preflight-candidate.mjs --manifest
+node --test monitor/test/provider-only-transport-preflight-candidate.test.mjs
+```
+
+Six tests passed (0.42s). Fake injected fetch only: exact one wire shape, response validation, exclusive fixture permanent marker, unknown/missing and unsafe capability refusal, fake CA/path/digest checks, production-basename and symlinked-parent refusal, secret echo rejection, HTTP/TLS error categories without details, response cap/malformed UTF8, clock/deadline refusal and no second request. The timeout races the fixture transport and aborts it; the production transport still needs independent review. No actual provider or endpoint was contacted; no real CA or routing value was inspected; no platform capability was verified. Terminal supervisor/Anvil artifacts remain unchanged.
+
+## Private capability metadata follow-up (offline only)
+
+Root independently inspected nonsecret runtime metadata without emitting values: matching upper/lower managed proxy candidates have a noncredentialed HTTP(S) host/port shape, NODE_USE_ENV_PROXY=1, no TLS bypass or NODE_OPTIONS. The additional CA is a regular non-symlink, non-group/world-writable 1,309-byte certificate-only file (no private-key marker), SHA-256 `7fa2d7d439db8bfa7c191457e61af5e3f4eb412314eb148766ac09e93786e4c3`; the platform-provided CA capability and SSL_CERT_FILE refer to the same file. This is runtime metadata only, not independent source-sanction evidence or actual provider reachability. The draft remains hard-disabled. A future private capability witness must independently establish the sanctioned egress identity, bind its exact private value without emission (e.g. reviewed digest), canonical CA path/UID/regular-file permissions and exact byte hash, and fresh owner scope/window. No proxy URI or CA path is stored in this public draft.
