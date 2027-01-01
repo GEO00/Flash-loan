@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "official_base_denim_deployment_artifact_static_source_only",
+  "chainId": 8453,
+  "historicalParentHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+  "priorTerminalArchive": {
+    "manifestSHA256": "9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528",
+    "resultGzipSHA256": "77adefc2ef2e2dd23588e7387043939302f305dd94ace6906dd3c647f9e8f4a9",
+    "resultRawSHA256": "d37f1737e6fb2f14e1b912be65b419b52d05939dd4cf192cbcc21af6f8e28079",
+    "journalGzipSHA256": "b1bfe97f0e6afad0dba06a02b93e1e360cb57d225692c8bfe8bfbdc2cd14c6a1",
+    "journalRawSHA256": "f2f4917e02119ed3517c891f464033fa044861e6660a5b90856852bd288139bb",
+    "observedSlot": "0x0000000000000000000000008bde8f549f56d405f07e1aa15df9e1fc69839881",
+    "expectedOldJovianImplementation": "0x3ba4007f5c922fbb33c454b41ea7a1f11e83df2c",
+    "terminalRole": "l1_block_implementation_slot",
+    "origins": 9
+  },
+  "repository": {
+    "deploymentRepo": "https://github.com/base/contract-deployments",
+    "deploymentCommit": "2fc0b913ca1d8601b6bc7a3ce1dfcc01ee5ccc60",
+    "deploymentTree": "2e4e9b93abb954152b3397f5ea97c41ac6f8c695",
+    "commitTimeUtc": "2026-12-24T16:20:58Z",
+    "githubReportedSignatureVerified": true,
+    "githubReportedVerificationReason": "valid",
+    "githubBranchRecordURL": "https://api.github.com/repos/base/contract-deployments/branches/main",
+    "githubBranchRecordSHA256": "de1214c38c62f59b243b9f2010885820ede78d0156ce338c99eb6ff7f2034c95",
+    "independentPGPVerificationPerformed": false,
+    "sourceRepo": "https://github.com/base/contracts",
+    "sourceCommit": "8c21f6d08a36b4059ae2bb8938f1e7e758a0e962"
+  },
+  "files": {
+    "addresses": {
+      "url": "https://raw.githubusercontent.com/base/contract-deployments/2fc0b913ca1d8601b6bc7a3ce1dfcc01ee5ccc60/archive/evm/2026-10-07-denim-upgrade/config/mainnet/addresses.json",
+      "bytes": 2216,
+      "sha256": "66439575f5ddb5b270f78f1b302bb5e61ea8fd57cbe0472ec039686bd4a6e88d",
+      "gitBlobSHA1": "2dd0c8e21aef3c67d4451b6484170af889770568"
+    },
+    "readme": {
+      "url": "https://raw.githubusercontent.com/base/contract-deployments/2fc0b913ca1d8601b6bc7a3ce1dfcc01ee5ccc60/archive/evm/2026-10-07-denim-upgrade/config/mainnet/README.md",
+      "bytes": 4905,
+      "sha256": "1702296b43ef36aad0d893a0fc71aad80831c3aac82144c3e3444fc9e126466e",
+      "gitBlobSHA1": "2dd53f5eb74e74c9861f4e524d37ca4ac5ad29aa"
+    },
+    "deploymentRecord": {
+      "url": "https://raw.githubusercontent.com/base/contract-deployments/2fc0b913ca1d8601b6bc7a3ce1dfcc01ee5ccc60/archive/evm/2026-10-07-denim-upgrade/records/DeployL2PredeployImpls.s.sol/8453/run-1793126439373.json",
+      "bytes": 11328,
+      "sha256": "698d3d93a4047e04ae4670bceabda07fbc55327827e1ed71131c539dae31945a",
+      "gitBlobSHA1": "a4d39ea5b954e62637c9d96bb0f4d971ec92b7e9"
+    },
+    "deployScript": {
+      "url": "https://raw.githubusercontent.com/base/contract-deployments/2fc0b913ca1d8601b6bc7a3ce1dfcc01ee5ccc60/archive/evm/2026-10-07-denim-upgrade/script/DeployL2PredeployImpls.s.sol",
+      "bytes": 1705,
+      "sha256": "fd599c57e623707ed6fd49dafc681291c194c451c87a4a1212a75d87950c1678",
+      "gitBlobSHA1": "8a1c2fa8bc91041e973e0e55f01a1a57fe88e020"
+    },
+    "upgradeScript": {
+      "url": "https://raw.githubusercontent.com/base/contract-deployments/2fc0b913ca1d8601b6bc7a3ce1dfcc01ee5ccc60/archive/evm/2026-10-07-denim-upgrade/script/ExecuteDenimUpgradeWithAllL2Predeploys.s.sol",
+      "bytes": 38768,
+      "sha256": "0a32c26a553d2bf264bceae4c6be924be70c15e383af70682e4f9eef73770318",
+      "gitBlobSHA1": "c4fc702a0c19a8bdc6a7e9e53e6162343f15c591"
+    },
+    "status": {
+      "url": "https://raw.githubusercontent.com/base/contract-deployments/2fc0b913ca1d8601b6bc7a3ce1dfcc01ee5ccc60/archive/evm/2026-10-07-denim-upgrade/status.json",
+      "bytes": 1363,
+      "sha256": "22551622dad249c20a123bf40ef8a5663a423ae7203a768c4ed4cfedc3aa14c9",
+      "gitBlobSHA1": "b65437ee4406abe39aa332798725d8aeee86fefd"
+    },
+    "baseSignerValidation": {
+      "url": "https://raw.githubusercontent.com/base/contract-deployments/2fc0b913ca1d8601b6bc7a3ce1dfcc01ee5ccc60/archive/evm/2026-10-07-denim-upgrade/config/mainnet/validations/base-signer.json",
+      "bytes": 10241,
+      "sha256": "dfb77811a0f1d86daf3b1a34624855ed288e7373f16590ec30e53817383030cd",
+      "gitBlobSHA1": "ce38b01ff648f47b2e3631d6adde2632bbe68daa"
+    },
+    "facilitator": {
+      "url": "https://raw.githubusercontent.com/base/contract-deployments/2fc0b913ca1d8601b6bc7a3ce1dfcc01ee5ccc60/archive/evm/2026-10-07-denim-upgrade/FACILITATOR.md",
+      "bytes": 15994,
+      "sha256": "7c69606238a80d66acc24664ea11251d6de68d5bb4c211c3c8fe4840b38fb99d",
+      "gitBlobSHA1": "9f628941afc4a3cab07d17a584204a6b15b22f12"
+    },
+    "makefile": {
+      "url": "https://raw.githubusercontent.com/base/contract-deployments/2fc0b913ca1d8601b6bc7a3ce1dfcc01ee5ccc60/archive/evm/2026-10-07-denim-upgrade/Makefile",
+      "bytes": 15672,
+      "sha256": "e7006e4a5dc7623030d41819fd30c3d2eda1b67909b8e0943424f9773e4c2650",
+      "gitBlobSHA1": "9c46efd1fbc7c59cdd4280f7582074245e1b5195"
+    },
+    "governanceExecutionRecord": {
+      "url": "https://raw.githubusercontent.com/base/contract-deployments/2fc0b913ca1d8601b6bc7a3ce1dfcc01ee5ccc60/archive/evm/2026-10-07-denim-upgrade/records/ExecuteDenimUpgradeWithAllL2Predeploys.s.sol/1/run-1793806154607.json",
+      "bytes": 72739,
+      "sha256": "e286cae0dfebc502c55205c117bd095e72215a8bfd07510887d57d97e18d4595",
+      "gitBlobSHA1": "0b700311c1c05cab83a01daa86c625e7561ae222"
+    },
+    "publicTaskSourceCommitSetting": {
+      "url": "https://raw.githubusercontent.com/base/contract-deployments/2fc0b913ca1d8601b6bc7a3ce1dfcc01ee5ccc60/archive/evm/2026-10-07-denim-upgrade/config/mainnet/.env",
+      "bytes": 5267,
+      "sha256": "23e916578f69c9a7d38b7f16412e78650898ce64eaa98f80e919207e56059fce",
+      "gitBlobSHA1": "87b27283a88c67238916bc5a464ee3614e0c559d",
+      "extractedSetting": "BASE_CONTRACTS_COMMIT=8c21f6d08a36b4059ae2bb8938f1e7e758a0e962",
+      "rawConfigRetained": false
+    },
+    "contractSource": {
+      "url": "https://raw.githubusercontent.com/base/contracts/8c21f6d08a36b4059ae2bb8938f1e7e758a0e962/src/L2/L1Block.sol",
+      "bytes": 9348,
+      "sha256": "42ef255f0f45cb8f0d662419bc667d2676d796d4b8297bbdf9d751fffc38ef11",
+      "gitBlobSHA1": "745498d99d157c41658945e9079cf6429c630a2a"
+    },
+    "storageLayout": {
+      "url": "https://raw.githubusercontent.com/base/contracts/8c21f6d08a36b4059ae2bb8938f1e7e758a0e962/snapshots/storageLayout/L1Block.json",
+      "bytes": 1574,
+      "sha256": "a353a23cdb9d40b5b5865db4f91fa381a24c8aa45227d56652ecf569769ae704",
+      "gitBlobSHA1": "73d473edd3983f78ebce33dc9ef08aae92d2a73a"
+    },
+    "compilerConfig": {
+      "url": "https://raw.githubusercontent.com/base/contracts/8c21f6d08a36b4059ae2bb8938f1e7e758a0e962/foundry.toml",
+      "bytes": 5648,
+      "sha256": "c48fb50360ade11eb1ad21ac32e08042787f9b904d8f4c7c08f86c9d924e740e",
+      "gitBlobSHA1": "bcb96efd55708ab19152cbee9ad36377da608d42"
+    }
+  },
+  "expected": {
+    "implementationAddress": "0x8bde8f549f56d405f07e1aa15df9e1fc69839881",
+    "sourceVersion": "1.8.0",
+    "compilerVersion": "0.8.15+commit.e14f2714",
+    "optimizerEnabled": true,
+    "optimizerRuns": 999999,
+    "bytecodeHash": "none",
+    "evmVersionTaskSetting": "cancun",
+    "creationBytes": 1845,
+    "creationSHA256": "e04a555f1e67bbc8447dca92f32c7020a55da918da84f2d9489296cfc6059a27",
+    "creationKeccak": "0xa6dd2668435fc510161fb2085e2fd77ef0cd6735d3e96a3f839b10c064f00317",
+    "runtimeOffset": 32,
+    "constructorPrefixHex": "608060405234801561001057600080fd5b50610715806100206000396000f3fe",
+    "runtimeBytes": 1813,
+    "runtimeSHA256": "06059156ed7661b271c5a3c032251a415f070cfdba80dacccdf3a5ba6f02f2e8",
+    "runtimeKeccak": "0x3828c878b385799d77f7a600108743e04ec8f049bfc778ecd3941c86cf0164bb",
+    "priorJovianRuntimeKeccak": "0x5f885ca815d2cf27a203123e50b8ae204fdca910b6995d90b2d7700cbb9240d1",
+    "runtimeDiffAgainstPriorJovian": [
+      {
+        "zeroBasedByteOffset": 653,
+        "oldHex": "37",
+        "newHex": "38",
+        "meaning": "ASCII version 1.7.0 -> 1.8.0"
+      }
+    ],
+    "solidityStorageLayout": [
+      {
+        "bytes": "8",
+        "label": "number",
+        "offset": 0,
+        "slot": "0",
+        "type": "uint64"
+      },
+      {
+        "bytes": "8",
+        "label": "timestamp",
+        "offset": 8,
+        "slot": "0",
+        "type": "uint64"
+      },
+      {
+        "bytes": "32",
+        "label": "basefee",
+        "offset": 0,
+        "slot": "1",
+        "type": "uint256"
+      },
+      {
+        "bytes": "32",
+        "label": "hash",
+        "offset": 0,
+        "slot": "2",
+        "type": "bytes32"
+      },
+      {
+        "bytes": "8",
+        "label": "sequenceNumber",
+        "offset": 0,
+        "slot": "3",
+        "type": "uint64"
+      },
+      {
+        "bytes": "4",
+        "label": "blobBaseFeeScalar",
+        "offset": 8,
+        "slot": "3",
+        "type": "uint32"
+      },
+      {
+        "bytes": "4",
+        "label": "baseFeeScalar",
+        "offset": 12,
+        "slot": "3",
+        "type": "uint32"
+      },
+      {
+        "bytes": "32",
+        "label": "batcherHash",
+        "offset": 0,
+        "slot": "4",
+        "type": "bytes32"
+      },
+      {
+        "bytes": "32",
+        "label": "l1FeeOverhead",
+        "offset": 0,
+        "slot": "5",
+        "type": "uint256"
+      },
+      {
+        "bytes": "32",
+        "label": "l1FeeScalar",
+        "offset": 0,
+        "slot": "6",
+        "type": "uint256"
+      },
+      {
+        "bytes": "32",
+        "label": "blobBaseFee",
+        "offset": 0,
+        "slot": "7",
+        "type": "uint256"
+      },
+      {
+        "bytes": "8",
+        "label": "operatorFeeConstant",
+        "offset": 0,
+        "slot": "8",
+        "type": "uint64"
+      },
+      {
+        "bytes": "4",
+        "label": "operatorFeeScalar",
+        "offset": 8,
+        "slot": "8",
+        "type": "uint32"
+      },
+      {
+        "bytes": "2",
+        "label": "daFootprintGasScalar",
+        "offset": 12,
+        "slot": "8",
+        "type": "uint16"
+      }
+    ],
+    "deploymentRecordTransactionIndex": 1,
+    "deploymentTxHash": "0x28fac8944aa8a0d6ad5f4e924b2e24da69a40d1d0f7426c52bafc7ad6fbf6caa",
+    "deploymentFrom": "0x644e3dedb0e4f83bfcf8f9992964d240224b74dc",
+    "deploymentNonce": "0x1d",
+    "deploymentBlockNumberHex": "0x32b49a2",
+    "deploymentBlockHash": "0xf8a20f043eaaa03c67e9b9d1322137bbab7bf09a3431322c8cdfc7e8ea64efa6",
+    "deploymentReceiptStatus": "0x1"
+  },
+  "governance": {
+    "executionTxHash": "0x037f60045f4304460e2b0d5d4f3d8b223200d220212e2399db1ce0f77a19b77b",
+    "executionBlockNumberHex": "0x191f3cf",
+    "executionBlockHash": "0xcdd127e993443d2b70ef762b064063575ac33a191db853dda6866d5213740eb8",
+    "executionDateUtc": "2026-11-04T15:29:11Z",
+    "denimActivationUtc": "2026-11-05T18:00:00Z",
+    "recordReceiptStatus": "0x1",
+    "recordContainsExactImplementationAddress": true,
+    "baseApprovalThresholdReported": "3/3",
+    "securityCouncilApprovalThresholdReported": "8/8",
+    "l2UpgradeDepositsReported": 13
+  },
+  "limitations": [
+    "Static source record and fixed source hash only. Source identity supports new fixed expected runtime, not observed historical code; no historical target code read, no RPC, no contract execution or compiler rerun.",
+    "GitHub commit verification is reported by GitHub, not independent PGP trust verification. Public governance artifact status is not independently chain-root verified.",
+    "The previous 9/35 terminal partial remains immutable; its failure and absent code/storage/fee-account reads cannot be retroactively promoted.",
+    "No raw deployment payload/transaction, private material or large source record included. Further acquisition requires independently reviewed immutable continuation scope."
+  ]
+}
