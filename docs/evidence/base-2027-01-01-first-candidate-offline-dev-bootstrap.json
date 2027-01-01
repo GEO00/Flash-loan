@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "profile": "first_candidate_nonsecret_dev_bootstrap_v1",
+  "source": "actual_disposable_nonfork_local_account_only",
+  "owner": "0x7ebc1cab194ddab9113c025b1eed956251037ca4",
+  "probe": "0x26e73c7495f73b38d46195aa592416c5f613161a",
+  "createNonce": 0,
+  "seedSHA256": "baa456070bdd05115ea5ca410c645c99b1d4f4e8a82c44efe67f5d6087077cd9",
+  "readCount": 7,
+  "localChainId": 31337,
+  "noTransactions": true,
+  "noSigning": true,
+  "actualForkVerified": false,
+  "settlementVerified": false,
+  "executionAdmitted": false
+}
