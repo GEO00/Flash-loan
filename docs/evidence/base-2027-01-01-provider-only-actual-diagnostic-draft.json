@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "profile": "provider_only_actual_capability_diagnostic_draft_v1",
+  "launcherEnabled": false,
+  "runnerEnabled": false,
+  "sourcePins": {
+    "launcherSHA256": "04888a2fef1ebabd7cb5cb7c984cc5337bb396d09f4e8e655bcc98847400fb97",
+    "runnerSHA256": "a4aa38241e29852f282bbd93eb8d73a80cbd1a930f460c8b95ab8d2e99cd26bf",
+    "diagnosticSHA256": "5161dafbff41176882c7c9a4093220fde9ea5f87d2488d9ea624edb9b366e494"
+  },
+  "nodePin": {
+    "bytes": 129068136,
+    "sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd"
+  },
+  "publicNonsecretCAPin": {
+    "bytes": 1309,
+    "sha256": "7fa2d7d439db8bfa7c191457e61af5e3f4eb412314eb148766ac09e93786e4c3"
+  },
+  "caPlatformOwnerMode": {
+    "uid": 65534,
+    "mode": 420
+  },
+  "actualPrivateManifestApproved": false,
+  "platformSourceSanctionVerified": false,
+  "approvedWindow": null,
+  "approvedEndpointScope": "existing authorized designated Base Alchemy HTTPS API capability",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "eth_chainId",
+    "params": []
+  },
+  "expectedChainId": "0x2105",
+  "cleanChildKeys": [
+    "BASE_RPC_URL",
+    "HTTPS_PROXY",
+    "NODE_EXTRA_CA_CERTS",
+    "NODE_USE_ENV_PROXY"
+  ],
+  "limits": {
+    "origins": 1,
+    "timeoutMs": 4000,
+    "maxResponseBytes": 4096,
+    "retries": 0
+  },
+  "attemptMarker": "base-2027-01-01-provider-only-actual-diagnostic.permanent-attempt.lock",
+  "originClaimMarker": "base-2027-01-01-provider-only-actual-diagnostic.permanent-origin.lock",
+  "resultFile": "base-2027-01-01-provider-only-actual-diagnostic-result.json",
+  "sharedExclusiveLock": "base-2026-12-31-market-read-exclusive.lock",
+  "platformReviewFilename": "base-2027-01-01-provider-only-actual-diagnostic-platform-review.json",
+  "networkAuthorized": false,
+  "actualTransportVerified": false,
+  "blockedReasons": [
+    "fresh_owner_approval_pending",
+    "platform_managed_egress_source_sanction_unverified",
+    "private_route_identity_and_CA_owner_path_pin_not_approved",
+    "immutable_window_and_independent_review_pending"
+  ],
+  "externalTransactionsSent": 0,
+  "actualForkVerified": false,
+  "settlementVerified": false,
+  "executionAdmitted": false,
+  "retryAllowed": false
+}
