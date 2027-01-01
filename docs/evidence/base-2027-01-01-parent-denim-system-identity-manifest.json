@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "profile": "first_candidate_parent_denim_system_predeploy_identity_v1",
+  "purpose": "Fixed historical parent BaseTime and Jovian L1Block proxy/implementation binding plus source-defined system deposit inputs; separate prerequisite, not local execution.",
+  "chainId": 8453,
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2027-01-01T02:15:00.000Z",
+  "endUtc": "2027-01-01T02:45:00.000Z",
+  "limits": {
+    "maxOriginReads": 23,
+    "paceMs": 1200,
+    "minPaceMs": 1190,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 240000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 16777216,
+    "maxJournalBytes": 12582912
+  },
+  "parent": {
+    "number": "0x49d77c3",
+    "hash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+    "stateRoot": "0x4196fea29ff05244c6cd198f626b0bf58c2876dd82256072133cc7e40184750b"
+  },
+  "priorParentHeaderSHA256": "d3a30ca411b3360379f180b1be4cc121ee4af232447012e1c90295e633522a24",
+  "priorArchives": {
+    "parent": {
+      "prefix": "base-2027-01-01-first-v3-prefix-state-",
+      "manifest": "a27c5a37a26af3885e3f4abf391bf64be9baaaac33392e2639bbf0de7a2733d0",
+      "rg": "5d9850e83d3f5ed683ceab80b781a86f47181d094b04aec0c3c86520b7a92d02",
+      "rr": "c25a4891f4097a0aad7421b166a1e422f177206950e1604b4fdd50ec758a4690",
+      "jg": "aeb698a92eb38ba14c0aaa47c7fa9dd174f52ee80ea5e1817d06c3eab3741466",
+      "jr": "c38ffec519b396af85d9d956540b2f3f0b835d16570d969bd1a9ab9065badd24"
+    },
+    "census": {
+      "prefix": "base-2026-12-31-fixed-receipt-census-",
+      "manifest": "9b8cfa0a974898e6e45cf2e17db7f824d9b2861ff8eb1b55791d5872c07c01d5",
+      "rg": "dbe735125a2b446f38fad77dfdd23fc4d39e873c6ff8c33bfc83427d3e06960d",
+      "rr": "9f2bbe6a13990d9a4d5da40790afd6b6672b89923631db5b58f0135db7d22487",
+      "jg": "d353e3422254b22ab2a2247b1c453c4bef70a3cfe8230cfb5a6d93bebfa46c23",
+      "jr": "38bb3c55d7996bbeabf61d465aaa75da9d9baabe0332e929180a008a59901232"
+    }
+  },
+  "sourcePins": {
+    "./base-parent-denim-system-identity.mjs": "e4b256263d1df60f3a450ece20b8a3615351f69494b12187ddbd4235dd5cd99d",
+    "./base-parent-denim-system-identity-runner.mjs": "8688ab05acb4c80f6aba4b0385a5116c54138c462489b6876cfa2ee80242978a",
+    "./header-log-bloom.mjs": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5",
+    "./base-first-v3-prefix-state-runner.mjs": "9c56672b138073e9093072110a8b0ddc8e31425e3993a64628366bba9acf6459",
+    "./base-fixed-receipt-census-runner.mjs": "8a6431bce25efea3c5442e03eb0923a6a33568f68b1173488cf79101e7082f1e",
+    "../package-lock.json": "6723b7a4f9eda074a46799b2cbb34e26083a1edb0113215c6edbee6ff4de111d",
+    "../docs/evidence/base-2027-01-01-parent-denim-system-identity-public-source-pins.json": "0706e435e86253ab66721671a1ced1e6c90d49c9dbc57e3cf0c3e567a7775a80"
+  },
+  "addresses": {
+    "baseTime": "0x4200000000000000000000000000000000000030",
+    "baseTimeImplementation": "0xc0d3c0d3c0d3c0d3c0d3c0d3c0d3c0d3c0d30030",
+    "l1Block": "0x4200000000000000000000000000000000000015",
+    "l1BlockImplementation": "0x3ba4007f5c922fbb33c454b41ea7a1f11e83df2c",
+    "proxyAdmin": "0x4200000000000000000000000000000000000018",
+    "systemDepositor": "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001"
+  },
+  "expectedHashes": {
+    "proxy": "0xfa8c9db6c6cab7108dea276f4cd09d575674eb0852c0fa3187e59e98ef977998",
+    "baseTimeImplementation": "0x9c4c8a497a69d0b8f2ba67be0bee7a1373186055978c3be6ec3068e0ec27f32a",
+    "l1BlockImplementation": "0x5f885ca815d2cf27a203123e50b8ae204fdca910b6995d90b2d7700cbb9240d1"
+  },
+  "expectedHistoricalPhaseFromPriorUncommittedTimestampMs": 600,
+  "expectedSenderNonceFromPriorCommittedNextBlockDepositNonce": "0x609bbec",
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c3",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "base_time_proxy_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x4200000000000000000000000000000000000030",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "role": "base_time_admin_slot",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000030",
+        "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "role": "base_time_implementation_slot",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000030",
+        "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "role": "base_time_bound_code",
+      "method": "eth_getCode",
+      "params": [
+        "0xc0d3c0d3c0d3c0d3c0d3c0d3c0d3c0d3c0d30030",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "role": "l1_block_proxy_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "role": "l1_block_admin_slot",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "role": "l1_block_implementation_slot",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "role": "l1_block_bound_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x3ba4007f5c922fbb33c454b41ea7a1f11e83df2c",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "role": "l1_word_0",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "role": "l1_word_1",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000001",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "role": "l1_word_2",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000002",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "role": "l1_word_3",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000003",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "role": "l1_word_4",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000004",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "role": "l1_word_5",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000005",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "role": "l1_word_7",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000007",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "role": "l1_word_8",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000008",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "role": "base_time_word_0",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000030",
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "role": "system_sender_nonce",
+      "method": "eth_getTransactionCount",
+      "params": [
+        "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "role": "system_sender_balance",
+      "method": "eth_getBalance",
+      "params": [
+        "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "role": "system_sender_code",
+      "method": "eth_getCode",
+      "params": [
+        "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c3",
+        false
+      ]
+    }
+  ],
+  "policy": "Exactly 23 fixed origins; every mismatch terminal, no substitution/fallback. State reads fixed canonical parent. Fixed expected implementation slot equality gates bound code. No local or upstream writes. Final exact header and all observations required for source-conditional generated local deposit descriptions.",
+  "transactionPrestateVerified": false,
+  "fullStateVerified": false,
+  "storageProofVerified": false,
+  "systemDepositsExecuted": false,
+  "actualSystemDepositIdentityVerified": false,
+  "settlementVerified": false,
+  "executionAdmitted": false,
+  "allInProfitVerified": false,
+  "profitDetermined": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

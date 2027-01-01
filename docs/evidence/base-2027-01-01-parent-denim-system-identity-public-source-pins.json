@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "public_pinned_static_source_review_not_chain_evidence",
+  "foundrySource": "a85487150c92bfc121bd8e574288c60373253c0c",
+  "baseDependencySource": "8d20ec38f386e91a56a13ff21020c6b61c3f8823",
+  "evm2NetworksDependencySource": "b90cf83a877af2d9141a282ae493ec54ca50f0c9",
+  "files": {
+    "anvil-config.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/anvil/src/config.rs",
+      "bytes": 133126,
+      "sha256": "d4fa7d9df142f789b23cf700d15ef0b66ebdf2248ea795af3e625e30591bb6d2"
+    },
+    "anvil-memory-base.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/anvil/src/eth/backend/mem/base.rs",
+      "bytes": 15735,
+      "sha256": "c8aef3084da821f8f730089609e1e2d790a5b3913dd04d620a6dd58bee472103"
+    },
+    "anvil-memory-mod.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/anvil/src/eth/backend/mem/mod.rs",
+      "bytes": 580789,
+      "sha256": "8b92a6bedfd5f5471ef01a35f617cdbb671c858fe18f6ac0c62b202faac279ee"
+    },
+    "base-time.hex": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/anvil/src/eth/backend/mem/bytecode/base-time.hex",
+      "bytes": 1757,
+      "sha256": "31a1cd7599841978f8bdaa6cd5245b95602c17a56ba5e502bed3c68d2c418749"
+    },
+    "base-time.rs": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/common/consensus/src/base_time.rs",
+      "bytes": 22611,
+      "sha256": "7262b0df540d070baa5adf59c5e46cf5cf70a2e18b888d651f783fde6a32d0fc"
+    },
+    "deposit-source.rs": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/common/consensus/src/source.rs",
+      "bytes": 5317,
+      "sha256": "c0e8498cab88bd82030778624d2d0bf7b72fd370a21226a633f8cb9266a38b5f"
+    },
+    "ecotone-info-base.rs": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/common/consensus/src/info/ecotone_base.rs",
+      "bytes": 7915,
+      "sha256": "bd5775cdb1e78b880d4c06b528af976ac427ce44987204448429549179e83a1f"
+    },
+    "info-variant.rs": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/common/consensus/src/info/variant.rs",
+      "bytes": 37339,
+      "sha256": "9b66173c8eb26f2f71c4a4a983c08b18c131916e14aad5b41a45e825fd8a4a93"
+    },
+    "isthmus-info.rs": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/common/consensus/src/info/isthmus.rs",
+      "bytes": 9578,
+      "sha256": "1528a204f549031dfa075a4bd1d1bfd99859456ee20106983a40a27d7bfa2d47"
+    },
+    "jovian-info.rs": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/common/consensus/src/info/jovian.rs",
+      "bytes": 7837,
+      "sha256": "8860ef23654a4609e5ec890c1113e34e6d28bd34302fa9cd910cb10ae63da560"
+    },
+    "jovian-l1-block-deployment.hex": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/consensus/upgrades/src/bytecode/jovian-l1-block-deployment.hex",
+      "bytes": 3692,
+      "sha256": "874ae220ff49690ecc2429aff4197224dd48837616a53179e9c086c8d99cff1b"
+    },
+    "jovian-upgrade.rs": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/consensus/upgrades/src/jovian.rs",
+      "bytes": 7380,
+      "sha256": "ef62d1d242c85b0f139ee1a0680aa2a5ead78926ed7d0283ec3ab177b516df25"
+    },
+    "l1block.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/evm2-networks/b90cf83a877af2d9141a282ae493ec54ca50f0c9/crates/base/src/l1block.rs",
+      "bytes": 15368,
+      "sha256": "62e13365035bcfec497c8a25342f5c04b4e53e7c93513ba8811031a06c1dba23"
+    },
+    "predeploys.rs": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/common/consensus/src/predeploys.rs",
+      "bytes": 8844,
+      "sha256": "1ce77706fa01f3ad56ba44cbe4be096402369bd32c6a13b8ee24b0db394a6b04"
+    },
+    "proxy.hex": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/anvil/src/eth/backend/mem/bytecode/proxy.hex",
+      "bytes": 4119,
+      "sha256": "17f301bd8aab97aaaa0846588f85fd16b2d89857fe13e37a6d13d85a04ed02ba"
+    }
+  },
+  "expected": {
+    "proxyKeccak": "0xfa8c9db6c6cab7108dea276f4cd09d575674eb0852c0fa3187e59e98ef977998",
+    "proxyRuntime": {
+      "bytes": 2059,
+      "sha256": "30ccc4ce49c00fae11d7118fc244f29a13788fb32cd4022ee69acc2f15c0e2f5"
+    },
+    "baseTimeImplKeccak": "0x9c4c8a497a69d0b8f2ba67be0bee7a1373186055978c3be6ec3068e0ec27f32a",
+    "baseTimeRuntime": {
+      "bytes": 878,
+      "sha256": "32762ffe4ddd4f682c183ef232eb605d4869ed5853345eb29121d7cbe117f094"
+    },
+    "l1BlockImplKeccak": "0x5f885ca815d2cf27a203123e50b8ae204fdca910b6995d90b2d7700cbb9240d1",
+    "l1BlockRuntime": {
+      "bytes": 1813,
+      "sha256": "280952724674ed1a636db84a129f732979bdd91c75c14c2576fab076a1d2a9bb"
+    },
+    "l1BlockDeploymentDerivation": "fixed 32-byte constructor preamble COPY returns following 0x715-byte runtime"
+  },
+  "notices": [
+    "The pinned sources and static artifacts were fetched without blockchain RPC and hashed; only metadata, not raw source, retained in repository.",
+    "Expected runtime and slot identities are source-derived hypotheses. Historical, fixed canonical parent observations must match exact bytes. No fallback or replacement allowed."
+  ]
+}
