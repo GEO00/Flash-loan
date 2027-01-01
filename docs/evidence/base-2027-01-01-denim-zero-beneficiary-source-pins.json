@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "historical_terminal_archive_exact_observation_and_retained_primary_source_correction",
+  "chainId": 8453,
+  "parent": {
+    "number": "77428675",
+    "hash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+  },
+  "priorSourcePins": {
+    "path": "docs/evidence/base-2027-01-01-parent-denim-system-identity-public-source-pins.json",
+    "sha256": "edf86ea076cd3f5c5cb38a7efd2ccd5ade75c84593aba26b2d5c0e0aa8aba638"
+  },
+  "files": {
+    "jovian-upgrade.rs": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/consensus/upgrades/src/jovian.rs",
+      "bytes": 7380,
+      "sha256": "ef62d1d242c85b0f139ee1a0680aa2a5ead78926ed7d0283ec3ab177b516df25"
+    },
+    "fee-review-isthmus.rs": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/consensus/upgrades/src/isthmus.rs",
+      "bytes": 11404,
+      "sha256": "6a80ea2568742b66ec8c80df4bcbcedcfb25694088aa16f0ecf1864b3dd12811"
+    },
+    "fee-review-deposit.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/evm2-networks/b90cf83a877af2d9141a282ae493ec54ca50f0c9/crates/base/src/deposit.rs",
+      "bytes": 7335,
+      "sha256": "e02b0d3428ed4ce60657751a2754b44dffeb2fa22a1383095921d5816ad9d88a"
+    },
+    "fee-review-handler.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/evm2-networks/b90cf83a877af2d9141a282ae493ec54ca50f0c9/crates/base/src/handler.rs",
+      "bytes": 10030,
+      "sha256": "53d2b764f358b6626499ef5c37c94e321475d32faafb2cf50c782b357b1cf9ab"
+    },
+    "fee-review-account.rs": {
+      "url": "https://raw.githubusercontent.com/alloy-rs/evm2/e25a95fb27de49d06ae9a23c4c9ee578a81504fc/crates/evm2/src/evm/state/account.rs",
+      "bytes": 44664,
+      "sha256": "187a1586f455c46291eae8a812f38dfafa3247914694e270235eb5b1bda7c2d5"
+    },
+    "fee-review-state.rs": {
+      "url": "https://raw.githubusercontent.com/alloy-rs/evm2/e25a95fb27de49d06ae9a23c4c9ee578a81504fc/crates/evm2/src/evm/state/mod.rs",
+      "bytes": 78401,
+      "sha256": "554a798f340ed727b32a03861e166076bbc584f8498a2042e0f7355e018111d9"
+    },
+    "fee-review-foundry-block-env.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/evm/core/src/fork/block_env.rs",
+      "bytes": 3415,
+      "sha256": "ac9f4c9e73daa97ac232931a27b809173bf165949877ea492216309d053fdd73"
+    },
+    "anvil-config.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/anvil/src/config.rs",
+      "bytes": 133126,
+      "sha256": "d4fa7d9df142f789b23cf700d15ef0b66ebdf2248ea795af3e625e30591bb6d2"
+    },
+    "fee-review-anvil-env.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/anvil/src/eth/backend/env.rs",
+      "bytes": 7278,
+      "sha256": "8ddf2010b5ba4590fb6128b281d5085b4652ef9e7cf0529262a84ad9736f4926"
+    },
+    "fee-review-foundry-fork-mod.rs": {
+      "url": "https://raw.githubusercontent.com/foundry-rs/foundry/a85487150c92bfc121bd8e574288c60373253c0c/crates/evm/core/src/fork/mod.rs",
+      "bytes": 16623,
+      "sha256": "f78a866bc587d49dca5500081702e31ef1b689287e47d4ae80716266a87d32d0"
+    },
+    "fee-review-env.rs": {
+      "url": "https://raw.githubusercontent.com/alloy-rs/evm2/e25a95fb27de49d06ae9a23c4c9ee578a81504fc/crates/evm2/src/evm/env.rs",
+      "bytes": 4203,
+      "sha256": "4c2524cd1a7a70f13b628b6f37a4a8bc9f60f9d6de327c756d856932e8e6be12"
+    },
+    "fee-review-base-genesis.json": {
+      "url": "https://raw.githubusercontent.com/base/base/8d20ec38f386e91a56a13ff21020c6b61c3f8823/crates/common/chains/res/genesis/base.json",
+      "bytes": 9037764,
+      "sha256": "3f4917647eee22e360cfba6bf04ee881019047391e0b3f2dc41a1ccaf89d606e"
+    }
+  },
+  "priorTerminalArchive": {
+    "prefix": "base-2027-01-01-parent-denim-system-continuation-",
+    "manifestSHA256": "cdc95426f8b7fb0126eff92d024c5da10b32eda3291f2697d4ee2f1d8b947a08",
+    "resultGzipSHA256": "d13cdcd02567f8a7a9106c0a06a7c42ea39eadd4f2cbc440428cc4cdd58d8dde",
+    "resultRawSHA256": "e34feffe4b7bdd45057bf3ba8171ee01271111cdb7bbea531ce135bce03a396d",
+    "journalGzipSHA256": "73a93991245b80cfddf4627209d9a91cc1578b52c3ec1073356494dc09a4bec7",
+    "journalRawSHA256": "6397ad5fbe0ed3bc7ebc709a3203c68dc73ea1ff4b3ea8d307c8c07cc2ec1b9d",
+    "requests": 27,
+    "plannedRequests": 29,
+    "fixture": false,
+    "startedAt": "2027-01-01T02:35:08.296Z",
+    "finishedAt": "2027-01-01T02:35:44.851Z",
+    "terminalFailure": {
+      "id": 27,
+      "role": "local_beneficiary_nonce",
+      "reason": "beneficiary_nonce_nonzero"
+    },
+    "codeObservedOrigin": 26,
+    "codeObserved": "0x",
+    "nonceObservedOrigin": 27,
+    "nonceObserved": "0x8",
+    "unrequestedRoles": [
+      "local_beneficiary_balance",
+      "post_header"
+    ],
+    "canonicalRecheckMatched": false,
+    "conditionalSystemDepositsAvailable": false
+  },
+  "expected": {
+    "address": "0x0000000000000000000000000000000000000000",
+    "historicalNonceHex": "0x8",
+    "historicalNonceDecimal": "8",
+    "historicalCode": "0x",
+    "localDefaultBeneficiary": "0x0000000000000000000000000000000000000000",
+    "historicalBalanceWei": null,
+    "localNonceUnchangedRequired": true,
+    "localZeroPriorityBalanceUnchangedRequired": true,
+    "localCodeUnchangedRequired": true,
+    "signOrSendAsBeneficiaryAuthorized": false,
+    "resetOrModifyBeneficiaryAuthorized": false,
+    "historicalActorOwnershipInferred": false
+  },
+  "sourceEvidence": {
+    "genesisZeroAddressAllocationAbsent": true,
+    "genesisAbsenceImpliesParentNonceZero": false,
+    "jovianExplicitZeroAddressUpgradeDepositCount": 2,
+    "isthmusExplicitZeroAddressUpgradeDepositCount": 3,
+    "sourceShowsNonzeroNoncePossibleWithoutKey": true,
+    "allEightHistoricalNonceIncrementsExplained": false,
+    "nonceOriginIndependentlyEstablished": false,
+    "depositCallerNonceIncrementsWithoutSignatureValidation": true,
+    "feeCreditMutatesNonce": false,
+    "zeroAmountFeeCreditTouchesAccount": true,
+    "emptyAccountRequiresNonceZero": true,
+    "localDefaultBeneficiaryFromFoundryBlockEnvZero": true,
+    "forkPreservesLocalInitialBeneficiaryNotHistoricalMiner": true
+  },
+  "limits": [
+    "Prior acquisition stopped, with its terminal failure and all withheld flags preserved. Observed nonce8 is historical provider-reported metadata, not storage proof or historical signature/ownership evidence.",
+    "Earlier official zero-address protocol deposits demonstrate an independently supported mechanism for nonzero historical nonce. Exact origin of all eight increments is not established.",
+    "New strict expectation is exactly the observed nonce8 at this immutable parent, not arbitrary nonzero nonce. No fallback. Balance was never requested, must not be invented.",
+    "No coinbase setter, state override, account funding, impersonation or signing as the zero address. Future scoped local check requires exact code, nonce and balance before/after; code empty, nonce8 unchanged, zero priority implies native balance unchanged. No execution or settlement admission."
+  ]
+}
