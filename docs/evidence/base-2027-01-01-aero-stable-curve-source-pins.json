@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "actual_archived_same_anchor_stable_state_static_curve_source_reference",
+  "chainId": 8453,
+  "anchor": {
+    "number": "77557033",
+    "hash": "0x473dda42980c98a908c96e799ff3a182ba4d08f74bb0fc786b75aa695418b55e",
+    "parentHash": "0x4da16deb30c4afb31594723840f0be3f40a14cb742895f2ecaaa30b3ca7b37a5",
+    "timestampSeconds": 1798701782
+  },
+  "source": {
+    "verifierURL": "https://sourcify.dev/server/v2/contract/8453/0xf525988f88b7d8b64631d86070fec5bfdc50c174?fields=runtimeBytecode.onchainBytecode,runtimeBytecode.recompiledBytecode,runtimeBytecode.transformations,runtimeBytecode.transformationValues,compilation,storageLayout,metadata",
+    "recordBytes": 137681,
+    "recordSHA256": "c5c890b0d199d68c05be189e1ef0749abdc35a19c08c03a0a02ae20eb2e4f6f9",
+    "matchId": "56639402",
+    "match": "match",
+    "compiler": {
+      "language": "Solidity",
+      "compiler": "solc",
+      "compilerVersion": "0.8.36+commit.8a079791",
+      "compilerSettings": {
+        "viaIR": false,
+        "metadata": {
+          "appendCBOR": true,
+          "bytecodeHash": "ipfs",
+          "useLiteralContent": false
+        },
+        "libraries": {
+          "V3/src/src/libraries/RewardsLogicLibrary.sol": {
+            "RewardsLogicLibrary": "0x2b73DF2e7e957C77F1D8C01e0a71aD1fF38D6720"
+          },
+          "V3/src/src/libraries/LeafAllocationLibrary.sol": {
+            "LeafAllocationLibrary": "0xC7E262e848fCa78C3C66Ee3c9835e4E65E3E0398"
+          },
+          "V3/src/src/libraries/VotingRewardsFactoryLibrary.sol": {
+            "VotingRewardsFactoryLibrary": "0x1C3821772BFAAE08eE2D4ED8E2c29844CA49634e"
+          }
+        },
+        "optimizer": {
+          "runs": 10000,
+          "enabled": true
+        },
+        "viaSSACFG": false,
+        "evmVersion": "prague",
+        "remappings": [
+          "forge-std/=node_modules/forge-std/src/",
+          "@hyperlane/contracts/=node_modules/@hyperlane-xyz/core/contracts/",
+          "node_modules/@hyperlane-xyz/:@openzeppelin/contracts/=node_modules/@openzeppelin/contracts-v4/",
+          "node_modules/@hyperlane-xyz/:@openzeppelin/contracts/=node_modules/@openzeppelin/contracts-v4/",
+          "node_modules/@hyperlane-xyz/:@openzeppelin/contracts-upgradeable/=node_modules/@openzeppelin/contracts-upgradeable-v4/",
+          "node_modules/@hyperlane-xyz/:@openzeppelin/contracts-upgradeable/=node_modules/@openzeppelin/contracts-upgradeable-v4/",
+          "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+          "@openzeppelin/contracts-upgradeable/=node_modules/@openzeppelin/contracts-upgradeable/",
+          "@openzeppelin4/contracts/=node_modules/@openzeppelin/contracts-v4/",
+          "@solady/=node_modules/solady/src/",
+          "@nomad-xyz/src/=node_modules/@nomad-xyz/excessively-safe-call/src/",
+          "V3/=V3/src/",
+          "V3-script/=V3/script/",
+          "V3-test/=V3/test/"
+        ],
+        "experimental": false
+      },
+      "name": "StablePool",
+      "fullyQualifiedName": "V3/src/pools/StablePool.sol:StablePool"
+    },
+    "declaredSources": 24,
+    "verifiedRelevantSourceFiles": {
+      "V3/src/pools/StablePool.sol": {
+        "url": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/pools/StablePool.sol",
+        "bytes": 5537,
+        "sha256": "4daf50a9aa867e69aa3b25e369ad266716f1b409f87409fb1c804f5edd0e4fd3",
+        "keccak": "0xab686a4bdcc2c218119e259a9330ca5d3f7a4d664a5d8d287dedab1bfb2d17f9",
+        "verifierSourceKeccak": "0xab686a4bdcc2c218119e259a9330ca5d3f7a4d664a5d8d287dedab1bfb2d17f9"
+      },
+      "V3/src/interfaces/pools/IStablePool.sol": {
+        "url": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/interfaces/pools/IStablePool.sol",
+        "bytes": 1168,
+        "sha256": "98d2d920b435f04d46ac1491887c9e4d4a86d4fdcf88e116cb4cd03e23ab44d5",
+        "keccak": "0x2ef11f9e8c2845a0d0e6854db6fad6ad85d5c4dc26e1e61fade770c41691d6bd",
+        "verifierSourceKeccak": "0x2ef11f9e8c2845a0d0e6854db6fad6ad85d5c4dc26e1e61fade770c41691d6bd"
+      },
+      "V3/src/pools/Pool.sol": {
+        "url": "https://raw.githubusercontent.com/dromos-labs/metadex-public/2ce1816b20948c26a2eec52419c9eccac3857136/V3/src/pools/Pool.sol",
+        "bytes": 24519,
+        "sha256": "73347302acfae61a2491e667938a5db89e14596d3a94d2d1a8f804e1b099dde6",
+        "keccak": "0xe9f9e84d0714dccf6e244c4deda76b2b1b7520b8758204655c2b3f57c0a33874",
+        "verifierSourceKeccak": "0xe9f9e84d0714dccf6e244c4deda76b2b1b7520b8758204655c2b3f57c0a33874"
+      },
+      "node_modules/@openzeppelin/contracts/utils/math/Math.sol": {
+        "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/v5.6.1/contracts/utils/math/Math.sol",
+        "bytes": 32664,
+        "sha256": "bdfdbe133991c0c78042957ff5cd97167926fcaf6d15664f3835a076cb066457",
+        "keccak": "0x59973a93b1f983f94e10529f46ca46544a9fec2b5f56fb1390bbe9e0dc79f857",
+        "verifierSourceKeccak": "0x59973a93b1f983f94e10529f46ca46544a9fec2b5f56fb1390bbe9e0dc79f857"
+      }
+    },
+    "sourceRevision": "2ce1816b20948c26a2eec52419c9eccac3857136",
+    "layoutSHA256": "dd56a0b263fac31f9baa5518a4a02e26598781d7964c4e31f48efdc92dddee0f",
+    "layoutFields": [
+      {
+        "slot": "7",
+        "type": "t_address",
+        "astId": 1942,
+        "label": "token0",
+        "offset": 0,
+        "contract": "V3/src/pools/StablePool.sol:StablePool"
+      },
+      {
+        "slot": "8",
+        "type": "t_address",
+        "astId": 1945,
+        "label": "token1",
+        "offset": 0,
+        "contract": "V3/src/pools/StablePool.sol:StablePool"
+      },
+      {
+        "slot": "10",
+        "type": "t_address",
+        "astId": 1951,
+        "label": "factory",
+        "offset": 0,
+        "contract": "V3/src/pools/StablePool.sol:StablePool"
+      },
+      {
+        "slot": "196617",
+        "type": "t_uint256",
+        "astId": 1958,
+        "label": "_decimals0",
+        "offset": 0,
+        "contract": "V3/src/pools/StablePool.sol:StablePool"
+      },
+      {
+        "slot": "196618",
+        "type": "t_uint256",
+        "astId": 1961,
+        "label": "_decimals1",
+        "offset": 0,
+        "contract": "V3/src/pools/StablePool.sol:StablePool"
+      },
+      {
+        "slot": "196619",
+        "type": "t_uint256",
+        "astId": 1964,
+        "label": "reserve0",
+        "offset": 0,
+        "contract": "V3/src/pools/StablePool.sol:StablePool"
+      },
+      {
+        "slot": "196620",
+        "type": "t_uint256",
+        "astId": 1967,
+        "label": "reserve1",
+        "offset": 0,
+        "contract": "V3/src/pools/StablePool.sol:StablePool"
+      }
+    ],
+    "runtimeTransformations": [
+      {
+        "id": "1",
+        "type": "replace",
+        "offset": 21426,
+        "reason": "cborAuxdata"
+      },
+      {
+        "id": "2",
+        "type": "replace",
+        "offset": 21373,
+        "reason": "cborAuxdata"
+      }
+    ],
+    "runtimeTransformationValues": {
+      "cborAuxdata": {
+        "1": "0xa2646970667358221220c44780aa04b481bff35f6e43d6d561fdb2f8fde74b2f0d2839a586c497a0e40264736f6c63430008240033",
+        "2": "0xa26469706673582212207519fe77d60fa2befaa943fe4f040b0f82abdb9264e6f95e7af68108cee501e564736f6c63430008240033"
+      }
+    },
+    "independentCompilationPerformed": false
+  },
+  "expectedRuntime": {
+    "implementation": "0xf525988f88b7d8b64631d86070fec5bfdc50c174",
+    "bytes": 21479,
+    "sha256": "b6bba28a50d5c2829689dbaef3108068fb8c9516fd320bc785cb0e02d0f5e37c",
+    "keccak": "0x9d1476a920eac769acf23251d79fd656f5566538080c06fc05573e5946b64a91",
+    "matchesHistoricalIdentityOrigin": 3
+  },
+  "archives": {
+    "identity": {
+      "prefix": "base-2026-12-31-aero-token-pool-identity-",
+      "manifestSHA256": "335add63d25157b3d677dfa21832d6780c3bc9b2ee4b4b93f29eb5930f686860",
+      "resultGzipSHA256": "224fa9734922b2c1b438234517ffb71ce2a432d9430c43380972fc35f11d6d7a",
+      "resultRawSHA256": "3d2b27bef0634c0d710314c80d0ddbc6e0fa28414fc8223fd2c98ec387e8995e",
+      "journalGzipSHA256": "513fb0f7ec9716628bf951be8a866fac69196f430cf2d711314467f4201a2882",
+      "journalRawSHA256": "de9a652dedd9b538fcfa2d5ad783a0f4ad83498d997bb7d85786ee01a1f9c33a",
+      "requests": 68
+    },
+    "state": {
+      "prefix": "base-2026-12-31-aero-token-basic-fee-aware-",
+      "manifestSHA256": "8e34b4820d803a1d18a029f12206298b15824b3f868cacf562b81057739d1272",
+      "resultGzipSHA256": "37ba3589a98732e380dad2efb2b96b4b08311372c5bccdb3b3ee61de265bb515",
+      "resultRawSHA256": "9a1b254b5d952be3e2d916cfabb20ab0f2e376a3838f5b0e186ef73bd2a4058f",
+      "journalGzipSHA256": "aabba5dea22950bbdf33975df57cf9eac3c2e6ac642697b6433b223c4871d145",
+      "journalRawSHA256": "59e3129e9e0f073c08ac6c3ae7b893bb446da68ca3a065955b17ca9aa4e1c14b",
+      "requests": 119,
+      "observedPool": {
+        "poolId": "aero_weth_stable_control",
+        "address": "0x39033ae7ed1e4f38c579f5e0691c0bfb3f915431",
+        "factoryRole": "stable",
+        "factoryAddress": "0x78589e876edcebdce72ee3436ab3c9ad3a7cef2d",
+        "implementationAddress": "0xf525988f88b7d8b64631d86070fec5bfdc50c174",
+        "token0": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+        "token1": "0x4200000000000000000000000000000000000006",
+        "expectedClone": "0x363d3d373d3d3d363d73f525988f88b7d8b64631d86070fec5bfdc50c1745af43d82803e903d91602b57fd5bf3",
+        "identityEvidence": "actual_same_hash_pool_identity",
+        "priorIdentityReceiptId": 10,
+        "quoteEligible": false,
+        "metadata": {
+          "scale0": "1000000000000000000",
+          "scale1": "1000000000000000000",
+          "reserve0": "1157185219440635111406",
+          "reserve1": "102436941222045982"
+        },
+        "reserve0": "1157185219440635111406",
+        "reserve1": "102436941222045982",
+        "reserveTimestamp": "1798701523",
+        "balance0": "1157185219440635111406",
+        "balance1": "102436941222045982",
+        "rawOverride": null,
+        "mappedBaseFeeBps": null,
+        "status": "stable_control_reserve_views_only",
+        "receiptIds": {
+          "registryMembership": 27,
+          "metadata": 40,
+          "reserves": 41,
+          "balance0": 42,
+          "balance1": 43
+        }
+      }
+    }
+  },
+  "observedFeeBps": null,
+  "observedQuote": null,
+  "actualConsumedInputVerified": false,
+  "actualTokenBehaviorVerified": false,
+  "executionEligible": false,
+  "quoteEligible": false,
+  "profitDetermined": false,
+  "limits": [
+    "Exact stable curve and inherited fee-rounding source verified; observed fee context for this stable pool absent. Do not infer fee from volatile sibling, source defaults, storage scales or nominal previous quotes.",
+    "Raw reserves, metadata scales and matching balance views are observed at one anchor, not proof of actual transfer compatibility or spendable depth.",
+    "Source arithmetic accepts only an explicit hypothetical fee, bounded checked U256 values and finite Newton iterations, not an actual adapter/quote. Dynamic exact-output fee is not implemented.",
+    "Future read scope not authorized; fresh identity, stable factory and dependencies/fee context, exact same-anchor reserves plus direct/meta quote reconciliation and token transfer evidence separately required."
+  ]
+}
