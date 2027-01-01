@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {buildProxyManifest,readFiniteSourceWitness,readActualV4PathWitness,readPendingDenimPlan,readPendingDenimContinuationPlan,readPendingDenimFinalCompletionPlan,readFailedDenimContinuation,readActualDenimWitness,DENIM_FINAL_COMPLETION_MANIFEST,DENIM_SECOND_TERMINAL_ARCHIVE,manifestBytes,manifestSHA256,readParentWitness,qualifyRequest,createMockParentReadGate,originBudgetAllows,PARENT,CONTRACTS,LIMITS,START,END} from '../first-candidate-parent-read-proxy.mjs';
+import {buildProxyManifest,readFiniteSourceWitness,readActualV4PathWitness,readPendingDenimPlan,readPendingDenimContinuationPlan,readPendingDenimFinalCompletionPlan,readFailedDenimContinuation,readActualDenimWitness,DENIM_FINAL_COMPLETION_MANIFEST,DENIM_FINAL_ACTUAL_ARCHIVE,ACTUAL_BOOTSTRAP_PUBLIC_PIN,DENIM_SECOND_TERMINAL_ARCHIVE,manifestBytes,manifestSHA256,readParentWitness,readFactoryStorageSourceWitness,validateFactoryStorageWord,readParentOnlyStartupSourceWitness,validateReadyBootstrapPublicArtifact,validateReadyScopeApproval,buildReadyScopeReviewCandidate,PROXY_EXECUTION_ADMISSION_ENABLED,qualifyRequest,createMockParentReadGate,originBudgetAllows,PARENT,CONTRACTS,LIMITS,START,END} from '../first-candidate-parent-read-proxy.mjs';
 const sender='0x1111111111111111111111111111111111111111',probe=getCreateAddress({from:sender,nonce:0}).toLowerCase(),m=buildProxyManifest(sender,probe),w=readParentWitness();
 const endpoint='https://base-mainnet.g.alchemy.com/v2/not-real-fixture_123456789',t0=Date.parse(START)+1000;
 const q=(method,params,id=1)=>({jsonrpc:'2.0',id,method,params});
@@ -237,4 +237,45 @@ test('exact terminal27 beneficiary nonce8 source and five-origin final plan rema
  const x=readPendingDenimFinalCompletionPlan(DENIM_FINAL_COMPLETION_MANIFEST);
  assert.equal(x.manifest.requests.length,5);assert.equal(x.correctedRequests.length,35);assert.deepEqual(x.manifest.requests.map(r=>r.previousContinuationOrigin),[1,2,27,28,29]);assert.deepEqual(x.manifest.requests.map(r=>r.previousOrigin),[1,2,33,34,35]);assert.equal(x.plan.zeroBeneficiaryNonce,'0x8');assert.equal(x.plan.actualArchiveVerified,false);
  assert.equal(m.systemWitness,null);assert.equal(m.productionProxyReady,false);assert.throws(()=>readPendingDenimFinalCompletionPlan(DENIM_SECOND_TERMINAL_ARCHIVE.manifest),/denim_final_completion_manifest_required/);
+});
+
+test('factory source and archived getters bind only two expected raw storage words; factory proofs remain denied',()=>{
+ const f=readFactoryStorageSourceWitness();
+ assert.equal(f.sourcePin.sha256,'5b352879a32d700395f8974ae1801bfaddba1aee94ccc099620424a067a95c00');
+ assert.equal(f.runtimePin.bytes,24535);assert.equal(f.directRawStorageObserved,false);assert.equal(f.reverseMappingAdmitted,false);
+ assert.deepEqual(f.storageWords.map(r=>r.key),['0xed324b35f62fdc77c78de53d91bcd4cfa30253fdc1a2199dc3fa055cb62342f9','0xfb8cf1d12598d1a039dd1d106665851a96aadf67d0d9ed76fceea282119208b7']);
+ for(const r of f.storageWords){assert.equal(validateFactoryStorageWord(f,r.key,r.word),true);assert.equal(validateFactoryStorageWord(f,r.key,'0x0'),false);assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[CONTRACTS.factory,r.key,state]),m),/unknown_storage_key/);}
+ assert.equal(validateFactoryStorageWord(f,f.storageWords[1].key,'0xa'),true);assert.equal(validateFactoryStorageWord(f,'0x'+'f'.repeat(64),'0xa'),false);
+ assert.throws(()=>qualifyRequest(q('eth_getProof',[CONTRACTS.factory,[],state]),m),/factory_proof_refused/);
+ assert.throws(()=>qualifyRequest(q('eth_getProof',[CONTRACTS.factory,[f.storageWords[0].key],state]),m),/factory_proof_refused/);
+ assert.equal(PROXY_EXECUTION_ADMISSION_ENABLED,false);assert.equal(m.readyPolicyCandidateQualified,false);assert.equal(m.derivedPolicy.factoryProofAdmitted,false);
+});
+test('startup and reviewed scope are parent-only and bootstrap/final-completion evidence cannot be substituted',()=>{
+ const x=readParentOnlyStartupSourceWitness();assert.equal(x.sourcePin.sha256,'ba0157e2bbb16dd6f90078ba22c9b73e27f4794062f4b0e23cecc78fdcd08d46');assert.equal(x.predecessorAdmitted,false);assert.equal(x.actualStartupVerified,false);assert.equal(x.startupValidationDepositsSourceExpected,true);
+ const h='12'.repeat(32),g='34'.repeat(32),boot={schemaVersion:1,profile:'first_candidate_nonsecret_dev_bootstrap_v1',source:'actual_disposable_nonfork_local_account_only',owner:sender,probe,createNonce:0,seedSHA256:h,readCount:7,localChainId:31337,noTransactions:true,noSigning:true,actualForkVerified:false,settlementVerified:false,executionAdmitted:false};
+ assert.deepEqual(validateReadyBootstrapPublicArtifact(boot,sender,probe),{owner:sender,probe,seedSHA256:h,createNonce:0});
+ for(const patch of [{owner:CONTRACTS.axis},{createNonce:1},{actualForkVerified:true},{seedSHA256:'0'.repeat(64)}])assert.throws(()=>validateReadyBootstrapPublicArtifact({...boot,...patch},sender,probe),/ready_scope_actual_bootstrap_public_actor/);
+ const expected={localSender:sender,probeAddress:probe,seedSHA256:h,bootstrapArtifactSHA256:g,denimArchiveDigests:{manifest:DENIM_FINAL_COMPLETION_MANIFEST},factorySourceSHA256:h,startupSourceSHA256:g,proxySourceSHA256:h,runnerSourceSHA256:g,supervisorSourceSHA256:h},review={schemaVersion:1,profile:'first_candidate_parent_only_ready_scope_review_v1',parentHash:PARENT.hash,chainId:8453,localExecutionChainId:31337,localMiner:'0x'+'0'.repeat(40),startUtc:START,endUtc:END,independentScopeReviewed:true,windowReviewed:true,oneAttempt:true,predecessorDenied:true,unknownReadsDenied:true,executionAuthorized:false,...expected};
+ assert.equal(validateReadyScopeApproval(review,expected),true);
+ for(const patch of [{parentHash:'0x'+'0'.repeat(64)},{predecessorDenied:false},{unknownReadsDenied:false},{windowReviewed:false},{executionAuthorized:true},{localSender:CONTRACTS.axis},{factorySourceSHA256:g}])assert.throws(()=>validateReadyScopeApproval({...review,...patch},expected),/ready_scope_review/);
+ assert.throws(()=>buildProxyManifest(sender,probe,null,{bootstrapArtifactSHA256:h,scopeApprovalArtifactSHA256:g}),/ready_scope_final_actual_required/);
+ assert.throws(()=>buildReadyScopeReviewCandidate({arbitrary:true}),/ready_scope_candidate_input/);
+});
+
+test('actual completed final5 independently binds 35 roles, corrected runtime, nonce8 and finite disabled proxy scope',()=>{
+ const x=readActualDenimWitness(DENIM_FINAL_ACTUAL_ARCHIVE),zero='0x'+'0'.repeat(40);
+ assert.equal(x.actualArchiveVerified,true);assert.equal(x.priorMismatchesPreserved,true);assert.equal(x.firstTerminalOrigins,9);assert.equal(x.secondTerminalOrigins,27);assert.equal(x.actualFinalCompletionOrigins,5);assert.equal(x.combinedUniqueRoles,35);
+ assert.equal(x.storageWords.length,13);assert.equal(Object.keys(x.runtimePins).length,9);assert.equal(Object.keys(x.nativeMetadata).length,5);assert.equal(x.nativeMetadata[zero].nonce,'0x8');assert.equal(BigInt(x.nativeMetadata[zero].balance),17745498747622581831n);
+ assert.equal(x.runtimePins['0x8bde8f549f56d405f07e1aa15df9e1fc69839881'].bytes,1813);assert.equal(Object.hasOwn(x.runtimePins,'0x3ba4007f5c922fbb33c454b41ea7a1f11e83df2c'),false);
+ const pending=buildProxyManifest(sender,probe,DENIM_FINAL_ACTUAL_ARCHIVE);
+ assert.equal(pending.systemScopeDerivedFromActual,true);assert.equal(pending.readyPolicyCandidateQualified,false);assert.equal(pending.localMiner,zero);assert.equal(pending.productionProxyReady,false);assert.equal(pending.localSettlementReady,false);assert.equal(pending.localWindowApproved,false);assert.equal(pending.readyScopeWitness,null);
+ assert.throws(()=>qualifyRequest(q('eth_getProof',[CONTRACTS.factory,[],state]),pending),/factory_proof_refused/);
+ assert.equal(qualifyRequest(q('eth_getTransactionCount',[zero,state]),pending).params[0],zero);
+ assert.throws(()=>readActualDenimWitness({...DENIM_FINAL_ACTUAL_ARCHIVE,rg:'12'.repeat(32)}),/denim_final_completion_archive_pin/);
+});
+
+test('actual public bootstrap and actual final archive derive exact disabled review template without private seed',()=>{
+ const b=buildReadyScopeReviewCandidate({bootstrapArtifactSHA256:ACTUAL_BOOTSTRAP_PUBLIC_PIN.sha256,denimArchiveDigests:DENIM_FINAL_ACTUAL_ARCHIVE});
+ assert.equal(b.localSender,ACTUAL_BOOTSTRAP_PUBLIC_PIN.owner);assert.equal(b.probeAddress,ACTUAL_BOOTSTRAP_PUBLIC_PIN.probe);assert.equal(b.seedSHA256,ACTUAL_BOOTSTRAP_PUBLIC_PIN.seedSHA256);assert.equal(b.localMiner,'0x'+'0'.repeat(40));assert.equal(b.independentScopeReviewed,false);assert.equal(b.windowReviewed,false);assert.equal(b.executionAuthorized,false);assert.equal(b.oneAttempt,true);assert.equal(b.predecessorDenied,true);assert.equal(b.unknownReadsDenied,true);
+ assert.throws(()=>buildReadyScopeReviewCandidate({bootstrapArtifactSHA256:'12'.repeat(32),denimArchiveDigests:DENIM_FINAL_ACTUAL_ARCHIVE}),/ready_scope_bootstrap_digest/);
 });

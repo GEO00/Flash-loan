@@ -41,6 +41,7 @@ export const DENIM_CONTINUATION_MANIFEST='cdc95426f8b7fb0126eff92d024c5da10b32ed
 const DENIM_CONTINUATION_SOURCE='a19fec916b7dc01e48cc8b494a4fdc65e0635621f3df6a253f54f6370fddd31b',DENIM_CONTINUATION_RUNNER='11d374876cef4c1534225f51ad018ce5dc4258d30eb74b381e4ed8897fc71e3b';
 const DENIM_CONTINUATION_PREFIX='base-2027-01-01-parent-denim-system-continuation-';
 export const DENIM_FINAL_COMPLETION_MANIFEST='92b903190c6f70b4635c65517f315002e0676b3d1492d23a4f9d790d5c7adffc';
+export const DENIM_FINAL_ACTUAL_ARCHIVE=Object.freeze({manifest:DENIM_FINAL_COMPLETION_MANIFEST,rg:'7665e231f04f639726780367bc3ed5de5ad5dd61f4677d03a659804684e89693',rr:'b65ca28d89a0cc81a4ba8eed19b4c450dfcbe6098f5cdc11ec5c6e7af78670d3',jg:'ac3c9196937f3c3e93d98d67146c60f1cdf90bff386fdd42db09634284dae9d4',jr:'3882c6a07e77aa735a3c2b76a7b095d6746f29108e1506514360d8ccaa2d9acd'});
 const DENIM_FINAL_COMPLETION_SOURCE='952d19a442aa23e827be846bd7414f521e1351c8d4168f38e5a5e720e66678f1',DENIM_FINAL_COMPLETION_RUNNER='2e82955ff2eeb8dae7e3bee087d983b22ec002db38230c92ed8cdf606f5c7cfe',DENIM_FINAL_COMPLETION_PREFIX='base-2027-01-01-parent-denim-beneficiary-completion-';
 export const DENIM_SECOND_TERMINAL_ARCHIVE=Object.freeze({manifest:DENIM_CONTINUATION_MANIFEST,rg:'d13cdcd02567f8a7a9106c0a06a7c42ea39eadd4f2cbc440428cc4cdd58d8dde',rr:'e34feffe4b7bdd45057bf3ba8171ee01271111cdb7bbea531ce135bce03a396d',jg:'73a93991245b80cfddf4627209d9a91cc1578b52c3ec1073356494dc09a4bec7',jr:'6397ad5fbe0ed3bc7ebc709a3203c68dc73ea1ff4b3ea8d307c8c07cc2ec1b9d'});
 const DENIM_MANIFEST='9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528',DENIM_STATIC='edf86ea076cd3f5c5cb38a7efd2ccd5ade75c84593aba26b2d5c0e0aa8aba638',DENIM_PREFIX='base-2027-01-01-parent-denim-system-identity-';
@@ -139,7 +140,7 @@ function derivedStoragePolicy(sender,probe,source,v4){
  const excludedStorageKeys={[CONTRACTS.manager]:[offset(base,2),...protocolFees]};
  for(const [address,keys] of Object.entries(storageKeys))ok(Object.values(CONTRACTS).includes(address)&&new Set(keys).size===keys.length&&keys.every(s=>HASH.test(s)),'duplicate_or_invalid_keys');
  ok(Object.values(excludedStorageKeys).flat().every(k=>HASH.test(k)&&!storageKeys[CONTRACTS.manager].includes(k)),'pending_key_scope');
- return {storageKeys,pendingStorageKeys,excludedStorageKeys,derivedPolicy:{tokenAccounts:accounts,allowanceOwner:probe,allowanceSpenders:spenders,axisNamespace:AXIS_NAMESPACE,usdcBalanceSlot:9,usdcAllowanceSlot:10,usdcBlacklistBit:255,usdcPauserPausedWord:word(1),usdcDecimalsWord:word(6),managerPathPolicy:'Actual conditional zeroForOne path, no tick crossing, protocolFee0. Only feeGrowthGlobal0 and two observed bitmap words beyond existing slot0/liquidity; alternate word preflight parity only. Other-side feeGrowth and protocol fee mappings excluded.',factoryStorageKeysAdmitted:false}};
+ return {storageKeys,pendingStorageKeys,excludedStorageKeys,derivedPolicy:{tokenAccounts:accounts,allowanceOwner:probe,allowanceSpenders:spenders,axisNamespace:AXIS_NAMESPACE,usdcBalanceSlot:9,usdcAllowanceSlot:10,usdcBlacklistBit:255,usdcPauserPausedWord:word(1),usdcDecimalsWord:word(6),managerPathPolicy:'Actual conditional zeroForOne path, no tick crossing, protocolFee0. Only feeGrowthGlobal0 and two observed bitmap words beyond existing slot0/liquidity; alternate word preflight parity only. Other-side feeGrowth and protocol fee mappings excluded.',factoryStorageKeysAdmitted:false,factoryProofAdmitted:false}};
 }
 export function readParentWitness(){
  for(const [n,h] of Object.entries(SOURCE_PINS))ok(sha(read(n))===h,'prior_source_changed');
@@ -241,6 +242,7 @@ export function readActualDenimWitness(digests){
  ok(exact(digests,['manifest','rg','rr','jg','jr'])&&Object.values(digests).every(h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h)&&!/^([0-9a-f])\1{63}$/.test(h))&&new Set(Object.values(digests)).size===5,'denim_approved_final_completion_digests_required');
  ok(digests.manifest!==DENIM_MANIFEST&&digests.manifest!==DENIM_CONTINUATION_MANIFEST,'denim_partial_archives_not_admissible');ok(digests.manifest===DENIM_FINAL_COMPLETION_MANIFEST,'denim_final_completion_manifest_required');
  digests={manifest:digests.manifest,rg:digests.rg,rr:digests.rr,jg:digests.jg,jr:digests.jr};
+ ok(exactJSON(digests,DENIM_FINAL_ACTUAL_ARCHIVE),'denim_final_completion_archive_pin');
  const f=n=>new URL(DENIM_FINAL_COMPLETION_PREFIX+n,E);
  for(const [suffix,h] of [['result.json.gz',digests.rg],['journal.jsonl.gz',digests.jg]])ok(sha(readFileSync(f(suffix)))===h,'denim_final_completion_archive_digest');
  const {manifest:m,plan,correctedRequests}=readPendingDenimFinalCompletionPlan(digests.manifest);
@@ -276,7 +278,84 @@ export function readActualDenimWitness(digests){
  const depositor=nativeMetadata[CORRECTED_DENIM_ACTORS.systemDepositor];ok(String(BigInt(depositor.nonce))===r.system_sender_nonce.nonce&&String(BigInt(depositor.balance))===r.system_sender_balance.balanceWei,'denim_depositor_binding');
  denimActualCache={...plan,actualArchiveVerified:true,archiveDigests:{...digests},originalTerminalArchiveDigests:clone(prior),secondTerminalArchiveDigests:clone(DENIM_SECOND_TERMINAL_ARCHIVE),priorMismatchesPreserved:true,firstTerminalOrigins:9,secondTerminalOrigins:27,actualFinalCompletionOrigins:5,combinedUniqueRoles:35,zeroBeneficiaryNonce:'0x8',storageWords,runtimePins,nativeMetadata,conditionalSystemDeposits:clone(c)};return clone(denimActualCache);
 }
-export function buildProxyManifest(localSender,probeAddress,systemDigests=null){
+export const PROXY_EXECUTION_ADMISSION_ENABLED=false;
+export const PROXY_READY_SCOPE_APPROVAL_FILENAME='base-2027-01-01-first-candidate-ready-scope-review.json';
+const BOOTSTRAP_FILENAME='base-2027-01-01-first-candidate-offline-dev-bootstrap.json';
+export const ACTUAL_BOOTSTRAP_PUBLIC_PIN=Object.freeze({sha256:'20dd374d6b5585b88f6efe9ed3c96516f51af04bde7d90ed9c0afaf9da52faca',owner:'0x7ebc1cab194ddab9113c025b1eed956251037ca4',probe:'0x26e73c7495f73b38d46195aa592416c5f613161a',seedSHA256:'baa456070bdd05115ea5ca410c645c99b1d4f4e8a82c44efe67f5d6087077cd9'});
+const STARTUP_SOURCE_PIN=Object.freeze({file:'base-2027-01-01-first-candidate-parent-header-startup-source-pins.json',sha256:'ba0157e2bbb16dd6f90078ba22c9b73e27f4794062f4b0e23cecc78fdcd08d46'});
+const FACTORY_SOURCE_PIN=Object.freeze({file:'base-2027-01-01-first-candidate-v3-factory-storage-source-pins.json',sha256:'5b352879a32d700395f8974ae1801bfaddba1aee94ccc099620424a067a95c00'});
+const FACTORY_RUNTIME_PIN=Object.freeze({bytes:24535,sha256:'8545609892cc8d7d608dd4420ee110ab98448730570824fb029228e33846d28c',keccak256:'0x95707a4ac71f20181a63ef7d180e3c625be5d20fc8f6f980befa966bad568132'});
+const factoryMapping=(token0,token1,fee)=>{const a=addressSlot(token0,5),b=addressSlot(token1,a);return {a,b,key:keccak256(ABI.encode(['uint24','bytes32'],[fee,b]))};};
+const FACTORY_REG=factoryMapping(CONTRACTS.axis,CONTRACTS.usdc,500),FACTORY_SPACING=keccak256(ABI.encode(['uint24','uint256'],[500,4]));
+const FACTORY_WORDS=Object.freeze([{role:'factory_registration',address:CONTRACTS.factory,key:FACTORY_REG.key,word:word(BigInt(CONTRACTS.v3))},{role:'factory_fee_spacing',address:CONTRACTS.factory,key:FACTORY_SPACING,word:word(10)}].map(Object.freeze));
+export function readFactoryStorageSourceWitness(){
+ const raw=readFileSync(new URL(FACTORY_SOURCE_PIN.file,E));ok(raw.length===16812&&sha(raw)===FACTORY_SOURCE_PIN.sha256,'factory_storage_source_pin');
+ const x=JSON.parse(raw),f=x.expected,p=f.storageKeys,src=x.sourceVerifier,a=x.actualArchives.parent;
+ ok(x.schemaVersion===1&&x.sourceType==='public_verifier_compiler_storage_layout_exact_archived_runtime_match'&&x.chainId===8453&&f.factoryAddress===CONTRACTS.factory&&f.runtimeBytes===FACTORY_RUNTIME_PIN.bytes&&f.runtimeSHA256===FACTORY_RUNTIME_PIN.sha256&&f.runtimeKeccak===FACTORY_RUNTIME_PIN.keccak256&&f.feeSpacingMappingSlot==='4'&&f.getPoolMappingSlot==='5'&&f.token0===CONTRACTS.axis&&f.token1===CONTRACTS.usdc&&f.fee===500&&f.registrationPoolAddress===CONTRACTS.v3&&f.tickSpacing===10&&src.transformedRuntimeMatchesVerifierAndBothArchives===true,'factory_storage_source_scope');
+ ok(src.layout.storage.some(r=>r.label==='getPool'&&r.slot==='5'&&r.offset===0&&r.type==='t_mapping(t_address,t_mapping(t_address,t_mapping(t_uint24,t_address)))')&&src.layout.storage.some(r=>r.label==='feeAmountTickSpacing'&&r.slot==='4'&&r.offset===0&&r.type==='t_mapping(t_uint24,t_int24)'),'factory_storage_layout');
+ ok(Array.isArray(p)&&p.length===2&&p.every((r,i)=>r.role===FACTORY_WORDS[i].role&&r.key===FACTORY_WORDS[i].key&&r.expectedWord===FACTORY_WORDS[i].word&&r.sourceDerivedNotRawStorageObserved===true)&&exactJSON(p[0].intermediateMappingKeys,[FACTORY_REG.a,FACTORY_REG.b]),'factory_storage_exact_keys');
+ ok(a.prefix===PIN.prefix&&a.anchorHash===PARENT.hash&&a.requests===40&&a.manifestSHA256===PIN.manifest&&a.resultGzipSHA256===PIN.rg&&a.resultRawSHA256===PIN.rr&&a.journalGzipSHA256===PIN.jg&&a.journalRawSHA256===PIN.jr&&a.directStorageWordsObserved===false,'factory_archived_scope');
+ const file=n=>new URL(PIN.prefix+n,E),prior=replayNominal(file('result.json.gz'),PIN.rg,PIN.rr,file('journal.jsonl.gz'),PIN.jg,PIN.jr);
+ ok(prior.fixture===false&&prior.failure===null&&prior.requests===40&&prior.projection.canonicalRecheckMatched===true,'factory_parent_archive');
+ const code=prior.journal.find(r=>r.id===a.factoryCodeOrigin);
+ ok(code?.role==='parent_v3_factory_code'&&code.method==='eth_getCode'&&exactJSON(code.params,[CONTRACTS.factory,PARENT.hash])&&(code.result.length-2)/2===FACTORY_RUNTIME_PIN.bytes&&sha(Buffer.from(code.result.slice(2),'hex'))===FACTORY_RUNTIME_PIN.sha256&&keccak256(code.result)===FACTORY_RUNTIME_PIN.keccak256,'factory_parent_runtime');
+ for(const [i,id] of [a.factoryRegistrationGetterOrigin,a.factoryFeeSpacingGetterOrigin].entries()){
+  const row=prior.journal.find(r=>r.id===id),g=a.actualGetterReturns[i],expected=FACTORY_WORDS[i];
+  ok(row?.role==='parent_'+expected.role&&row.method==='eth_call'&&exactJSON(row.params,[{to:CONTRACTS.factory,data:g.calldata},PARENT.hash])&&row.result===expected.word&&g.word===expected.word,'factory_parent_getter_binding');
+ }
+ return {sourcePin:clone(FACTORY_SOURCE_PIN),runtimePin:clone(FACTORY_RUNTIME_PIN),storageWords:clone(FACTORY_WORDS),sourceDerivedExpectedWordsOnly:true,directRawStorageObserved:false,storageProofCryptographicallyVerified:false,reverseMappingAdmitted:false};
+}
+export function validateFactoryStorageWord(witness,key,value){
+ if(!witness||!exactJSON(witness.storageWords,FACTORY_WORDS)||typeof key!=='string'||typeof value!=='string'||!/^0x[0-9a-f]{1,64}$/.test(value))return false;
+ const row=witness.storageWords.find(r=>r.key===key&&r.address===CONTRACTS.factory);
+ return Boolean(row)&&BigInt(value)===BigInt(row.word);
+}
+export function readParentOnlyStartupSourceWitness(){
+ const raw=readFileSync(new URL(STARTUP_SOURCE_PIN.file,E));ok(sha(raw)===STARTUP_SOURCE_PIN.sha256,'startup_source_pin');
+ const x=JSON.parse(raw);
+ ok(x.schemaVersion===1&&x.sourceType==='offline_pinned_parent_header_startup_source_review'&&x.foundryCommit==='a85487150c92bfc121bd8e574288c60373253c0c'&&x.parent?.number===String(BigInt(PARENT.number))&&x.parent.hash===PARENT.hash&&x.parent.stateRoot===PARENT.stateRoot&&x.parent.parentHashOnly===PARENT.parentHash&&x.parent.priorArchiveManifestSHA256==='a27c5a37a26af3885e3f4abf391bf64be9baaaac33392e2639bbf0de7a2733d0','startup_source_scope');
+ ok(x.normalExplicitHeaderPathRequiresPredecessor===false&&x.predecessorHeaderIndependentlyObserved===false&&x.predecessorAdmitted===false&&x.parentHashSeededBySourcePath===true&&x.startupValidationDepositExecutionSourceExpected===true&&x.actualBlockHashCacheVerified===false&&x.actualStartupVerified===false&&x.actualMiningVerified===false&&x.backendCacheMissAndNestedOpcodeCoverageComplete===false&&x.endpointPolicyExpanded===false&&x.executionAdmitted===false&&x.newRpcRequests===0,'startup_source_boundary');
+ return {sourcePin:clone(STARTUP_SOURCE_PIN),parentHash:PARENT.hash,normalExplicitHeaderPathRequiresPredecessor:false,predecessorAdmitted:false,startupValidationDepositsSourceExpected:true,actualStartupVerified:false,unknownLazyReadsDenied:true};
+}
+const sha256Hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x)&&!/^([0-9a-f])\1{63}$/.test(x);
+function pinnedPublicFile(name,digest){
+ ok(sha256Hex(digest),'ready_scope_artifact_digest');const file=new URL(name,E),st=lstatSync(file);ok(st.isFile()&&!st.isSymbolicLink()&&st.size<=1024*1024,'ready_scope_artifact_file');
+ const raw=readFileSync(file);ok(sha(raw)===digest,'ready_scope_artifact_pin');return JSON.parse(raw);
+}
+export function validateReadyBootstrapPublicArtifact(b,localSender,probeAddress){
+ const keys=['schemaVersion','profile','source','owner','probe','createNonce','seedSHA256','readCount','localChainId','noTransactions','noSigning','actualForkVerified','settlementVerified','executionAdmitted'];
+ ok(exact(b,keys)&&b.schemaVersion===1&&b.profile==='first_candidate_nonsecret_dev_bootstrap_v1'&&b.source==='actual_disposable_nonfork_local_account_only'&&ADDR.test(localSender)&&ADDR.test(probeAddress)&&localSender!=='0x'+'0'.repeat(40)&&probeAddress!=='0x'+'0'.repeat(40)&&b.owner===localSender&&b.probe===probeAddress&&getCreateAddress({from:localSender,nonce:0}).toLowerCase()===probeAddress&&b.createNonce===0&&sha256Hex(b.seedSHA256)&&b.readCount===7&&b.localChainId===31337&&b.noTransactions===true&&b.noSigning===true&&b.actualForkVerified===false&&b.settlementVerified===false&&b.executionAdmitted===false,'ready_scope_actual_bootstrap_public_actor');
+ return {owner:b.owner,probe:b.probe,seedSHA256:b.seedSHA256,createNonce:0};
+}
+export function validateReadyScopeApproval(a,expected){
+ const keys=['schemaVersion','profile','parentHash','chainId','localExecutionChainId','localSender','probeAddress','localMiner','seedSHA256','bootstrapArtifactSHA256','denimArchiveDigests','factorySourceSHA256','startupSourceSHA256','proxySourceSHA256','runnerSourceSHA256','supervisorSourceSHA256','startUtc','endUtc','independentScopeReviewed','windowReviewed','oneAttempt','predecessorDenied','unknownReadsDenied','executionAuthorized'];
+ ok(exact(a,keys)&&a.schemaVersion===1&&a.profile==='first_candidate_parent_only_ready_scope_review_v1'&&a.parentHash===PARENT.hash&&a.chainId===8453&&a.localExecutionChainId===31337&&a.localMiner===CORRECTED_DENIM_ACTORS.localDefaultBeneficiary&&a.startUtc===START&&a.endUtc===END&&a.independentScopeReviewed===true&&a.windowReviewed===true&&a.oneAttempt===true&&a.predecessorDenied===true&&a.unknownReadsDenied===true&&a.executionAuthorized===false,'ready_scope_review_boundary');
+ for(const k of ['localSender','probeAddress','seedSHA256','bootstrapArtifactSHA256','denimArchiveDigests','factorySourceSHA256','startupSourceSHA256','proxySourceSHA256','runnerSourceSHA256','supervisorSourceSHA256'])ok(exactJSON(a[k],expected[k]),'ready_scope_review_binding');
+ return true;
+}
+function readyScopeExpected(localSender,probeAddress,systemWitness,bootstrapArtifactSHA256){
+ ok(systemWitness?.actualArchiveVerified===true&&systemWitness.priorMismatchesPreserved===true&&systemWitness.actualFinalCompletionOrigins===5&&systemWitness.combinedUniqueRoles===35&&systemWitness.zeroBeneficiaryNonce==='0x8','ready_scope_final_actual_required');
+ ok(bootstrapArtifactSHA256===ACTUAL_BOOTSTRAP_PUBLIC_PIN.sha256&&localSender===ACTUAL_BOOTSTRAP_PUBLIC_PIN.owner&&probeAddress===ACTUAL_BOOTSTRAP_PUBLIC_PIN.probe,'ready_scope_frozen_bootstrap_actor');
+ const b=validateReadyBootstrapPublicArtifact(pinnedPublicFile(BOOTSTRAP_FILENAME,bootstrapArtifactSHA256),localSender,probeAddress);ok(b.seedSHA256===ACTUAL_BOOTSTRAP_PUBLIC_PIN.seedSHA256,'ready_scope_frozen_bootstrap_seed_digest');
+ const startup=readParentOnlyStartupSourceWitness(),factory=readFactoryStorageSourceWitness();
+ const expected={localSender,probeAddress,seedSHA256:b.seedSHA256,bootstrapArtifactSHA256,denimArchiveDigests:systemWitness.archiveDigests,factorySourceSHA256:factory.sourcePin.sha256,startupSourceSHA256:startup.sourcePin.sha256,proxySourceSHA256:sha(read('./first-candidate-parent-read-proxy.mjs')),runnerSourceSHA256:sha(read('./first-candidate-denim-continuation-settlement-runner.mjs')),supervisorSourceSHA256:sha(read('./first-candidate-local-supervisor.mjs'))};
+ return {b,startup,factory,expected};
+}
+export function buildReadyScopeReviewCandidate(input){
+ ok(exact(input,['bootstrapArtifactSHA256','denimArchiveDigests']),'ready_scope_candidate_input');const {bootstrapArtifactSHA256,denimArchiveDigests}=input;
+ ok(bootstrapArtifactSHA256===ACTUAL_BOOTSTRAP_PUBLIC_PIN.sha256,'ready_scope_bootstrap_digest');
+ const b=pinnedPublicFile(BOOTSTRAP_FILENAME,bootstrapArtifactSHA256),system=readActualDenimWitness(denimArchiveDigests);
+ const pending=buildProxyManifest(b.owner,b.probe,denimArchiveDigests);ok(pending.systemWitness?.actualArchiveVerified===true&&!pending.productionProxyReady&&!pending.localSettlementReady,'ready_scope_pending_identity');
+ const {expected}=readyScopeExpected(b.owner,b.probe,system,bootstrapArtifactSHA256);
+ return {schemaVersion:1,profile:'first_candidate_parent_only_ready_scope_review_v1',parentHash:PARENT.hash,chainId:8453,localExecutionChainId:31337,...expected,localMiner:CORRECTED_DENIM_ACTORS.localDefaultBeneficiary,startUtc:START,endUtc:END,independentScopeReviewed:false,windowReviewed:false,oneAttempt:true,predecessorDenied:true,unknownReadsDenied:true,executionAuthorized:false};
+}
+function readReadyScopeWitness(localSender,probeAddress,systemWitness,digests){
+ ok(exact(digests,['bootstrapArtifactSHA256','scopeApprovalArtifactSHA256'])&&Object.values(digests).every(sha256Hex)&&digests.bootstrapArtifactSHA256!==digests.scopeApprovalArtifactSHA256,'ready_scope_approved_artifacts_required');
+ const {b,startup,factory,expected}=readyScopeExpected(localSender,probeAddress,systemWitness,digests.bootstrapArtifactSHA256);
+ validateReadyScopeApproval(pinnedPublicFile(PROXY_READY_SCOPE_APPROVAL_FILENAME,digests.scopeApprovalArtifactSHA256),expected);
+ return {readinessDigests:clone(digests),publicActor:b,sourceScopeReviewed:true,windowReviewEvidenceQualified:true,independentScopeReviewQualified:true,factory,startup,actualStartupVerified:false,executionAuthorized:false,enableRevisionStillRequired:!PROXY_EXECUTION_ADMISSION_ENABLED};
+}
+export function buildProxyManifest(localSender,probeAddress,systemDigests=null,readinessDigests=null){
  ok(typeof localSender==='string'&&ADDR.test(localSender)&&localSender!=='0x'+'0'.repeat(40),'local_sender_scope');
  const derived=getCreateAddress({from:localSender,nonce:0}).toLowerCase();ok(probeAddress===derived&&!Object.values(CONTRACTS).includes(localSender)&&!Object.values(CONTRACTS).includes(derived)&&localSender!==derived&&!ORIGINAL_ACTORS.includes(localSender)&&!ORIGINAL_ACTORS.includes(derived)&&localSender!==USDC_ADMIN&&derived!==USDC_ADMIN&&![...Object.values(DENIM_ACTORS),...Object.values(CORRECTED_DENIM_ACTORS)].includes(localSender)&&![...Object.values(DENIM_ACTORS),...Object.values(CORRECTED_DENIM_ACTORS)].includes(derived),'local_probe_scope');
  const p=readParentWitness(),source=readFiniteSourceWitness(),v4=readActualV4PathWitness(),policy=derivedStoragePolicy(localSender,probeAddress,source,v4),denimPlan=readPendingDenimPlan(),systemWitness=systemDigests===null?null:readActualDenimWitness(systemDigests);
@@ -286,11 +365,15 @@ export function buildProxyManifest(localSender,probeAddress,systemDigests=null){
  ok(source.usdc.proxy.runtime.bytes===p.code[CONTRACTS.usdc].bytes&&source.usdc.proxy.runtime.keccak===p.code[CONTRACTS.usdc].keccak256,'usdc_parent_proxy_binding');
  p.code[CONTRACTS.usdcImplementation]=source.identity.implementationRuntime;
  if(systemWitness){for(const [address,pin] of Object.entries(systemWitness.runtimePins))p.code[address]=pin;for(const [address,keys] of Object.entries(systemWitness.storageKeys))policy.storageKeys[address]=keys;}
- return {schemaVersion:1,profile:'first_candidate_parent_local_fork_upstream_read_policy_v1',chainId:8453,localExecutionChainId:31337,provider:'alchemy_base_mainnet_api_key',startUtc:START,endUtc:END,limits:clone(LIMITS),parent:{...PARENT},priorArchive:{...PIN},usdcActualArchive:{...USDC_PIN},v4ActualArchive:{...V4_PARENT_PIN},v4HistoricalPath:{projection:v4.projection,slots:v4.slots},priorStaticSourceSHA256:FIRST_STATIC_PIN,staticStorageSourceSHA256:STATIC_LAYOUT_PIN,usdcStaticSourceSHA256:USDC_STATIC_PIN,usdcHistoricalIdentity:clone(source.identity),priorHeaderTransactionListSHA256:p.transactionListSHA256,sourcePins:{...SOURCE_PINS,proxy:sha(read('./first-candidate-parent-read-proxy.mjs'))},localSender,probeAddress,createNonce:0,excludedOriginalActors:[...ORIGINAL_ACTORS],excludedUSDCAdmin:USDC_ADMIN,pendingSystemAccountOnlyPolicy:clone(PENDING_SYSTEM_POLICY),pendingDenimPlan:denimPlan,systemWitness,systemScopeDerivedFromActual:systemWitness!==null,excludedSystemActors:[...new Set([...Object.values(DENIM_ACTORS),...Object.values(CORRECTED_DENIM_ACTORS)])],localWindowApproved:false,freshAccountPreflight:{required:true,methods:['eth_getCode','eth_getTransactionCount','eth_getBalance'],addresses:[localSender,probeAddress]},knownContracts:{...CONTRACTS},historicalRuntimePins:p.code,storageKeys:clone(policy.storageKeys),pendingStorageKeys:clone(policy.pendingStorageKeys),excludedStorageKeys:clone(policy.excludedStorageKeys),derivedPolicy:clone(policy.derivedPolicy),startupPredecessorAdmitted:false,storageProofCryptographicallyVerified:false,localMetadataOnly:['eth_blockNumber','eth_gasPrice'],unresolvedDependencies:[...ABSENT,...(systemWitness?[]:['actual_denim_terminal9_plus_terminal27_plus_final5_combined35_roles'])],productionProxyReady:false,localSettlementReady:false,policy:'Parent-only read gate, canonical EIP-1898 upstream state; no latest/pending/header bodies/unknown address/unknown key, no fallback. Account/code reads only for reviewed contracts and bound fresh local addresses. Finite currently witnessed keys do not cover settlement: no actual gate startup authorized by this incomplete prospective manifest. System-source-derived account/keys require an actual terminal9 and terminal27 plus fixed five-origin final completion (35 unique roles), five externally approved final manifest/archive digests, and separate combined review.'};
+ const readyScopeWitness=readinessDigests===null?null:readReadyScopeWitness(localSender,probeAddress,systemWitness,readinessDigests);
+ if(readyScopeWitness){policy.storageKeys[CONTRACTS.factory]=readyScopeWitness.factory.storageWords.map(r=>r.key);policy.derivedPolicy.factoryStorageKeysAdmitted=true;p.code[CONTRACTS.factory]=clone(readyScopeWitness.factory.runtimePin);}
+ const admitted=PROXY_EXECUTION_ADMISSION_ENABLED&&readyScopeWitness!==null;
+ const unresolved=admitted?[]:readyScopeWitness?['actual_startup_and_lower_lazy_dependencies_unverified','explicit_independent_enable_revision_required']:[...ABSENT,...(systemWitness?[]:['actual_denim_terminal9_plus_terminal27_plus_final5_combined35_roles'])];
+ return {schemaVersion:1,profile:'first_candidate_parent_local_fork_upstream_read_policy_v1',chainId:8453,localExecutionChainId:31337,provider:'alchemy_base_mainnet_api_key',startUtc:START,endUtc:END,limits:clone(LIMITS),parent:{...PARENT},priorArchive:{...PIN},usdcActualArchive:{...USDC_PIN},v4ActualArchive:{...V4_PARENT_PIN},v4HistoricalPath:{projection:v4.projection,slots:v4.slots},priorStaticSourceSHA256:FIRST_STATIC_PIN,staticStorageSourceSHA256:STATIC_LAYOUT_PIN,usdcStaticSourceSHA256:USDC_STATIC_PIN,usdcHistoricalIdentity:clone(source.identity),priorHeaderTransactionListSHA256:p.transactionListSHA256,sourcePins:{...SOURCE_PINS,proxy:sha(read('./first-candidate-parent-read-proxy.mjs'))},localSender,probeAddress,createNonce:0,localMiner:CORRECTED_DENIM_ACTORS.localDefaultBeneficiary,readyScopeWitness,readyPolicyCandidateQualified:readyScopeWitness!==null,excludedOriginalActors:[...ORIGINAL_ACTORS],excludedUSDCAdmin:USDC_ADMIN,pendingSystemAccountOnlyPolicy:clone(PENDING_SYSTEM_POLICY),pendingDenimPlan:denimPlan,systemWitness,systemScopeDerivedFromActual:systemWitness!==null,excludedSystemActors:[...new Set([...Object.values(DENIM_ACTORS),...Object.values(CORRECTED_DENIM_ACTORS)])],localWindowApproved:admitted,freshAccountPreflight:{required:true,methods:['eth_getCode','eth_getTransactionCount','eth_getBalance'],addresses:[localSender,probeAddress]},knownContracts:{...CONTRACTS},historicalRuntimePins:p.code,storageKeys:clone(policy.storageKeys),pendingStorageKeys:clone(policy.pendingStorageKeys),excludedStorageKeys:clone(policy.excludedStorageKeys),derivedPolicy:clone(policy.derivedPolicy),startupPredecessorAdmitted:false,storageProofCryptographicallyVerified:false,localMetadataOnly:['eth_blockNumber','eth_gasPrice'],unresolvedDependencies:unresolved,productionProxyReady:admitted,localSettlementReady:admitted,policy:'Parent-only read gate, canonical EIP-1898 upstream state; no latest/pending/header bodies/unknown address/unknown key, no fallback. Account/code reads only for reviewed contracts and bound fresh local addresses. '+(admitted?'Exact reviewed finite startup attempt only; actual startup, nested lazy dependencies, settlement and all-in profitability remain unverified. Unknown dependency stops without widening.':'No actual gate startup authorized by this hard-disabled prospective manifest.')+' System-source-derived account/keys require actual terminal9 and terminal27 plus fixed five-origin final completion (35 unique roles), exact final manifest/archive digests, and separate combined review.'};
 }
 export const manifestBytes=bytes;
 export const manifestSHA256=m=>sha(bytes(m));
-function fixedManifest(m){const x=buildProxyManifest(m?.localSender,m?.probeAddress,m?.systemWitness?.archiveDigests??null);ok(JSON.stringify(x)===JSON.stringify(m),'manifest_scope');return x;}
+function fixedManifest(m){const x=buildProxyManifest(m?.localSender,m?.probeAddress,m?.systemWitness?.archiveDigests??null,m?.readyScopeWitness?.readinessDigests??null);ok(JSON.stringify(x)===JSON.stringify(m),'manifest_scope');return x;}
 const safeMethod=x=>['eth_chainId','net_version','eth_blockNumber','eth_gasPrice','eth_getBlockByNumber','eth_getBlockByHash','eth_getBalance','eth_getTransactionCount','eth_getCode','eth_getStorageAt','eth_getProof','anvil_nodeInfo','eth_getAccountInfo'].includes(x)?x:'other_or_invalid';
 const stateTag=t=>{
  ok(t===PARENT.number||t===PARENT.hash||(exact(t,['blockHash'])&&t.blockHash===PARENT.hash)||(exact(t,['blockHash','requireCanonical'])&&t.blockHash===PARENT.hash&&t.requireCanonical===true)||(exact(t,['blockNumber'])&&t.blockNumber===PARENT.number),'unpinned_state');
@@ -312,6 +395,7 @@ function qualifyFixed(req,m){
  const storage=method==='eth_getStorageAt'||method==='eth_getProof';
  ok(p.length===(storage?3:2)&&typeof p[0]==='string'&&/^0x[0-9a-fA-F]{40}$/.test(p[0]),'invalid_params');
  const address=p[0].toLowerCase(),allowed=[...Object.values(CONTRACTS),m.localSender,m.probeAddress],system=m.systemWitness;
+ if(address===CONTRACTS.factory)ok(method!=='eth_getProof','factory_proof_refused');
  if(!allowed.includes(address)){
   ok(system?.actualArchiveVerified===true&&(system.codeContracts.includes(address)||system.accountOnly.includes(address)),'unknown_address');
   ok(method!=='eth_getProof','system_proof_refused');
@@ -331,6 +415,7 @@ function checkHeader(h,parent){
 }
 const proofArray=x=>Array.isArray(x)&&x.length<=128&&x.every(s=>typeof s==='string'&&/^0x(?:[0-9a-f]{2})+$/.test(s));
 function checkKnownStorage(address,k,raw,m){
+ if(address===CONTRACTS.factory)return validateFactoryStorageWord(m.readyScopeWitness?.factory,k,raw);
  const v=BigInt(raw);
  const pinned=[...Object.values(m.v4HistoricalPath.slots),...(m.systemWitness?.storageWords??[])].find(r=>r.address===address&&r.key===k);if(pinned&&v!==BigInt(pinned.word))return false;
  if(address===CONTRACTS.axis&&k===AXIS_SLOT)return v===BigInt(CONTRACTS.axisImplementation);
@@ -369,7 +454,7 @@ const nowDate=t=>new Date(t).toISOString();
 export const originBudgetAllows=(used,phase)=>Number.isInteger(used)&&used>=0&&used<(phase==='postflight_parent'?LIMITS.maxReads:LIMITS.maxReads-LIMITS.reservedPostflightOrigins);
 function privateReadGate({m,endpoint,audit,fetcher=fetch,now=Date.now,sleep=ms=>new Promise(r=>setTimeout(r,ms))}){
  m=fixedManifest(m);ok(typeof endpoint==='string'&&EP.test(endpoint),'dedicated_endpoint_required');
- const key=endpoint.split('/').at(-1),w=readParentWitness(),start=now(),end=Date.parse(m.endUtc);w.code[CONTRACTS.usdcImplementation]=clone(m.usdcHistoricalIdentity.implementationRuntime);if(m.systemWitness)Object.assign(w.code,clone(m.systemWitness.runtimePins));
+ const key=endpoint.split('/').at(-1),w=readParentWitness(),start=now(),end=Date.parse(m.endUtc);w.code[CONTRACTS.usdcImplementation]=clone(m.usdcHistoricalIdentity.implementationRuntime);if(m.systemWitness)Object.assign(w.code,clone(m.systemWitness.runtimePins));if(m.readyScopeWitness)w.code[CONTRACTS.factory]=clone(m.readyScopeWitness.factory.runtimePin);
  ok(Number.isSafeInteger(start)&&start>=Date.parse(m.startUtc)&&start<end,'start_window_closed');
  let origins=0,locals=0,lastFinish=null,closed=false,failure=null,preflighted=false,finishing=false,finalHeaderMatched=false,queued=0,tail=Promise.resolve(),auditSize=0;
  const cache=new Map(),observedFields=new Map();let cacheBytes=0,activeAbort=null;
@@ -520,15 +605,16 @@ function ownedLock(path,metadata){
 async function main(){
  const [cmd,a,b,c,...extra]=process.argv.slice(2);
  if(cmd==='--manifest'){
-  ok(typeof a==='string'&&typeof b==='string'&&((c===undefined&&extra.length===0)||(typeof c==='string'&&extra.length===3)),'usage');
-  const digests=c===undefined?null:{rg:c,rr:extra[0],jg:extra[1],jr:extra[2]};
-  process.stdout.write(bytes(buildProxyManifest(a,b,digests)));return;
+  ok(typeof a==='string'&&typeof b==='string'&&((c===undefined&&extra.length===0)||(typeof c==='string'&&[4,6].includes(extra.length))),'usage');
+  const digests=c===undefined?null:{manifest:c,rg:extra[0],rr:extra[1],jg:extra[2],jr:extra[3]};
+  const readiness=extra.length===6?{bootstrapArtifactSHA256:extra[4],scopeApprovalArtifactSHA256:extra[5]}:null;
+  process.stdout.write(bytes(buildProxyManifest(a,b,digests,readiness)));return;
  }
  ok(extra.length===0&&cmd==='--run'&&typeof a==='string'&&/^[a-f0-9]{64}$/.test(b)&&typeof c==='string','approved_manifest_required');
  const raw=readFileSync(a);ok(raw.length<=1024*1024&&sha(raw)===b,'approved_manifest_changed');const m=fixedManifest(JSON.parse(raw));ok(bytes(m).equals(raw),'approved_manifest_changed');
  // BLOCKED BY DESIGN: require a new independently reviewed source/manifest
  // and exact dependency/slot coverage before enabling any actual origin.
- ok(m.productionProxyReady===true&&m.localSettlementReady===true&&m.localWindowApproved===true&&m.systemWitness?.actualArchiveVerified===true&&m.unresolvedDependencies.length===0,'incomplete_lazy_state_scope');
+ ok(PROXY_EXECUTION_ADMISSION_ENABLED&&m.productionProxyReady===true&&m.localSettlementReady===true&&m.localWindowApproved===true&&m.systemWitness?.actualArchiveVerified===true&&m.unresolvedDependencies.length===0,'incomplete_lazy_state_scope');
  ok(Date.now()>=Date.parse(START)&&Date.now()<Date.parse(END),'start_window_closed');
  const attempt=new URL(PREFIX+'proxy-acquisition.lock',E);ok(!existsSync(attempt),'sample_already_retained');
  const metadata={profile:m.profile,manifestSHA256:b,startedAt:new Date().toISOString(),pid:process.pid};
