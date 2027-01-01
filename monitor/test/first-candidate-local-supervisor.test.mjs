@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getCreateAddress} from 'ethers';
+import {SUPERVISOR_ENABLED,redactedSeedFlags,validateBootstrapArtifact,verifyProxyReady,verifyProxyScope,verifyProxyPostflight,minimumProxyOrigins,validateRunnerExit,validateRunnerOutput,screenChildStdout,buildOfflineApprovalCandidate,verifyForkArgv,validateSupervisorApproval,assembleRunnerAdmission,validateLocalStartupRead} from '../first-candidate-local-supervisor.mjs';
+import {PIN,PARENT,WINDOW,hypotheticalSeedFlags} from '../first-candidate-local-supervisor-preflight.mjs';
+const d='1'.repeat(64),r='2'.repeat(64),owner='0x'+'a'.repeat(40),probe=getCreateAddress({from:owner,nonce:0}).toLowerCase(),nodePin={sha:d,bytes:100};
+const bootstrap={schemaVersion:1,profile:'first_candidate_nonsecret_dev_bootstrap_v1',source:'actual_disposable_nonfork_local_account_only',owner,probe,createNonce:0,seedSHA256:d,readCount:7,localChainId:31337,noTransactions:true,noSigning:true,actualForkVerified:false,settlementVerified:false,executionAdmitted:false};
+const proxyManifest={productionProxyReady:true,localSettlementReady:true,unresolvedDependencies:[],chainId:8453,localExecutionChainId:31337,parent:{hash:PARENT},localSender:owner,probeAddress:probe,localMiner:'0x'+'0'.repeat(40),createNonce:0,freshAccountPreflight:{required:true,methods:['eth_getCode','eth_getTransactionCount','eth_getBalance'],addresses:[owner,probe]}};
+const proxyReady={ready:true,port:38551,parent:PARENT,manifestSHA256:d};
+const roles=['source-review','finite-proxy-review','usdc-runtime-witness','denim-system-witness','v4-state-bitmap-witness','miner-startup-review'];
+const pins={manifest:d,rg:d,rr:r,jg:d,jr:d};
+const approval={schemaVersion:1,profile:'first_candidate_local_supervisor_approval_v1',supervisorSourceSHA256:d,runnerSourceSHA256:d,proxySourceSHA256:d,nodeExecutablePin:nodePin,anvilPin:PIN,startUtc:WINDOW.start,endUtc:WINDOW.end,bootstrapArtifactSHA256:d,proxyManifestFilename:'base-2027-01-01-first-candidate-proxy-manifest.json',proxyManifestSHA256:d,approvedDenimArchiveDigests:pins,approvedV4ArchiveDigests:pins,reviewArtifacts:roles.map(role=>({role,filename:'base-2027-01-01-first-candidate-'+role+'.json',sha256:d}))};
+const pid=(n,p)=>({pid:n,uid:1000,startTicks:'123',exeDev:'7',exeInode:String(n+100),exeBytes:p.bytes,exeSHA256:p.sha});
+const input={approval,bootstrap,proxyManifest,proxyReady,proxyReadySHA256:d,proxyIdentity:pid(101,nodePin),anvilIdentity:pid(102,PIN),usdc:{archiveResultSHA256:r},denim:{archiveResultSHA256:r},v4:{archiveResultSHA256:r},now:Date.parse(WINDOW.start)+1};
+test('disabled supervisor assembles only fixed seed-redacted manifest from externally supplied fixture inputs',()=>{
+ assert.equal(SUPERVISOR_ENABLED,false);assert.equal(validateSupervisorApproval(approval,input.now),true);
+ const a=assembleRunnerAdmission(input);
+ assert.equal(a.localSender,owner);assert.equal(a.probeAddress,probe);assert.equal(a.createNonce,0);assert.equal(a.parent.hash,PARENT);assert.equal(a.localSeedSHA256,d);
+ assert.equal(a.localStartupFlags.at(-1),'<nonsecret-seed-redacted>');assert.deepEqual(a.localStartupFlags,redactedSeedFlags());assert.equal(a.reviewArtifacts.length,7);
+ assert.equal(a.localProcesses.anvilPid,102);assert.equal(a.localProcesses.proxyPid,101);
+});
+test('unsafe/incomplete actor, proxy, plan, process identity or path blocks assembly',()=>{
+ for(const patch of [{bootstrap:{...bootstrap,actualForkVerified:true}},{proxyManifest:{...proxyManifest,localSettlementReady:false}},{proxyManifest:{...proxyManifest,localMiner:owner}},{proxyReady:{...proxyReady,port:8545}},{proxyIdentity:pid(102,nodePin)},{anvilIdentity:pid(101,nodePin)},{approval:{...approval,proxyManifestFilename:'../../other'}},{approval:{...approval,reviewArtifacts:approval.reviewArtifacts.slice(1)}},{now:Date.parse(WINDOW.end)},{v4:{archiveResultSHA256:d}}])assert.throws(()=>assembleRunnerAdmission({...input,...patch}));
+ assert.throws(()=>validateBootstrapArtifact({...bootstrap,seed:'1'}));assert.throws(()=>verifyProxyReady({...proxyReady,url:'http://other.invalid'},d));assert.throws(()=>verifyProxyScope({...proxyManifest,unresolvedDependencies:['missing']},validateBootstrapArtifact(bootstrap)));
+});
+test('startup reads enforce public seeded account, nonce zero, auto mining off, no pending transaction',()=>{
+ const b=validateBootstrapArtifact(bootstrap);
+ for(const [m,v] of [['eth_chainId','0x7a69'],['eth_accounts',[owner]],['eth_getTransactionCount','0x0'],['anvil_getAutomine',false],['txpool_content',{pending:{},queued:{}}]])assert.equal(validateLocalStartupRead(m,v,b,false),true);
+ for(const [m,v] of [['eth_chainId','0x2105'],['eth_accounts',[probe]],['eth_getTransactionCount','0x1'],['anvil_getAutomine',true],['txpool_content',{pending:{x:{}},queued:{}}],['eth_sendTransaction',{}]])assert.throws(()=>validateLocalStartupRead(m,v,b,false));
+});
+test('exact seed flags privately checked and source gate rejects postflight failure/budget overflow',()=>{
+ const f=hypotheticalSeedFlags('123').fork;assert.equal(verifyForkArgv(f,'123'),true);assert.throws(()=>verifyForkArgv(f,'124'));assert.throws(()=>verifyForkArgv([...f,'--fork-state-by-number'],'123'));
+ const x={origins:20,localRequests:21,closed:true,failure:null,preflighted:true,finalHeaderMatched:true,productionProxyReady:true};assert.equal(minimumProxyOrigins(proxyManifest),9);assert.equal(verifyProxyPostflight(x,proxyManifest),true);
+ for(const p of [{finalHeaderMatched:false},{failure:'closed'},{origins:8},{origins:241},{localRequests:501},{closed:false}])assert.throws(()=>verifyProxyPostflight({...x,...p},proxyManifest));
+});
+
+test('exact endpoint key segment and nonzero/signaled runner exit are refused',()=>{
+ const endpoint='https://base-mainnet.g.alchemy.com/v2/fixtureKeyNotReal',key='fixtureKeyNotReal',seed='123456789123456789';
+ assert.equal(screenChildStdout('{"ready":true}',[endpoint,key,seed]),true);
+ for(const s of [endpoint,key,seed])assert.throws(()=>screenChildStdout(JSON.stringify({value:s}),[endpoint,key,seed]));
+ assert.equal(validateRunnerExit({code:0,signal:null}),true);
+ for(const x of [{code:1,signal:null},{code:null,signal:'SIGTERM'},{code:0,signal:'SIGTERM'},{code:'0',signal:null},{code:0,signal:null,extra:true}])assert.throws(()=>validateRunnerExit(x));
+});
+test('offline approval builder independently verifies actual USDC/V4 and honestly withholds absent bootstrap/Denim/independent review',()=>{
+ const a=buildOfflineApprovalCandidate();
+ assert.equal(a.admitted,false);assert.ok(a.actualUsdcIdentity.archiveResultSHA256);assert.ok(a.actualV4Binding.archiveResultSHA256);
+ assert.equal(a.actualDenimBinding,null);assert.equal(a.proxyManifest,null);assert.equal(a.staticApprovalCandidate,null);
+ assert.ok(a.pending.includes('actual_denim_35_origin_digest_required'));assert.ok(a.pending.includes('actual_bootstrap_artifact_digest_required'));assert.ok(a.pending.includes('execution_revision_not_admitted'));
+ assert.throws(()=>buildOfflineApprovalCandidate({denimArchiveDigests:{rg:'bad'}}));assert.throws(()=>buildOfflineApprovalCandidate({proxyManifest:{}}),/supervisor_builder_input_scope/);
+});
+
+test('escaped secrets in JSON values, keys and overwritten duplicate keys are withheld',()=>{
+ const secret='fixtureKeyNotReal',escaped=Array.from(secret,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')).join('');
+ assert.equal(escaped.includes(secret),false);
+ for(const raw of ['{"value":"'+escaped+'"}','{"'+escaped+'":true}','{"duplicate":"'+escaped+'","duplicate":"ok"}'])assert.throws(()=>screenChildStdout(raw,[secret]),/supervisor_sensitive_stdout/);
+ assert.equal(screenChildStdout('{"value":"\\u006f\\u006b"}',[secret]),true);
+});
+const cost={gasUsed:'10',effectiveGasPriceWei:'5',gasProductWei:'50',senderNativeDebitWei:'53',unallocatedNativeDebitWei:'3',basis:'observed_local_only_not_historical_fee',allInBaseCostDetermined:false};
+const fee={basis:'observed_local_native_debits_and_exact_qualified_fee_account_deltas_only',feeAccountDeltasWei:{base_fee_vault:'50',l1_fee_vault:'2',operator_fee_vault:'1',local_beneficiary:'0'},senderNativeDebitWei:'53',gasProductWei:'50',localReceiptL1FeeWei:null,localReceiptOperatorFeeWei:'1',unallocatedNativeDebitWei:'0',historicalL1FeeDetermined:false,historicalOperatorFeeDetermined:false,allInBaseCostDetermined:false};
+const observed={status:'observed_local_settlement',failure:null,deployment:{...cost,feeReconciliation:fee},settlement:{status:'observed_local_settlement',settlement:{inputUsdcRaw:'1499117',intermediateAxisRaw:'19709117344370735360',returnedUsdcRaw:'1502519',residualUsdcRaw:'3402',nominalDeltaRaw:'0'},cost,productionEligible:false,allInProfitDetermined:false,feeReconciliation:fee},restored:true,productionEligible:false,allInProfitDetermined:false};
+test('strict final runner result schema distinguishes observed settlement, revert and withheld',()=>{
+ assert.deepEqual(validateRunnerOutput(observed),{status:'observed_local_settlement',observedSettlement:true});
+ const revert={...observed,status:'observed_local_revert',settlement:{...observed.settlement,status:'observed_local_revert',settlement:null}};
+ assert.deepEqual(validateRunnerOutput(revert),{status:'observed_local_revert',observedSettlement:false});
+ const withheld={...observed,status:'withheld_local_settlement',failure:'local_parent_mismatch',deployment:cost,settlement:null,restored:false};
+ assert.deepEqual(validateRunnerOutput(withheld),{status:'withheld_local_settlement',observedSettlement:false});
+ for(const patch of [{status:'success'},{productionEligible:true},{allInProfitDetermined:true},{restored:false},{failure:'oops'},{settlement:null},{extra:'unexpected'},{deployment:cost},{settlement:{...observed.settlement,settlement:{...observed.settlement.settlement,residualUsdcRaw:'9999'}}},{settlement:{...observed.settlement,feeReconciliation:{...fee,historicalL1FeeDetermined:true}}},{settlement:{...observed.settlement,cost:{...cost,gasProductWei:'51'}}}])assert.throws(()=>validateRunnerOutput({...observed,...patch}));
+ assert.throws(()=>validateRunnerOutput({...withheld,settlement:observed.settlement}));
+ assert.throws(()=>validateRunnerOutput({...withheld,failure:null}));
+ assert.throws(()=>validateRunnerOutput({...revert,settlement:observed.settlement}));
+});
