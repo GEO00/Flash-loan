@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "profile": "first_candidate_v3_prefix_endpoint_state_v1",
+  "provider": "alchemy_base_mainnet_api_key",
+  "purpose": "exact frozen V3 getter observations at two canonical historical block ends; never transaction-local prestate or execution",
+  "chainId": 8453,
+  "startUtc": "2027-01-01T01:10:00.000Z",
+  "endUtc": "2027-01-01T01:40:00.000Z",
+  "limits": {
+    "maxOriginReads": 19,
+    "paceMs": 1200,
+    "minPaceMs": 1190,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 240000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 16777216,
+    "maxJournalBytes": 12582912
+  },
+  "anchors": {
+    "parent": {
+      "number": "0x49d77c3",
+      "hash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980"
+    },
+    "event": {
+      "number": "0x49d77c4",
+      "hash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1"
+    }
+  },
+  "pool": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+  "transactionHash": "0x7e4ecb1d12a18d85e61112207e07d7a03c2ad08851ea9397180875f434c19891",
+  "transactionIndex": 47,
+  "eventLogIndex": 84,
+  "tickSpacing": 10,
+  "feePips": 500,
+  "bitmapWords": [
+    -119,
+    -118
+  ],
+  "ticks": [
+    -302100,
+    -302090,
+    -302080
+  ],
+  "priorNominal": {
+    "manifest": "838645ae81eef0d87a0113adb4300b5741a757795b750d654d37caf6632e7017",
+    "rg": "34651c93fd9b75957d3391099187b443585a7e841f5b5e516f7de97dab92e1ad",
+    "rr": "3e3fc48de73d0090802b4ad0c82362c18ddc854dc1ca13b5250079c8caff8eb3",
+    "jg": "c8eb018f16f89e4945ec41e0ef7e77456b36e1de84664ceafda6a0f7f690d340",
+    "jr": "43bb353f07761b62d442112ee222cfad02c99089e458f6448b356c216a82f0ab"
+  },
+  "priorPrefix": {
+    "census": {
+      "prefix": "base-2026-12-31-fixed-receipt-census-",
+      "manifest": "9b8cfa0a974898e6e45cf2e17db7f824d9b2861ff8eb1b55791d5872c07c01d5",
+      "rg": "dbe735125a2b446f38fad77dfdd23fc4d39e873c6ff8c33bfc83427d3e06960d",
+      "rr": "9f2bbe6a13990d9a4d5da40790afd6b6672b89923631db5b58f0135db7d22487",
+      "jg": "d353e3422254b22ab2a2247b1c453c4bef70a3cfe8230cfb5a6d93bebfa46c23",
+      "jr": "38bb3c55d7996bbeabf61d465aaa75da9d9baabe0332e929180a008a59901232"
+    },
+    "first": {
+      "prefix": "base-2027-01-01-first-candidate-hooked-nominal-quote-",
+      "manifest": "838645ae81eef0d87a0113adb4300b5741a757795b750d654d37caf6632e7017",
+      "rg": "34651c93fd9b75957d3391099187b443585a7e841f5b5e516f7de97dab92e1ad",
+      "rr": "3e3fc48de73d0090802b4ad0c82362c18ddc854dc1ca13b5250079c8caff8eb3",
+      "jg": "c8eb018f16f89e4945ec41e0ef7e77456b36e1de84664ceafda6a0f7f690d340",
+      "jr": "43bb353f07761b62d442112ee222cfad02c99089e458f6448b356c216a82f0ab"
+    },
+    "second": {
+      "prefix": "base-2026-12-31-second-candidate-altbc-historical-quotes-",
+      "manifest": "1b338fb08c53dfb502f6ec4259d29b1fd16b2bee81e38e61de573781faf2b4d0",
+      "rg": "2ffa0e629add1d3862a50d073c392e42476ddd714a3010b7ac7236a05cebdaca",
+      "rr": "ead695e6a0428fbaa4555ddb5881cdb7439780179b1748fe8382c9addf85fce4",
+      "jg": "b8fdb6399b30a7157babf01f5cb53371838b6896cbcbaee45fbf0158aa40de18",
+      "jr": "53891a90b70caa597b6fc4eceb60c8830423942b5b1407bde921d4390f656579"
+    }
+  },
+  "priorHeaderSHA256": {
+    "parent": "d3a30ca411b3360379f180b1be4cc121ee4af232447012e1c90295e633522a24",
+    "event": "338bc64c9aec0322ab43172a7ac99abd7131ecf380e50d6eda477b790e717b8e"
+  },
+  "sourcePins": {
+    "./base-first-v3-prefix-state.mjs": "afb2b770c3141f569797f11804b5394ec838f2391f420694cb95238eab4ee025",
+    "./base-first-v3-prefix-state-runner.mjs": "9c56672b138073e9093072110a8b0ddc8e31425e3993a64628366bba9acf6459",
+    "./base-candidate-prefix-observations.mjs": "ff2dafb1e92ab33e14346238ba49cb9b945301165e9446e36b4ccfacc77144d9",
+    "./candidate-first-hooked-nominal-quote.mjs": "fa0588a1ae2583343a5a417df5555a89802de15cb455228bc9137d726a98a1e9",
+    "./candidate-first-hooked-nominal-quote-runner.mjs": "a31c728d3e0dc7d1882378f54fbf8995a42918953e91e0e1065b53bf4cb5e02c",
+    "./first-candidate-conditional-preprice.mjs": "4bfa77b6fd82f7b2ec57913865d2d5ca0b0e51b6332993afdca8eae4a6165de7",
+    "./header-log-bloom.mjs": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5",
+    "./v3-local-quote.mjs": "8c4136f8d4f3071f138c0e4dfb2d0af82b1b9b7ec5c4c28593e00b6bc6e7c15b",
+    "../package-lock.json": "6723b7a4f9eda074a46799b2cbb34e26083a1edb0113215c6edbee6ff4de111d"
+  },
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "kind": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "parent_pre",
+      "anchor": "parent",
+      "kind": "header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c3",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "event_pre",
+      "anchor": "event",
+      "kind": "header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c4",
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "role": "parent_slot0",
+      "anchor": "parent",
+      "kind": "slot0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0x3850c7bd"
+        },
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "role": "parent_liquidity",
+      "anchor": "parent",
+      "kind": "liquidity",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0x1a686502"
+        },
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "role": "parent_bitmap_-119",
+      "anchor": "parent",
+      "kind": "bitmap",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff89"
+        },
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "word": -119
+    },
+    {
+      "id": 7,
+      "role": "parent_bitmap_-118",
+      "anchor": "parent",
+      "kind": "bitmap",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8a"
+        },
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "word": -118
+    },
+    {
+      "id": 8,
+      "role": "parent_tick_-302100",
+      "anchor": "parent",
+      "kind": "tick",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0xf30dba93fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffb63ec"
+        },
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "tick": -302100
+    },
+    {
+      "id": 9,
+      "role": "parent_tick_-302090",
+      "anchor": "parent",
+      "kind": "tick",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0xf30dba93fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffb63f6"
+        },
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "tick": -302090
+    },
+    {
+      "id": 10,
+      "role": "parent_tick_-302080",
+      "anchor": "parent",
+      "kind": "tick",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0xf30dba93fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffb6400"
+        },
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "tick": -302080
+    },
+    {
+      "id": 11,
+      "role": "event_slot0",
+      "anchor": "event",
+      "kind": "slot0",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0x3850c7bd"
+        },
+        {
+          "blockHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "role": "event_liquidity",
+      "anchor": "event",
+      "kind": "liquidity",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0x1a686502"
+        },
+        {
+          "blockHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "role": "event_bitmap_-119",
+      "anchor": "event",
+      "kind": "bitmap",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff89"
+        },
+        {
+          "blockHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+          "requireCanonical": true
+        }
+      ],
+      "word": -119
+    },
+    {
+      "id": 14,
+      "role": "event_bitmap_-118",
+      "anchor": "event",
+      "kind": "bitmap",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0x5339c296ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8a"
+        },
+        {
+          "blockHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+          "requireCanonical": true
+        }
+      ],
+      "word": -118
+    },
+    {
+      "id": 15,
+      "role": "event_tick_-302100",
+      "anchor": "event",
+      "kind": "tick",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0xf30dba93fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffb63ec"
+        },
+        {
+          "blockHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+          "requireCanonical": true
+        }
+      ],
+      "tick": -302100
+    },
+    {
+      "id": 16,
+      "role": "event_tick_-302090",
+      "anchor": "event",
+      "kind": "tick",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0xf30dba93fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffb63f6"
+        },
+        {
+          "blockHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+          "requireCanonical": true
+        }
+      ],
+      "tick": -302090
+    },
+    {
+      "id": 17,
+      "role": "event_tick_-302080",
+      "anchor": "event",
+      "kind": "tick",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+          "data": "0xf30dba93fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffb6400"
+        },
+        {
+          "blockHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+          "requireCanonical": true
+        }
+      ],
+      "tick": -302080
+    },
+    {
+      "id": 18,
+      "role": "parent_post",
+      "anchor": "parent",
+      "kind": "header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c3",
+        false
+      ]
+    },
+    {
+      "id": 19,
+      "role": "event_post",
+      "anchor": "event",
+      "kind": "header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c4",
+        false
+      ]
+    }
+  ],
+  "transactionBodyRootVerified": false,
+  "transactionPrestateVerified": false,
+  "fullStateVerified": false,
+  "unloggedChangesRuledOut": false,
+  "completeBitmapObserved": false,
+  "allTicksObserved": false,
+  "storageProofVerified": false,
+  "actualHistoricalCallModeVerified": false,
+  "tokenBalancesVerified": false,
+  "permissionlessSettlementVerified": false,
+  "allInProfitVerified": false,
+  "profitDetermined": false,
+  "candidateEligible": false,
+  "currentVerified": false,
+  "executionAdmitted": false,
+  "executable": false
+}
