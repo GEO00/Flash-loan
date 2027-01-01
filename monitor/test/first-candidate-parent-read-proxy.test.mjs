@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {buildProxyManifest,readFiniteSourceWitness,manifestBytes,manifestSHA256,readParentWitness,qualifyRequest,createMockParentReadGate,originBudgetAllows,PARENT,CONTRACTS,LIMITS,START,END} from '../first-candidate-parent-read-proxy.mjs';
+import {buildProxyManifest,readFiniteSourceWitness,readActualV4PathWitness,manifestBytes,manifestSHA256,readParentWitness,qualifyRequest,createMockParentReadGate,originBudgetAllows,PARENT,CONTRACTS,LIMITS,START,END} from '../first-candidate-parent-read-proxy.mjs';
 const sender='0x1111111111111111111111111111111111111111',probe=getCreateAddress({from:sender,nonce:0}).toLowerCase(),m=buildProxyManifest(sender,probe),w=readParentWitness();
 const endpoint='https://base-mainnet.g.alchemy.com/v2/not-real-fixture_123456789',t0=Date.parse(START)+1000;
 const q=(method,params,id=1)=>({jsonrpc:'2.0',id,method,params});
@@ -23,7 +23,7 @@ function mock({behavior=null,start=t0,sleepHook=null}={}){
  return {gate,calls,audit,advance:n=>{t+=n}};
 }
 test('frozen source and exact parent, incomplete lazy-state policy cannot claim production readiness',()=>{
- assert.equal(m.productionProxyReady,false);assert.equal(m.localSettlementReady,false);assert.ok(m.unresolvedDependencies.includes('actual_parent_v4_slot0_liquidity_bitmap_and_conditional_path'));assert.equal(m.startupPredecessorAdmitted,false);
+ assert.equal(m.productionProxyReady,false);assert.equal(m.localSettlementReady,false);assert.ok(m.unresolvedDependencies.includes('denim_system_startup_and_predecessor_header_if_required'));assert.equal(m.startupPredecessorAdmitted,false);
  assert.deepEqual(m.parent,PARENT);assert.equal(w.header.transactions.length,14);assert.equal(m.localSender,sender);assert.equal(m.probeAddress,probe);assert.equal(m.createNonce,0);assert.deepEqual(m.freshAccountPreflight.addresses,[sender,probe]);assert.match(manifestSHA256(m),/^[a-f0-9]{64}$/);
  assert.throws(()=>buildProxyManifest(CONTRACTS.axis,probe),/local_probe_scope/);assert.throws(()=>buildProxyManifest(sender,CONTRACTS.axis),/local_probe_scope/);for(const actor of m.excludedOriginalActors)assert.throws(()=>buildProxyManifest(actor,getCreateAddress({from:actor,nonce:0}).toLowerCase()),/local_probe_scope/);
  const mutated=structuredClone(m);mutated.productionProxyReady=true;
@@ -115,8 +115,8 @@ test('cross-method proof/balance/nonce/storage contradictions terminal in either
  for(const [first,second] of [
   [q('eth_getBalance',[CONTRACTS.v3,state]),q('eth_getProof',[CONTRACTS.v3,[],state])],
   [q('eth_getProof',[CONTRACTS.v3,[],state]),q('eth_getTransactionCount',[CONTRACTS.v3,state])],
-  [q('eth_getStorageAt',[CONTRACTS.manager,m.storageKeys[CONTRACTS.manager][0],state]),q('eth_getProof',[CONTRACTS.manager,[m.storageKeys[CONTRACTS.manager][0]],state])],
-  [q('eth_getProof',[CONTRACTS.manager,[m.storageKeys[CONTRACTS.manager][0]],state]),q('eth_getStorageAt',[CONTRACTS.manager,m.storageKeys[CONTRACTS.manager][0],state])]
+  [q('eth_getStorageAt',[CONTRACTS.manager,m.storageKeys[CONTRACTS.manager][1],state]),q('eth_getProof',[CONTRACTS.manager,[m.storageKeys[CONTRACTS.manager][1]],state])],
+  [q('eth_getProof',[CONTRACTS.manager,[m.storageKeys[CONTRACTS.manager][1]],state]),q('eth_getStorageAt',[CONTRACTS.manager,m.storageKeys[CONTRACTS.manager][1],state])]
  ]){
   const x=mock({behavior:r=>{
    if(r.method==='eth_getProof')return wrap(r,fakeProof(r.params[0],r.params[1],{balance:'0x1',nonce:'0x1',values:['0x1']}));
@@ -131,7 +131,7 @@ test('mandatory fresh account preflight refuses nonempty sender before readiness
  assert.equal(originBudgetAllows(238,'lazy_state'),true);assert.equal(originBudgetAllows(239,'lazy_state'),false);assert.equal(originBudgetAllows(239,'postflight_parent'),true);assert.equal(originBudgetAllows(240,'postflight_parent'),false);
 });
 
-test('actual six-origin USDC identity and finite machine-derived token/layout keys, pending manager scope remains withheld',()=>{
+test('actual six-origin USDC identity and finite machine-derived token/layout keys, only requisite manager scope allowed',()=>{
  const wit=readFiniteSourceWitness(),abi=AbiCoder.defaultAbiCoder(),hash=(address,slot)=>keccak256(abi.encode(['address','uint256'],[address,BigInt(slot)]));
  assert.equal(m.usdcHistoricalIdentity.implementation,CONTRACTS.usdcImplementation);assert.equal(m.usdcHistoricalIdentity.admin,m.excludedUSDCAdmin);
  assert.equal(m.historicalRuntimePins[CONTRACTS.usdcImplementation].bytes,23464);assert.equal(m.historicalRuntimePins[CONTRACTS.usdcImplementation].keccak256,'0x11b75a237997ab8328f65b2d5a55c10f0346d0a175741ed42ddf4f2c66b9e873');
@@ -144,8 +144,8 @@ test('actual six-origin USDC identity and finite machine-derived token/layout ke
   assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[CONTRACTS.axis,hash(spender,hash(sender,BigInt(m.derivedPolicy.axisNamespace)+1n)),state]),m),/unknown_storage_key/);
   assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[CONTRACTS.usdc,hash(spender,hash(sender,10)),state]),m),/unknown_storage_key/);
  }
- assert.equal(m.storageKeys[CONTRACTS.v3].length,21);assert.equal(m.storageKeys[CONTRACTS.hook].length,1);assert.equal(m.storageKeys[CONTRACTS.manager].length,2);assert.equal(m.pendingStorageKeys[CONTRACTS.manager].length,6);
- for(const key of m.pendingStorageKeys[CONTRACTS.manager])assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[CONTRACTS.manager,key,state]),m),/unknown_storage_key/);
+ assert.equal(m.storageKeys[CONTRACTS.v3].length,21);assert.equal(m.storageKeys[CONTRACTS.hook].length,1);assert.equal(m.storageKeys[CONTRACTS.manager].length,5);assert.equal(Object.keys(m.pendingStorageKeys).length,0);assert.equal(m.excludedStorageKeys[CONTRACTS.manager].length,3);
+ for(const key of m.excludedStorageKeys[CONTRACTS.manager])assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[CONTRACTS.manager,key,state]),m),/unknown_storage_key/);
  assert.ok(!m.storageKeys[CONTRACTS.factory]);assert.equal(m.productionProxyReady,false);assert.equal(m.localSettlementReady,false);assert.equal(m.storageProofCryptographicallyVerified,false);
  assert.throws(()=>buildProxyManifest(m.excludedUSDCAdmin,getCreateAddress({from:m.excludedUSDCAdmin,nonce:0}).toLowerCase()),/local_probe_scope/);
 });
@@ -167,4 +167,28 @@ test('cross-proof storageHash inconsistent for same anchored account withheld, i
   assert.ok(!(await x.gate.handle(q('eth_getProof',[address,keys[0],state]))).error);
   const second=await x.gate.handle(q('eth_getProof',[address,keys[1],state]));assert.equal(!!second.error,changed);assert.equal(x.gate.state().failure,changed?'inconsistent_parent_state':null);
  }
+});
+
+test('actual V4 parent replay binds strict zero-protocol no-crossing path and exact observed manager/hook words',async()=>{
+ const v=readActualV4PathWitness(),p=v.projection;
+ assert.equal(m.v4ActualArchive.rr,'be910f2eab1bfb75adf7ca42337ed9f5fa647d6d41a5ea77be09abe0c2bb0a82');assert.deepEqual(m.v4HistoricalPath,v);
+ assert.equal(p.path.strictOneWordNoCrossing,true);assert.equal(p.path.activeWord,-1180);assert.equal(p.slot0.protocolFeePacked,0);assert.equal(p.path.conditionalNominal.outputRaw,'1502519');assert.equal(p.path.conditionalNominal.conditionalOnly,true);
+ const slots=Object.values(v.slots);
+ for(const r of slots){
+  const good=mock({behavior:q=>q.method==='eth_getStorageAt'?wrap(q,r.word):undefined});await good.gate.prepare();assert.equal((await good.gate.handle(q('eth_getStorageAt',[r.address,r.key,state]))).result,r.word);
+  const bad=mock({behavior:q=>q.method==='eth_getStorageAt'?wrap(q,toBeHex(BigInt(r.word)+1n,32)):undefined});await bad.gate.prepare();assert.ok((await bad.gate.handle(q('eth_getStorageAt',[r.address,r.key,state]))).error);assert.equal(bad.gate.state().closed,true);
+ }
+ const slot=v.slots['parent_bitmap_-1180'],correct=fakeProof(slot.address,[slot.key],{values:['0x'+BigInt(slot.word).toString(16)]});
+ const x=mock({behavior:r=>r.method==='eth_getProof'?wrap(r,correct):undefined});await x.gate.prepare();assert.ok(!(await x.gate.handle(q('eth_getProof',[slot.address,[slot.key],state]))).error);
+ const y=mock({behavior:r=>r.method==='eth_getProof'?wrap(r,{...correct,storageProof:[{...correct.storageProof[0],value:'0x0'}]}):undefined});await y.gate.prepare();assert.ok((await y.gate.handle(q('eth_getProof',[slot.address,[slot.key],state]))).error);
+});
+test('Denim companion account-only proposal explicitly pending; all four accounts, proof and storage rejected',()=>{
+ const p=m.pendingSystemAccountOnlyPolicy;
+ assert.deepEqual(Object.values(p.addresses),['0x0000000000000000000000000000000000000000','0x4200000000000000000000000000000000000019','0x420000000000000000000000000000000000001a','0x420000000000000000000000000000000000001b']);
+ assert.deepEqual(p.methods,['eth_getCode','eth_getTransactionCount','eth_getBalance']);assert.equal(p.accountReadsAdmitted,false);assert.equal(p.storageAdmitted,false);assert.equal(p.implementationAdmitted,false);assert.equal(p.proofAdmitted,false);
+ for(const address of Object.values(p.addresses)){
+  for(const method of p.methods)assert.throws(()=>qualifyRequest(q(method,[address,state]),m),/unknown_address/);
+  assert.throws(()=>qualifyRequest(q('eth_getProof',[address,[],state]),m),/unknown_address/);assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[address,'0x0',state]),m),/unknown_address/);
+ }
+ assert.equal(m.productionProxyReady,false);assert.equal(m.localSettlementReady,false);
 });

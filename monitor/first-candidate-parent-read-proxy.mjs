@@ -7,6 +7,7 @@ import {readFileSync,writeFileSync,openSync,closeSync,fsyncSync,fstatSync,lstatS
 import {pathToFileURL} from 'node:url';
 import {AbiCoder,getCreateAddress,keccak256,toBeHex} from 'ethers';
 import {readVerifiedEvidence as replayNominal} from './candidate-first-hooked-nominal-quote-runner.mjs';
+import {readVerifiedEvidence as replayV4Parent} from './base-first-v4-parent-state-runner.mjs';
 import {readVerifiedEvidence as replayUSDC} from './base-parent-usdc-identity-runner.mjs';
 import {readSevenTransferObservations} from './base-seven-candidate-transfer-observations.mjs';
 import {reconstructHeaderHash} from './header-log-bloom.mjs';
@@ -22,6 +23,11 @@ export const START='2027-01-01T01:45:00.000Z',END='2027-01-01T02:15:00.000Z';
 export const LIMITS=Object.freeze({port:38551,maxReads:240,reservedPostflightOrigins:1,maxTimeMs:480000,paceMs:1200,minPaceMs:1190,timeoutMs:12000,maxResponseBytes:4*1024*1024,maxAuditBytes:4*1024*1024,maxCachedBytes:32*1024*1024,maxLocalRequests:500,maxBodyBytes:65536,maxBatch:16,maxQueued:32,maxEarlyWakes:5,maxProofKeys:16});
 export const PARENT=Object.freeze({number:'0x49d77c3',hash:'0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980',parentHash:'0xd91db0d3be8b5175eab36c2e55d821972bbd1f1e6605d3b95cc19232baa1e529',stateRoot:'0x4196fea29ff05244c6cd198f626b0bf58c2876dd82256072133cc7e40184750b',timestamp:'0x6b359e8e',baseFeePerGas:'0x4c4b40',transactionsRoot:'0x80b3c37266cabe9b7f20d5cd601f2142f2045b2be11db4b2b6a9bfe82e571366',receiptsRoot:'0xea08c0b04ef66a5b0a2efe1129217d6317ca19b2e5c36741f7de2ad5c88a33c3'});
 export const CONTRACTS=Object.freeze({v3:'0xe1bfc5ada1125718b53b2affc638ba9981f6070f',factory:'0x33128a8fc17869897dce68ed026d694621f6fdfd',manager:'0x498581ff718922c3f8e6a244956af099b2652b2b',hook:'0xb0b24b89db0dafbe43c5b40226b63a179f592880',axis:'0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea',axisImplementation:'0x24eb5084f83bea9f0eda8d53130bad9b62e08788',usdc:'0x833589fcd6edb6e08f4c7c32d4f71b54bda02913',usdcImplementation:'0x2ce6311ddae708829bc0784c967b7d77d19fd779'});
+// Proposed exact account-only companion scope for the pending amended Denim
+// witness; these are NOT allowed upstream until actual source observations and
+// a new independent review. No vault storage, implementation or proof.
+const PENDING_SYSTEM_ACCOUNTS=Object.freeze({beneficiary:'0x0000000000000000000000000000000000000000',baseFeeVault:'0x4200000000000000000000000000000000000019',l1FeeVault:'0x420000000000000000000000000000000000001a',operatorFeeVault:'0x420000000000000000000000000000000000001b'});
+const PENDING_SYSTEM_POLICY=Object.freeze({addresses:PENDING_SYSTEM_ACCOUNTS,methods:Object.freeze(['eth_getCode','eth_getTransactionCount','eth_getBalance']),vaultRuntimeHypothesis:Object.freeze({bytes:2055,keccak256:'0x1f958654ab06a152993e7a0ae7b6dbb0d4b19265cc9337b8789fe1353bd9dc35',sha256:'5dcd6f463e4a502836560cbd1e7e4dd3eb37d3282b1c14f70bb31ff8c35ca112'}),sourceFeeHandlerSHA256:'53d2b764f358b6626499ef5c37c94e321475d32faafb2cf50c782b357b1cf9ab',sourceReviewBasis:'Pending amended Denim witness, static primary-source hypothesis only; actual balance/nonce/runtime binding pending',storageAdmitted:false,implementationAdmitted:false,proofAdmitted:false,accountReadsAdmitted:false});
 const ORIGINAL_ACTORS=Object.freeze(['0xae5ec713342b07ede21643615309a3f776776593','0x563203867b12cf2405f415042db11f6fa9fb937b']);
 const USDC_ADMIN='0x4fc7850364958d97b4d3f5a08f79db2493f8ca44',USDC_IMPL_SLOT='0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3',USDC_ADMIN_SLOT='0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b';
 const AXIS_SLOT='0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc',POOL_ID='0xc19d91d99afc0332e5013a569c9721cd9ecb51a14c851f7a189a140950a627fa';
@@ -31,13 +37,14 @@ const FIRST_STATIC_PIN='d0b2bb44a2d879929f6bdf82ca679f2871faf7b7947bf36547adf54a
 const STATIC_LAYOUT_PIN='6f75e18b0d294c4d4e3a3ae58a60b8151784d710748e634fd3a8e30469b77def';
 const USDC_STATIC_PIN='6b7d18899c49c2e15e83eb265c670761459b8da4ae469072ec5d37fe1eae16ee';
 const USDC_PIN=Object.freeze({prefix:'base-2027-01-01-parent-usdc-identity-',manifest:'565976253df77ab87da71a75b87532fc341db5f221cde2723179af9c10380076',rg:'bf8946a9c49d4bcdca9e7049cd012aea789a04df8acd294dc7c6c630724d3f41',rr:'ee4ff1faea152c789383c3af0ca0f0352d0d138921b954fa8a807d1ea45d734a',jg:'6adea17b1af5235087455dd9c5713f200358236a5b9661c1574b8305a83eff51',jr:'67ae7c875b7fa09deaccd55dedd61ad5131d03ebe4a906032afc5919919e7af3'});
-const ABSENT=['actual_parent_v4_slot0_liquidity_bitmap_and_conditional_path','factory_getter_storage_layout_if_required','denim_system_startup_and_predecessor_header_if_required','independent_combined_scope_review'];
+const V4_PARENT_PIN=Object.freeze({prefix:'base-2027-01-01-first-v4-parent-state-',manifest:'f323612db0d552a56cab9ea7783b13dfca3a4b7562ad995adb96410a579f7bbb',rg:'0e8a620f6042056698edf531943a2e6bc074d24cb1e5c475f81b3d3255d94a2a',rr:'be910f2eab1bfb75adf7ca42337ed9f5fa647d6d41a5ea77be09abe0c2bb0a82',jg:'2d11624d73d6d3afc25cf382c2b8ec0a3382b5f6f15e688cafce19c6870847f6',jr:'a21c97381754821ec804754d392ed70b1e0fc993f1144e2a04e7d7af7f7e462c'});
+const ABSENT=['factory_getter_storage_layout_if_required','denim_system_startup_and_predecessor_header_if_required','independent_combined_scope_review'];
 const ABI=AbiCoder.defaultAbiCoder(),word=n=>toBeHex(BigInt(n),32),offset=(k,n)=>word(BigInt(k)+BigInt(n));
 const addressSlot=(account,slot)=>keccak256(ABI.encode(['address','uint256'],[account,BigInt(slot)]));
 const signedSlot=(type,value,slot)=>keccak256(ABI.encode([type,'uint256'],[value,BigInt(slot)]));
 const exactJSON=(u,v)=>JSON.stringify(u)===JSON.stringify(v);
 const PIN=Object.freeze({prefix:'base-2027-01-01-first-candidate-hooked-nominal-quote-',manifest:'838645ae81eef0d87a0113adb4300b5741a757795b750d654d37caf6632e7017',rg:'34651c93fd9b75957d3391099187b443585a7e841f5b5e516f7de97dab92e1ad',rr:'3e3fc48de73d0090802b4ad0c82362c18ddc854dc1ca13b5250079c8caff8eb3',jg:'c8eb018f16f89e4945ec41e0ef7e77456b36e1de84664ceafda6a0f7f690d340',jr:'43bb353f07761b62d442112ee222cfad02c99089e458f6448b356c216a82f0ab'});
-const SOURCE_PINS=Object.freeze({'./header-log-bloom.mjs':'35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5','./candidate-first-hooked-nominal-quote-runner.mjs':'a31c728d3e0dc7d1882378f54fbf8995a42918953e91e0e1065b53bf4cb5e02c','./candidate-first-hooked-nominal-quote.mjs':'fa0588a1ae2583343a5a417df5555a89802de15cb455228bc9137d726a98a1e9','./v4-identity-state.mjs':'63bac124d029fafe66206532ea342433202ff5416ab092038fc63d3f52c64d9d','./base-seven-candidate-transfer-observations.mjs':'69ce519909d40eb5b3688d364d693ae805a2018f96bc66ed86837b9bfe46c4b6','./base-parent-usdc-identity.mjs':'25f9a01d5d1d02faf7969ec8295b5632ed81ff65379e88f59065daa2221d659e','./base-parent-usdc-identity-runner.mjs':'b828a615ea04d4b7c76d3763b64d3a3a192831a768b5be34f9721d257f74e25a'});
+const SOURCE_PINS=Object.freeze({'./header-log-bloom.mjs':'35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5','./candidate-first-hooked-nominal-quote-runner.mjs':'a31c728d3e0dc7d1882378f54fbf8995a42918953e91e0e1065b53bf4cb5e02c','./candidate-first-hooked-nominal-quote.mjs':'fa0588a1ae2583343a5a417df5555a89802de15cb455228bc9137d726a98a1e9','./v4-identity-state.mjs':'63bac124d029fafe66206532ea342433202ff5416ab092038fc63d3f52c64d9d','./base-seven-candidate-transfer-observations.mjs':'69ce519909d40eb5b3688d364d693ae805a2018f96bc66ed86837b9bfe46c4b6','./base-parent-usdc-identity.mjs':'25f9a01d5d1d02faf7969ec8295b5632ed81ff65379e88f59065daa2221d659e','./base-parent-usdc-identity-runner.mjs':'b828a615ea04d4b7c76d3763b64d3a3a192831a768b5be34f9721d257f74e25a','./base-first-v4-parent-state.mjs':'2d511c7fa3a17866441734b293919b0ac38a7789d9648e507a6684916083d8ca','./base-first-v4-parent-state-runner.mjs':'3eed6cc4cf8633c80b1b79f973880ab97aec205cb1446a9435c14ca4d79e6a24'});
 let cached=null;
 const priorFile=s=>new URL(PIN.prefix+s,E);
 let finiteSourceCache=null;
@@ -63,7 +70,29 @@ export function readFiniteSourceWitness(){
  }
  return clone(finiteSourceCache);
 }
-function derivedStoragePolicy(sender,probe,source){
+let v4Cache=null;
+export function readActualV4PathWitness(){
+ for(const n of ['./base-first-v4-parent-state.mjs','./base-first-v4-parent-state-runner.mjs'])ok(sha(read(n))===SOURCE_PINS[n],'v4_parent_source_changed');
+ const f=n=>new URL(V4_PARENT_PIN.prefix+n,E);
+ for(const [n,h] of [['manifest.json',V4_PARENT_PIN.manifest],['result.json.gz',V4_PARENT_PIN.rg],['journal.jsonl.gz',V4_PARENT_PIN.jg]])ok(sha(readFileSync(f(n)))===h,'v4_parent_archive_digest');
+ if(!v4Cache){
+  const a=replayV4Parent(f('result.json.gz'),V4_PARENT_PIN.rg,V4_PARENT_PIN.rr,f('journal.jsonl.gz'),V4_PARENT_PIN.jg,V4_PARENT_PIN.jr),p=a.projection,z=p?.path,r=z?.conditionalNominal;
+  ok(a.fixture===false&&a.requests===8&&a.failure===null&&a.manifestSHA256===V4_PARENT_PIN.manifest&&p.parentHash===PARENT.hash&&p.canonicalRecheckMatched===true&&p.managerRuntimeMatched===true&&p.actualHistoricalParentStorageEvidence===true&&p.fixtureStorageValues===false&&p.localStoragePathCompatible===true&&p.conditionalLocalStoragePathCompatible===true,'v4_parent_actual');
+  for(const key of ['transactionBodyRootVerified','transactionPrestateVerified','fullStateVerified','completeBitmapObserved','allTicksObserved','storageProofVerified','actualHistoricalCallModeVerified','tokenBalancesVerified','permissionlessSettlementVerified','allInProfitVerified','profitDetermined','candidateEligible','currentVerified','executionAdmitted','executable'])ok(a[key]===false,'v4_parent_boundary');
+  ok(p.slot0.tick===-302064&&p.slot0.protocolFeePacked===0&&p.slot0.protocolFeeZeroForOne===0&&p.slot0.protocolFeeOneForZero===0&&p.slot0.lpFeePips===100&&p.liquidity.value==='394797514500911613'&&p.hookStart.value==='1792580400','v4_parent_config');
+  ok(z.strictOneWordNoCrossing===true&&z.conditionalLocalStoragePathCompatible===true&&z.activeWord===-1180&&z.activeBit===16&&z.nearestLowerTickOrWordEdge===-302080&&z.lowerBoundaryIsInitialized===false&&BigInt(z.grossInputNoFeeLowerPriceBound)>BigInt(z.lowerBoundaryPrice)&&z.withheldReason===null,'v4_parent_no_crossing');
+  ok(r.inputRaw==='19709117344370735360'&&r.outputRaw==='1502519'&&r.priorNominalOutputRaw==='1502519'&&r.priorNominalMatches===true&&r.conditionalOnly===true&&r.tickAfter===p.slot0.tick&&r.combinedFeePips===100,'v4_parent_nominal_binding');
+  const roles={parent_slot0:{address:CONTRACTS.manager,word:p.slot0.raw},parent_liquidity:{address:CONTRACTS.manager,word:p.liquidity.raw},'parent_bitmap_-1180':{address:CONTRACTS.manager,word:p.bitmap['-1180'].raw},'parent_bitmap_-1181':{address:CONTRACTS.manager,word:p.bitmap['-1181'].raw},parent_hook_start:{address:CONTRACTS.hook,word:p.hookStart.raw}};
+  const slots={};
+  for(const [role,expected] of Object.entries(roles)){
+   const entry=a.journal.find(x=>x.role===role);ok(entry?.method==='eth_getStorageAt'&&entry.params[0]===expected.address&&HASH.test(entry.params[1])&&exactJSON(entry.params[2],{blockHash:PARENT.hash,requireCanonical:true})&&entry.result===expected.word,'v4_parent_storage_scope');
+   slots[role]={address:entry.params[0],key:entry.params[1],word:entry.result};
+  }
+  v4Cache={projection:clone(p),slots};
+ }
+ return clone(v4Cache);
+}
+function derivedStoragePolicy(sender,probe,source,v4){
  const l=source.layout.scope,v=l.v3,d=l.manager,x=l.axis;
  ok(x.proxy===CONTRACTS.axis&&x.implementation===CONTRACTS.axisImplementation&&x.namespace===AXIS_NAMESPACE&&x.namespaceBalanceSlot===AXIS_NAMESPACE&&x.namespaceAllowanceSlot===offset(AXIS_NAMESPACE,1)&&x.implementationSlot===AXIS_SLOT,'axis_layout_scope');
  const fixed=[0,1,2,3,4].map(word),obs=[246,247].map(index=>({index,key:word(index+8)}));
@@ -79,17 +108,20 @@ function derivedStoragePolicy(sender,probe,source){
  const accounts=[sender,probe,CONTRACTS.v3,CONTRACTS.manager,CONTRACTS.hook],spenders=[CONTRACTS.v3,CONTRACTS.manager];
  const axisBalances=accounts.map(a=>addressSlot(a,AXIS_NAMESPACE)),axisAllow=spenders.map(s=>addressSlot(s,addressSlot(probe,offset(AXIS_NAMESPACE,1))));
  const usdcBalances=accounts.map(a=>addressSlot(a,9)),usdcAllow=spenders.map(s=>addressSlot(s,addressSlot(probe,10)));
+ const v4slots=v4.slots;
+ ok(v4slots.parent_slot0.key===base&&v4slots.parent_liquidity.key===offset(base,3)&&v4slots['parent_bitmap_-1180'].key===mb[0].key&&v4slots['parent_bitmap_-1181'].key===mb[1].key&&v4slots.parent_hook_start.key===hookKey,'v4_actual_source_key_binding');
  const storageKeys={
   [CONTRACTS.axis]:[AXIS_SLOT,...axisBalances,...axisAllow],
   [CONTRACTS.usdc]:[USDC_IMPL_SLOT,USDC_ADMIN_SLOT,word(1),word(6),...usdcBalances,...usdcAllow],
   [CONTRACTS.v3]:[...fixed,...obs.map(o=>o.key),...bitmap.map(o=>o.key),...ticks.flatMap(t=>t.keys)],
-  [CONTRACTS.manager]:[base,offset(base,3)],
+  [CONTRACTS.manager]:[base,offset(base,1),offset(base,3),...mb.map(o=>o.key)],
   [CONTRACTS.hook]:[hookKey]
  };
- const pendingStorageKeys={[CONTRACTS.manager]:[offset(base,1),offset(base,2),...mb.map(o=>o.key),...protocolFees]};
+ const pendingStorageKeys={};
+ const excludedStorageKeys={[CONTRACTS.manager]:[offset(base,2),...protocolFees]};
  for(const [address,keys] of Object.entries(storageKeys))ok(Object.values(CONTRACTS).includes(address)&&new Set(keys).size===keys.length&&keys.every(s=>HASH.test(s)),'duplicate_or_invalid_keys');
- ok(Object.values(pendingStorageKeys).flat().every(k=>HASH.test(k)&&!storageKeys[CONTRACTS.manager].includes(k)),'pending_key_scope');
- return {storageKeys,pendingStorageKeys,derivedPolicy:{tokenAccounts:accounts,allowanceOwner:probe,allowanceSpenders:spenders,axisNamespace:AXIS_NAMESPACE,usdcBalanceSlot:9,usdcAllowanceSlot:10,usdcBlacklistBit:255,usdcPauserPausedWord:word(1),usdcDecimalsWord:word(6),managerPendingReason:'source-derived but not admitted before actual parent V4 path witness',factoryStorageKeysAdmitted:false}};
+ ok(Object.values(excludedStorageKeys).flat().every(k=>HASH.test(k)&&!storageKeys[CONTRACTS.manager].includes(k)),'pending_key_scope');
+ return {storageKeys,pendingStorageKeys,excludedStorageKeys,derivedPolicy:{tokenAccounts:accounts,allowanceOwner:probe,allowanceSpenders:spenders,axisNamespace:AXIS_NAMESPACE,usdcBalanceSlot:9,usdcAllowanceSlot:10,usdcBlacklistBit:255,usdcPauserPausedWord:word(1),usdcDecimalsWord:word(6),managerPathPolicy:'Actual conditional zeroForOne path, no tick crossing, protocolFee0. Only feeGrowthGlobal0 and two observed bitmap words beyond existing slot0/liquidity; alternate word preflight parity only. Other-side feeGrowth and protocol fee mappings excluded.',factoryStorageKeysAdmitted:false}};
 }
 export function readParentWitness(){
  for(const [n,h] of Object.entries(SOURCE_PINS))ok(sha(read(n))===h,'prior_source_changed');
@@ -119,14 +151,14 @@ export function readParentWitness(){
 }
 export function buildProxyManifest(localSender,probeAddress){
  ok(typeof localSender==='string'&&ADDR.test(localSender)&&localSender!=='0x'+'0'.repeat(40),'local_sender_scope');
- const derived=getCreateAddress({from:localSender,nonce:0}).toLowerCase();ok(probeAddress===derived&&!Object.values(CONTRACTS).includes(localSender)&&!Object.values(CONTRACTS).includes(derived)&&localSender!==derived&&!ORIGINAL_ACTORS.includes(localSender)&&!ORIGINAL_ACTORS.includes(derived)&&localSender!==USDC_ADMIN&&derived!==USDC_ADMIN,'local_probe_scope');
- const p=readParentWitness(),source=readFiniteSourceWitness(),policy=derivedStoragePolicy(localSender,probeAddress,source);
+ const derived=getCreateAddress({from:localSender,nonce:0}).toLowerCase();ok(probeAddress===derived&&!Object.values(CONTRACTS).includes(localSender)&&!Object.values(CONTRACTS).includes(derived)&&localSender!==derived&&!ORIGINAL_ACTORS.includes(localSender)&&!ORIGINAL_ACTORS.includes(derived)&&localSender!==USDC_ADMIN&&derived!==USDC_ADMIN&&!Object.values(PENDING_SYSTEM_ACCOUNTS).includes(localSender)&&!Object.values(PENDING_SYSTEM_ACCOUNTS).includes(derived),'local_probe_scope');
+ const p=readParentWitness(),source=readFiniteSourceWitness(),v4=readActualV4PathWitness(),policy=derivedStoragePolicy(localSender,probeAddress,source,v4);
  for(const [scope,addr] of [['pool',CONTRACTS.v3],['manager',CONTRACTS.manager],['hook',CONTRACTS.hook],['implementation',CONTRACTS.axisImplementation]]){
   const rec=source.first.staticRecords[scope];ok(rec.address.toLowerCase()===addr&&rec.runtimeBytes===p.code[addr].bytes&&rec.runtimeKeccak256===p.code[addr].keccak256,'layout_parent_runtime_binding');
  }
  ok(source.usdc.proxy.runtime.bytes===p.code[CONTRACTS.usdc].bytes&&source.usdc.proxy.runtime.keccak===p.code[CONTRACTS.usdc].keccak256,'usdc_parent_proxy_binding');
  p.code[CONTRACTS.usdcImplementation]=source.identity.implementationRuntime;
- return {schemaVersion:1,profile:'first_candidate_parent_local_fork_upstream_read_policy_v1',chainId:8453,localExecutionChainId:31337,provider:'alchemy_base_mainnet_api_key',startUtc:START,endUtc:END,limits:clone(LIMITS),parent:{...PARENT},priorArchive:{...PIN},usdcActualArchive:{...USDC_PIN},priorStaticSourceSHA256:FIRST_STATIC_PIN,staticStorageSourceSHA256:STATIC_LAYOUT_PIN,usdcStaticSourceSHA256:USDC_STATIC_PIN,usdcHistoricalIdentity:clone(source.identity),priorHeaderTransactionListSHA256:p.transactionListSHA256,sourcePins:{...SOURCE_PINS,proxy:sha(read('./first-candidate-parent-read-proxy.mjs'))},localSender,probeAddress,createNonce:0,excludedOriginalActors:[...ORIGINAL_ACTORS],excludedUSDCAdmin:USDC_ADMIN,freshAccountPreflight:{required:true,methods:['eth_getCode','eth_getTransactionCount','eth_getBalance'],addresses:[localSender,probeAddress]},knownContracts:{...CONTRACTS},historicalRuntimePins:p.code,storageKeys:clone(policy.storageKeys),pendingStorageKeys:clone(policy.pendingStorageKeys),derivedPolicy:clone(policy.derivedPolicy),startupPredecessorAdmitted:false,storageProofCryptographicallyVerified:false,localMetadataOnly:['eth_blockNumber','eth_gasPrice'],unresolvedDependencies:[...ABSENT],productionProxyReady:false,localSettlementReady:false,policy:'Parent-only read gate, canonical EIP-1898 upstream state; no latest/pending/header bodies/unknown address/unknown key, no fallback. Account/code reads only for reviewed contracts and bound fresh local addresses. Finite currently witnessed keys do not cover settlement: no actual gate startup authorized by this incomplete manifest.'};
+ return {schemaVersion:1,profile:'first_candidate_parent_local_fork_upstream_read_policy_v1',chainId:8453,localExecutionChainId:31337,provider:'alchemy_base_mainnet_api_key',startUtc:START,endUtc:END,limits:clone(LIMITS),parent:{...PARENT},priorArchive:{...PIN},usdcActualArchive:{...USDC_PIN},v4ActualArchive:{...V4_PARENT_PIN},v4HistoricalPath:{projection:v4.projection,slots:v4.slots},priorStaticSourceSHA256:FIRST_STATIC_PIN,staticStorageSourceSHA256:STATIC_LAYOUT_PIN,usdcStaticSourceSHA256:USDC_STATIC_PIN,usdcHistoricalIdentity:clone(source.identity),priorHeaderTransactionListSHA256:p.transactionListSHA256,sourcePins:{...SOURCE_PINS,proxy:sha(read('./first-candidate-parent-read-proxy.mjs'))},localSender,probeAddress,createNonce:0,excludedOriginalActors:[...ORIGINAL_ACTORS],excludedUSDCAdmin:USDC_ADMIN,pendingSystemAccountOnlyPolicy:clone(PENDING_SYSTEM_POLICY),freshAccountPreflight:{required:true,methods:['eth_getCode','eth_getTransactionCount','eth_getBalance'],addresses:[localSender,probeAddress]},knownContracts:{...CONTRACTS},historicalRuntimePins:p.code,storageKeys:clone(policy.storageKeys),pendingStorageKeys:clone(policy.pendingStorageKeys),excludedStorageKeys:clone(policy.excludedStorageKeys),derivedPolicy:clone(policy.derivedPolicy),startupPredecessorAdmitted:false,storageProofCryptographicallyVerified:false,localMetadataOnly:['eth_blockNumber','eth_gasPrice'],unresolvedDependencies:[...ABSENT],productionProxyReady:false,localSettlementReady:false,policy:'Parent-only read gate, canonical EIP-1898 upstream state; no latest/pending/header bodies/unknown address/unknown key, no fallback. Account/code reads only for reviewed contracts and bound fresh local addresses. Finite currently witnessed keys do not cover settlement: no actual gate startup authorized by this incomplete manifest.'};
 }
 export const manifestBytes=bytes;
 export const manifestSHA256=m=>sha(bytes(m));
@@ -165,8 +197,9 @@ function checkHeader(h,parent){
  return h&&Object.entries(PARENT).every(([k,v])=>h[k]===v)&&reconstructHeaderHash(h)===PARENT.hash&&Array.isArray(h.transactions)&&h.transactions.length===14&&h.transactions.every(x=>HASH.test(x))&&sha(Buffer.from(JSON.stringify(h.transactions)))===parent.transactionListSHA256;
 }
 const proofArray=x=>Array.isArray(x)&&x.length<=128&&x.every(s=>typeof s==='string'&&/^0x(?:[0-9a-f]{2})+$/.test(s));
-function checkKnownStorage(address,k,raw){
+function checkKnownStorage(address,k,raw,m){
  const v=BigInt(raw);
+ const pinned=Object.values(m.v4HistoricalPath.slots).find(r=>r.address===address&&r.key===k);if(pinned&&v!==BigInt(pinned.word))return false;
  if(address===CONTRACTS.axis&&k===AXIS_SLOT)return v===BigInt(CONTRACTS.axisImplementation);
  if(address===CONTRACTS.usdc){
   if(k===USDC_IMPL_SLOT)return v===BigInt(CONTRACTS.usdcImplementation);
@@ -181,7 +214,7 @@ function checkResult(s,r,w,m){
  if(s.method==='net_version')return r==='8453';
  if(s.expectedHeader)return checkHeader(r,w);
  if(s.method==='eth_getBalance'||s.method==='eth_getTransactionCount')return typeof r==='string'&&QUANTITY.test(r);
- if(s.method==='eth_getStorageAt')return typeof r==='string'&&HASH.test(r)&&checkKnownStorage(s.params[0],s.params[1],r);
+ if(s.method==='eth_getStorageAt')return typeof r==='string'&&HASH.test(r)&&checkKnownStorage(s.params[0],s.params[1],r,m);
  if(s.method==='eth_getCode'){
   if(typeof r!=='string'||!/^0x(?:[0-9a-f]{2})*$/.test(r))return false;
   const pin=w.code[s.params[0]];return pin?pin.bytes===(r.length-2)/2&&pin.keccak256===keccak256(r):r==='0x';
@@ -190,7 +223,7 @@ function checkResult(s,r,w,m){
   if(!exact(r,['address','accountProof','balance','codeHash','nonce','storageHash','storageProof'])||r.address?.toLowerCase()!==s.params[0]||!proofArray(r.accountProof)||!QUANTITY.test(r.balance)||!HASH.test(r.codeHash)||!QUANTITY.test(r.nonce)||!HASH.test(r.storageHash)||!Array.isArray(r.storageProof)||r.storageProof.length!==s.params[1].length)return false;
   const pin=w.code[s.params[0]];if(r.codeHash!==(pin?.keccak256??keccak256('0x')))return false;
   const byKey=new Set();for(const p of r.storageProof){if(!exact(p,['key','value','proof'])||!QUANTITY.test(p.value)||!proofArray(p.proof))return false;let k;try{k=storageKey(p.key)}catch{return false;}if(byKey.has(k)||!s.params[1].includes(k))return false;byKey.add(k);
-   if(!checkKnownStorage(s.params[0],k,p.value))return false;
+   if(!checkKnownStorage(s.params[0],k,p.value,m))return false;
   }
   return true; // shape/key binding only; never storage trie proof.
  }
