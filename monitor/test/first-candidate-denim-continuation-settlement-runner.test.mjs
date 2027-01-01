@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {Interface,getCreateAddress} from 'ethers';
 import {reconstructHeaderHash} from '../header-log-bloom.mjs';
 import {buildManifest as buildContinuationManifest,bytes as continuationBytes,sha as continuationSha} from '../base-parent-denim-system-continuation.mjs';
-import {FIXED,EXECUTION_ADMISSION_ENABLED,buildPlan,validateAdmission,validateWrite,validateMinedEnvelope,validateSettlement,materializeOwnerRuntime,listenerOwned,localCost,orchestrateOne,PROBE_PIN,DENIM,decodeDenimParentState,expectedDenimSystemState,expectedSystemDeposits,validateDenimMembership,validateSystemDeposits,v4BitmapSlot,v4TickSlot,readActualUsdcBinding,readApprovedV4Binding,readApprovedDenimBinding,FUTURE_WITNESS_MANIFESTS,validateActualLocalHeader,assertLocalActorExclusions,readDenimSystemState,readActualV4Binding,ACTUAL_V4_PIN,FEE_ACCOUNT_ADDRESSES,reconcileLocalFees,readFailedDenimPredecessor,ACTUAL_DENIM_PARTIAL_PIN} from '../first-candidate-denim-continuation-settlement-runner.mjs';
+import {buildManifest as buildFinalCompletionManifest,bytes as completionBytes,sha as completionSha} from '../base-parent-denim-beneficiary-completion.mjs';
+import {hypotheticalSeedFlags} from '../first-candidate-local-supervisor-preflight.mjs';
+import {FIXED,EXECUTION_ADMISSION_ENABLED,buildPlan,validateAdmission,validateWrite,validateMinedEnvelope,validateSettlement,materializeOwnerRuntime,listenerOwned,localCost,orchestrateOne,PROBE_PIN,DENIM,decodeDenimParentState,expectedDenimSystemState,expectedSystemDeposits,validateDenimMembership,validateSystemDeposits,v4BitmapSlot,v4TickSlot,readActualUsdcBinding,readApprovedV4Binding,readApprovedDenimBinding,FUTURE_WITNESS_MANIFESTS,validateActualLocalHeader,assertLocalActorExclusions,readDenimSystemState,readActualV4Binding,ACTUAL_V4_PIN,FEE_ACCOUNT_ADDRESSES,reconcileLocalFees,readFailedDenimPredecessor,ACTUAL_DENIM_PARTIAL_PIN,readFailedDenimContinuationPredecessor,ACTUAL_DENIM_CONTINUATION_PARTIAL_PIN,CORRECTED_L1BLOCK_RUNTIME_PIN} from '../first-candidate-denim-continuation-settlement-runner.mjs';
 const owner='0x'+'11'.repeat(20),probe=getCreateAddress({from:owner,nonce:0}),h='0x'+'aa'.repeat(32),b='0x'+'bb'.repeat(32);
 const E=new Interface(['event Transfer(address indexed from,address indexed to,uint256 value)']);
 const S=new Interface(['event SettlementObserved(uint256 inputUsdc,uint256 intermediateAxis,uint256 returnedUsdc,uint256 residualUsdc)']);
@@ -27,7 +29,7 @@ function good(){
  ]};
  return {before,after,receipt,owner,probe};
 }
-test('offline actual archive replay verifies frozen parent and scope without settlement',()=>{const p=buildPlan();assert.equal(p.parentHeader.hash,FIXED.parentHash);assert.equal(p.codeReads.length,7);assert.equal(p.getterReads.length,15);assert.equal(p.prefixReads.length,7);assert.equal(p.nominal.gross,'3402');assert.equal(p.denimPredecessor.requests,9);assert.equal(p.denimPredecessor.actualSystemWitnessComplete,false);assert.equal(p.v4Identity.conditionalNominalOutput,'1502519');assert.equal(p.usdcIdentity.address,'0x2ce6311ddae708829bc0784c967b7d77d19fd779');assert.equal(p.localSettlementReady,false);assert.equal(p.allInProfitDetermined,false)});
+test('offline actual archive replay verifies frozen parent and scope without settlement',()=>{const p=buildPlan();assert.equal(p.parentHeader.hash,FIXED.parentHash);assert.equal(p.codeReads.length,7);assert.equal(p.getterReads.length,15);assert.equal(p.prefixReads.length,7);assert.equal(p.nominal.gross,'3402');assert.equal(p.denimPredecessor.requests,9);assert.equal(p.denimPredecessor.actualSystemWitnessComplete,false);assert.equal(p.denimContinuationPredecessor.requests,27);assert.equal(p.denimContinuationPredecessor.observedZeroBeneficiaryNonce,'8');assert.equal(p.v4Identity.conditionalNominalOutput,'1502519');assert.equal(p.usdcIdentity.address,'0x2ce6311ddae708829bc0784c967b7d77d19fd779');assert.equal(p.localSettlementReady,false);assert.equal(p.allInProfitDetermined,false)});
 test('closed executable revision and incomplete fixture admission refuse',()=>{assert.equal(EXECUTION_ADMISSION_ENABLED,false);const raw=Buffer.from('{}');assert.throws(()=>validateAdmission({},'0'.repeat(64),raw),/manifest_not_exactly_pinned/)});
 test('actual owner runtime patch offsets are fixed',()=>{const x=materializeOwnerRuntime('0x'+'00'.repeat(PROBE_PIN.runtimeBytes),owner);for(const o of PROBE_PIN.ownerOffsets)assert.equal(x.slice(2+2*o,2+2*(o+32)),'0'.repeat(24)+owner.slice(2));assert.throws(()=>materializeOwnerRuntime('0x'+'00'.repeat(PROBE_PIN.runtimeBytes),owner,[0]))});
 test('synthetic success requires event and exact balance movement and never establishes profit',()=>{const result=validateSettlement(good());assert.equal(result.status,'observed_local_settlement');assert.equal(result.settlement.residualUsdcRaw,'3402');assert.equal(result.cost.senderNativeDebitWei,'20000');assert.equal(result.allInProfitDetermined,false);assert.equal(result.productionEligible,false)});
@@ -102,7 +104,7 @@ test('actual V4 fixed source archive replays both exact bitmap words without cro
 });
 const feeVaultIdentity={bytes:2055,sha256:'5dcd6f463e4a502836560cbd1e7e4dd3eb37d3282b1c14f70bb31ff8c35ca112',keccak:'0x1f958654ab06a152993e7a0ae7b6dbb0d4b19265cc9337b8789fe1353bd9dc35'};
 function feeFixture(){
- const before=Object.fromEntries(Object.entries(FEE_ACCOUNT_ADDRESSES).map(([k,address])=>[k,{address,codeIdentity:k==='local_beneficiary'?{code:'0x'}:feeVaultIdentity,nonce:'0',balanceWei:'1000',feeCreditObserved:false}]));
+ const before=Object.fromEntries(Object.entries(FEE_ACCOUNT_ADDRESSES).map(([k,address])=>[k,{address,codeIdentity:k==='local_beneficiary'?{code:'0x'}:feeVaultIdentity,nonce:k==='local_beneficiary'?'8':'0',balanceWei:'1000',feeCreditObserved:false}]));
  const after=structuredClone(before);after.base_fee_vault.balanceWei='3000';after.l1_fee_vault.balanceWei='1100';after.operator_fee_vault.balanceWei='1050';
  return {before,after,cost:{senderNativeDebitWei:'2150',gasProductWei:'2000'},receipt:{gasUsed:'0x64',effectiveGasPrice:'0x14',l1Fee:'0x64'},localBaseFee:'0x14'};
 }
@@ -115,8 +117,8 @@ test('synthetic fee accounting rejects wrong beneficiary, code/nonce, negative/m
 });
 
 test('amended fixed 35-origin system manifest supersedes old 23 and cannot accept it even with distinct invented digests',()=>{
- const p=FUTURE_WITNESS_MANIFESTS.denim;assert.equal(p.requests,29);assert.equal(p.manifest,'cdc95426f8b7fb0126eff92d024c5da10b32eda3291f2697d4ee2f1d8b947a08');assert.equal(p.failedOriginal,'9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528');
- for(const manifest of [p.failedOriginal,p.supersededManifest,p.supersededAmendment])assert.throws(()=>readApprovedDenimBinding({manifest,rg:'ab'.repeat(32),rr:'cd'.repeat(32),jg:'ef'.repeat(32),jr:'01'.repeat(32)}),/actual_witness_digest_approval_missing/);
+ const p=FUTURE_WITNESS_MANIFESTS.denim;assert.equal(p.requests,5);assert.equal(p.manifest,'92b903190c6f70b4635c65517f315002e0676b3d1492d23a4f9d790d5c7adffc');assert.equal(p.failedContinuation,'cdc95426f8b7fb0126eff92d024c5da10b32eda3291f2697d4ee2f1d8b947a08');assert.equal(p.failedOriginal,'9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528');
+ for(const manifest of [p.failedContinuation,p.failedOriginal,p.supersededManifest,p.supersededAmendment])assert.throws(()=>readApprovedDenimBinding({manifest,rg:'ab'.repeat(32),rr:'cd'.repeat(32),jg:'ef'.repeat(32),jr:'01'.repeat(32)}),/actual_witness_digest_approval_missing/);
 });
 
 test('actual original Denim terminal observation replays nine origins and preserves mismatch as nonadmissible',()=>{
@@ -125,5 +127,23 @@ test('actual original Denim terminal observation replays nine origins and preser
 
 test('frozen continuation manifest independently rebuilds from original partial plus exact official implementation source, no actual continuation claimed',()=>{
  const m=buildContinuationManifest(),p=FUTURE_WITNESS_MANIFESTS.denim;
- assert.equal(continuationSha(continuationBytes(m)),p.manifest);assert.equal(m.priorTerminal.reachedOrigins,9);assert.equal(m.priorTerminal.archive.rr,ACTUAL_DENIM_PARTIAL_PIN.rr);assert.equal(m.officialL1BlockSource.expected.implementationAddress,'0x8bde8f549f56d405f07e1aa15df9e1fc69839881');assert.equal(m.officialL1BlockSource.expected.runtimeBytes,1813);assert.equal(m.requests.length,29);
+ assert.equal(continuationSha(continuationBytes(m)),p.failedContinuation);assert.equal(m.priorTerminal.reachedOrigins,9);assert.equal(m.priorTerminal.archive.rr,ACTUAL_DENIM_PARTIAL_PIN.rr);assert.equal(m.officialL1BlockSource.expected.implementationAddress,'0x8bde8f549f56d405f07e1aa15df9e1fc69839881');assert.equal(m.officialL1BlockSource.expected.runtimeBytes,1813);assert.equal(m.requests.length,29);
+});
+
+test('actual second terminal archive preserves 27-origin beneficiary nonce8 failure and corrected exact runtime without admission',()=>{
+ const a=readFailedDenimContinuationPredecessor();assert.equal(a.requests,27);assert.equal(a.archiveResultSHA256,ACTUAL_DENIM_CONTINUATION_PARTIAL_PIN.rr);assert.equal(a.failure.reason,'beneficiary_nonce_nonzero');assert.equal(a.observedZeroBeneficiaryNonce,'8');assert.equal(a.observedZeroBeneficiaryCode,'0x');assert.equal(a.correctedL1BlockRuntimeBytes,CORRECTED_L1BLOCK_RUNTIME_PIN.bytes);assert.equal(a.correctedL1BlockRuntimeSHA256,CORRECTED_L1BLOCK_RUNTIME_PIN.sha256);assert.equal(a.correctedL1BlockRuntimeKeccak,CORRECTED_L1BLOCK_RUNTIME_PIN.keccak);assert.equal(a.officialL1BlockSourcePinSHA256,CORRECTED_L1BLOCK_RUNTIME_PIN.officialSourcePinSHA256);assert.equal(a.actualSystemWitnessComplete,false);assert.equal(a.localSettlementReady,false);
+});
+test('zero beneficiary native account must keep observed nonce8 before and after: no zeroing, incrementing or override',()=>{
+ for(const nonce of ['0','7','9','08','999']){const x=feeFixture();x.before.local_beneficiary.nonce=nonce;x.after.local_beneficiary.nonce=nonce;assert.throws(()=>reconcileLocalFees(x),/local_fee_account_state_invalid/);}
+ const x=feeFixture();x.after.local_beneficiary.nonce='9';assert.throws(()=>reconcileLocalFees(x),/local_fee_account_state_invalid/);
+ assert.equal(reconcileLocalFees(feeFixture()).feeAccountDeltasWei.local_beneficiary,'0');
+});
+
+test('frozen final5 manifest builds against both actual terminal failures, new nonce8 recheck and missing balance/header only',()=>{
+ const m=buildFinalCompletionManifest(),p=FUTURE_WITNESS_MANIFESTS.denim;
+ assert.equal(completionSha(completionBytes(m)),p.manifest);assert.equal(m.requests.length,5);assert.deepEqual(m.requests.map(r=>r.role),['chain','pre_header','local_beneficiary_nonce_recheck','local_beneficiary_balance','post_header']);
+});
+test('redacted hypothetical source flags exactly align supervisor pure seed1 fixture plan, one test ETH, no actual seed or admitted window',()=>{
+ const p=hypotheticalSeedFlags('1'),f=[...p.fork];f[f.length-1]='<nonsecret-seed-redacted>';
+ assert.deepEqual(DENIM.localStartupFlags,f);assert.equal(DENIM.expectedLocalTestBalanceWei,'1000000000000000000');assert.equal(DENIM.localStartupFlags[DENIM.localStartupFlags.indexOf('--balance')+1],'1');assert.equal(DENIM.localStartupFlags.at(-1),'<nonsecret-seed-redacted>');assert.equal(DENIM.tentativeLocalWindow.approved,false);assert.equal(p.admitted,false);assert.equal(EXECUTION_ADMISSION_ENABLED,false);
 });
