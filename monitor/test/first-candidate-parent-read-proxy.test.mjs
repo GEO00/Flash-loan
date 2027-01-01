@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {buildProxyManifest,readFiniteSourceWitness,readActualV4PathWitness,manifestBytes,manifestSHA256,readParentWitness,qualifyRequest,createMockParentReadGate,originBudgetAllows,PARENT,CONTRACTS,LIMITS,START,END} from '../first-candidate-parent-read-proxy.mjs';
+import {buildProxyManifest,readFiniteSourceWitness,readActualV4PathWitness,readPendingDenimPlan,readActualDenimWitness,manifestBytes,manifestSHA256,readParentWitness,qualifyRequest,createMockParentReadGate,originBudgetAllows,PARENT,CONTRACTS,LIMITS,START,END} from '../first-candidate-parent-read-proxy.mjs';
 const sender='0x1111111111111111111111111111111111111111',probe=getCreateAddress({from:sender,nonce:0}).toLowerCase(),m=buildProxyManifest(sender,probe),w=readParentWitness();
 const endpoint='https://base-mainnet.g.alchemy.com/v2/not-real-fixture_123456789',t0=Date.parse(START)+1000;
 const q=(method,params,id=1)=>({jsonrpc:'2.0',id,method,params});
@@ -191,4 +191,29 @@ test('Denim companion account-only proposal explicitly pending; all four account
   assert.throws(()=>qualifyRequest(q('eth_getProof',[address,[],state]),m),/unknown_address/);assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[address,'0x0',state]),m),/unknown_address/);
  }
  assert.equal(m.productionProxyReady,false);assert.equal(m.localSettlementReady,false);
+});
+
+test('exact amended 35-origin Deniz plan only, excludes every system actor and derives 13 slots without unreviewed proof',()=>{
+ const p=readPendingDenimPlan(),a=p.addresses;
+ assert.equal(p.manifestSHA256,'9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528');assert.equal(p.actualArchiveVerified,false);assert.equal(m.systemWitness,null);assert.equal(m.systemScopeDerivedFromActual,false);assert.equal(m.localWindowApproved,false);
+ assert.ok(Date.parse(m.startUtc)>=Date.parse('2027-01-01T02:45:00.000Z'));
+ assert.deepEqual(Object.keys(p.storageKeys).sort(),[a.baseTime,a.l1Block].sort());assert.deepEqual(p.storageKeys[a.baseTime].slice(-1),[toBeHex(0,32)]);assert.deepEqual(p.storageKeys[a.l1Block].slice(2),[0,1,2,3,4,5,7,8].map(n=>toBeHex(n,32)));
+ assert.equal(Object.values(p.storageKeys).flat().length,13);assert.equal(p.codeContracts.length,4);assert.equal(p.accountOnly.length,5);assert.equal(Object.keys(p.codePins).length,9);
+ assert.equal(p.proxyAdminReadAdmitted,false);assert.equal(p.proofAdmitted,false);
+ for(const address of Object.values(a)){
+  assert.ok(m.excludedSystemActors.includes(address));
+  assert.throws(()=>buildProxyManifest(address,getCreateAddress({from:address,nonce:0}).toLowerCase()),/local_sender_scope|local_probe_scope/);
+  assert.throws(()=>qualifyRequest(q('eth_getCode',[address,state]),m),/unknown_address/);
+ }
+ assert.ok(!m.storageKeys[a.l1Block]);assert.ok(!m.storageKeys[a.baseTime]);assert.equal(m.productionProxyReady,false);assert.equal(m.localSettlementReady,false);
+});
+test('actual Denim archive requires four separately supplied digests, not arbitrary admission booleans or fixture promotion',()=>{
+ const fake='0'.repeat(64);
+ for(const d of [undefined,{}, {rg:fake,rr:fake,jg:fake}, {rg:fake,rr:fake,jg:fake,jr:fake,ready:true}])assert.throws(()=>readActualDenimWitness(d),/denim_approved_archive_digests_required/);
+ // Fixed path only. Before acquisition it is missing; after acquisition a
+ // wrong supplied gzip digest still fails closed. Never writes test data there.
+ const digests={rg:fake,rr:fake,jg:fake,jr:fake};
+ assert.throws(()=>readActualDenimWitness(digests),/ENOENT|denim_archive_digest/);
+ const altered=structuredClone(m);altered.systemWitness={actualArchiveVerified:true};altered.productionProxyReady=true;assert.throws(()=>qualifyRequest(q('eth_chainId',[]),altered),/manifest_scope/);
+ const attempted=structuredClone(m);attempted.systemWitness={actualArchiveVerified:true,archiveDigests:digests};assert.throws(()=>qualifyRequest(q('eth_chainId',[]),attempted),/ENOENT|denim_archive_digest/);
 });
