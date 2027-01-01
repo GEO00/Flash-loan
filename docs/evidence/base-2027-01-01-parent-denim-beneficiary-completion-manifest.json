@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "profile": "parent_denim_beneficiary_exact_nonce8_final_completion_v1",
+  "purpose": "Only two previously unrequested continuation roles plus chain, exact parent and exact zero-address nonce8 rechecks. No account nonce override.",
+  "chainId": 8453,
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2027-01-01T02:50:00.000Z",
+  "endUtc": "2027-01-01T03:20:00.000Z",
+  "limits": {
+    "maxOriginReads": 5,
+    "paceMs": 1200,
+    "minPaceMs": 1190,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 120000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 8388608,
+    "maxJournalBytes": 4194304
+  },
+  "parent": {
+    "number": "0x49d77c3",
+    "hash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+    "stateRoot": "0x4196fea29ff05244c6cd198f626b0bf58c2876dd82256072133cc7e40184750b"
+  },
+  "firstTerminal": {
+    "archive": {
+      "prefix": "base-2027-01-01-parent-denim-system-identity-",
+      "manifest": "9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528",
+      "rg": "77adefc2ef2e2dd23588e7387043939302f305dd94ace6906dd3c647f9e8f4a9",
+      "rr": "d37f1737e6fb2f14e1b912be65b419b52d05939dd4cf192cbcc21af6f8e28079",
+      "jg": "b1bfe97f0e6afad0dba06a02b93e1e360cb57d225692c8bfe8bfbdc2cd14c6a1",
+      "jr": "f2f4917e02119ed3517c891f464033fa044861e6660a5b90856852bd288139bb"
+    },
+    "failure": {
+      "id": 9,
+      "role": "l1_block_implementation_slot",
+      "reason": "implementation_slot_mismatch"
+    },
+    "reachedOrigins": 9
+  },
+  "secondTerminal": {
+    "archive": {
+      "prefix": "base-2027-01-01-parent-denim-system-continuation-",
+      "manifest": "cdc95426f8b7fb0126eff92d024c5da10b32eda3291f2697d4ee2f1d8b947a08",
+      "rg": "d13cdcd02567f8a7a9106c0a06a7c42ea39eadd4f2cbc440428cc4cdd58d8dde",
+      "rr": "e34feffe4b7bdd45057bf3ba8171ee01271111cdb7bbea531ce135bce03a396d",
+      "jg": "73a93991245b80cfddf4627209d9a91cc1578b52c3ec1073356494dc09a4bec7",
+      "jr": "6397ad5fbe0ed3bc7ebc709a3203c68dc73ea1ff4b3ea8d307c8c07cc2ec1b9d"
+    },
+    "failure": {
+      "id": 27,
+      "role": "local_beneficiary_nonce",
+      "reason": "beneficiary_nonce_nonzero"
+    },
+    "finishedAt": "2027-01-01T02:35:44.851Z",
+    "reachedOrigins": 27,
+    "journalSHA256": "6397ad5fbe0ed3bc7ebc709a3203c68dc73ea1ff4b3ea8d307c8c07cc2ec1b9d",
+    "observedBeneficiaryNonce": "0x8",
+    "observedBeneficiaryCode": "0x"
+  },
+  "officialNonceSource": {
+    "file": "base-2027-01-01-denim-zero-beneficiary-source-pins.json",
+    "sha256": "e1eaf667d346ddb09a277c40e865f9989eef65c60d8e6febf2016bdbda9d3f95",
+    "expectedHistoricalNonce": "0x8"
+  },
+  "sourcePins": {
+    "./base-parent-denim-system-continuation.mjs": "a19fec916b7dc01e48cc8b494a4fdc65e0635621f3df6a253f54f6370fddd31b",
+    "./base-parent-denim-system-continuation-runner.mjs": "11d374876cef4c1534225f51ad018ce5dc4258d30eb74b381e4ed8897fc71e3b",
+    "observer": "952d19a442aa23e827be846bd7414f521e1351c8d4168f38e5a5e720e66678f1",
+    "runner": "2e82955ff2eeb8dae7e3bee087d983b22ec002db38230c92ed8cdf606f5c7cfe"
+  },
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": [],
+      "previousOrigin": 1,
+      "recheck": true,
+      "previousContinuationOrigin": 1
+    },
+    {
+      "id": 2,
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c3",
+        false
+      ],
+      "previousOrigin": 2,
+      "recheck": true,
+      "previousContinuationOrigin": 2
+    },
+    {
+      "id": 3,
+      "role": "local_beneficiary_nonce_recheck",
+      "method": "eth_getTransactionCount",
+      "params": [
+        "0x0000000000000000000000000000000000000000",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 33,
+      "recheck": true,
+      "previousContinuationOrigin": 27
+    },
+    {
+      "id": 4,
+      "role": "local_beneficiary_balance",
+      "method": "eth_getBalance",
+      "params": [
+        "0x0000000000000000000000000000000000000000",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 34,
+      "recheck": false,
+      "previousContinuationOrigin": 28
+    },
+    {
+      "id": 5,
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c3",
+        false
+      ],
+      "previousOrigin": 35,
+      "recheck": false,
+      "previousContinuationOrigin": 29
+    }
+  ],
+  "policy": "Both historical terminal mismatches preserved. Address zero alone does not imply empty historical nonce; preserve exactly observed nonce8 and externally verified static source reasoning only. No change to old archive; no provider-output dynamic selection. Combined original 35 role projection only on all five exact results and both headers. No local execution or fee accounting.",
+  "transactionPrestateVerified": false,
+  "transactionBodyRootVerified": false,
+  "fullStateVerified": false,
+  "storageProofVerified": false,
+  "systemDepositsExecuted": false,
+  "localFeeAccountingExecuted": false,
+  "actualSystemDepositIdentityVerified": false,
+  "settlementVerified": false,
+  "executionAdmitted": false,
+  "allInProfitVerified": false,
+  "profitDetermined": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}
