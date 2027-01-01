@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "profile": "first_candidate_local_supervisor_approval_v1",
+  "approvalSHA256": "b3df50c8d847a760ab36e65be10a21a9733b7be85d91e660dec78be3dd4d3fa1",
+  "startedAt": "2027-01-01T03:05:09.992Z",
+  "parent": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+  "seedSHA256": "baa456070bdd05115ea5ca410c645c99b1d4f4e8a82c44efe67f5d6087077cd9"
+}

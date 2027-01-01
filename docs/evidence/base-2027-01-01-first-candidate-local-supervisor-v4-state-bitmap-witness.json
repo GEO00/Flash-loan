@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "profile": "first_candidate_local_independent_review_artifact_v1",
+  "role": "v4-state-bitmap-witness",
+  "parentHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+  "chainId": 8453,
+  "localExecutionChainId": 31337,
+  "startUtc": "2027-01-01T03:05:00.000Z",
+  "endUtc": "2027-01-01T03:35:00.000Z",
+  "sourcePins": {
+    "supervisorSourceSHA256": "bb3bbee30ad0da8b78dea924256296be18d9f424fc2f41f775766c86e669084c",
+    "runnerSourceSHA256": "fc90e89cbf4eb879a5d212f62af8a628ba8ee186c071d50158c76c804d77f848",
+    "proxySourceSHA256": "ef2c17095dbdf690ac89a210c89d68567c248f1142b1287cd7723ef4d97f222d"
+  },
+  "bootstrapArtifactSHA256": "20dd374d6b5585b88f6efe9ed3c96516f51af04bde7d90ed9c0afaf9da52faca",
+  "scopeApprovalArtifactSHA256": "cd87204e68524349819c07b666336f512c2693322b3a32f73c99efab346a2308",
+  "denimArchiveDigests": {
+    "manifest": "92b903190c6f70b4635c65517f315002e0676b3d1492d23a4f9d790d5c7adffc",
+    "rg": "7665e231f04f639726780367bc3ed5de5ad5dd61f4677d03a659804684e89693",
+    "rr": "b65ca28d89a0cc81a4ba8eed19b4c450dfcbe6098f5cdc11ec5c6e7af78670d3",
+    "jg": "ac3c9196937f3c3e93d98d67146c60f1cdf90bff386fdd42db09634284dae9d4",
+    "jr": "3882c6a07e77aa735a3c2b76a7b095d6746f29108e1506514360d8ccaa2d9acd"
+  },
+  "witness": {
+    "v4ParentRaw": {
+      "slot0": "0x000000000064000000fb64100000000000000000000004a1ef73b74f1b58c077",
+      "liquidity": "0x000000000000000000000000000000000000000000000000057a9a3f6a08b1fd"
+    },
+    "v4BitmapReads": [
+      {
+        "position": -1180,
+        "slot": "0x86ab2846120d635d8ea948b9efd3140b04f43eca7f3d402e90c17bad30249742",
+        "expected": "0x0000000000001000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "position": -1181,
+        "slot": "0x2e0ea85783aa43336416a3ea46227d161948b9779b94a20985e5c214124a9c49",
+        "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "v4TickReads": [],
+    "v4CoverageReviewed": true,
+    "conditionalNominalOutput": "1502519",
+    "archiveResultSHA256": "be910f2eab1bfb75adf7ca42337ed9f5fa647d6d41a5ea77be09abe0c2bb0a82",
+    "archiveManifestSHA256": "f323612db0d552a56cab9ea7783b13dfca3a4b7562ad995adb96410a579f7bbb"
+  },
+  "independentlyReviewed": true,
+  "executionAuthorized": false
+}

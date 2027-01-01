@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "profile": "first_candidate_local_supervisor_result_v1",
+  "approvalSHA256": "b3df50c8d847a760ab36e65be10a21a9733b7be85d91e660dec78be3dd4d3fa1",
+  "parent": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+  "completedWithoutSupervisorFailure": false,
+  "failure": "supervisor_child_ended",
+  "cleanupBlockers": [
+    {
+      "phase": "proxy",
+      "reason": "supervisor_proxy_cleanup_withheld"
+    }
+  ],
+  "runnerStatus": null,
+  "runnerResult": null,
+  "proxyPostflight": null,
+  "localSettlementEvidenceOnly": true,
+  "executionAdmitted": false,
+  "allInProfitVerified": false,
+  "productionEligible": false
+}

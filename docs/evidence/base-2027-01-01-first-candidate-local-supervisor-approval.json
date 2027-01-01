@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "profile": "first_candidate_local_supervisor_approval_v1",
+  "supervisorSourceSHA256": "bb3bbee30ad0da8b78dea924256296be18d9f424fc2f41f775766c86e669084c",
+  "runnerSourceSHA256": "fc90e89cbf4eb879a5d212f62af8a628ba8ee186c071d50158c76c804d77f848",
+  "proxySourceSHA256": "ef2c17095dbdf690ac89a210c89d68567c248f1142b1287cd7723ef4d97f222d",
+  "nodeExecutablePin": {
+    "sha": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd",
+    "bytes": 129068136
+  },
+  "anvilPin": {
+    "bytes": 53110272,
+    "sha": "5740ddc7d7c1399926b0d6ef0622eb9aa27cc2091164f879cce521a27a333f2d"
+  },
+  "startUtc": "2027-01-01T03:05:00.000Z",
+  "endUtc": "2027-01-01T03:35:00.000Z",
+  "bootstrapArtifactSHA256": "20dd374d6b5585b88f6efe9ed3c96516f51af04bde7d90ed9c0afaf9da52faca",
+  "scopeApprovalArtifactSHA256": "cd87204e68524349819c07b666336f512c2693322b3a32f73c99efab346a2308",
+  "proxyManifestFilename": "base-2027-01-01-first-candidate-local-supervisor-proxy-manifest.json",
+  "proxyManifestSHA256": "4ea7d2b4b8eebc997e62bfd3a8516c36408a37ddb927c51166434e9a02ed89e8",
+  "approvedDenimArchiveDigests": {
+    "manifest": "92b903190c6f70b4635c65517f315002e0676b3d1492d23a4f9d790d5c7adffc",
+    "rg": "7665e231f04f639726780367bc3ed5de5ad5dd61f4677d03a659804684e89693",
+    "rr": "b65ca28d89a0cc81a4ba8eed19b4c450dfcbe6098f5cdc11ec5c6e7af78670d3",
+    "jg": "ac3c9196937f3c3e93d98d67146c60f1cdf90bff386fdd42db09634284dae9d4",
+    "jr": "3882c6a07e77aa735a3c2b76a7b095d6746f29108e1506514360d8ccaa2d9acd"
+  },
+  "approvedV4ArchiveDigests": {
+    "manifest": "f323612db0d552a56cab9ea7783b13dfca3a4b7562ad995adb96410a579f7bbb",
+    "rg": "0e8a620f6042056698edf531943a2e6bc074d24cb1e5c475f81b3d3255d94a2a",
+    "rr": "be910f2eab1bfb75adf7ca42337ed9f5fa647d6d41a5ea77be09abe0c2bb0a82",
+    "jg": "2d11624d73d6d3afc25cf382c2b8ec0a3382b5f6f15e688cafce19c6870847f6",
+    "jr": "a21c97381754821ec804754d392ed70b1e0fc993f1144e2a04e7d7af7f7e462c"
+  },
+  "reviewArtifacts": [
+    {
+      "role": "source-review",
+      "filename": "base-2027-01-01-first-candidate-local-supervisor-source-review.json",
+      "sha256": "585d66a3fe12b3e891f9b0af28073db3bd9488b9692aa666bcc77e8af52c69fb"
+    },
+    {
+      "role": "finite-proxy-review",
+      "filename": "base-2027-01-01-first-candidate-local-supervisor-finite-proxy-review.json",
+      "sha256": "a7e82d73396d30f06ec3ddd28a5e0310308638c3f47edaa1fa5d24adf877cedf"
+    },
+    {
+      "role": "usdc-runtime-witness",
+      "filename": "base-2027-01-01-first-candidate-local-supervisor-usdc-runtime-witness.json",
+      "sha256": "129de5c7dd84c75781a52e4f63ec5aff8910d44f645b1b34aee775a920808e03"
+    },
+    {
+      "role": "denim-system-witness",
+      "filename": "base-2027-01-01-first-candidate-local-supervisor-denim-system-witness.json",
+      "sha256": "ea9ac20c6c2867e9b8a5f8e08784b4813ce77e0a89bf331090fb28ed8114948a"
+    },
+    {
+      "role": "v4-state-bitmap-witness",
+      "filename": "base-2027-01-01-first-candidate-local-supervisor-v4-state-bitmap-witness.json",
+      "sha256": "e50c4f7525605152a2c5baa77eb074044d5ca93804150300f04c5b693c34a27d"
+    },
+    {
+      "role": "miner-startup-review",
+      "filename": "base-2027-01-01-first-candidate-local-supervisor-miner-startup-review.json",
+      "sha256": "0032e21730dbdd47e13f07c9d6647d06a79566eb236675de8df98f4e64bf9764"
+    }
+  ]
+}

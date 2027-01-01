@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "profile": "first_candidate_local_independent_review_artifact_v1",
+  "role": "source-review",
+  "parentHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+  "chainId": 8453,
+  "localExecutionChainId": 31337,
+  "startUtc": "2027-01-01T03:05:00.000Z",
+  "endUtc": "2027-01-01T03:35:00.000Z",
+  "sourcePins": {
+    "supervisorSourceSHA256": "bb3bbee30ad0da8b78dea924256296be18d9f424fc2f41f775766c86e669084c",
+    "runnerSourceSHA256": "fc90e89cbf4eb879a5d212f62af8a628ba8ee186c071d50158c76c804d77f848",
+    "proxySourceSHA256": "ef2c17095dbdf690ac89a210c89d68567c248f1142b1287cd7723ef4d97f222d"
+  },
+  "bootstrapArtifactSHA256": "20dd374d6b5585b88f6efe9ed3c96516f51af04bde7d90ed9c0afaf9da52faca",
+  "scopeApprovalArtifactSHA256": "cd87204e68524349819c07b666336f512c2693322b3a32f73c99efab346a2308",
+  "denimArchiveDigests": {
+    "manifest": "92b903190c6f70b4635c65517f315002e0676b3d1492d23a4f9d790d5c7adffc",
+    "rg": "7665e231f04f639726780367bc3ed5de5ad5dd61f4677d03a659804684e89693",
+    "rr": "b65ca28d89a0cc81a4ba8eed19b4c450dfcbe6098f5cdc11ec5c6e7af78670d3",
+    "jg": "ac3c9196937f3c3e93d98d67146c60f1cdf90bff386fdd42db09634284dae9d4",
+    "jr": "3882c6a07e77aa735a3c2b76a7b095d6746f29108e1506514360d8ccaa2d9acd"
+  },
+  "witness": {
+    "sourcePins": {
+      "supervisorSourceSHA256": "bb3bbee30ad0da8b78dea924256296be18d9f424fc2f41f775766c86e669084c",
+      "runnerSourceSHA256": "fc90e89cbf4eb879a5d212f62af8a628ba8ee186c071d50158c76c804d77f848",
+      "proxySourceSHA256": "ef2c17095dbdf690ac89a210c89d68567c248f1142b1287cd7723ef4d97f222d"
+    },
+    "anvilPin": {
+      "bytes": 53110272,
+      "sha": "5740ddc7d7c1399926b0d6ef0622eb9aa27cc2091164f879cce521a27a333f2d"
+    },
+    "oneAttempt": true,
+    "noPublicExecution": true,
+    "unknownDependencyDenied": true
+  },
+  "independentlyReviewed": true,
+  "executionAuthorized": false
+}
