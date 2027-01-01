@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "public_verifier_compiler_storage_layout_exact_archived_runtime_match",
+  "chainId": 8453,
+  "sourceVerifier": {
+    "url": "https://sourcify.dev/server/v2/contract/8453/0x33128a8fC17869897dcE68Ed026d694621f6FDfD?fields=runtimeBytecode.onchainBytecode,runtimeBytecode.recompiledBytecode,runtimeBytecode.transformations,runtimeBytecode.transformationValues,compilation,storageLayout,metadata",
+    "bytes": 117203,
+    "sha256": "f5a2633a41d2a86d7ed166a2c503d0579eea8f3398b50b6fd213aab5bc043460",
+    "matchId": "2718267",
+    "match": "match",
+    "runtimeMatch": "match",
+    "creationMatch": "match",
+    "verifiedAt": "2024-08-08T16:17:09Z",
+    "compiler": {
+      "language": "Solidity",
+      "compiler": "solc",
+      "compilerVersion": "0.7.6+commit.7338295f",
+      "compilerSettings": {
+        "metadata": {
+          "bytecodeHash": "none"
+        },
+        "libraries": {},
+        "optimizer": {
+          "runs": 800,
+          "enabled": true
+        },
+        "evmVersion": "istanbul",
+        "remappings": []
+      },
+      "name": "UniswapV3Factory",
+      "fullyQualifiedName": "contracts/UniswapV3Factory.sol:UniswapV3Factory"
+    },
+    "metadataSourceCount": 33,
+    "metadataSourceHashes": {
+      "contracts/NoDelegateCall.sol": "0xc12ceb98dc803a7d745d7e7c53175b4c5b7781dd26e6f5d233deecd8b0d0d1dc",
+      "contracts/UniswapV3Factory.sol": "0xef5e8deaa582611e462d7e560af5531655ac862ca0b328e06dfa4a7039aa061e",
+      "contracts/UniswapV3Pool.sol": "0x9c9de173b1401976e47a62b4049a51ee97d4928b5d2fb571c7f40fc464276bcf",
+      "contracts/UniswapV3PoolDeployer.sol": "0xcdfd1b71791c0225c41e8c7896651bdd50dfb6b9ffbd12dc675fbd1e34c22cd5",
+      "contracts/interfaces/IERC20Minimal.sol": "0xbbb4fbd3cf2221bba3218d27871f61f2852ff296cbe81946b935481ff181f735",
+      "contracts/interfaces/IUniswapV3Factory.sol": "0xcc3d0c93fc9ac0febbe09f941b465b57f750bcf3b48432da0b97dc289cfdc489",
+      "contracts/interfaces/IUniswapV3Pool.sol": "0xfe6113d518466cd6652c85b111e01f33eb62157f49ae5ed7d5a3947a2044adb1",
+      "contracts/interfaces/IUniswapV3PoolDeployer.sol": "0x4661803343659fa8a05c4db910f00065087e41cf18707a81ae4c9df6bfedb9ea",
+      "contracts/interfaces/callback/IUniswapV3FlashCallback.sol": "0x151ba1777392771025f0fca946c95fbc16ec4b5eff05e1f236115b99bd574de2",
+      "contracts/interfaces/callback/IUniswapV3MintCallback.sol": "0x27a9725b8f831a92d16380860c3d348a0b926a7f01b34a54ea6eea78cbdbcd6a",
+      "contracts/interfaces/callback/IUniswapV3SwapCallback.sol": "0x3f485fb1a44e8fbeadefb5da07d66edab3cfe809f0ac4074b1e54e3eb3c4cf69",
+      "contracts/interfaces/pool/IUniswapV3PoolActions.sol": "0x9453dd0e7442188667d01d9b65de3f1e14e9511ff3e303179a15f6fc267f7634",
+      "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol": "0xe603ac5b17ecdee73ba2b27efdf386c257a19c14206e87eee77e2017b742d9e5",
+      "contracts/interfaces/pool/IUniswapV3PoolEvents.sol": "0x8071514d0fe5d17d6fbd31c191cdfb703031c24e0ece3621d88ab10e871375cd",
+      "contracts/interfaces/pool/IUniswapV3PoolImmutables.sol": "0xf6e5d2cd1139c4c276bdbc8e1d2b256e456c866a91f1b868da265c6d2685c3f7",
+      "contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol": "0x759b78a2918af9e99e246dc3af084f654e48ef32bb4e4cb8a966aa3dcaece235",
+      "contracts/interfaces/pool/IUniswapV3PoolState.sol": "0x852dc1f5df7dcf7f11e7bb3eed79f0cea72ad4b25f6a9d2c35aafb48925fd49f",
+      "contracts/libraries/BitMath.sol": "0x82e425066110aac05ed8a9fc90f9ee85142b6f434769447e49d4438a8d9fcd82",
+      "contracts/libraries/FixedPoint128.sol": "0x2d1f4f73ae0d8f0a210b8d30084659b57c56ac8f2f96011fca36f00a6d417178",
+      "contracts/libraries/FixedPoint96.sol": "0x0ba8a9b95a956a4050749c0158e928398c447c91469682ca8a7cc7e77a7fe032",
+      "contracts/libraries/FullMath.sol": "0x50e87f7a3197525d1c6f7e04290060e848677c8a4e86c554bc6ace4a4d0d476d",
+      "contracts/libraries/LiquidityMath.sol": "0xd53041349718d5bce4a89e87cd911879d41ba42ba3fab0614e5e8b742f352b88",
+      "contracts/libraries/LowGasSafeMath.sol": "0x86715eb960f18e01ac94e3bba4614ed51a887fa3c5bd1c43bf80aa98e019cf2d",
+      "contracts/libraries/Oracle.sol": "0x82799a37c6b962a506550fd7149fcf1346d007c7bf7496d08eab1e2081185398",
+      "contracts/libraries/Position.sol": "0xb6dc6f49bf6a2e8c7bfd4b6e77a040dd2de7836e3f2885b14c45ce02969283e0",
+      "contracts/libraries/SafeCast.sol": "0x4c12bf820c0b011f5490a209960ca34dd8af34660ef9e01de0438393d15e3fd8",
+      "contracts/libraries/SqrtPriceMath.sol": "0x4f69701d331d364b69a1cda77cd7b983a0079d36ae0e06b0bb1d64ae56c3705e",
+      "contracts/libraries/SwapMath.sol": "0xcd310be830646d0d55bef86683847577f742704d227471ad7b4cab3df9c47cf7",
+      "contracts/libraries/Tick.sol": "0x473bf9fd987161de1ecf215190db4c94b50eb12ea9ebafecbc7acef1bcd79dee",
+      "contracts/libraries/TickBitmap.sol": "0x2035bacd76333baa4ef2bbd6423561638e1b7e97cb19be5b4d61feeea3340364",
+      "contracts/libraries/TickMath.sol": "0xda8c2c0b12d2976acfd364453ba5f5bf0117ba3c91175ee9e1067d3fb26944d9",
+      "contracts/libraries/TransferHelper.sol": "0x3f66e0d24a6bfb74a62a667c7229c65add3075375ef77d8eb2f929994bd4ab3e",
+      "contracts/libraries/UnsafeMath.sol": "0x5f36d7d16348d8c37fe64fda932018d6e5e8acecd054f0f97d32db62d20c6c88"
+    },
+    "layoutSHA256": "f3b621b43023c795fb90cda4f93a0f59d99bba5b66c06c64baf25d8785cbf011",
+    "layout": {
+      "types": {
+        "t_int24": {
+          "label": "int24",
+          "encoding": "inplace",
+          "numberOfBytes": "3"
+        },
+        "t_uint24": {
+          "label": "uint24",
+          "encoding": "inplace",
+          "numberOfBytes": "3"
+        },
+        "t_address": {
+          "label": "address",
+          "encoding": "inplace",
+          "numberOfBytes": "20"
+        },
+        "t_mapping(t_uint24,t_int24)": {
+          "key": "t_uint24",
+          "label": "mapping(uint24 => int24)",
+          "value": "t_int24",
+          "encoding": "mapping",
+          "numberOfBytes": "32"
+        },
+        "t_mapping(t_uint24,t_address)": {
+          "key": "t_uint24",
+          "label": "mapping(uint24 => address)",
+          "value": "t_address",
+          "encoding": "mapping",
+          "numberOfBytes": "32"
+        },
+        "t_struct(Parameters)2811_storage": {
+          "label": "struct UniswapV3PoolDeployer.Parameters",
+          "members": [
+            {
+              "slot": "0",
+              "type": "t_address",
+              "astId": 2802,
+              "label": "factory",
+              "offset": 0,
+              "contract": "contracts/UniswapV3Factory.sol:UniswapV3Factory"
+            },
+            {
+              "slot": "1",
+              "type": "t_address",
+              "astId": 2804,
+              "label": "token0",
+              "offset": 0,
+              "contract": "contracts/UniswapV3Factory.sol:UniswapV3Factory"
+            },
+            {
+              "slot": "2",
+              "type": "t_address",
+              "astId": 2806,
+              "label": "token1",
+              "offset": 0,
+              "contract": "contracts/UniswapV3Factory.sol:UniswapV3Factory"
+            },
+            {
+              "slot": "2",
+              "type": "t_uint24",
+              "astId": 2808,
+              "label": "fee",
+              "offset": 20,
+              "contract": "contracts/UniswapV3Factory.sol:UniswapV3Factory"
+            },
+            {
+              "slot": "2",
+              "type": "t_int24",
+              "astId": 2810,
+              "label": "tickSpacing",
+              "offset": 23,
+              "contract": "contracts/UniswapV3Factory.sol:UniswapV3Factory"
+            }
+          ],
+          "encoding": "inplace",
+          "numberOfBytes": "96"
+        },
+        "t_mapping(t_address,t_mapping(t_uint24,t_address))": {
+          "key": "t_address",
+          "label": "mapping(address => mapping(uint24 => address))",
+          "value": "t_mapping(t_uint24,t_address)",
+          "encoding": "mapping",
+          "numberOfBytes": "32"
+        },
+        "t_mapping(t_address,t_mapping(t_address,t_mapping(t_uint24,t_address)))": {
+          "key": "t_address",
+          "label": "mapping(address => mapping(address => mapping(uint24 => address)))",
+          "value": "t_mapping(t_address,t_mapping(t_uint24,t_address))",
+          "encoding": "mapping",
+          "numberOfBytes": "32"
+        }
+      },
+      "storage": [
+        {
+          "slot": "0",
+          "type": "t_struct(Parameters)2811_storage",
+          "astId": 2815,
+          "label": "parameters",
+          "offset": 0,
+          "contract": "contracts/UniswapV3Factory.sol:UniswapV3Factory"
+        },
+        {
+          "slot": "3",
+          "type": "t_address",
+          "astId": 56,
+          "label": "owner",
+          "offset": 0,
+          "contract": "contracts/UniswapV3Factory.sol:UniswapV3Factory"
+        },
+        {
+          "slot": "4",
+          "type": "t_mapping(t_uint24,t_int24)",
+          "astId": 62,
+          "label": "feeAmountTickSpacing",
+          "offset": 0,
+          "contract": "contracts/UniswapV3Factory.sol:UniswapV3Factory"
+        },
+        {
+          "slot": "5",
+          "type": "t_mapping(t_address,t_mapping(t_address,t_mapping(t_uint24,t_address)))",
+          "astId": 72,
+          "label": "getPool",
+          "offset": 0,
+          "contract": "contracts/UniswapV3Factory.sol:UniswapV3Factory"
+        }
+      ]
+    },
+    "immutableTransformation": {
+      "id": "5",
+      "type": "replace",
+      "offset": 1361,
+      "reason": "immutable"
+    },
+    "immutableValue": "0x00000000000000000000000033128a8fc17869897dce68ed026d694621f6fdfd",
+    "recompiledRuntimeSHA256": "95c34fe1e6b26c79ae42800041a3e2bdb6a978d19297cd74001ac6b316a48d8d",
+    "transformedRuntimeMatchesVerifierAndBothArchives": true
+  },
+  "officialRelease": {
+    "repo": "https://github.com/Uniswap/v3-core",
+    "tag": "v1.0.0",
+    "annotatedTagObject": "ef64f51d0f0dca5346c903484f3e6a771dd69d59",
+    "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899",
+    "tagSignatureVerified": false,
+    "sourceFiles": {
+      "UniswapV3Factory.sol": {
+        "url": "https://raw.githubusercontent.com/Uniswap/v3-core/e3589b192d0be27e100cd0daaf6c97204fdb1899/contracts/UniswapV3Factory.sol",
+        "bytes": 2848,
+        "sha256": "a9b78256f8a0ea95d464c96995015103e9681d0e1a144ab4e947d3de8715a38e",
+        "keccak": "0xef5e8deaa582611e462d7e560af5531655ac862ca0b328e06dfa4a7039aa061e",
+        "verifierMetadataKeccak": "0xef5e8deaa582611e462d7e560af5531655ac862ca0b328e06dfa4a7039aa061e"
+      },
+      "UniswapV3PoolDeployer.sol": {
+        "url": "https://raw.githubusercontent.com/Uniswap/v3-core/e3589b192d0be27e100cd0daaf6c97204fdb1899/contracts/UniswapV3PoolDeployer.sol",
+        "bytes": 1408,
+        "sha256": "1e27540bc60c4dccff5add8a04da61b7b30ee0c6b1fd25ff6806fec855db6cd1",
+        "keccak": "0xcdfd1b71791c0225c41e8c7896651bdd50dfb6b9ffbd12dc675fbd1e34c22cd5",
+        "verifierMetadataKeccak": "0xcdfd1b71791c0225c41e8c7896651bdd50dfb6b9ffbd12dc675fbd1e34c22cd5"
+      },
+      "NoDelegateCall.sol": {
+        "url": "https://raw.githubusercontent.com/Uniswap/v3-core/e3589b192d0be27e100cd0daaf6c97204fdb1899/contracts/NoDelegateCall.sol",
+        "bytes": 1079,
+        "sha256": "c2b03bbf6ae73415e9f60fb2bcdad1ee9dbb3ab1f27f9b12384c44d11a5624e0",
+        "keccak": "0xc12ceb98dc803a7d745d7e7c53175b4c5b7781dd26e6f5d233deecd8b0d0d1dc",
+        "verifierMetadataKeccak": "0xc12ceb98dc803a7d745d7e7c53175b4c5b7781dd26e6f5d233deecd8b0d0d1dc"
+      }
+    },
+    "relevantSourceContentHashesMatched": 3,
+    "fullSourceBundleRetrieved": false,
+    "independentRecompilationPerformed": false
+  },
+  "expected": {
+    "factoryAddress": "0x33128a8fc17869897dce68ed026d694621f6fdfd",
+    "runtimeBytes": 24535,
+    "runtimeSHA256": "8545609892cc8d7d608dd4420ee110ab98448730570824fb029228e33846d28c",
+    "runtimeKeccak": "0x95707a4ac71f20181a63ef7d180e3c625be5d20fc8f6f980befa966bad568132",
+    "feeSpacingMappingSlot": "4",
+    "getPoolMappingSlot": "5",
+    "token0": "0x5be75e3b0aff5d1a042a5363ae36acb1d6d755ea",
+    "token1": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "fee": 500,
+    "registrationPoolAddress": "0xe1bfc5ada1125718b53b2affc638ba9981f6070f",
+    "tickSpacing": 10,
+    "storageKeys": [
+      {
+        "role": "factory_registration",
+        "key": "0xed324b35f62fdc77c78de53d91bcd4cfa30253fdc1a2199dc3fa055cb62342f9",
+        "expectedWord": "0x000000000000000000000000e1bfc5ada1125718b53b2affc638ba9981f6070f",
+        "intermediateMappingKeys": [
+          "0xf0bf2f8fc0da1e7c8951cb1d4060e372debbc3b6c5b0204079d48bc6c9eda3db",
+          "0x2f3ad4b9613f94694afadea7e31536adb91cc83b4e602c96c26556655aee3f90"
+        ],
+        "sourceDerivedNotRawStorageObserved": true
+      },
+      {
+        "role": "factory_fee_spacing",
+        "key": "0xfb8cf1d12598d1a039dd1d106665851a96aadf67d0d9ed76fceea282119208b7",
+        "expectedWord": "0x000000000000000000000000000000000000000000000000000000000000000a",
+        "sourceDerivedNotRawStorageObserved": true
+      }
+    ]
+  },
+  "actualArchives": {
+    "parent": {
+      "prefix": "base-2027-01-01-first-candidate-hooked-nominal-quote-",
+      "anchorHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+      "requests": 40,
+      "manifestSHA256": "838645ae81eef0d87a0113adb4300b5741a757795b750d654d37caf6632e7017",
+      "resultGzipSHA256": "34651c93fd9b75957d3391099187b443585a7e841f5b5e516f7de97dab92e1ad",
+      "resultRawSHA256": "3e3fc48de73d0090802b4ad0c82362c18ddc854dc1ca13b5250079c8caff8eb3",
+      "journalGzipSHA256": "c8eb018f16f89e4945ec41e0ef7e77456b36e1de84664ceafda6a0f7f690d340",
+      "journalRawSHA256": "43bb353f07761b62d442112ee222cfad02c99089e458f6448b356c216a82f0ab",
+      "factoryCodeOrigin": 5,
+      "factoryRegistrationGetterOrigin": 17,
+      "factoryFeeSpacingGetterOrigin": 18,
+      "actualGetterReturns": [
+        {
+          "calldata": "0x1698ee820000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000001f4",
+          "word": "0x000000000000000000000000e1bfc5ada1125718b53b2affc638ba9981f6070f"
+        },
+        {
+          "calldata": "0x22afcccb00000000000000000000000000000000000000000000000000000000000001f4",
+          "word": "0x000000000000000000000000000000000000000000000000000000000000000a"
+        }
+      ],
+      "directStorageWordsObserved": false
+    },
+    "event": {
+      "prefix": "base-2026-12-31-first-candidate-historical-identity-",
+      "anchorHash": "0x262870fd925eddbf72fb91426f0260b807b37f4ad3bffd070bc330290888eaa1",
+      "requests": 25,
+      "manifestSHA256": "5131a8f859cd1ba3ed4de086ee6436b0a3b9bf5394b9eb038785fdcc51d50463",
+      "resultGzipSHA256": "3446ce96e34b88c22ef0b7ff0ed566494b33b361c894e4d49f26ca7ac75691eb",
+      "resultRawSHA256": "75adda0cde4363a37e0668fe7f3b237a8032d500c30934916adfdad6782deb20",
+      "journalGzipSHA256": "71ec0775d16f3c0dc9e5a7d9d19e6338b22cf75191e52091cafbb5883e3d501c",
+      "journalRawSHA256": "3703f0d4bdeaea6cc9e2dedb4fc1fc2f402e1a5abdb40f1178bb831d4d0589bc",
+      "factoryCodeOrigin": 4,
+      "factoryRegistrationGetterOrigin": 16,
+      "factoryFeeSpacingGetterOrigin": 17,
+      "actualGetterReturns": [
+        {
+          "calldata": "0x1698ee820000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000001f4",
+          "word": "0x000000000000000000000000e1bfc5ada1125718b53b2affc638ba9981f6070f"
+        },
+        {
+          "calldata": "0x22afcccb00000000000000000000000000000000000000000000000000000000000001f4",
+          "word": "0x000000000000000000000000000000000000000000000000000000000000000a"
+        }
+      ],
+      "directStorageWordsObserved": false
+    }
+  },
+  "limits": [
+    "Compiler-qualified storage layout and exact transformed verifier runtime match previously observed historical parent and event-end runtime. Verifier class match, not exact_match. Relevant three official source files exactly match compiler metadata hashes. Full source bundle exceeded bounded size; no claim all source contents independently obtained or independently recompiled.",
+    "Expected storage words are derived from the compiler mappings, exact prior getter outputs and actual historical runtime. No direct historical raw storage read was made. Future exact finite reviewed transport must check each value, not assume or seed it.",
+    "Only the two exact fixed keys on this exact factory at the same parent are identified. No reverse mapping, other token/fee, slot traversal, generic mapping access or storage modification authorized. No chain query, settlement or execution admission."
+  ]
+}
