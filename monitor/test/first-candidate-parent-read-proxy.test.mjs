@@ -1,0 +1,131 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getCreateAddress,keccak256} from 'ethers';
+import {mkdtempSync,writeFileSync,existsSync,rmSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {buildProxyManifest,manifestBytes,manifestSHA256,readParentWitness,qualifyRequest,createMockParentReadGate,originBudgetAllows,PARENT,CONTRACTS,LIMITS,START,END} from '../first-candidate-parent-read-proxy.mjs';
+const sender='0x1111111111111111111111111111111111111111',probe=getCreateAddress({from:sender,nonce:0}).toLowerCase(),m=buildProxyManifest(sender,probe),w=readParentWitness();
+const endpoint='https://base-mainnet.g.alchemy.com/v2/not-real-fixture_123456789',t0=Date.parse(START)+1000;
+const q=(method,params,id=1)=>({jsonrpc:'2.0',id,method,params});
+const state={blockHash:PARENT.hash,requireCanonical:true};
+function mock({behavior=null,start=t0,sleepHook=null}={}){
+ let t=start;const calls=[],audit=[];
+ const gate=createMockParentReadGate({m,endpoint,now:()=>t,sleep:async ms=>{if(sleepHook)await sleepHook(ms);t+=ms},audit:x=>audit.push(x),fetcher:async(url,options)=>{
+  const request=JSON.parse(options.body);calls.push({request,time:t});assert.equal(url,endpoint);assert.equal(options.redirect,'error');assert.equal(options.method,'POST');assert.ok(options.signal instanceof AbortSignal);
+  t+=10;
+  if(behavior){const b=behavior(request,options);if(b!==undefined)return b;}
+  const result=request.method==='eth_chainId'?'0x2105':request.method==='eth_getBlockByNumber'?w.header:request.method==='eth_getBlockByHash'?w.header:request.method==='eth_getBalance'?'0x0':request.method==='eth_getTransactionCount'?'0x0':request.method==='eth_getCode'?'0x':request.method==='eth_getStorageAt'?'0x'+'0'.repeat(24)+CONTRACTS.axisImplementation.slice(2):null;
+  return new Response(JSON.stringify({jsonrpc:'2.0',id:request.id,result}));
+ }});
+ return {gate,calls,audit,advance:n=>{t+=n}};
+}
+test('frozen source and exact parent, incomplete lazy-state policy cannot claim production readiness',()=>{
+ assert.equal(m.productionProxyReady,false);assert.equal(m.localSettlementReady,false);assert.ok(m.unresolvedDependencies.includes('historical_usdc_implementation_address_and_source'));assert.equal(m.startupPredecessorAdmitted,false);
+ assert.deepEqual(m.parent,PARENT);assert.equal(w.header.transactions.length,14);assert.equal(m.localSender,sender);assert.equal(m.probeAddress,probe);assert.equal(m.createNonce,0);assert.deepEqual(m.freshAccountPreflight.addresses,[sender,probe]);assert.match(manifestSHA256(m),/^[a-f0-9]{64}$/);
+ assert.throws(()=>buildProxyManifest(CONTRACTS.axis,probe),/local_probe_scope/);assert.throws(()=>buildProxyManifest(sender,CONTRACTS.axis),/local_probe_scope/);for(const actor of m.excludedOriginalActors)assert.throws(()=>buildProxyManifest(actor,getCreateAddress({from:actor,nonce:0}).toLowerCase()),/local_probe_scope/);
+ const mutated=structuredClone(m);mutated.productionProxyReady=true;
+ assert.throws(()=>qualifyRequest(q('eth_chainId',[]),mutated),/manifest_scope/);
+});
+test('exact parent number, hash and canonical object normalized; no latest/predecessor/full tx bodies/pending',()=>{
+ const valid=['eth_getBalance','eth_getTransactionCount','eth_getCode'];
+ for(const method of valid)for(const tag of [PARENT.number,PARENT.hash,{blockHash:PARENT.hash},{blockNumber:PARENT.number},state])assert.deepEqual(qualifyRequest(q(method,[sender,tag]),m).params,[sender,state]);
+ for(const tag of ['latest','pending','safe','finalized','0x49d77c2',PARENT.parentHash,{blockHash:PARENT.hash,requireCanonical:false}])assert.throws(()=>qualifyRequest(q('eth_getBalance',[sender,tag]),m),/unpinned_state/);
+ for(const params of [['latest',false],[PARENT.parentHash,false],['0x49d77c2',false]])assert.throws(()=>qualifyRequest(q('eth_getBlockByNumber',params),m),/unpinned_header/);
+ assert.throws(()=>qualifyRequest(q('eth_getBlockByHash',[PARENT.hash,true]),m),/header_bodies_refused/);
+});
+test('only exact reviewed address and storage policy, no guessed USDC slot or unpinned dependency',()=>{
+ const slot=m.storageKeys[CONTRACTS.axis][0];
+ assert.deepEqual(qualifyRequest(q('eth_getStorageAt',[CONTRACTS.axis,slot,state]),m).params,[CONTRACTS.axis,slot,state]);
+ assert.deepEqual(qualifyRequest(q('eth_getProof',[CONTRACTS.axis,[slot],state]),m).params,[CONTRACTS.axis,[slot],state]);
+ assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[CONTRACTS.usdc,'0x0',state]),m),/unknown_storage_key/);
+ assert.throws(()=>qualifyRequest(q('eth_getCode',['0x2ce6311ddae708829bc0784c967b7d77d19fd779',state]),m),/unknown_address/);
+ assert.throws(()=>qualifyRequest(q('eth_getStorageAt',[CONTRACTS.manager,'0x0',state]),m),/unknown_storage_key/);
+ assert.throws(()=>qualifyRequest(q('eth_getProof',[CONTRACTS.axis,[slot,slot],state]),m),/unknown_storage_key/);
+ for(const method of ['eth_call','eth_sendRawTransaction','eth_sendTransaction','personal_sign','debug_traceTransaction','trace_replayTransaction','anvil_setStorageAt','anvil_impersonateAccount','evm_mine','eth_getAccountInfo','anvil_nodeInfo','eth_getTransactionByHash'])assert.throws(()=>qualifyRequest(q(method,[]),m),/method_not_allowed/);
+});
+test('actual header fixture preflight precedes lazy reads, canonical state tags, duplicate cache, final header and minimum spacing',async()=>{
+ const x=mock();assert.equal((await x.gate.prepare()).preflighted,true);assert.deepEqual(x.calls.map(c=>c.request.method),['eth_chainId','eth_getBlockByNumber','eth_getCode','eth_getTransactionCount','eth_getBalance','eth_getCode','eth_getTransactionCount','eth_getBalance']);
+ assert.equal((await x.gate.handle(q('eth_blockNumber',[]))).result,PARENT.number);assert.equal((await x.gate.handle(q('eth_gasPrice',[]))).result,PARENT.baseFeePerGas);
+ const a=await x.gate.handle(q('eth_getBalance',[CONTRACTS.v3,PARENT.number]));assert.equal(a.result,'0x0');assert.deepEqual(x.calls.at(-1).request.params,[CONTRACTS.v3,state]);
+ assert.equal((await x.gate.handle(q('eth_getBalance',[CONTRACTS.v3,PARENT.hash],2))).result,'0x0');assert.equal(x.calls.length,9);
+ const final=await x.gate.finalize();assert.equal(final.finalHeaderMatched,true);assert.equal(final.failure,null);assert.equal(final.origins,10);
+ assert.ok(x.calls.slice(1).every((r,i)=>r.time-(x.calls[i].time+10)>=LIMITS.minPaceMs));assert.equal(x.audit.filter(a=>a.status==='attempted').length,10);assert.equal(x.audit.filter(a=>a.status==='observed').length,10);assert.equal(x.audit.filter(a=>a.status==='same_anchor_cache').length,1);
+ assert.ok(x.audit.filter(a=>a.status==='fixed_metadata').every(a=>a.synthetic));
+});
+test('batch hidden write or unknown key terminal stops before any additional origin',async()=>{
+ for(const bad of [q('eth_sendRawTransaction',['0xsignedstuff']),q('eth_getStorageAt',[CONTRACTS.usdc,'0x0',state]),q('eth_getBalance',[sender,'latest']),q('eth_getCode',['0x'+'3'.repeat(40),state])]){
+  const x=mock();await x.gate.prepare();await x.gate.handle([q('eth_getBalance',[sender,state],5),bad]);assert.equal(x.gate.state().closed,true);assert.equal(x.calls.length,8);
+  await x.gate.handle(q('eth_getBalance',[sender,state]));assert.equal(x.calls.length,8);assert.equal((await x.gate.finalize()).finalHeaderMatched,false);
+  assert.doesNotMatch(JSON.stringify(x.audit),/signedstuff/);
+ }
+});
+test('bad parent reconstruction or wrong chain cannot authorize any state origin',async()=>{
+ for(const [method,result] of [['eth_chainId','0x1'],['eth_getBlockByNumber',{...w.header,gasUsed:'0x0'}]]){
+  const x=mock({behavior:r=>r.method===method?new Response(JSON.stringify({jsonrpc:'2.0',id:r.id,result})):undefined});
+  assert.equal((await x.gate.prepare()).preflighted,false);assert.equal(x.gate.state().closed,true);assert.equal(x.calls.length,method==='eth_chainId'?1:2);assert.equal((await x.gate.handle(q('eth_getBalance',[sender,state]))).error.code,-32000);
+ }
+});
+test('credential echoes, malformed envelope, HTTP refusal, unknown code/state and deadlines are terminal',async()=>{
+ const key=endpoint.split('/').at(-1);
+ for(const behavior of [
+  r=>r.method==='eth_getBalance'&&r.params[0]===CONTRACTS.v3?new Response(JSON.stringify({jsonrpc:'2.0',id:r.id,result:key})):undefined,
+  r=>r.method==='eth_getBalance'&&r.params[0]===CONTRACTS.v3?new Response('{"jsonrpc":"2.0","id":'+r.id+',"result":"\\u006e'+key.slice(1)+'"}'):undefined,
+  r=>r.method==='eth_getBalance'&&r.params[0]===CONTRACTS.v3?new Response(JSON.stringify({jsonrpc:'2.0',id:r.id,error:{code:-32000,message:'sensitive error'}})):undefined,
+  r=>r.method==='eth_getBalance'&&r.params[0]===CONTRACTS.v3?new Response('secret response',{status:429}):undefined
+ ]){
+  const x=mock({behavior});await x.gate.prepare();assert.ok((await x.gate.handle(q('eth_getBalance',[CONTRACTS.v3,state]))).error);assert.equal(x.gate.state().closed,true);assert.doesNotMatch(JSON.stringify(x.audit),/not-real-fixture|sensitive error|secret response/);assert.equal(x.calls.length,9);
+ }
+ const x=mock();await x.gate.prepare();x.advance(LIMITS.maxTimeMs);assert.ok((await x.gate.handle(q('eth_getBalance',[sender,state]))).error);assert.equal(x.calls.length,8);
+ for(const start of [Date.parse(START)-1,Date.parse(END)])assert.throws(()=>mock({start}),/start_window_closed/);
+});
+
+test('CLI refuses an exactly hash-approved but incomplete manifest before audit or origin',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'parent-proxy-blocked-')),manifest=join(dir,'scope.json'),audit=join(dir,'audit.jsonl');
+ const script=fileURLToPath(new URL('../first-candidate-parent-read-proxy.mjs',import.meta.url));
+ try{writeFileSync(manifest,manifestBytes(m));const r=spawnSync(process.execPath,[script,'--run',manifest,manifestSHA256(m),audit],{encoding:'utf8',env:{PATH:process.env.PATH},timeout:20000});assert.equal(r.status,1);assert.match(r.stderr,/unavailable or incomplete/);assert.equal(existsSync(audit),false);assert.doesNotMatch(r.stdout,/ready/);}
+ finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+test('concurrent forbidden batch while pacing never spends a new origin',async()=>{
+ let armed=false,wake,entered;const atWait=new Promise(r=>entered=r),paused=new Promise(r=>wake=r);
+ const x=mock({sleepHook:async()=>{if(armed){entered();await paused;}}});await x.gate.prepare();armed=true;
+ const pending=x.gate.handle(q('eth_getBalance',[CONTRACTS.v3,state]));await atWait;
+ await x.gate.handle([q('eth_getBalance',[sender,state]),q('eth_sendRawTransaction',['unsafe'])]);assert.equal(x.gate.state().closed,true);
+ wake();assert.ok((await pending).error);assert.equal(x.calls.length,8);assert.equal(x.gate.state().origins,8);assert.equal((await x.gate.finalize()).finalHeaderMatched,false);
+});
+test('stop during in-flight provider await aborts transport and withholds response even when mock ignores abort',async()=>{
+ let entered,wake,signal;const atFetch=new Promise(r=>entered=r),pause=new Promise(r=>wake=r);
+ const x=mock({behavior:(r,options)=>r.method==='eth_getBalance'&&r.params[0]===CONTRACTS.v3?(async()=>{signal=options.signal;entered();await pause;return new Response(JSON.stringify({jsonrpc:'2.0',id:r.id,result:'0x0'}));})():undefined});
+ await x.gate.prepare();const pending=x.gate.handle(q('eth_getBalance',[CONTRACTS.v3,state]));await atFetch;
+ x.gate.stop();assert.equal(signal.aborted,true);wake();assert.ok((await pending).error);assert.equal(x.calls.length,9);assert.equal(x.audit.filter(r=>r.origin===9&&r.status==='observed').length,0);assert.equal(x.audit.filter(r=>r.origin===9&&r.status==='withheld').length,1);assert.equal((await x.gate.finalize()).finalHeaderMatched,false);
+});
+const fakeProof=(address,keys=[],{codeHash=w.code[address]?.keccak256??keccak256('0x'),balance='0x0',nonce='0x0',values=[]}={})=>({address,accountProof:['0xc0'],balance,codeHash,nonce,storageHash:'0x'+'0'.repeat(64),storageProof:keys.map((key,i)=>({key,value:values[i]??'0x0',proof:['0xc0']}))});
+const wrap=(r,result)=>new Response(JSON.stringify({jsonrpc:'2.0',id:r.id,result}));
+test('proof shape requires pinned code hash and AXIS implementation slot; no storage trie verification asserted',async()=>{
+ const slot=m.storageKeys[CONTRACTS.axis][0],correct=fakeProof(CONTRACTS.axis,[slot],{values:[CONTRACTS.axisImplementation]});
+ for(const [p,accept] of [[correct,true],[{...correct,codeHash:'0x'+'1'.repeat(64)},false],[{...correct,storageProof:[{...correct.storageProof[0],value:'0x1'}]},false]]){
+  const x=mock({behavior:r=>r.method==='eth_getProof'?wrap(r,p):undefined});await x.gate.prepare();const out=await x.gate.handle(q('eth_getProof',[CONTRACTS.axis,[slot],state]));assert.equal(!out.error,accept);assert.equal(x.gate.state().closed,!accept);assert.equal(m.storageProofCryptographicallyVerified,false);
+ }
+});
+test('cross-method proof/balance/nonce/storage contradictions terminal in either order',async()=>{
+ for(const [first,second] of [
+  [q('eth_getBalance',[CONTRACTS.v3,state]),q('eth_getProof',[CONTRACTS.v3,[],state])],
+  [q('eth_getProof',[CONTRACTS.v3,[],state]),q('eth_getTransactionCount',[CONTRACTS.v3,state])],
+  [q('eth_getStorageAt',[CONTRACTS.manager,m.storageKeys[CONTRACTS.manager][0],state]),q('eth_getProof',[CONTRACTS.manager,[m.storageKeys[CONTRACTS.manager][0]],state])],
+  [q('eth_getProof',[CONTRACTS.manager,[m.storageKeys[CONTRACTS.manager][0]],state]),q('eth_getStorageAt',[CONTRACTS.manager,m.storageKeys[CONTRACTS.manager][0],state])]
+ ]){
+  const x=mock({behavior:r=>{
+   if(r.method==='eth_getProof')return wrap(r,fakeProof(r.params[0],r.params[1],{balance:'0x1',nonce:'0x1',values:['0x1']}));
+   if(r.method==='eth_getStorageAt')return wrap(r,'0x'+'0'.repeat(64));
+  }});
+  await x.gate.prepare();assert.ok(!(await x.gate.handle(first)).error);assert.ok((await x.gate.handle(second)).error);assert.equal(x.gate.state().failure,'inconsistent_parent_state');
+ }
+});
+test('mandatory fresh account preflight refuses nonempty sender before readiness; postflight origin reserved',async()=>{
+ const x=mock({behavior:r=>r.method==='eth_getCode'&&r.params[0]===sender?wrap(r,'0x6000'):undefined});
+ assert.equal((await x.gate.prepare()).preflighted,false);assert.equal(x.calls.length,3);assert.equal(x.gate.state().closed,true);
+ assert.equal(originBudgetAllows(238,'lazy_state'),true);assert.equal(originBudgetAllows(239,'lazy_state'),false);assert.equal(originBudgetAllows(239,'postflight_parent'),true);assert.equal(originBudgetAllows(240,'postflight_parent'),false);
+});

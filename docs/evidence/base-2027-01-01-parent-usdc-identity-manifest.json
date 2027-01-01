@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "profile": "first_candidate_parent_usdc_implementation_v1",
+  "purpose": "Fixed parent block implementation/admin slot reads and conditional exact implementation code identity, with independently checked parent and event-end proxy runtime witness from prior archives. No settlement proof.",
+  "chainId": 8453,
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2027-01-01T01:40:00.000Z",
+  "endUtc": "2027-01-01T02:10:00.000Z",
+  "limits": {
+    "maxOriginReads": 6,
+    "paceMs": 1200,
+    "minPaceMs": 1190,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 120000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 16777216,
+    "maxJournalBytes": 12582912
+  },
+  "parent": {
+    "number": "0x49d77c3",
+    "hash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+    "stateRoot": "0x4196fea29ff05244c6cd198f626b0bf58c2876dd82256072133cc7e40184750b"
+  },
+  "priorParentHeaderSHA256": "d3a30ca411b3360379f180b1be4cc121ee4af232447012e1c90295e633522a24",
+  "priorArchives": {
+    "nominal": {
+      "name": "base-2027-01-01-first-candidate-hooked-nominal-quote-result.json.gz",
+      "gzip": "34651c93fd9b75957d3391099187b443585a7e841f5b5e516f7de97dab92e1ad",
+      "raw": "3e3fc48de73d0090802b4ad0c82362c18ddc854dc1ca13b5250079c8caff8eb3"
+    },
+    "parent": {
+      "name": "base-2027-01-01-first-v3-prefix-state-result.json.gz",
+      "gzip": "5d9850e83d3f5ed683ceab80b781a86f47181d094b04aec0c3c86520b7a92d02",
+      "raw": "c25a4891f4097a0aad7421b166a1e422f177206950e1604b4fdd50ec758a4690"
+    },
+    "event": {
+      "name": "base-2026-12-31-first-candidate-historical-identity-result.json.gz",
+      "gzip": "3446ce96e34b88c22ef0b7ff0ed566494b33b361c894e4d49f26ca7ac75691eb",
+      "raw": "75adda0cde4363a37e0668fe7f3b237a8032d500c30934916adfdad6782deb20"
+    }
+  },
+  "sourcePins": {
+    "./base-parent-usdc-identity.mjs": "25f9a01d5d1d02faf7969ec8295b5632ed81ff65379e88f59065daa2221d659e",
+    "./base-parent-usdc-identity-runner.mjs": "b828a615ea04d4b7c76d3763b64d3a3a192831a768b5be34f9721d257f74e25a",
+    "./header-log-bloom.mjs": "35c8e4bb10775a267132f4d2c00620cc4484a41f3657ee2ade8c1fef5044a0d5",
+    "../package-lock.json": "6723b7a4f9eda074a46799b2cbb34e26083a1edb0113215c6edbee6ff4de111d",
+    "../docs/evidence/base-2027-01-01-parent-usdc-identity-public-source-pins.json": "6b7d18899c49c2e15e83eb265c670761459b8da4ae469072ec5d37fe1eae16ee"
+  },
+  "proxy": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "implementation": "0x2ce6311ddae708829bc0784c967b7d77d19fd779",
+  "legacySlots": {
+    "implementation": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+    "admin": "0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b"
+  },
+  "parentAndEventProxyRuntime": {
+    "bytes": 1852,
+    "sha256": "98d785fcb1bf847f287adc2310759fd94cc13e754b974bc72131382e8266f607",
+    "keccak": "0xa6705a10bb756b5dea144591118be77d7af0c3eee3bf2dfe2583dcb0364fefab"
+  },
+  "candidateImplementationRuntime": {
+    "bytes": 23464,
+    "sha256": "dcb3b7ca28662970d0a7cdad420e529fb837d7bf8a246b1a680c20e153db79e8",
+    "keccak": "0x11b75a237997ab8328f65b2d5a55c10f0346d0a175741ed42ddf4f2c66b9e873"
+  },
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "id": 2,
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c3",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "role": "implementation_slot",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "role": "admin_slot",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "role": "bound_implementation_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x2ce6311ddae708829bc0784c967b7d77d19fd779",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c3",
+        false
+      ]
+    }
+  ],
+  "policy": "No retries, substitutions or dynamically discovered address. Exact candidate slot required before any implementation code origin. All projection withheld without exact final reconstructed parent header. Raw mismatched slot retained. Parent proxy code already witnessed and not requested again.",
+  "parentProxyRuntimeVerifiedFromPriorArchive": true,
+  "transactionPrestateVerified": false,
+  "usdcHistoricalProxyBehaviorVerified": false,
+  "tokenTransferBehaviorVerified": false,
+  "tokenBalancesVerified": false,
+  "storageProofVerified": false,
+  "executionAdmitted": false,
+  "allInProfitVerified": false,
+  "profitDetermined": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}

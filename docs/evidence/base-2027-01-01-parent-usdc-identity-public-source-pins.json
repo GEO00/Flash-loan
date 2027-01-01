@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "public_sourcify_exact_match_static_source_review_not_historical_rpc",
+  "proxy": {
+    "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "verifiedAt": "2024-08-08T13:59:29Z",
+    "chainId": "8453",
+    "urls": [
+      "https://sourcify.dev/server/v2/contract/8453/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913?fields=runtimeBytecode,metadata,sources"
+    ],
+    "responseSHA256": [
+      "e17f2c8d8a0ca9180629acec7eb7dd625d64b3a36aae7f5a914ed63ae6508e74"
+    ],
+    "runtime": {
+      "bytes": 1852,
+      "sha256": "98d785fcb1bf847f287adc2310759fd94cc13e754b974bc72131382e8266f607",
+      "keccak": "0xa6705a10bb756b5dea144591118be77d7af0c3eee3bf2dfe2583dcb0364fefab"
+    },
+    "recompiledMatchesAfterDeclaredLibraryLinks": true,
+    "compiler": "0.6.12+commit.27d51765",
+    "evmVersion": "istanbul",
+    "optimizer": {
+      "enabled": true,
+      "runs": 10000000
+    },
+    "metadataObjectSHA256": "d6d65ae8241c628d8dba3db12feeaf53e2bb228ba8a9b5b4020bc82d3225afd5",
+    "runtimeCbor": "0xa2646970667358221220f8ecaa1d13c903d8bb42760a94deb06f3320608fc17355d346a1fc7f35badcd364736f6c634300060c0033",
+    "sourceFiles": [
+      {
+        "file": "AdminUpgradeabilityProxy.sol",
+        "keccak256": "0xc93cb352d8b777ea96e743124af5386eeee32a9fdef0b2fbd89623988e66caad"
+      },
+      {
+        "file": "Proxy.sol",
+        "keccak256": "0x6cc252e2b80c8ecaf6d29b950ba3591e4366caf06c3ccba89a8f9cbd2ee807e3"
+      },
+      {
+        "file": "UpgradeabilityProxy.sol",
+        "keccak256": "0xcd7d32b7a63b1803d2487434ec98a2ace4c41f087cc55057c3dc9f61628ce03a"
+      },
+      {
+        "file": "FiatTokenProxy.sol",
+        "keccak256": "0x7e640892ac0fd6efafe4a9dc08cbc7ba5e825dafe8a6a8ebf717e7026b8fb69f"
+      },
+      {
+        "file": "Address.sol",
+        "keccak256": "0xdfb4f812600ba4ce6738c35584ceb8c9433472583051b48ba5b1f66cb758a498"
+      }
+    ],
+    "metadataIpfs": "Qmf6M8FgiJttDrpSDWMWmkZfRuW3PBqhpqT4P6FGY7dsHC"
+  },
+  "implementation": {
+    "address": "0x2Ce6311ddAE708829bc0784C967b7d77D19FD779",
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "verifiedAt": "2026-09-13T14:12:39Z",
+    "chainId": "8453",
+    "urls": [
+      "https://sourcify.dev/server/v2/contract/8453/0x2Ce6311ddAE708829bc0784C967b7d77D19FD779?fields=runtimeBytecode,metadata,storageLayout",
+      "https://sourcify.dev/server/v2/contract/8453/0x2Ce6311ddAE708829bc0784C967b7d77D19FD779?fields=sources"
+    ],
+    "responseSHA256": [
+      "5afedcf1a4c4373dc8d0b07adcdab7e6531b6a253a40b87ed5ef468398060081",
+      "26775922944a41acf0e9da4cd6bdbc85e10e1569679c37fe2ddbb9d455567db3"
+    ],
+    "runtime": {
+      "bytes": 23464,
+      "sha256": "dcb3b7ca28662970d0a7cdad420e529fb837d7bf8a246b1a680c20e153db79e8",
+      "keccak": "0x11b75a237997ab8328f65b2d5a55c10f0346d0a175741ed42ddf4f2c66b9e873"
+    },
+    "recompiledMatchesAfterDeclaredLibraryLinks": true,
+    "compiler": "0.6.12+commit.27d51765",
+    "evmVersion": "istanbul",
+    "optimizer": {
+      "enabled": true,
+      "runs": 10000000
+    },
+    "metadataObjectSHA256": "3f87d5f45b7558522fd2b1d179786a8d9eeb2664c6395df4fac17944948dbb0b",
+    "runtimeCbor": "0xa264697066735822122095af58d34dc61f2d38582351b7afb76e51215fd029dc4b9dabd56172fbaac9d564736f6c634300060c0033",
+    "sourceFiles": [
+      {
+        "file": "IERC1271.sol",
+        "keccak256": "0xb456c2a7864a871487d0b20922170de00f0fd68cfcbffe9f1b202fe55bd34b7b"
+      },
+      {
+        "file": "ECRecover.sol",
+        "keccak256": "0x67e87f3329b45c5ccaaea2aee30c62fc5199ae61084a98ae7b00fb5866ef38bb"
+      },
+      {
+        "file": "EIP712.sol",
+        "keccak256": "0xe37a5f63301df416c581522dafd043fc5e5a2959de5912472913f51b8f732fe1"
+      },
+      {
+        "file": "MessageHashUtils.sol",
+        "keccak256": "0x29a830440a0cad1c957be220140820273f895180ab05181e8f3483913791bade"
+      },
+      {
+        "file": "SignatureChecker.sol",
+        "keccak256": "0xd83cfc98baf19b92607c020a6b4095b8911f0ebd9a23f9005d06066fa93d7528"
+      },
+      {
+        "file": "FiatTokenV1_1.sol",
+        "keccak256": "0xf7fb808b12e8463014ccf9c2ef4bb9b190beda510549cb5475c30f3d04853375"
+      },
+      {
+        "file": "Rescuable.sol",
+        "keccak256": "0x18cd3973ae9807647d8fe9f622c9e680b488051023338062d919783565eb074a"
+      },
+      {
+        "file": "AbstractFiatTokenV1.sol",
+        "keccak256": "0x71fb175b396fe43da0d05d9c51bee3b5be36e3beae202a609b39967de1ffccb3"
+      },
+      {
+        "file": "Blacklistable.sol",
+        "keccak256": "0x5222ed7885c2765f59841b92d912acd4b2fdec3b064a033c67b706b1b873a7a2"
+      },
+      {
+        "file": "FiatTokenV1.sol",
+        "keccak256": "0xd7d4cb362789154d93f826ada42dc65f0a1a1efa4864c0376c416452b4c4f434"
+      },
+      {
+        "file": "Ownable.sol",
+        "keccak256": "0xdd51a06c4d6c38ef806c50463ade63123980334bf173c3301794e242228fc9e5"
+      },
+      {
+        "file": "Pausable.sol",
+        "keccak256": "0xa1112323b001871746d971f9dd2c61d094ea856146071537dc9d92e18e8cc829"
+      },
+      {
+        "file": "AbstractFiatTokenV2.sol",
+        "keccak256": "0x3b29dd64caae65ba89374034f03753232aa20fbdfe28f209c904cd575e3a1e90"
+      },
+      {
+        "file": "EIP2612.sol",
+        "keccak256": "0x5d537ee5eb802d5a9e87fe8c84432468ede6dac587dcb5fe496c3c6688ded081"
+      },
+      {
+        "file": "EIP3009.sol",
+        "keccak256": "0x5a3016cdefa4829a94cda31bdb4ac0657c7cee0237609f601859d4710efff611"
+      },
+      {
+        "file": "EIP712Domain.sol",
+        "keccak256": "0xac8612431dcd0ce278ea4cdc41955408b9465125a57316076581fc41eca16cdb"
+      },
+      {
+        "file": "FiatTokenV2.sol",
+        "keccak256": "0x4a17f2abc9d792b97ccd25ce3656be52cc9912ca080931a2af91620c085d2710"
+      },
+      {
+        "file": "FiatTokenV2_1.sol",
+        "keccak256": "0x98ad86a34c485a54eb89e1ad52bd18b5bedf80cef350761102c542c4efa5e899"
+      },
+      {
+        "file": "FiatTokenV2_2.sol",
+        "keccak256": "0xd277ba6a963efe6b837050efa4dd9da2c6e3736ac494d2098d099dd8411ffd27"
+      },
+      {
+        "file": "SafeMath.sol",
+        "keccak256": "0xcc78a17dd88fa5a2edc60c8489e2f405c0913b377216a5b26b35656b2d0dab52"
+      },
+      {
+        "file": "IERC20.sol",
+        "keccak256": "0x5f02220344881ce43204ae4a6281145a67bc52c2bb1290a791857df3d19d78f5"
+      },
+      {
+        "file": "SafeERC20.sol",
+        "keccak256": "0xf12dfbe97e6276980b83d2830bb0eb75e0cf4f3e626c2471137f82158ae6a0fc"
+      },
+      {
+        "file": "Address.sol",
+        "keccak256": "0x28911e614500ae7c607a432a709d35da25f3bc5ddc8bd12b278b66358070c0ea"
+      }
+    ],
+    "metadataIpfs": "QmYQxXwVdgBw3KKUFv1UZxNf5ZKGRwkNYHpUe4dxRKUvB6",
+    "storageLayoutSHA256": "067d1d640c5eabd035218f69a8b271cd4bd4d06ed35715ef87278ea0d717f6ae",
+    "storageLayout": [
+      {
+        "slot": "0",
+        "offset": 0,
+        "label": "_owner",
+        "type": "t_address"
+      },
+      {
+        "slot": "1",
+        "offset": 0,
+        "label": "pauser",
+        "type": "t_address"
+      },
+      {
+        "slot": "1",
+        "offset": 20,
+        "label": "paused",
+        "type": "t_bool"
+      },
+      {
+        "slot": "2",
+        "offset": 0,
+        "label": "blacklister",
+        "type": "t_address"
+      },
+      {
+        "slot": "3",
+        "offset": 0,
+        "label": "_deprecatedBlacklisted",
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "slot": "4",
+        "offset": 0,
+        "label": "name",
+        "type": "t_string_storage"
+      },
+      {
+        "slot": "5",
+        "offset": 0,
+        "label": "symbol",
+        "type": "t_string_storage"
+      },
+      {
+        "slot": "6",
+        "offset": 0,
+        "label": "decimals",
+        "type": "t_uint8"
+      },
+      {
+        "slot": "7",
+        "offset": 0,
+        "label": "currency",
+        "type": "t_string_storage"
+      },
+      {
+        "slot": "8",
+        "offset": 0,
+        "label": "masterMinter",
+        "type": "t_address"
+      },
+      {
+        "slot": "8",
+        "offset": 20,
+        "label": "initialized",
+        "type": "t_bool"
+      },
+      {
+        "slot": "9",
+        "offset": 0,
+        "label": "balanceAndBlacklistStates",
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "slot": "10",
+        "offset": 0,
+        "label": "allowed",
+        "type": "t_mapping(t_address,t_mapping(t_address,t_uint256))"
+      },
+      {
+        "slot": "11",
+        "offset": 0,
+        "label": "totalSupply_",
+        "type": "t_uint256"
+      },
+      {
+        "slot": "12",
+        "offset": 0,
+        "label": "minters",
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "slot": "13",
+        "offset": 0,
+        "label": "minterAllowed",
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "slot": "14",
+        "offset": 0,
+        "label": "_rescuer",
+        "type": "t_address"
+      },
+      {
+        "slot": "15",
+        "offset": 0,
+        "label": "_DEPRECATED_CACHED_DOMAIN_SEPARATOR",
+        "type": "t_bytes32"
+      },
+      {
+        "slot": "16",
+        "offset": 0,
+        "label": "_authorizationStates",
+        "type": "t_mapping(t_address,t_mapping(t_bytes32,t_bool))"
+      },
+      {
+        "slot": "17",
+        "offset": 0,
+        "label": "_permitNonces",
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "slot": "18",
+        "offset": 0,
+        "label": "_initializedVersion",
+        "type": "t_uint8"
+      }
+    ],
+    "linkedLibraries": [
+      {
+        "name": "SignatureChecker",
+        "address": "0x2d943e25e1859ed786afe4afb2b42e14efac691e",
+        "offsets": [
+          18391,
+          20106
+        ]
+      }
+    ]
+  },
+  "storageInterpretation": {
+    "legacyImplementationSlot": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+    "legacyAdminSlot": "0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b",
+    "pausedByteOffset": 20,
+    "pausedWordSlot": 1,
+    "decimalsWordSlot": 6,
+    "balanceMappingSlot": 9,
+    "balanceLowBits": 255,
+    "blacklistBit": 255,
+    "allowanceMappingSlot": 10,
+    "balanceKey": "keccak256(abi.encode(account,uint256(9)))",
+    "allowanceKey": "keccak256(abi.encode(spender,keccak256(abi.encode(owner,uint256(10)))))",
+    "limitations": "Exact public source files hashed, not redistributed. Candidate static source only until historical storage and code read. Source layout is not proof of actual slot values."
+  }
+}
