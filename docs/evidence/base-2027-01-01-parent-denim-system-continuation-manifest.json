@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "profile": "parent_denim_failed_scope_fixed_29_origin_continuation_v1",
+  "purpose": "Continue only original unrequested rows10–35 after chain, exact parent and observed implementation slot recheck; new source-bound code fingerprint. Historical observations only.",
+  "chainId": 8453,
+  "provider": "alchemy_base_mainnet_api_key",
+  "startUtc": "2027-01-01T02:35:00.000Z",
+  "endUtc": "2027-01-01T03:05:00.000Z",
+  "limits": {
+    "maxOriginReads": 29,
+    "paceMs": 1200,
+    "minPaceMs": 1190,
+    "timeoutMs": 12000,
+    "maxElapsedMs": 240000,
+    "maxResponseBytes": 600000,
+    "maxArchiveBytes": 16777216,
+    "maxJournalBytes": 12582912
+  },
+  "parent": {
+    "number": "0x49d77c3",
+    "hash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+    "stateRoot": "0x4196fea29ff05244c6cd198f626b0bf58c2876dd82256072133cc7e40184750b"
+  },
+  "priorTerminal": {
+    "archive": {
+      "prefix": "base-2027-01-01-parent-denim-system-identity-",
+      "manifest": "9482a009e5c4aef149207289b49ec9962eed6f2cac48adcad9f6457a8737a528",
+      "rg": "77adefc2ef2e2dd23588e7387043939302f305dd94ace6906dd3c647f9e8f4a9",
+      "rr": "d37f1737e6fb2f14e1b912be65b419b52d05939dd4cf192cbcc21af6f8e28079",
+      "jg": "b1bfe97f0e6afad0dba06a02b93e1e360cb57d225692c8bfe8bfbdc2cd14c6a1",
+      "jr": "f2f4917e02119ed3517c891f464033fa044861e6660a5b90856852bd288139bb"
+    },
+    "failure": {
+      "id": 9,
+      "role": "l1_block_implementation_slot",
+      "reason": "implementation_slot_mismatch"
+    },
+    "finishedAt": "2027-01-01T02:15:29.402Z",
+    "reachedOrigins": 9,
+    "observedImplementation": "0x8bde8f549f56d405f07e1aa15df9e1fc69839881",
+    "observedImplementationWord": "0x0000000000000000000000008bde8f549f56d405f07e1aa15df9e1fc69839881",
+    "journalSHA256": "f2f4917e02119ed3517c891f464033fa044861e6660a5b90856852bd288139bb"
+  },
+  "officialL1BlockSource": {
+    "file": "base-2027-01-01-l1block-denim-mainnet-source-pins.json",
+    "sha256": "10b61999b66b9d05b03b290127b6470d85e2720ba8cad0a6f47eece1d9ebabae",
+    "expected": {
+      "implementationAddress": "0x8bde8f549f56d405f07e1aa15df9e1fc69839881",
+      "runtimeBytes": 1813,
+      "runtimeSHA256": "06059156ed7661b271c5a3c032251a415f070cfdba80dacccdf3a5ba6f02f2e8",
+      "runtimeKeccak": "0x3828c878b385799d77f7a600108743e04ec8f049bfc778ecd3941c86cf0164bb"
+    }
+  },
+  "sourcePins": {
+    "./base-parent-denim-system-identity.mjs": "af63cbeca757b467721ae399e66664fbc36f04f8cc8639652870e52dac98d284",
+    "./base-parent-denim-system-identity-runner.mjs": "b8593d7566b990996c2a700878854a9332408c64f09ffb825f5d1e028470f8aa",
+    "observer": "a19fec916b7dc01e48cc8b494a4fdc65e0635621f3df6a253f54f6370fddd31b",
+    "runner": "11d374876cef4c1534225f51ad018ce5dc4258d30eb74b381e4ed8897fc71e3b"
+  },
+  "requests": [
+    {
+      "id": 1,
+      "role": "chain",
+      "method": "eth_chainId",
+      "params": [],
+      "previousOrigin": 1,
+      "recheck": true
+    },
+    {
+      "id": 2,
+      "role": "pre_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c3",
+        false
+      ],
+      "previousOrigin": 2,
+      "recheck": true
+    },
+    {
+      "id": 3,
+      "role": "l1_block_implementation_slot_recheck",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 9,
+      "recheck": true
+    },
+    {
+      "id": 4,
+      "role": "l1_block_bound_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x8bde8f549f56d405f07e1aa15df9e1fc69839881",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 10,
+      "recheck": false
+    },
+    {
+      "id": 5,
+      "role": "l1_word_0",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 11,
+      "recheck": false
+    },
+    {
+      "id": 6,
+      "role": "l1_word_1",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000001",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 12,
+      "recheck": false
+    },
+    {
+      "id": 7,
+      "role": "l1_word_2",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000002",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 13,
+      "recheck": false
+    },
+    {
+      "id": 8,
+      "role": "l1_word_3",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000003",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 14,
+      "recheck": false
+    },
+    {
+      "id": 9,
+      "role": "l1_word_4",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000004",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 15,
+      "recheck": false
+    },
+    {
+      "id": 10,
+      "role": "l1_word_5",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000005",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 16,
+      "recheck": false
+    },
+    {
+      "id": 11,
+      "role": "l1_word_7",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000007",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 17,
+      "recheck": false
+    },
+    {
+      "id": 12,
+      "role": "l1_word_8",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000008",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 18,
+      "recheck": false
+    },
+    {
+      "id": 13,
+      "role": "base_time_word_0",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x4200000000000000000000000000000000000030",
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 19,
+      "recheck": false
+    },
+    {
+      "id": 14,
+      "role": "system_sender_nonce",
+      "method": "eth_getTransactionCount",
+      "params": [
+        "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 20,
+      "recheck": false
+    },
+    {
+      "id": 15,
+      "role": "system_sender_balance",
+      "method": "eth_getBalance",
+      "params": [
+        "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 21,
+      "recheck": false
+    },
+    {
+      "id": 16,
+      "role": "system_sender_code",
+      "method": "eth_getCode",
+      "params": [
+        "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 22,
+      "recheck": false
+    },
+    {
+      "id": 17,
+      "role": "base_fee_vault_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x4200000000000000000000000000000000000019",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 23,
+      "recheck": false
+    },
+    {
+      "id": 18,
+      "role": "base_fee_vault_nonce",
+      "method": "eth_getTransactionCount",
+      "params": [
+        "0x4200000000000000000000000000000000000019",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 24,
+      "recheck": false
+    },
+    {
+      "id": 19,
+      "role": "base_fee_vault_balance",
+      "method": "eth_getBalance",
+      "params": [
+        "0x4200000000000000000000000000000000000019",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 25,
+      "recheck": false
+    },
+    {
+      "id": 20,
+      "role": "l1_fee_vault_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x420000000000000000000000000000000000001a",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 26,
+      "recheck": false
+    },
+    {
+      "id": 21,
+      "role": "l1_fee_vault_nonce",
+      "method": "eth_getTransactionCount",
+      "params": [
+        "0x420000000000000000000000000000000000001a",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 27,
+      "recheck": false
+    },
+    {
+      "id": 22,
+      "role": "l1_fee_vault_balance",
+      "method": "eth_getBalance",
+      "params": [
+        "0x420000000000000000000000000000000000001a",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 28,
+      "recheck": false
+    },
+    {
+      "id": 23,
+      "role": "operator_fee_vault_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x420000000000000000000000000000000000001b",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 29,
+      "recheck": false
+    },
+    {
+      "id": 24,
+      "role": "operator_fee_vault_nonce",
+      "method": "eth_getTransactionCount",
+      "params": [
+        "0x420000000000000000000000000000000000001b",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 30,
+      "recheck": false
+    },
+    {
+      "id": 25,
+      "role": "operator_fee_vault_balance",
+      "method": "eth_getBalance",
+      "params": [
+        "0x420000000000000000000000000000000000001b",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 31,
+      "recheck": false
+    },
+    {
+      "id": 26,
+      "role": "local_beneficiary_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x0000000000000000000000000000000000000000",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 32,
+      "recheck": false
+    },
+    {
+      "id": 27,
+      "role": "local_beneficiary_nonce",
+      "method": "eth_getTransactionCount",
+      "params": [
+        "0x0000000000000000000000000000000000000000",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 33,
+      "recheck": false
+    },
+    {
+      "id": 28,
+      "role": "local_beneficiary_balance",
+      "method": "eth_getBalance",
+      "params": [
+        "0x0000000000000000000000000000000000000000",
+        {
+          "blockHash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+          "requireCanonical": true
+        }
+      ],
+      "previousOrigin": 34,
+      "recheck": false
+    },
+    {
+      "id": 29,
+      "role": "post_header",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x49d77c3",
+        false
+      ],
+      "previousOrigin": 35,
+      "recheck": false
+    }
+  ],
+  "policy": "No retries or original scope amendment; first three rechecks fixed, only remaining unrequested 26 origins. No address follows provider output. Keep prior 9-origin source mismatch retained; combine source-specific corrected validated observations only if all continuation outputs and both exact headers pass. No local execution, actual system deposit, economic or current admission.",
+  "transactionPrestateVerified": false,
+  "transactionBodyRootVerified": false,
+  "fullStateVerified": false,
+  "storageProofVerified": false,
+  "systemDepositsExecuted": false,
+  "localFeeAccountingExecuted": false,
+  "actualSystemDepositIdentityVerified": false,
+  "settlementVerified": false,
+  "executionAdmitted": false,
+  "allInProfitVerified": false,
+  "profitDetermined": false,
+  "currentVerified": false,
+  "candidateEligible": false,
+  "executable": false
+}
