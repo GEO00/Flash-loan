@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "offline_pinned_parent_header_startup_source_review",
+  "foundryCommit": "a85487150c92bfc121bd8e574288c60373253c0c",
+  "sources": [
+    {
+      "path": "crates/anvil/src/config.rs",
+      "sha256": "d4fa7d9df142f789b23cf700d15ef0b66ebdf2248ea795af3e625e30591bb6d2",
+      "lineAnchors": ["158-166", "1908-1930", "2000-2015", "2110-2150", "2226-2232", "2339", "2395-2518", "2658", "2735-2743"],
+      "finding": "Stable identity and explicit parent-number header only on the successful positive-number startup path; exact parent hash inserted in fork database."
+    },
+    {
+      "path": "crates/anvil/src/eth/backend/mem/mod.rs",
+      "sha256": "8b92a6bedfd5f5471ef01a35f617cdbb671c858fe18f6ac0c62b202faac279ee",
+      "lineAnchors": ["1562-1571", "2622-2638", "2992-3007", "5358-5438", "7114-7144", "7347"],
+      "finding": "Local best hash determines next block; exact parent tag may fall back numerically; local child hashes inserted; fork genesis validates system deposits."
+    },
+    {
+      "path": "crates/anvil/src/eth/backend/mem/base.rs",
+      "sha256": "c8aef3084da821f8f730089609e1e2d790a5b3913dd04d620a6dd58bee472103",
+      "lineAnchors": ["78-111", "115-138", "141-193"],
+      "finding": "Startup executes two generated Denim system deposits in a disposable block executor to validate the fork; phase is persisted BaseTime storage."
+    }
+  ],
+  "parent": {
+    "number": "77428675",
+    "hash": "0x35b7981f2252d859831bcd44b0f58a16e8720250467d1b1d4a280bd7df93e980",
+    "stateRoot": "0x4196fea29ff05244c6cd198f626b0bf58c2876dd82256072133cc7e40184750b",
+    "parentHashOnly": "0xd91db0d3be8b5175eab36c2e55d821972bbd1f1e6605d3b95cc19232baa1e529",
+    "priorArchiveManifestSHA256": "a27c5a37a26af3885e3f4abf391bf64be9baaaac33392e2639bbf0de7a2733d0"
+  },
+  "normalExplicitHeaderPathRequiresPredecessor": false,
+  "predecessorHeaderIndependentlyObserved": false,
+  "predecessorAdmitted": false,
+  "parentHashSeededBySourcePath": true,
+  "actualBlockHashCacheVerified": false,
+  "startupValidationDepositExecutionSourceExpected": true,
+  "actualStartupVerified": false,
+  "actualMiningVerified": false,
+  "backendCacheMissAndNestedOpcodeCoverageComplete": false,
+  "unresolvedPolicy": "If any unknown predecessor, unpinned block, body, method or state is requested, terminate and withhold; no in-run widening.",
+  "endpointPolicyExpanded": false,
+  "executionAdmitted": false,
+  "newRpcRequests": 0
+}
