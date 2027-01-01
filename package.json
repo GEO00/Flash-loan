@@ -48,6 +48,7 @@
     "routes:evidence": "node monitor/route-evidence-review.mjs",
     "historical:endpoint-admission": "node monitor/historical-endpoint-admission-review.mjs",
     "historical:prefix-observations": "node monitor/base-candidate-prefix-observations.mjs",
+    "historical:v3-forward-parity": "node monitor/base-first-v3-prefix-forward-parity.mjs",
     "v3:parity": "node monitor/v3-local-parity.mjs",
     "v3:live-review": "node monitor/v3-live-state-trial-replay.mjs",
     "v3:delta-review": "node monitor/v3-state-delta-replay.mjs",
